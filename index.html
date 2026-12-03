@@ -646,6 +646,9 @@ async function boot(){
     D.prims=D.prims.filter(r=>!(r[16]===1&&r[7]>3.8&&r[7]<4.3&&Math.abs(r[8]+1.6)<.2&&hex(r[0])==='#1d1a20')&&!(r[16]===1&&Math.abs(r[7]-3.91)<.02&&Math.abs(r[8]+1.71)<.05));
     D.boxes=D.boxes.filter(r=>!(r[12]===0&&r[6]>3.7&&r[2]<.05&&['#3d6fb8','#244a8a','#1a3263','#5b8fd6'].includes(hex(r[0]))));
     let k=0;for(const r of D.boxes)if(r[12]===0&&r[6]>.3&&r[6]<.8&&Math.abs(r[1]-.28)<.01&&Math.abs(r[3]-2.2)<.01){r[1]=.41;r[3]=2.31;r[6]+=(k++%2)*.004}}
+  {// TIM: the light pool under the mic glowed pure white; make it a soft warm pool so the mic ring shows
+    const D=W.stages,si=D.stages.findIndex(x=>x.key==='tim');D.mats.push(['#9c6a3e',.7,0,'#2e1c0c',1,1]);const mi=D.mats.length-1;
+    for(const r of D.prims)if(r[16]===si&&r[1]===0&&D.mats[r[0]][0]==='#fff6dc'&&r[4]<.05)r[0]=mi}
   {// Mad for Punch: drop hanging lamps (cords + bulbs) and the ceiling fan — they block the view of the stage
     const D=W.stages,si=D.stages.findIndex(x=>x.key==='madforpunch'),ox=D.stages[si].ox,hex=r=>D.mats[r].length&&D.mats[r][0];
     D.inst=D.inst.filter(r=>!(r[12]===si&&hex(r[1])==='#2b2433'&&Math.min(...D.meshes[r[0]][0].filter((_,i)=>i%3===1))+r[3]>2.4));
