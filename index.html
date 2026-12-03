@@ -73,7 +73,7 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 @media(max-width:600px){#cityChip b{font-size:15px}#compass{top:72px}#hint{display:none}#prompt{bottom:180px;font-size:14px}.stats b{font-size:21px}}
 .hide{display:none!important}
 
-#bubble,#sbubble{max-width:260px}
+#bubble,#sbubble{max-width:260px;line-height:1.22}
 #meChip{cursor:pointer;font:inherit;color:inherit;text-align:left}#meChip:focus-visible,#lbBtn:focus-visible,#swapBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .meTxt{display:flex;flex-direction:column;line-height:1.1}#meUser{font:800 12px Nunito,sans-serif;opacity:.75}#meUser:empty{display:none}
 #lbBtn{font:800 12px Nunito,sans-serif;cursor:pointer;min-height:32px;padding:5px 12px;margin-right:2px;background:var(--yel)}
@@ -93,7 +93,15 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 .lb .rk{font:16px Bungee,sans-serif;text-align:center}.lb img{width:40px;height:40px;border-radius:10px;background:#ece4f4;border:2px solid var(--ink);object-fit:cover}
 .lb .who{display:flex;flex-direction:column;line-height:1.15;overflow:hidden}.lb .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lb .who small{font-weight:700;opacity:.7}
 .lb .sc{font:17px Bungee,sans-serif;white-space:nowrap}.lb .gap{border:0;background:none;display:block;text-align:center;font-weight:800;padding:0}
-#startCard{background:none}@media(min-width:761px){#startCard{justify-items:end;padding-right:max(24px,4vw)}#startCard .card{width:min(440px,100%)}}@media(max-width:760px){#startCard{align-items:end}}
+#startCard{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:#1d1327;color:#fffaf3;text-align:center}
+.startIn{width:min(900px,100%);display:flex;flex-direction:column;align-items:center}
+.startTag{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 18px 6px 14px;font:800 clamp(15px,2vw,19px)/1.2 Nunito,sans-serif;box-shadow:3px 3px 0 var(--ink)}
+.startTag svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}.startTag svg rect{fill:var(--ink)}
+#startTitle{font-size:clamp(56px,12vw,150px);line-height:.92;margin:0 0 18px;color:var(--pink);text-shadow:5px 5px 0 #0e0815;text-transform:uppercase;text-wrap:balance}
+.startLead{font:800 clamp(16px,2.2vw,22px)/1.35 Nunito,sans-serif;margin:0 0 22px;max-width:34em;text-wrap:balance}
+#startCard .row{justify-content:center}#startCard .btn{min-width:180px;font-size:19px}
+#startNote{color:#fffaf3;opacity:.8;margin-top:16px}#startNote:empty{display:none}#startNote .link{color:var(--yel)}
+body.atStart #topL{z-index:12;left:auto;right:14px}
 .lb .empty{display:block;border-style:dashed;text-align:center;font-weight:800;padding:14px}
 #bubble b{font-family:Bungee,sans-serif;font-weight:400;color:var(--pink)}
 #loading{flex-direction:column;gap:10px;display:flex;align-items:center;justify-content:center}
@@ -194,12 +202,12 @@ canvas.grabbing{cursor:grabbing}
   <div class="row"><button class="btn danger" id="swapYes">Ya, ganti komika</button><button class="btn ghost" id="swapNo">Batal</button></div>
 </div></div>
 
-<div id="startCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="startTitle">
-  <p class="kick">Kota stand-up comedy</p>
+<div id="startCard" class="hide" role="dialog" aria-labelledby="startTitle"><div class="startIn">
+  <p class="startTag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>Kota stand-up comedy</p>
   <h1 id="startTitle">Mic Drop City</h1>
-  <p class="lead">Jalan-jalan keliling kota jadi komika, masuk comedy club, dan pecahkan panggung open mic.</p>
-  <div class="row"><button class="btn primary" id="startGo">Main</button><button class="btn ghost" id="howBtn">Cara main</button></div>
-  <p class="note" id="startNote">Perlu akun buat main. Cukup username dan password.</p>
+  <p class="startLead">Jalan-jalan keliling kota jadi komika, masuk comedy club, dan pecahkan panggung open mic.</p>
+  <div class="row"><button class="btn primary" id="startGo">Main game</button></div>
+  <p class="note" id="startNote"></p>
 </div></div>
 
 <div id="howCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="howTitle">
@@ -218,7 +226,7 @@ canvas.grabbing{cursor:grabbing}
 <div id="authCard" class="wrap hide"><form class="card" id="authForm" novalidate role="dialog" aria-labelledby="authTitle">
   <p class="kick" id="authKick">Akun baru</p>
   <h2 id="authTitle">Daftar</h2>
-  <p id="authLead">Cukup username dan password. Nggak pakai email, nggak pakai nomor HP.</p>
+  <p id="authLead" class="hide"></p>
   <label class="fld"><span>Username</span><input id="fUser" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="15" placeholder="komika_baru"><small id="hUser">3–15 huruf, angka, atau _. Tampil di leaderboard.</small></label>
   <label class="fld"><span>Password</span><input id="fPass" name="password" type="password" maxlength="72" placeholder="••••••••"><small id="hPass">Minimal 8 karakter.</small></label>
   <label class="fld" id="rowPass2"><span>Ulangi password</span><input id="fPass2" type="password" maxlength="72" autocomplete="new-password" placeholder="••••••••"><small id="hPass2"></small></label>
@@ -636,6 +644,16 @@ function tarotTable(){const g=new THREE.Group();const t=new THREE.Mesh(new THREE
   const cd=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.1,8),M('#f4f2ee'));cd.position.set(.32,.78,.18);g.add(cd);const fl=new THREE.Mesh(new THREE.SphereGeometry(.025,8,6),new THREE.MeshBasicMaterial({color:'#ffb040'}));fl.position.set(.32,.86,.18);g.add(fl);
   const sg=makeLabel('TAROT\n10rb',.11,['#ffd23f',0,0,'#ffcf4a',3,1],'CENTER','CENTER');sg.rotation.x=Math.PI/2;sg.position.set(0,.5,.33);g.add(sg);
   g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
+function signTex(d,locked){return canvasTex(512,360,(g,w,h)=>{g.fillStyle='#23142b';g.fillRect(0,0,w,h);g.fillStyle=locked?'#3a3442':'#2e1d38';g.fillRect(14,14,w-28,h-28);
+  const col=locked?'#9aa0b5':d.neon;g.strokeStyle=col;g.lineWidth=8;g.strokeRect(30,30,w-60,h-60);g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle=col;g.font='64px '+FONT;g.fillText(locked?'TERKUNCI':'OPEN MIC',w/2,108);
+  g.fillStyle='#fffaf3';const nm=d.key==='tim'?'TIM':d.name.toUpperCase();let fs=58;g.font=fs+'px '+FONT;while(g.measureText(nm).width>w-90&&fs>26){fs-=2;g.font=fs+'px '+FONT}g.fillText(nm,w/2,200);
+  g.fillStyle=locked?'#cfc7d6':'#ffd23f';g.font='34px '+FONT;g.fillText(locked?'3 CLUB PECAH DULU':'MALAM INI',w/2,284)})}
+function makeSign(d,mk){const g=new THREE.Group(),y=hAt(mk[0],mk[2]),wood=M('#5a3a2a');
+  for(const s of[-.42,.42]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.08,1.0,.08),wood);leg.position.set(s,.5,0);leg.castShadow=true;g.add(leg)}
+  const back=new THREE.Mesh(new THREE.BoxGeometry(1.08,.78,.07),M('#23142b'));back.position.set(0,1.12,0);back.castShadow=true;g.add(back);
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.7),new THREE.MeshBasicMaterial({map:signTex(d,false)}));face.position.set(0,1.12,.04);g.add(face);
+  g.position.set(mk[0]+1.95,y,mk[2]+1.55);g.rotation.y=-.12;g.scale.setScalar(1.35);city.add(g);d.sign={g,face,locked:null}}
 function padTex(d,locked){return canvasTex(512,512,(g,W_,H_)=>{const col=locked?'#9aa0b5':d.neon,r=96,m=18;
   g.clearRect(0,0,W_,H_);g.lineJoin='round';
   g.beginPath();g.roundRect(m,m,W_-2*m,H_-2*m,r);g.fillStyle=col+'b0';g.fill();g.lineWidth=26;g.strokeStyle='#ffffff';g.stroke();
@@ -684,7 +702,7 @@ function spawnPeople(){
   // 1 + 4: Pandju & Erbest chatting at the TIM door
   const tx=21.75,tz=27.6;comic('Pandju',tx-1.1,tz,Math.PI/2,'talk');const e=comic('Erbest',tx+1.1,tz,-Math.PI/2,'listen');if(e)e.ph+=1.5;
   // entrance pads in front of every club door
-  for(const d of DOORS){const mk=W.meta.markers[d.m],y=hAt(mk[0],mk[2]);d.pad=makePad(d);d.pad.position.set(mk[0],y+.035,mk[2]);city.add(d.pad)}
+  for(const d of DOORS){const mk=W.meta.markers[d.m],y=hAt(mk[0],mk[2]);d.pad=makePad(d);d.pad.position.set(mk[0],y+.035,mk[2]);city.add(d.pad);makeSign(d,mk)}
   // TIM plaza statue (replaces the fountain)
   {const y=hAt(21.75,31);prop(statue(),21.75,y,31,0);addCol([21.75,31,1.3,1.3,99])}
   // 2: Rakit in front of a house
@@ -758,8 +776,8 @@ function updCity(dt){const p=player.g.position;let s=0;
   for(const d of DOORS){const mk=W.meta.markers[d.m];const dd=Math.hypot(p.x-mk[0],p.z-mk[2]);if(dd<nd){nd=dd;near_=d}
     if(mode==='city'&&dd<1.4&&!d.lock){if(d.locked&&!timOpen()){d.lock=true;toast(`TIM terkunci — pecahin dulu 3 club lain (${pecahCount()} dari 3)`);sDing()}else enterClub(d)}if(dd>2.8)d.lock=false}
   if(mode==='city'){const mk=W.meta.markers[near_.m];
-    const pr=$('prompt');if(nd<9){const b=store.get('best_'+near_.key,0),lk=near_.locked&&!timOpen();pr.innerHTML=`<b>${near_.name}</b><br>${near_.tag}${b?` · Best ${b.toLocaleString()}`:''}<br>${lk?`Terkunci · pecahin Barak Komika, Terpingkal & Mad for Punch (${pecahCount()} dari 3)`:'Masuk lewat pintu untuk tampil'}`;pr.classList.remove('hide')}else pr.classList.add('hide');
-    for(const d of DOORS){if(!d.pad)continue;const lk=d.locked&&!timOpen();if(lk!==d.pad.userData.locked){d.pad.material.map=padTex(d,lk);d.pad.material.needsUpdate=true;d.pad.userData.locked=lk}
+    const pr=$('prompt');if(false){const b=store.get('best_'+near_.key,0),lk=near_.locked&&!timOpen();pr.innerHTML=`<b>${near_.name}</b><br>${near_.tag}${b?` · Best ${b.toLocaleString()}`:''}<br>${lk?`Terkunci · pecahin Barak Komika, Terpingkal & Mad for Punch (${pecahCount()} dari 3)`:'Masuk lewat pintu untuk tampil'}`;pr.classList.remove('hide')}else pr.classList.add('hide');
+    for(const d of DOORS){if(!d.pad)continue;const lk=d.locked&&!timOpen();if(d.sign&&d.sign.locked!==lk){d.sign.face.material.map=signTex(d,lk);d.sign.face.material.needsUpdate=true;d.sign.locked=lk}if(lk!==d.pad.userData.locked){d.pad.material.map=padTex(d,lk);d.pad.material.needsUpdate=true;d.pad.userData.locked=lk}
     const k=1+Math.sin(T*3+d.neon.length)*.035;d.pad.scale.set(k,k,1);d.pad.material.opacity=lk?.85:.9+Math.sin(T*3)*.1}
   // dummy speech bubble near comics
     let best=null,bd=4.5;for(const c of comics){const q=c.g.getWorldPosition(_p);const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<bd){bd=d;best=c}}
@@ -767,14 +785,21 @@ function updCity(dt){const p=player.g.position;let s=0;
       const q=c.g.getWorldPosition(new THREE.Vector3());q.y+=2.25;const v=q.project(camC);const on=c!==best&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;
       c.tag.style.display=on?'':'none';if(on)c.tag.style.transform=`translate(${((v.x+1)/2*innerWidth).toFixed(1)}px,${((1-v.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-100%)`}
     drawMini();
-    const bub=$('bubble');if(best){const q=best.g.getWorldPosition(new THREE.Vector3());q.y+=2.4*(best.g.scale.y||1)+(best.seat?0:0);const v=q.project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
+    let sg=null;for(const d of DOORS){if(!d.sign)continue;const s=d.sign.g.position;if(Math.hypot(s.x-p.x,s.z-p.z)<2.6){sg=d;break}}
+    const bub=$('bubble');if(sg){const s=sg.sign.g.position,v=new THREE.Vector3(s.x,s.y+1.75,s.z).project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
+      const b=store.get('best_'+sg.key,0),lk=sg.locked&&!timOpen(),pc=pecahCount();
+      const lines=[sg.tag,b?`Rekor kamu: ${b.toLocaleString()}${TIM_CLUBS.includes(sg.key)?(b>=PECAH?' · sudah pecah':` · butuh ${PECAH.toLocaleString()} buat pecah`):''}`:'Belum pernah tampil di sini.',
+        lk?`Terkunci. Pecahin Barak Komika, Terpingkal & Mad for Punch dulu (${pc} dari 3).`:'Masuk lewat pintu buat tampil.'];
+      const key='sign#'+sg.key+lines.join('|');
+      if(bub.dataset.who!==key){bub.dataset.who=key;bub.textContent='';const nb=document.createElement('b');nb.textContent=sg.name;bub.append(nb);for(const l of lines)bub.append(document.createElement('br'),l);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide')}
+    else if(best){const q=best.g.getWorldPosition(new THREE.Vector3());q.y+=2.4*(best.g.scale.y||1)+(best.seat?0:0);const v=q.project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
       const L=LINES_C[best.name]||DUMMY,li=(Math.floor(Date.now()/60000)+Math.max(0,NAMES.indexOf(best.name)))%L.length,key=best.name+'#'+li;
       if(bub.dataset.who!==key){bub.dataset.who=key;bub.textContent='';const nb=document.createElement('b');nb.textContent=dn(best.name);bub.append(nb,document.createElement('br'),L[li]);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide')}else{bub.classList.add('hide');bub.dataset.who=''}}
 
   sun.position.set(p.x+16,34,p.z+12);sun.target.position.set(p.x,0,p.z)}
 
 /* ---------- day / night ---------- */
-const NIGHT_G=new THREE.Group();let night=store.get('night',true);
+const NIGHT_G=new THREE.Group();let night=store.get('night',false);
 const glowTex=canvasTex(128,128,(g,W_,H_)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,W_,H_)});
 function buildNightGlow(){const D=W.city,poolG=new THREE.CircleGeometry(1,32);poolG.rotateX(-Math.PI/2);
   for(const r of D.prims){const mt=D.mats[r[0]];if(!mt[3]||r[1]!==1)continue;const str=mt[4]||1;if(str<2.5)continue;
@@ -947,7 +972,7 @@ function fadeTo(fn){mode='fade';$('fade').classList.add('on');setTimeout(()=>{fn
 let started=false;
 function syncMe(){const c=$('cityChip').getBoundingClientRect().height;if(!c)return;const me=$('meChip');me.style.height=c+'px';const a=Math.round(c-16);$('meAv').style.width=$('meAv').style.height=a+'px';$('meName').style.fontSize=Math.round(c*.29)+'px'}
 addEventListener('resize',()=>requestAnimationFrame(syncMe));try{document.fonts.ready.then(()=>requestAnimationFrame(syncMe))}catch(e){}
-function startCity(){$('meAv').src=AV[chosen]||'';$('meName').textContent=dn(chosen);if(!started){spawnPeople();started=true}scene=city;cam=camC;const p=player.g.position;FOC.x=p.x;FOC.z=p.z;cityHud(true);requestAnimationFrame(syncMe);mode='city';toast(`Kamu main sebagai ${dn(chosen)}`)}
+function startCity(){$('meAv').src=AV[chosen]||'';$('meName').textContent=dn(chosen);if(!started){spawnPeople();started=true}scene=city;cam=camC;const p=player.g.position;FOC.x=p.x;FOC.z=p.z;cityHud(true);requestAnimationFrame(syncMe);mode='city';accCityIntro();toast(`Kamu main sebagai ${dn(chosen)}`)}
 let curClub=null;
 function enterClub(c){sDing();cityHud(false);curClub=c;fadeTo(()=>{setMats(DAY);S.club=c;setupStage(c);resetStage();scene=stage;cam=camS;
   $('scName').textContent=c.name;$('scTag').textContent=c.tag;$('stageCard').classList.remove('hide');mode='stageIntro';sApplause(1);setTimeout(()=>$('goBtn').focus(),50)})}
@@ -1002,17 +1027,18 @@ for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&[
 /* ---------- start screen ---------- */
 async function accBoot(){
   if(self!==top){try{await Promise.race([rpc('mdc_leaderboard',{p_token:null}),new Promise((_,j)=>setTimeout(()=>j(new Error('NET')),6000))])}catch(e){PREVIEW=true}}
-  if(PREVIEW){$('startNote').textContent='Versi preview: skor disimpan di perangkat ini. Akun & leaderboard ada di versi online.';$('swapKeep').classList.add('hide')}
+  if(PREVIEW){$('startNote').textContent='Versi preview: skor disimpan di perangkat ini.';$('swapKeep').classList.add('hide')}
   else if(tok()){try{hydrate(await rpc('mdc_me',{p_token:tok()}));flushPending()}
     catch(e){if(e.code==='NO_SESSION'){wipeLocal();showStart();openModal('goneCard','goneGo');return}
       if(e.code==='NET'&&store.get('profile',null)){ACC=store.get('profile');meLabel()}}}
   showStart()}
-function showStart(){mode='menu';if(!selChar)showSel();$('startCard').classList.remove('hide');
-  if(!PREVIEW)$('startNote').innerHTML=ACC?`Masuk sebagai <b>@${esc(ACC.username)}</b> · <button type="button" class="link" id="startOut">Keluar</button>`:'Perlu akun buat main. Cukup username dan password.';
+function showStart(){mode='menu';document.body.classList.add('atStart');$('startCard').classList.remove('hide');$('mute').classList.remove('hide');$('nightBtn').classList.remove('hide');
+  if(!PREVIEW)$('startNote').innerHTML=ACC?`Masuk sebagai <b>@${esc(ACC.username)}</b> · <button type="button" class="link" id="startOut">Keluar</button>`:'';
   const o=$('startOut');if(o)o.onclick=()=>openOut();setTimeout(()=>$('startGo').focus(),40)}
-$('startGo').onclick=()=>{initAudio();if(!PREVIEW&&!ACC){openAuth('daftar');return}enterGame()};
-$('howBtn').onclick=()=>openModal('howCard','howOk');$('howOk').onclick=()=>closeModal('howCard');
-function enterGame(){$('startCard').classList.add('hide');
+$('startGo').onclick=()=>{initAudio();if(!PREVIEW&&!ACC){openAuth('masuk');return}enterGame()};
+$('howOk').onclick=()=>closeModal('howCard');
+function accCityIntro(){if(store.get('howSeen',false))return;store.set('howSeen',true);setTimeout(()=>{if(mode==='city')openModal('howCard','howOk')},700)}
+function enterGame(){$('startCard').classList.add('hide');document.body.classList.remove('atStart');
   if(accNewRun||!ACC||!ACC.comic||PREVIEW&&!store.get('picked',false)){openSelect();return}
   startCity()}
 function accPicked(){initAudio();chosen=NAMES[selIdx];store.set('chosen',chosen);store.set('picked',true);$('select').classList.add('hide');
@@ -1022,7 +1048,7 @@ function accPicked(){initAudio();chosen=NAMES[selIdx];store.set('chosen',chosen)
 
 /* ---------- daftar / masuk ---------- */
 let authMode='daftar';
-function openAuth(m){authMode=m;const d=m==='daftar';$('startCard').classList.add('hide');
+function openAuth(m){authMode=m;const d=m==='daftar';
   $('authKick').textContent=d?'Akun baru':'Selamat datang lagi';$('authTitle').textContent=d?'Daftar':'Masuk';$('authGo').textContent=d?'Daftar':'Masuk';
   $('authLead').classList.toggle('hide',!d);$('rowPass2').classList.toggle('hide',!d);$('authWarn').classList.toggle('hide',!d);$('authForgot').classList.toggle('hide',d);
   $('hUser').classList.toggle('hide',!d);$('hPass').classList.toggle('hide',!d);$('fPass').autocomplete=d?'new-password':'current-password';
@@ -1032,7 +1058,7 @@ function openAuth(m){authMode=m;const d=m==='daftar';$('startCard').classList.ad
 function agreeSync(){$('authGo').disabled=authMode==='daftar'&&!$('fAgree').checked}
 $('fAgree').onchange=agreeSync;
 $('authSwitch').onclick=()=>openAuth(authMode==='daftar'?'masuk':'daftar');
-$('authBack').onclick=()=>{$('authCard').classList.add('hide');showStart()};
+$('authBack').onclick=()=>{$('authCard').classList.add('hide');mode='menu';showStart()};
 function fieldErr(inp,help,msg){const f=$(inp).closest('.fld');f.classList.add('bad');$(help).textContent=msg;$(help).classList.remove('hide');$(inp).focus()}
 function formErr(msg){$('authErr').textContent=msg;$('authErr').classList.remove('hide')}
 $('authForm').addEventListener('submit',async e=>{e.preventDefault();if($('authGo').disabled)return;
