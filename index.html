@@ -74,6 +74,7 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 .hide{display:none!important}
 
 #bubble,#sbubble{max-width:260px;line-height:1.22}
+#bubble.wide{max-width:min(380px,90vw)}#bubble .rd{font-weight:700;font-size:13px;margin-top:3px}
 #meChip{cursor:pointer;font:inherit;color:inherit;text-align:left}#meChip:focus-visible,#lbBtn:focus-visible,#swapBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .meTxt{display:flex;flex-direction:column;line-height:1.1}#meUser{font:800 12px Nunito,sans-serif;opacity:.75}#meUser:empty{display:none}
 #lbBtn{font:800 12px Nunito,sans-serif;cursor:pointer;min-height:32px;padding:5px 12px;margin-right:2px;background:var(--yel)}
@@ -342,7 +343,7 @@ function mergeInto(parent,buckets,shadow=true,fade=false){
     for(let i=0;i<list.length;i+=900){const m=THREE.BufferGeometryUtils.mergeBufferGeometries(list.slice(i,i+900),false);if(!m)continue;
       const me=new THREE.Mesh(m,classMat(cls,false,fade));me.castShadow=shadow&&cls!=='glass';me.receiveShadow=true;parent.add(me)}}}
 // build a static set (city / stage). Repeated meshes (trees) become InstancedMesh.
-let BIGCOLS=[];
+let BIGCOLS=[],OCC=null;
 function buildStatic(D,parent,opt={}){
   const buckets={},cell=opt.cell||28,ox=opt.ox||0,flt=opt.flt;
   const counts={};for(const r of D.inst){const g=r.length>12?r[12]:null;if(flt&&!flt(g))continue;counts[r[0]+'|'+r[1]]=(counts[r[0]+'|'+r[1]]||0)+1}
@@ -559,7 +560,7 @@ async function boot(){
    // (2) blue box right of Barak Komika's carpet (the club sign stands there now)
    C.boxes=C.boxes.filter(r=>!at(r[5],r[7],-20.4,-7.2));W.meta.cols=W.meta.cols.filter(c=>!at(c[0],c[1],-20.4,-7.2));
    // (3) coffeehouse string-light poles: off the road, onto the sidewalk edge; middle umbrella set steps aside
-   const PZ=38.1,NZ=36.8,rz=z=>z>37.95?z-(PZ-NZ):35.5+(z-35.5)*(NZ-.15-35.5)/(37.9-35.5);
+   const PZ=38.1,NZ=36.8,rz=z=>z>37.95?z-(PZ-NZ):33.6+(z-33.6)*(NZ-33.6)/(PZ-33.6);
    for(const r of C.prims)if(r[1]===0&&at(r[8],0,PZ,0)&&[-30,-24,-18].some(x=>at(r[6],0,x,0)))r[8]=NZ;
    for(const r of C.inst){const V=C.meshes[r[0]][0];let a=[1e9,-1e9,1e9,-1e9,1e9,-1e9];for(let i=0;i<V.length;i+=3){a[0]=Math.min(a[0],V[i]);a[1]=Math.max(a[1],V[i]);a[2]=Math.min(a[2],V[i+1]);a[3]=Math.max(a[3],V[i+1]);a[4]=Math.min(a[4],V[i+2]);a[5]=Math.max(a[5],V[i+2])}
      const wx0=r[2]+a[0],wx1=r[2]+a[1],wy=r[3]+a[2],cz=r[4]+(a[4]+a[5])/2;if(wy<3.05||wx0<-30.3||wx1>-17.7||cz<35.3||cz>38.3)continue;
@@ -581,6 +582,16 @@ async function boot(){
          const x=cx+Rc*Math.sin(tm),z=zg+dir*Rc*Math.cos(tm),tx=Math.cos(tm),tz=-dir*Math.sin(tm),a=Math.atan2(-tz,tx);
          C.boxes.push([mat,len,.16,.25,.02,x,.08,z,0,Math.sin(a/2),0,Math.cos(a/2)])}}}
    C.inst.push(...quarter);
+   // (6) utility poles on the outer roads: off the asphalt, onto the sidewalk (wires come along)
+   const PD=1.2,PZR=[-33,-21,-9,9,21,33],PXR=[9,21,33];
+   for(const r of C.prims){if(r[7]>3&&Math.abs(r[8]+37.6)<.95&&PZR.some(x=>Math.abs(r[6]-x)<1.5))r[8]+=PD;else if(r[7]>3&&Math.abs(r[6]+37.6)<.95&&PXR.some(z=>Math.abs(r[8]-z)<1.5))r[6]+=PD}
+   for(const r of C.boxes){if(r[6]>3&&Math.abs(r[7]+37.6)<.95&&PZR.some(x=>Math.abs(r[5]-x)<1.5))r[7]+=PD;else if(r[6]>3&&Math.abs(r[5]+37.6)<.95&&PXR.some(z=>Math.abs(r[7]-z)<1.5))r[5]+=PD}
+   for(const r of C.inst){if(r[3]>.01||Math.abs(r[2])>.01)continue;const V=C.meshes[r[0]][0];let a=[1e9,-1e9,1e9,-1e9,1e9,-1e9];for(let i=0;i<V.length;i+=3){a[0]=Math.min(a[0],V[i]);a[1]=Math.max(a[1],V[i]);a[2]=Math.min(a[2],V[i+1]);a[3]=Math.max(a[3],V[i+1]);a[4]=Math.min(a[4],V[i+2]);a[5]=Math.max(a[5],V[i+2])}
+     if(a[2]<6.5)continue;if(a[5]-a[4]<.1&&a[4]<-36.5&&a[4]>-38.6&&a[1]-a[0]>5&&a[0]>-34&&a[1]<34)r[4]+=PD;else if(a[1]-a[0]<.1&&a[0]<-36.5&&a[0]>-38.6&&a[5]-a[4]>5&&a[4]>8&&a[5]<34)r[2]+=PD}
+   for(const c of W.meta.cols){if(Math.abs(c[1]+37.6)<.01&&PZR.some(x=>Math.abs(c[0]-x)<.01))c[1]+=PD;else if(Math.abs(c[0]+37.6)<.01&&PXR.some(z=>Math.abs(c[1]-z)<.01))c[0]+=PD}
+   // coffeehouse cross wires: end at the poles' new spot
+   {const k=(NZ-33.6)/(PZ-33.6);for(const r of C.inst){if(r[4]!==0||r[3]!==0)continue;const V=C.meshes[r[0]][0];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<V.length;i+=3){x0=Math.min(x0,V[i]);x1=Math.max(x1,V[i]);z0=Math.min(z0,V[i+2]);z1=Math.max(z1,V[i+2])}
+     if(x1-x0<.1&&[-30,-24,-18].some(x=>Math.abs(x0-x)<.05)&&Math.abs(z0-33.6)<.05&&Math.abs(z1-PZ)<.05){r[4]=33.6*(1-k);r[11]*=k}}}
    // (5) white "TERKUNCI" board beside TIM's stairs (the club sign takes its place)
    C.boxes=C.boxes.filter(r=>!at(r[5],r[7],25.95,26.4));C.prims=C.prims.filter(r=>!(r[1]===0&&(at(r[6],r[8],25.35,26.35)||at(r[6],r[8],26.55,26.35))));
    C.labels=C.labels.filter(l=>!(Math.abs(l[6]-25.95)<.1&&Math.abs(l[8]-26.46)<.1));W.meta.cols=W.meta.cols.filter(c=>!(at(c[0],c[1],25.35,26.35)||at(c[0],c[1],26.55,26.35)))}
@@ -686,6 +697,28 @@ function makeSign(d,mk){const g=new THREE.Group(),y=hAt(mk[0],mk[2]),wood=M('#5a
   const back=new THREE.Mesh(new THREE.BoxGeometry(1.08,.78,.07),M('#23142b'));back.position.set(0,1.12,0);back.castShadow=true;g.add(back);
   const face=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.7),new THREE.MeshBasicMaterial({map:signTex(d,false)}));face.position.set(0,1.12,.04);g.add(face);
   const off={barak:[2.4,.1,0],tim:[4.2,.1,0]}[d.key]||[1.95,1.55,-.12];g.position.set(mk[0]+off[0],hAt(mk[0]+off[0],mk[2]+off[1]),mk[2]+off[1]);g.rotation.y=off[2];g.scale.setScalar(1.35);city.add(g);d.sign={g,face,locked:null}}
+const RONDA_DAYS=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const NEW_COMICS=['Banting Bete','Dani Adotye','Reggey','Mocidik','Arafat','Ziebab','Adrion','Darwismao','Blindhuman','Mufakki','Wahoy','Arif Brate','Rasofyang','Andes','Apes','Sanprak','Nopak','Geroll','Andovo','Mamot'];
+let RONDA=null;
+function makeRonda(){const pool=[...NAMES.map(dn),...NEW_COMICS];for(let i=pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const sched=RONDA_DAYS.map((d,i)=>d+': '+Array.from({length:5},(_,k)=>pool[(i*5+k)%pool.length]).join(', '));
+  // sign
+  const sx=-67.1,sz=11.9,g=new THREE.Group(),wood=M('#5a3a2a');
+  for(const s of[-.42,.42]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.08,1.0,.08),wood);leg.position.set(s,.5,0);leg.castShadow=true;g.add(leg)}
+  const back=new THREE.Mesh(new THREE.BoxGeometry(1.08,.78,.07),M('#23142b'));back.position.set(0,1.12,0);back.castShadow=true;g.add(back);
+  const tex=canvasTex(512,360,(c,w,h)=>{c.fillStyle='#f3e3c3';c.fillRect(0,0,w,h);c.strokeStyle='#5a3a2a';c.lineWidth=14;c.strokeRect(7,7,w-14,h-14);c.textAlign='center';c.textBaseline='middle';
+    c.fillStyle='#c8643c';c.font='62px '+FONT;c.fillText('JADWAL',w/2,104);c.fillText('RONDA',w/2,176);c.fillStyle='#23142b';c.font='32px '+FONT;c.fillText('POS RONDA RT 05',w/2,262)});
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.7),new THREE.MeshBasicMaterial({map:tex}));face.position.set(0,1.12,.04);g.add(face);
+  g.position.set(sx,hAt(sx,sz),sz);g.rotation.y=.25;g.scale.setScalar(1.35);city.add(g);
+  // fire place
+  const fx=-64.6,fz=11.4,fy=hAt(fx,fz),f=new THREE.Group();f.position.set(fx,fy,fz);
+  for(let i=0;i<9;i++){const a=i/9*Math.PI*2,st=new THREE.Mesh(new THREE.BoxGeometry(.26,.18,.22),M(i%2?'#8d8a96':'#6f6c78'));st.position.set(Math.cos(a)*.55,.09,Math.sin(a)*.55);st.rotation.y=-a;st.castShadow=true;f.add(st)}
+  for(let i=0;i<3;i++){const lg=new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,.8,7),M('#7a4a2c'));lg.rotation.set(Math.PI/2-.35,i/3*Math.PI*2,0,'YXZ');lg.position.y=.16;f.add(lg)}
+  const fl=[['#ff7a1a',.3,.75,0],['#ffd23f',.17,.5,.02]].map(([c,r,hh,o])=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,hh,7),new THREE.MeshBasicMaterial({color:c}));m.position.y=.2+hh/2+o;m.userData.h=hh;f.add(m);return m});
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(64,64,(c,w,h)=>{const gr=c.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,170,60,.85)');gr.addColorStop(1,'rgba(255,120,30,0)');c.fillStyle=gr;c.fillRect(0,0,w,h)}),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  glow.position.y=.6;glow.scale.set(2.6,2.6,1);f.add(glow);city.add(f);addCol([fx,fz,.62,.62]);addCol([sx,sz,.5,.12]);
+  RONDA={g,sched,fl,glow,tick(t){fl.forEach((m,i)=>{const k=1+Math.sin(t*(11+i*4))*.12+Math.sin(t*23+i)*.06;m.scale.set(1+Math.sin(t*9+i)*.08,k,1+Math.cos(t*8+i)*.08);m.position.y=.2+m.userData.h*k/2+(i?.02:0);m.rotation.y=t*(i?-1.5:1)});
+    glow.material.opacity=(night?1:.45)*(.8+Math.sin(t*13)*.1+Math.sin(t*7)*.1)}}}
 function padTex(d,locked){return canvasTex(512,512,(g,W_,H_)=>{const col=locked?'#9aa0b5':d.neon,r=96,m=18;
   g.clearRect(0,0,W_,H_);g.lineJoin='round';
   g.beginPath();g.roundRect(m,m,W_-2*m,H_-2*m,r);g.fillStyle=col+'b0';g.fill();g.lineWidth=26;g.strokeStyle='#ffffff';g.stroke();
@@ -734,7 +767,7 @@ function spawnPeople(){
   // 1 + 4: Pandju & Erbest chatting at the TIM door
   const tx=21.75-3.9,tz=27.6;comic('Pandju',tx-1.1,tz,Math.PI/2,'talk');const e=comic('Erbest',tx+1.1,tz,-Math.PI/2,'listen');if(e)e.ph+=1.5;
   // entrance pads in front of every club door
-  for(const d of DOORS){const mk=W.meta.markers[d.m],y=hAt(mk[0],mk[2]);d.pad=makePad(d);d.pad.position.set(mk[0],y+.035,mk[2]);city.add(d.pad);makeSign(d,mk)}
+  for(const d of DOORS){const mk=W.meta.markers[d.m],y=hAt(mk[0],mk[2]);d.pad=makePad(d);d.pad.position.set(mk[0],y+.035,mk[2]);city.add(d.pad);makeSign(d,mk)}makeRonda();
   // TIM plaza statue (replaces the fountain)
   {const y=hAt(21.75,31);prop(statue(),21.75,y,31,0);addCol([21.75,31,1.3,1.3,99])}
   // 2: Rakit in front of a house
@@ -800,7 +833,11 @@ function updCity(dt){const p=player.g.position;let s=0;
   const k=camC.aspect<.8?1.45:1,f=1-Math.exp(-dt*4.5);camYaw=CAM_YAW;
   FOC.x+=(p.x-FOC.x)*f;FOC.z+=(p.z-FOC.z)*f;const D=12.5*k;
   camC.position.set(FOC.x+Math.sin(camYaw)*D,14*k,FOC.z+Math.cos(camYaw)*D);camC.lookAt(FOC.x,1,FOC.z);
-  FADE.uOn.value=1;FADE.uC.value.copy(camC.position);FADE.uP.value.set(p.x,p.y+1.1,p.z);
+  FADE.uC.value.copy(camC.position);FADE.uP.value.set(p.x,p.y+1.1,p.z);
+  {if(!OCC)OCC=COLS.filter(c=>c[2]*c[3]>=2&&c[4]>2.2&&c[4]<90);const cp=camC.position;let hid=false;
+   for(let i=1;i<20&&!hid;i++){const t=.5+i*.025,x=cp.x+(p.x-cp.x)*t,y=cp.y+(p.y+1.1-cp.y)*t,z=cp.z+(p.z-cp.z)*t;
+     for(const c of OCC)if(y<c[4]&&Math.abs(x-c[0])<c[2]&&Math.abs(z-c[1])<c[3]){hid=true;break}}
+   FADE.uSee.value+=((hid?.75:0)-FADE.uSee.value)*Math.min(1,dt*8);FADE.uOn.value=FADE.uSee.value>.02?1:0}
   camC.updateMatrixWorld();
   const cam=camC.position;for(const ch of ALL){if(ch===selChar)continue;const gp=ch.g.getWorldPosition(_p);const far=Math.abs(gp.x-p.x)+Math.abs(gp.z-p.z)>70;if(!far||ch===player)animChar(ch,dt,T)}
   // doors
@@ -817,16 +854,19 @@ function updCity(dt){const p=player.g.position;let s=0;
       const q=c.g.getWorldPosition(new THREE.Vector3());q.y+=2.25;const v=q.project(camC);const on=c!==best&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;
       c.tag.style.display=on?'':'none';if(on)c.tag.style.transform=`translate(${((v.x+1)/2*innerWidth).toFixed(1)}px,${((1-v.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-100%)`}
     drawMini();
+    if(RONDA)RONDA.tick(T);
     let sg=null;for(const d of DOORS){if(!d.sign)continue;const s=d.sign.g.position;if(Math.hypot(s.x-p.x,s.z-p.z)<2.6){sg=d;break}}
     const bub=$('bubble');if(sg){const s=sg.sign.g.position,v=new THREE.Vector3(s.x,s.y+1.75,s.z).project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
       const b=store.get('best_'+sg.key,0),lk=sg.locked&&!timOpen(),pc=pecahCount();
       const lines=[sg.tag,b?`Rekor kamu: ${b.toLocaleString()}${TIM_CLUBS.includes(sg.key)?(b>=PECAH?' · sudah pecah':` · butuh ${PECAH.toLocaleString()} buat pecah`):''}`:'Belum pernah tampil di sini.',
         lk?`Terkunci. Pecahin Barak Komika, Terpingkal & Mad for Punch dulu (${pc} dari 3).`:'Masuk lewat pintu buat tampil.'];
       const key='sign#'+sg.key+lines.join('|');
-      if(bub.dataset.who!==key){bub.dataset.who=key;bub.textContent='';const nb=document.createElement('b');nb.textContent=sg.name;bub.append(nb);for(const l of lines)bub.append(document.createElement('br'),l);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide')}
+      if(bub.dataset.who!==key){bub.dataset.who=key;bub.classList.remove('wide');bub.textContent='';const nb=document.createElement('b');nb.textContent=sg.name;bub.append(nb);for(const l of lines)bub.append(document.createElement('br'),l);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide')}
+    else if(RONDA&&Math.hypot(RONDA.g.position.x-p.x,RONDA.g.position.z-p.z)<2.8){const s=RONDA.g.position,v=new THREE.Vector3(s.x,s.y+1.75,s.z).project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
+      if(bub.dataset.who!=='ronda'){bub.dataset.who='ronda';bub.textContent='';const nb=document.createElement('b');nb.textContent='Jadwal Ronda';bub.append(nb);for(const l of RONDA.sched){const d=document.createElement('div');d.className='rd';d.textContent=l;bub.append(d)}bub.classList.add('wide');bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide');const bt=parseFloat(bub.style.top);if(bt-bub.offsetHeight<86)bub.style.top=(86+bub.offsetHeight)+'px'}
     else if(best){const q=best.g.getWorldPosition(new THREE.Vector3());q.y+=2.4*(best.g.scale.y||1)+(best.seat?0:0);const v=q.project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
       const L=LINES_C[best.name]||DUMMY,li=(Math.floor(Date.now()/60000)+Math.max(0,NAMES.indexOf(best.name)))%L.length,key=best.name+'#'+li;
-      if(bub.dataset.who!==key){bub.dataset.who=key;bub.textContent='';const nb=document.createElement('b');nb.textContent=dn(best.name);bub.append(nb,document.createElement('br'),L[li]);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide')}else{bub.classList.add('hide');bub.dataset.who=''}}
+      if(bub.dataset.who!==key){bub.dataset.who=key;bub.classList.remove('wide');bub.textContent='';const nb=document.createElement('b');nb.textContent=dn(best.name);bub.append(nb,document.createElement('br'),L[li]);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide')}else{bub.classList.add('hide');bub.dataset.who=''}}
 
   sun.position.set(p.x+16,34,p.z+12);sun.target.position.set(p.x,0,p.z)}
 
