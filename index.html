@@ -570,8 +570,8 @@ async function boot(){
    for(const r of C.inst){if(r[0]===365&&at(r[2],r[4],-24,36.7))r[2]+=DX}
    for(const c of W.meta.cols){if(at(c[0],c[1],-24,36.7))c[0]+=DX;else if(at(c[1],0,PZ,0)&&[-30,-24,-18].some(x=>at(c[0],0,x,0)))c[1]=NZ}
    // (4) round the sidewalk corners where the neighbourhood streets meet the city road
-   const R=1.4,XE=-47,N=10,quarter=[];
-   for(const r of C.boxes){if(Math.abs(r[1]-65.05)>.01||Math.abs(r[5]+79.525)>.01)continue;const zc=r[7],zs=Math.round(zc/30)*30,dir=Math.sign(zs-zc);
+   const R=1.4,XE=-47,N=10,quarter=[],ROUND_CORNERS=false;
+   for(const r of(ROUND_CORNERS?C.boxes:[])){if(Math.abs(r[1]-65.05)>.01||Math.abs(r[5]+79.525)>.01)continue;const zc=r[7],zs=Math.round(zc/30)*30,dir=Math.sign(zs-zc);
      if(Math.abs(r[3]-1.4)<.01){r[1]-=R;r[5]-=R/2;const zg=zc-dir*.7,cx=XE-R,V=[],I=[];
        const P=[];for(let k=0;k<=N;k++){const t=k/N*Math.PI/2;P.push([cx+R*Math.sin(t),zg+dir*R*Math.cos(t)])}
        V.push(cx,.2,zg,cx,0,zg);for(const p of P)V.push(p[0],.2,p[1],p[0],0,p[1]);
@@ -583,6 +583,13 @@ async function boot(){
          const x=cx+Rc*Math.sin(tm),z=zg+dir*Rc*Math.cos(tm),tx=Math.cos(tm),tz=-dir*Math.sin(tm),a=Math.atan2(-tz,tx);
          C.boxes.push([mat,len,.16,.25,.02,x,.08,z,0,Math.sin(a/2),0,Math.cos(a/2)])}}}
    C.inst.push(...quarter);
+   {const cx=31.6,cz=-29,inb=(x,z)=>x>27.8&&x<34.2&&z>-33&&z<-25,s=Math.SQRT1_2;
+    const rq=(q,o)=>{const[x,y,z,w]=[q[o],q[o+1],q[o+2],q[o+3]];q[o]=s*x+s*z;q[o+1]=s*y+s*w;q[o+2]=s*z-s*x;q[o+3]=s*w-s*y};
+    const rp=(a,ix,iz)=>{const dx=a[ix]-cx,dz=a[iz]-cz;a[ix]=cx+dz;a[iz]=cz-dx};
+    for(const r of C.boxes)if(inb(r[5],r[7])){rp(r,5,7);rq(r,8)}
+    for(const r of C.prims)if(inb(r[6],r[8])){rp(r,6,8);rq(r,9)}
+    for(const l of C.labels)if(inb(l[6],l[8])){rp(l,6,8);rq(l,9)}
+    for(const c of W.meta.cols)if(inb(c[0],c[1])){rp(c,0,1);[c[2],c[3]]=[c[3],c[2]]}}
    {// Taman Bermain RT 05: banner -> board sign (built later), bench legs, swing roof, slide ladder rails, slide faces the platform
     C.boxes=C.boxes.filter(r=>!(at(r[5],r[7],-70,25.05)||at(r[5],r[7],-71.5,25.03)||at(r[5],r[7],-68.5,25.03)));C.labels=C.labels.filter(l=>l[0]!=='TAMAN BERMAIN RT 05');
     const mat=hex=>{let i=C.mats.findIndex(x=>x[0]===hex);return i},WOOD=mat('#9a6238'),BLUE=mat('#3d63a0'),RED=mat('#d6455b'),GREY=mat('#c9ccd3');
@@ -793,7 +800,7 @@ function spawnPeople(){
   // 1 + 4: Pandju & Erbest chatting at the TIM door
   const tx=21.75-3.9,tz=27.6;comic('Pandju',tx-1.1,tz,Math.PI/2,'talk');const e=comic('Erbest',tx+1.1,tz,-Math.PI/2,'listen');if(e)e.ph+=1.5;
   // entrance pads in front of every club door
-  for(const d of DOORS){const mk=W.meta.markers[d.m],y=hAt(mk[0],mk[2]);d.pad=makePad(d);d.pad.position.set(mk[0],y+.035,mk[2]);city.add(d.pad);makeSign(d,mk)}makeRonda();makeBoard('TAMAN BERMAIN','RT 05','#3fb6a8','#ffd23f',-70,25.75,0);
+  for(const d of DOORS){const mk=W.meta.markers[d.m],y=hAt(mk[0],mk[2]);d.pad=makePad(d);d.pad.position.set(mk[0],y+.035,mk[2]);city.add(d.pad);makeSign(d,mk)}makeRonda();makeBoard('TAMAN BERMAIN','RT 05','#3fb6a8','#ffd23f',-66.6,25.75,0);
   // TIM plaza statue (replaces the fountain)
   {const y=hAt(21.75,31);prop(statue(),21.75,y,31,0);addCol([21.75,31,1.3,1.3,99])}
   // 2: Rakit in front of a house
@@ -838,11 +845,21 @@ function spawnPeople(){
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.5,14.0,Math.PI],[-15,12.5,Math.PI],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
   player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS}}
-function updMovers(dt){for(const m of movers){const P=m.path,n=P.length;let a=P[m.i],b=m.pp?P[(m.i+1)%n]:P[(m.i+1)%n];
+const _wk={x:0,z:0};
+function walkerFree(x,z,pl){_wk.x=x;_wk.z=z;if(collide(_wk,.28))return false;return !(pl&&Math.hypot(x-pl.x,z-pl.z)<.8)}
+function updMovers(dt){const pl=player&&player.g.position;for(const m of movers){const P=m.path,n=P.length;let a=P[m.i],b=m.pp?P[(m.i+1)%n]:P[(m.i+1)%n];
   if(m.pp&&m.back){a=P[(m.i+1)%n];b=P[m.i]}
-  const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;m.u+=m.speed*dt/L;
+  const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
+  if(m.ch&&m.md==='walk'){// look ahead; sidestep or wait when a wall or the player is in the way
+    const tx=(b[0]-a[0])/L,tz=(b[1]-a[1])/L,nx=tz,nz=-tx,u2=Math.min(1,m.u+.45/L),off=m.off||0,ax=a[0]+(b[0]-a[0])*u2,az=a[1]+(b[1]-a[1])*u2;
+    if(walkerFree(ax+nx*off,az+nz*off,pl)){m.stuck=0;if(off&&walkerFree(ax,az,pl))m.off=off*(1-Math.min(1,dt*1.5))}
+    else{let best=null;for(const d of[.4,-.4,.8,-.8,1.2,-1.2]){const o=off+d;if(Math.abs(o)<=1.6&&walkerFree(ax+nx*o,az+nz*o,pl)){best=o;break}}
+      if(best!==null)m.off=off+(best-off)*Math.min(1,dt*6);else{m.stuck=(m.stuck||0)+dt;m.ch.mode='idle';
+        if(m.stuck>2.2){m.stuck=0;m.u=1-m.u;if(m.pp)m.back=!m.back;else{m.path=P.slice().reverse();m.i=((n-2-m.i)%n+n)%n}}continue}}}
+  m.u+=m.speed*dt/L;
   if(m.u>=1){m.u-=1;if(m.pp){m.back=!m.back}else m.i=(m.i+1)%n;continue}
-  const x=a[0]+(b[0]-a[0])*m.u,z=a[1]+(b[1]-a[1])*m.u,ry=Math.atan2(b[0]-a[0],b[1]-a[1]);
+  let x=a[0]+(b[0]-a[0])*m.u,z=a[1]+(b[1]-a[1])*m.u;const ry=Math.atan2(b[0]-a[0],b[1]-a[1]);
+  if(m.off){x+=(b[1]-a[1])/L*m.off;z-=(b[0]-a[0])/L*m.off}
   const o=m.obj||m.ch.g;o.position.x=x;o.position.z=z;o.position.y+=(hAt(x,z)-o.position.y)*Math.min(1,dt*5);let d=ry-o.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));o.rotation.y+=d*Math.min(1,dt*6);
   if(m.ch){m.ch.mode=m.md;m.ch.wph=(m.ch.wph||0)+m.speed*dt*1.9}
   if(m.bike){for(const r of m.riders)r.pedal=(r.pedal||0)+dt*m.speed*1.6;if(m.crank)m.crank.rotation.x+=dt*m.speed*1.6;for(const w of m.obj.userData.wheels)w.rotation.x+=dt*m.speed/.34}}}
