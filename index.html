@@ -431,6 +431,7 @@ function makeChar(name,rc,opt={}){
   for(const bn of['hips','spine','neck','head','arm.L','fore.L','hand.L','arm.R','fore.R','hand.R','leg.L','shin.L','foot.L','leg.R','shin.R','foot.R']){
     const grp=new THREE.Group(),par=PARENT[bn],pp=par==='root'?root:pv[par];grp.position.set(pv[bn][0]-pp[0],pv[bn][1]-pp[1],pv[bn][2]-pp[2]);b[bn]=grp;b[par].add(grp);
     if(geo[bn])for(const cls in geo[bn]){const m=new THREE.Mesh(geo[bn][cls],classMat(cls));m.castShadow=opt.shadow!==false;m.receiveShadow=true;grp.add(m)}}
+  if(geo.root)for(const cls in geo.root){const m=new THREE.Mesh(geo.root[cls],classMat(cls));m.castShadow=opt.shadow!==false;m.receiveShadow=true;g.add(m)}
   const mo=new THREE.Group(),mp=t.mouth;mo.position.set(mp[0]-pv.head[0],mp[1]-pv.head[1],mp[2]-pv.head[2]+.002);b.head.add(mo);
   const dk=new THREE.Mesh(unitBox,mouthMat),te=new THREE.Mesh(unitBox,teethMat);te.position.z=.0015;mo.add(dk,te);
   const cur=MOUTHV.rest.slice();
@@ -443,8 +444,15 @@ const PAL={top:['#e8475f','#3d7ad6','#ffc93c','#3fb6a8','#8a5ae0','#f4f2ee','#26
 function makeNPC(opt={}){const n=opt.tpl||pick(NPC_TPL);const rc={top:pick(PAL.top),bot:pick(PAL.bot),hair:pick(PAL.hair),skin:pick(PAL.skin),hat:pick(PAL.hat),hijab:pick(PAL.hijab),noProps:true};
   const ch=makeChar(n,rc,opt);ch.npc=true;return ch}
 const TALK='AEAUOOAAIEAOEI';
+// characters whose pose is built into the model: keep those bones still
+const POSE_LOCK={DaniAdotye:{legs:'LR',seat:true},Rasofyang:{arms:'LR'},Andovo:{arms:'R'}};
+function poseLock(ch){const L=POSE_LOCK[ch.name];if(!L)return;const b=ch.b;
+  if(L.legs)for(const s of L.legs)for(const k of['leg.','shin.','foot.'])b[k+s].rotation.set(0,0,0);
+  if(L.arms)for(const s of L.arms)for(const k of['arm.','fore.','hand.'])b[k+s].rotation.set(0,0,0);
+  if(L.seat){b.hips.position.y=ch.hip0;b.hips.rotation.set(0,b.hips.rotation.y,0)}}
 function pose0(ch){for(const k in ch.b)if(k!=='root')ch.b[k].rotation.set(0,0,0);ch.b.hips.position.y=ch.hip0}
-function animChar(ch,dt,T){
+const animChar=(ch,dt,T)=>{animChar0(ch,dt,T);poseLock(ch)};
+function animChar0(ch,dt,T){
   const b=ch.b,t=T+ch.ph,m=ch.mode;pose0(ch);
   const A=(side,x,z=0,f=0)=>{b['arm.'+side].rotation.x=x;b['arm.'+side].rotation.z=z;b['fore.'+side].rotation.x=f};
   const Lg=(side,x,k)=>{b['leg.'+side].rotation.x=x;b['shin.'+side].rotation.x=k};
@@ -496,7 +504,8 @@ cv.addEventListener('pointermove',e=>{if(!selDrag||e.pointerId!==selDrag.id)retu
 const endSel=e=>{if(!selDrag||e.pointerId!==selDrag.id)return;selDrag=null;cv.classList.remove('grabbing')};cv.addEventListener('pointerup',endSel);cv.addEventListener('pointercancel',endSel);
 const coarse=matchMedia('(pointer:coarse)').matches;
 $('dashBtn').addEventListener('pointerdown',e=>{e.preventDefault();dashReq=true});
-function inputVec(){let x=0,z=0;if(K.KeyW||K.ArrowUp)z-=1;if(K.KeyS||K.ArrowDown)z+=1;if(K.KeyA||K.ArrowLeft)x-=1;if(K.KeyD||K.ArrowRight)x+=1;x+=joy.x;z+=joy.y;const l=Math.hypot(x,z);if(l>1){x/=l;z/=l}const ca=Math.cos(camYaw),sa=Math.sin(camYaw);return{x:x*ca+z*sa,z:-x*sa+z*ca,l:Math.min(l,1)}}
+let INVERT=false;
+function inputVec(){let x=0,z=0;if(K.KeyW||K.ArrowUp)z-=1;if(K.KeyS||K.ArrowDown)z+=1;if(K.KeyA||K.ArrowLeft)x-=1;if(K.KeyD||K.ArrowRight)x+=1;x+=joy.x;z+=joy.y;if(INVERT){x=-x;z=-z}const l=Math.hypot(x,z);if(l>1){x/=l;z/=l}const ca=Math.cos(camYaw),sa=Math.sin(camYaw);return{x:x*ca+z*sa,z:-x*sa+z*ca,l:Math.min(l,1)}}
 let camYaw=0;const CAM_YAW=.30;
 const running=()=>K.ShiftLeft||K.ShiftRight||Math.hypot(joy.x,joy.y)>.92;
 function mover(ch,st,dt,base){const g=ch.g;const v=inputVec();const sp=base*(running()?1.6:1);
@@ -1037,7 +1046,7 @@ const LINES=['Ini teks dummy materi stand up #1.','Ini teks dummy materi stand u
 const S={club:null,proj:[],debris:[],fly:[],fx:[],pend:[]};
 function clearStage(){for(const a of[...S.proj.map(q=>q.m),...S.proj.map(q=>q.mk),...S.debris.map(d=>d.m),...S.fly.map(f=>f.m),...S.fx.map(f=>f.s)])stage.remove(a);S.proj=[];S.debris=[];S.fly=[];S.fx=[];S.pend=[]}
 function resetStage(){clearStage();Object.assign(S,{score:0,combo:1,best:1,laughs:0,lives:3,meter:0,t:0,next:1.6,inv:0,over:0,shown:false,line:(Math.random()*LINES.length)|0,laughT:0,shake:0,jk:0,punch:'',punchT:0});
-  const m=ST.mic;comicCh.g.position.set(m[0],m[1],m[2]+1.7);comicCh.g.rotation.set(0,0,0);comicCh.g.visible=true;Object.assign(cst,{vx:0,vz:0,dash:0,cd:0});
+  const m=ST.mic;comicCh.g.position.set(m[0],m[1],m[2]+(chosen==='DaniAdotye'?.75:1.7));comicCh.g.rotation.set(0,0,0);comicCh.g.visible=true;Object.assign(cst,{vx:0,vz:0,dash:0,cd:0});
   for(const a of ST.aud)a.thr=0;updHud()}
 function updHud(){$('score').textContent=S.score.toLocaleString();$('combo').textContent='x'+S.combo;$('lives').innerHTML=[0,1,2].map(i=>`<span class="${i<S.lives?'':'off'}">&#9829;</span>`).join('')}
 let toastT=null;function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,1500)}
@@ -1060,7 +1069,8 @@ function launch(){const a=pick(ST.aud);if(!a)return;a.thr=.5;const st=headPos(a)
   const mk=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:'#ff3355',transparent:true,opacity:.2,depthWrite:false}));mk.rotation.x=-Math.PI/2;mk.position.set(tp.x,top+.03,tp.z);stage.add(mk);
   S.proj.push({m,mk,type:ty,s:st,e:new THREE.Vector3(tp.x,top+.12,tp.z),u:0,dur:S.club.flight*rand(.9,1.1)*Math.max(.7,1-S.t*.004),h:rand(3,5),sp:[rand(-9,9),rand(-9,9),rand(-9,9)]});sThrow()}
 function updStage(dt){const p=comicCh.g.position,top=sTop();S.t+=dt;
-  if(mode==='stage'){const s=mover(comicCh,cst,dt,5.3);p.y=top;clampStage(p);
+  if(mode==='stage'){const DANI=chosen==='DaniAdotye';INVERT=chosen==='Blindhuman';const s=mover(comicCh,cst,dt,DANI?3.2:5.3);INVERT=false;p.y=top;clampStage(p);
+    if(DANI){const dx=p.x-ST.mic[0],dz=p.z-ST.mic[2],d=Math.hypot(dx,dz),R=ZONE*.85;if(d>R){p.x=ST.mic[0]+dx/d*R;p.z=ST.mic[2]+dz/d*R}}
     const mx=p.x-ST.mic[0],mz=p.z-ST.mic[2],md=Math.hypot(mx,mz);if(md<.42&&md>1e-4){p.x=ST.mic[0]+mx/md*.42;p.z=ST.mic[2]+mz/md*.42}
     const inZ=md<ZONE,lt=S.club.laugh+Math.min(S.laughs*.04,1.2);
     if(S.punchT>0){}else if(inZ)S.meter+=dt/lt;else S.meter=Math.max(0,S.meter-dt*.35);if(S.meter>=1)laugh();
@@ -1115,7 +1125,7 @@ function startCity(){$('meAv').src=AV[chosen]||'';$('meName').textContent=dn(cho
 let curClub=null;
 function enterClub(c){sDing();cityHud(false);curClub=c;fadeTo(()=>{setMats(DAY);S.club=c;setupStage(c);resetStage();scene=stage;cam=camS;
   $('scName').textContent=c.name;$('scTag').textContent=c.tag;$('stageCard').classList.remove('hide');mode='stageIntro';sApplause(1);setTimeout(()=>$('goBtn').focus(),50)})}
-function startSet(){camYaw=0;$('toast').classList.add('low');$('dashBtn').textContent='Dodge';initAudio();$('stageCard').classList.add('hide');$('result').classList.add('hide');resetStage();$('stageHud').classList.remove('hide');$('sbubble').classList.remove('hide');$('dashBtn').classList.toggle('hide',!coarse);mode='stage';$('exitBtn').classList.remove('hide');toast("You're on!")}
+function startSet(){camYaw=0;$('toast').classList.add('low');$('dashBtn').textContent='Dodge';initAudio();$('stageCard').classList.add('hide');$('result').classList.add('hide');resetStage();$('stageHud').classList.remove('hide');$('sbubble').classList.remove('hide');$('dashBtn').classList.toggle('hide',!coarse);mode='stage';$('exitBtn').classList.remove('hide');toast(chosen==='Blindhuman'?'Kontrol terbalik! Kiri jadi kanan.':chosen==='DaniAdotye'?'Kursi roda: nggak bisa jauh dari mic.':"You're on!")}
 function leaveStage(){$('exitBtn').classList.add('hide');$('toast').classList.remove('low');$('stageCard').classList.add('hide');$('result').classList.add('hide');$('stageHud').classList.add('hide');$('sbubble').classList.add('hide');$('dashBtn').classList.add('hide');
   fadeTo(()=>{clearStage();setMats(night?NITE:DAY);scene=city;cam=camC;const mk=W.meta.markers[curClub.m];curClub.lock=true;player.g.position.set(mk[0],0,mk[2]+2.2);player.g.rotation.y=0;Object.assign(pst,{vx:0,vz:0,vy:0,air:false});FOC.x=player.g.position.x;FOC.z=player.g.position.z;cityHud(true);mode='city'})}
 $('exitBtn').onclick=()=>{if(mode==='stage'||mode==='stageOver'){toast('Set dibatalkan');leaveStage()}};
