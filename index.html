@@ -589,7 +589,8 @@ async function boot(){
     for(const r of C.boxes)if(inb(r[5],r[7])){rp(r,5,7);rq(r,8)}
     for(const r of C.prims)if(inb(r[6],r[8])){rp(r,6,8);rq(r,9)}
     for(const l of C.labels)if(inb(l[6],l[8])){rp(l,6,8);rq(l,9)}
-    for(const c of W.meta.cols)if(inb(c[0],c[1])){rp(c,0,1);[c[2],c[3]]=[c[3],c[2]]}}
+    for(const c of W.meta.cols)if(inb(c[0],c[1])){rp(c,0,1);[c[2],c[3]]=[c[3],c[2]]}
+    const DZ=-1.8;for(const r of C.boxes)if(inb(r[5],r[7]))r[7]+=DZ;for(const r of C.prims)if(inb(r[6],r[8]))r[8]+=DZ;for(const l of C.labels)if(inb(l[6],l[8]))l[8]+=DZ;for(const c of W.meta.cols)if(inb(c[0],c[1]))c[1]+=DZ}
    {// Taman Bermain RT 05: banner -> board sign (built later), bench legs, swing roof, slide ladder rails, slide faces the platform
     C.boxes=C.boxes.filter(r=>!(at(r[5],r[7],-70,25.05)||at(r[5],r[7],-71.5,25.03)||at(r[5],r[7],-68.5,25.03)));C.labels=C.labels.filter(l=>l[0]!=='TAMAN BERMAIN RT 05');
     const mat=hex=>{let i=C.mats.findIndex(x=>x[0]===hex);return i},WOOD=mat('#9a6238'),BLUE=mat('#3d63a0'),RED=mat('#d6455b'),GREY=mat('#c9ccd3');
@@ -604,7 +605,7 @@ async function boot(){
    const PD=1.2,PZR=[-33,-21,-9,9,21,33],PXR=[9,21,33];
    for(const r of C.prims){if(r[7]>3&&Math.abs(r[8]+37.6)<.95&&PZR.some(x=>Math.abs(r[6]-x)<1.5))r[8]+=PD;else if(r[7]>3&&Math.abs(r[6]+37.6)<.95&&PXR.some(z=>Math.abs(r[8]-z)<1.5))r[6]+=PD}
    for(const r of C.boxes){if(r[6]>3&&Math.abs(r[7]+37.6)<.95&&PZR.some(x=>Math.abs(r[5]-x)<1.5))r[7]+=PD;else if(r[6]>3&&Math.abs(r[5]+37.6)<.95&&PXR.some(z=>Math.abs(r[7]-z)<1.5))r[5]+=PD}
-   for(const r of C.inst){if(r[3]>.01||Math.abs(r[2])>.01)continue;const V=C.meshes[r[0]][0];let a=[1e9,-1e9,1e9,-1e9,1e9,-1e9];for(let i=0;i<V.length;i+=3){a[0]=Math.min(a[0],V[i]);a[1]=Math.max(a[1],V[i]);a[2]=Math.min(a[2],V[i+1]);a[3]=Math.max(a[3],V[i+1]);a[4]=Math.min(a[4],V[i+2]);a[5]=Math.max(a[5],V[i+2])}
+   for(const r of C.inst){if(Math.abs(r[5])+Math.abs(r[6])+Math.abs(r[7])>.01)continue;const V=C.meshes[r[0]][0];let a=[1e9,-1e9,1e9,-1e9,1e9,-1e9];for(let i=0;i<V.length;i+=3){a[0]=Math.min(a[0],V[i]+r[2]);a[1]=Math.max(a[1],V[i]+r[2]);a[2]=Math.min(a[2],V[i+1]+r[3]);a[3]=Math.max(a[3],V[i+1]+r[3]);a[4]=Math.min(a[4],V[i+2]+r[4]);a[5]=Math.max(a[5],V[i+2]+r[4])}
      if(a[2]<6.5)continue;if(a[5]-a[4]<.1&&a[4]<-36.5&&a[4]>-38.6&&a[1]-a[0]>5&&a[0]>-34&&a[1]<34)r[4]+=PD;else if(a[1]-a[0]<.1&&a[0]<-36.5&&a[0]>-38.6&&a[5]-a[4]>5&&a[4]>8&&a[5]<34)r[2]+=PD}
    for(const c of W.meta.cols){if(Math.abs(c[1]+37.6)<.01&&PZR.some(x=>Math.abs(c[0]-x)<.01))c[1]+=PD;else if(Math.abs(c[0]+37.6)<.01&&PXR.some(z=>Math.abs(c[1]-z)<.01))c[0]+=PD}
    // coffeehouse cross wires: end at the poles' new spot
@@ -868,7 +869,7 @@ function updMovers(dt){const pl=player&&player.g.position;for(const m of movers)
 function updCity(dt){const p=player.g.position;let s=0;
   if(mode==='city'){const ox=p.x,oz=p.z;
     if(dashReq){dashReq=false;if(!pst.air){pst.vy=9.3;pst.air=true;sWhoosh()}}
-    s=mover(player,pst,dt,6.0);collide(p,.38,p.y);if(!inWorld(p.x,p.z)){p.x=ox;p.z=oz;pst.vx=pst.vz=0}
+    s=mover(player,pst,dt,6.0);collide(p,.38,p.y);for(const mv of movers){const q=(mv.obj||mv.ch.g).position,rr=mv.bike?1.0:.7,dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz);if(d<rr&&Math.abs(p.y-q.y)<1.5){const k=d>1e-4?(rr-d)/d:0;p.x+=dx*k;p.z+=dz*k;if(d<=1e-4)p.x+=rr}}if(!inWorld(p.x,p.z)){p.x=ox;p.z=oz;pst.vx=pst.vz=0}
     let ty=groundAt(p.x,p.z,p.y+(pst.air?0:.6));if(ty-p.y>(pst.air?.05:.6)){p.x=ox;p.z=oz;ty=groundAt(p.x,p.z,p.y)}
     if(pst.air){p.y+=pst.vy*dt-12*dt*dt;pst.vy-=24*dt;if(p.y<=ty&&pst.vy<=0){p.y=ty;pst.vy=0;pst.air=false;sPlop()}}
     else if(ty<p.y-.25){pst.air=true;pst.vy=0}else p.y+=(ty-p.y)*Math.min(1,dt*(ty>p.y?22:14));
