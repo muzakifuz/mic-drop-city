@@ -410,8 +410,9 @@ function prepTemplates(CH){CH.__id='c';
   eachPart(CH,(geo,m,mi,g)=>{const t=byCi[g[0]],bone=g[1],pv=t.piv[bone];m.premultiply(new THREE.Matrix4().makeTranslation(-pv[0],-pv[1],-pv[2]));
     (t.parts[bone]=t.parts[bone]||[]).push({geo:geo.clone().applyMatrix4(m),hex:CH.mats[mi][0],cls:classOf(CH.mats[mi])})})}
 const TCACHE={};
+const BAGS={Mubakki:['#95232c','#d6333f','#3a3640']};// parts left off on stage
 function charGeo(name,rc){const key=name+JSON.stringify(rc||{});if(TCACHE[key])return TCACHE[key];const t=TPL[name],out={};
-  for(const bone in t.parts){const b={};for(const p of t.parts[bone]){let hex=rc?recolor(name,p.hex,rc,bone):p.hex;if(hex==null)continue;
+  for(const bone in t.parts){const b={};for(const p of t.parts[bone]){if(rc&&rc.noBag&&bone==='spine'&&(BAGS[name]||[]).includes(p.hex))continue;let hex=rc?recolor(name,p.hex,rc,bone):p.hex;if(hex==null)continue;
       const g=p.geo.clone(),n=g.attributes.position.count,a=new Float32Array(n*3);_c.set(hex);for(let i=0;i<n;i++){a[i*3]=_c.r;a[i*3+1]=_c.g;a[i*3+2]=_c.b}
       g.setAttribute('color',new THREE.BufferAttribute(a,3));(b[p.cls]=b[p.cls]||[]).push(g)}
     out[bone]={};for(const cls in b)out[bone][cls]=THREE.BufferGeometryUtils.mergeBufferGeometries(b[cls],false)}
@@ -1063,7 +1064,7 @@ const flipchart=makeFlipchart();flipchart.visible=false;stage.add(flipchart);
 let ST=null,comicCh=null,ZONE=1.45;const cst={vx:0,vz:0,dash:0,cd:0};
 function setupStage(club){for(const k in STG)STG[k].g.visible=false;ST=STG[club.key];ST.g.visible=true;
   for(const a of ST.aud)stage.remove(a.g);ST.aud=ST.seats.map(s=>{const c=makeNPC({shadow:false,track:false});c.mode='sit';c.seat=s.top;c.g.position.set(s.x,0,s.z);c.g.rotation.y=face(s.x,s.z,ST.mic[0],ST.mic[2]);stage.add(c.g);c.thr=0;return c});
-  if(comicCh)stage.remove(comicCh.g);comicCh=makeChar(chosen,null,{track:false});stage.add(comicCh.g);
+  if(comicCh)stage.remove(comicCh.g);comicCh=makeChar(chosen,BAGS[chosen]?{noBag:true}:null,{track:false});stage.add(comicCh.g);
   {const fc=chosen==='Mubakki';ST.micG.visible=!fc;flipchart.visible=fc;flipchart.position.set(ST.mic[0],ST.mic[1],ST.mic[2]);FC.n=0;if(fc){const JK=JOKES.Mubakki;fcDraw(JK?JK[0][0]:'',0)}}
   const m=ST.mic;zoneFill.position.set(m[0],m[1]+.015,m[2]);zoneRing.position.set(m[0],m[1]+.02,m[2]);
   spot.position.set(m[0],m[1]+9,m[2]+5);spot.target.position.set(m[0],m[1],m[2]);spot.color.set(ST.spc.light);fillL.position.set(0,5,(ST.cam[2]+m[2])/2)}
