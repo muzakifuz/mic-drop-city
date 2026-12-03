@@ -141,7 +141,7 @@ canvas.grabbing{cursor:grabbing}
 @media(max-width:600px){#minimap canvas{width:120px;height:120px}#dashBtn{bottom:150px!important}}
 #topL{position:fixed;top:14px;left:14px;display:flex;gap:10px;z-index:5;align-items:stretch}
 #topR{position:fixed;top:14px;right:14px;display:flex;flex-direction:column;gap:8px;z-index:5;align-items:flex-end}
-#topL .chip,#topR .chip{position:static}
+#topL .chip,#topR .chip{position:static}#exitBtn,#quitBtn{cursor:pointer;font:inherit;font-weight:800;font-size:13px;min-height:36px;padding:6px 12px;color:inherit}#exitBtn:focus-visible,#quitBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 #swapBtn{font:700 12px Nunito,sans-serif;cursor:pointer;min-height:32px;padding:5px 12px;margin-right:2px}
 #mute,#nightBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:78px;padding:6px 12px;font:700 12px Nunito,sans-serif;line-height:1.1;cursor:pointer}#mute svg,#nightBtn svg{width:24px;height:24px;flex:none}
 #nightBtn.hide{display:none}#nightBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
@@ -160,8 +160,8 @@ canvas.grabbing{cursor:grabbing}
 <body>
 <div id="loading"><div>Mic Drop City</div><div id="loadMsg">Memuat…</div></div>
 <div id="view"></div>
-<div id="topL"><div id="cityChip" class="chip hide"><b>Mic Drop City</b><span id="career">Career score 0</span></div><button id="mute" class="chip hide">Sound: on</button><button id="nightBtn" class="chip hide"></button></div>
-<div id="topR"><button id="meChip" class="chip hide" aria-label="Akun"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="lbBtn" class="chip hide">&#9733; Leaderboard</button><button id="swapBtn" class="chip hide">&#8635; Ganti komika</button></div>
+<div id="topL"><div id="cityChip" class="chip hide"><b>Mic Drop City</b><span id="career">Career score 0</span></div><button id="mute" class="chip hide">Sound: on</button><button id="nightBtn" class="chip hide"></button><button id="exitBtn" class="chip hide" aria-label="Keluar panggung, kembali ke jalan">&#10005; Keluar panggung</button></div>
+<div id="topR"><button id="meChip" class="chip hide" aria-label="Akun"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="lbBtn" class="chip hide">&#9733; Leaderboard</button><button id="swapBtn" class="chip hide">&#8635; Ganti komika</button><button id="quitBtn" class="chip hide">&#9211; Keluar game</button></div>
 <div id="prompt" class="chip hide"></div>
 <div id="hint" class="chip hide keyonly"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat</div>
 <div id="stageHud" class="chip hide">
@@ -245,6 +245,13 @@ canvas.grabbing{cursor:grabbing}
   <ol id="lbList" class="lb"></ol>
   <p class="note" id="lbNote">Akun yang 7 hari nggak main hilang dari daftar.</p>
   <div class="row"><button class="btn primary" id="lbClose">Tutup</button></div>
+</div></div>
+
+<div id="quitCard" class="wrap hide"><div class="card" role="dialog" aria-modal="true" aria-labelledby="quitTitle">
+  <p class="kick" id="quitUser"></p>
+  <h2 id="quitTitle">Keluar game?</h2>
+  <p id="quitNote">Progresmu sudah tersimpan otomatis.</p>
+  <div class="row"><button class="btn primary" id="quitHome">Ke beranda</button><button class="btn danger" id="quitSwitch">Ganti akun</button><button class="btn ghost" id="quitNo">Batal</button></div>
 </div></div>
 
 <div id="outCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="outTitle">
@@ -1085,7 +1092,7 @@ function updStage(dt){const p=comicCh.g.position,top=sTop();S.t+=dt;
   follow.target.position.copy(p);follow.position.set(p.x*.4,top+10,p.z+11);
   const c=ST.cam,m=ST.mic,k=1;const fv=camS.aspect<.8?66:45;if(camS.fov!==fv){camS.fov=fv;camS.updateProjectionMatrix()}S.shake=Math.max(0,(S.shake||0)-dt);const sh=S.shake*.6;
   camS.position.set(m[0]+(c[0]-m[0])*k+rand(-sh,sh),m[1]+(c[1]-m[1])*k+rand(-sh,sh),m[2]+(c[2]-m[2])*k);camS.lookAt(m[0],m[1]+.9,m[2]+.6)}
-function showResult(){const pw=pecahCount(),c=S.club,prev=store.get('best_'+c.key,0),nb=S.score>prev;if(nb)store.set('best_'+c.key,S.score);
+function showResult(){$('exitBtn').classList.add('hide');const pw=pecahCount(),c=S.club,prev=store.get('best_'+c.key,0),nb=S.score>prev;if(nb)store.set('best_'+c.key,S.score);
   const was=career;career+=S.score;store.set('career',career);updCareer();
   $('rClub').textContent=c.name+' · '+dn(chosen);
   $('rTitle').textContent=S.score<600?'Tough room':S.score<1800?'Solid set':S.score<4000?'Pecah!':'Legendaris!';
@@ -1099,7 +1106,7 @@ function showResult(){const pw=pecahCount(),c=S.club,prev=store.get('best_'+c.ke
    FLOW
    ========================================================= */
 let scene=sel,cam=camSel;
-function cityHud(on){$('dashBtn').textContent=on?'Lompat':'Dodge';['cityChip','nightBtn','meChip','lbBtn','swapBtn','hint','minimap','tags'].forEach(i=>$(i).classList.toggle('hide',!on));$('mute').classList.remove('hide');$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
+function cityHud(on){$('dashBtn').textContent=on?'Lompat':'Dodge';['cityChip','nightBtn','meChip','lbBtn','swapBtn','quitBtn','hint','minimap','tags'].forEach(i=>$(i).classList.toggle('hide',!on));$('mute').classList.remove('hide');$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
 function fadeTo(fn){mode='fade';$('fade').classList.add('on');setTimeout(()=>{fn();$('fade').classList.remove('on')},480)}
 let started=false;
 function syncMe(){const c=$('cityChip').getBoundingClientRect().height;if(!c)return;const me=$('meChip');me.style.height=c+'px';const a=Math.round(c-16);$('meAv').style.width=$('meAv').style.height=a+'px';$('meName').style.fontSize=Math.round(c*.29)+'px'}
@@ -1108,9 +1115,10 @@ function startCity(){$('meAv').src=AV[chosen]||'';$('meName').textContent=dn(cho
 let curClub=null;
 function enterClub(c){sDing();cityHud(false);curClub=c;fadeTo(()=>{setMats(DAY);S.club=c;setupStage(c);resetStage();scene=stage;cam=camS;
   $('scName').textContent=c.name;$('scTag').textContent=c.tag;$('stageCard').classList.remove('hide');mode='stageIntro';sApplause(1);setTimeout(()=>$('goBtn').focus(),50)})}
-function startSet(){camYaw=0;$('toast').classList.add('low');$('dashBtn').textContent='Dodge';initAudio();$('stageCard').classList.add('hide');$('result').classList.add('hide');resetStage();$('stageHud').classList.remove('hide');$('sbubble').classList.remove('hide');$('dashBtn').classList.toggle('hide',!coarse);mode='stage';toast("You're on!")}
-function leaveStage(){$('toast').classList.remove('low');$('stageCard').classList.add('hide');$('result').classList.add('hide');$('stageHud').classList.add('hide');$('sbubble').classList.add('hide');$('dashBtn').classList.add('hide');
+function startSet(){camYaw=0;$('toast').classList.add('low');$('dashBtn').textContent='Dodge';initAudio();$('stageCard').classList.add('hide');$('result').classList.add('hide');resetStage();$('stageHud').classList.remove('hide');$('sbubble').classList.remove('hide');$('dashBtn').classList.toggle('hide',!coarse);mode='stage';$('exitBtn').classList.remove('hide');toast("You're on!")}
+function leaveStage(){$('exitBtn').classList.add('hide');$('toast').classList.remove('low');$('stageCard').classList.add('hide');$('result').classList.add('hide');$('stageHud').classList.add('hide');$('sbubble').classList.add('hide');$('dashBtn').classList.add('hide');
   fadeTo(()=>{clearStage();setMats(night?NITE:DAY);scene=city;cam=camC;const mk=W.meta.markers[curClub.m];curClub.lock=true;player.g.position.set(mk[0],0,mk[2]+2.2);player.g.rotation.y=0;Object.assign(pst,{vx:0,vz:0,vy:0,air:false});FOC.x=player.g.position.x;FOC.z=player.g.position.z;cityHud(true);mode='city'})}
+$('exitBtn').onclick=()=>{if(mode==='stage'||mode==='stageOver'){toast('Set dibatalkan');leaveStage()}};
 function openSwap(){if(mode!=='city')return;mode='menu';Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$('swapCareer').textContent=career.toLocaleString();$('swapCard').classList.remove('hide');setTimeout(()=>$('swapNo').focus(),30)}
 function closeSwap(){$('swapCard').classList.add('hide');mode='city';$('swapBtn').focus()}
 $('swapBtn').onclick=openSwap;$('swapNo').onclick=closeSwap;
@@ -1147,14 +1155,14 @@ function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('
 function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:''}
 
 /* ---------- modal stack ---------- */
-const MODALS=['startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard'];
+const MODALS=['startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','quitCard'];
 let modalBack='city';
 function openModal(id,focus){for(const m of MODALS)if(m!==id&&m!=='startCard')$(m).classList.add('hide');if(mode!=='menu')modalBack=mode;mode='menu';
   Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$(id).classList.remove('hide');setTimeout(()=>{const f=focus&&$(focus);f&&f.focus()},40)}
 function closeModal(id){$(id).classList.add('hide');if(!MODALS.some(m=>!$(m).classList.contains('hide')))mode=modalBack}
-function accEsc(){for(const id of ['howCard','lbCard','outCard','swapCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
+function accEsc(){for(const id of ['howCard','lbCard','outCard','swapCard','quitCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
   if(!$('authCard').classList.contains('hide')){$('authCard').classList.add('hide');showStart()}}
-for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard'].includes(id))closeModal(id)});
+for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard','quitCard'].includes(id))closeModal(id)});
 
 /* ---------- start screen ---------- */
 async function accBoot(){
@@ -1163,7 +1171,7 @@ async function accBoot(){
   else if(tok()){try{hydrate(await rpc('mdc_me',{p_token:tok()}));flushPending()}
     catch(e){if(e.code==='NO_SESSION'){wipeLocal();showStart();openModal('goneCard','goneGo');return}
       if(e.code==='NET'&&store.get('profile',null)){ACC=store.get('profile');meLabel()}}}
-  showStart()}
+  showStart();if(store.get('openLogin',false)){store.set('openLogin',false);if(!PREVIEW&&!ACC)openAuth('masuk')}}
 function showStart(){mode='menu';document.body.classList.add('atStart');$('startCard').classList.remove('hide');$('mute').classList.remove('hide');$('nightBtn').classList.remove('hide');
   if(!PREVIEW)$('startNote').innerHTML=ACC?`Masuk sebagai <b>@${esc(ACC.username)}</b> · <button type="button" class="link" id="startOut">Keluar</button>`:'';
   const o=$('startOut');if(o)o.onclick=()=>openOut();setTimeout(()=>$('startGo').focus(),40)}
@@ -1242,12 +1250,20 @@ $('lbBtn').onclick=openLb;$('lbClose').onclick=()=>closeModal('lbCard');
 /* ---------- keluar akun ---------- */
 function openOut(){if(PREVIEW||!ACC)return;$('outUser').textContent='@'+ACC.username;openModal('outCard','outNo')}
 $('meChip').onclick=openOut;$('outNo').onclick=()=>closeModal('outCard');
-$('outYes').onclick=async()=>{$('outYes').disabled=true;try{await flushPending(false);await rpc('mdc_logout',{p_token:tok()})}catch(e){}wipeLocal();store.set('profile',null);store.set('picked',false);location.reload()};
+$('outYes').onclick=async()=>{$('outYes').disabled=true;try{await flushPending(false);await rpc('mdc_logout',{p_token:tok()})}catch(e){}wipeLocal();store.set('profile',null);store.set('picked',false);store.set('openLogin',true);location.reload()};
 
 /* ---------- ganti komika ---------- */
 $('swapYes').onclick=()=>{store.set('career',0);for(const d of DOORS)store.set('best_'+d.key,0);store.set('newRun',true);store.set('picked',false);location.reload()};
 $('swapNo').onclick=()=>closeModal('swapCard');
 window.__mdcT={S,showResult,enterClub,DOORS};
+
+/* ---------- keluar game (city) ---------- */
+function openQuit(){if(mode!=='city')return;$('quitUser').textContent=ACC?'@'+ACC.username:'';
+  $('quitNote').textContent=PREVIEW?'Progresmu tersimpan di perangkat ini.':'Progresmu sudah tersimpan otomatis.';
+  $('quitSwitch').classList.toggle('hide',PREVIEW||!ACC);openModal('quitCard','quitNo')}
+$('quitBtn').onclick=openQuit;$('quitNo').onclick=()=>closeModal('quitCard');
+$('quitHome').onclick=async()=>{$('quitHome').disabled=true;try{await flushPending(false)}catch(e){}location.reload()};
+$('quitSwitch').onclick=()=>{closeModal('quitCard');openOut()};
 
 boot().catch(e=>{console.error(e);setProg('Gagal memuat: '+e.message)});
 }
