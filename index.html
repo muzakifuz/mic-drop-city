@@ -445,11 +445,12 @@ function makeNPC(opt={}){const n=opt.tpl||pick(NPC_TPL);const rc={top:pick(PAL.t
   const ch=makeChar(n,rc,opt);ch.npc=true;return ch}
 const TALK='AEAUOOAAIEAOEI';
 // characters whose pose is built into the model: keep those bones still
-const POSE_LOCK={DaniAdotye:{legs:'LR',seat:true},Rasofyang:{arms:'LR'},Andovo:{arms:'R'}};
+const POSE_LOCK={DaniAdotye:{legs:'LR',seat:true,sitLegs:true},Rasofyang:{arms:'LR'},Andovo:{arms:'R'}};
 function poseLock(ch){const L=POSE_LOCK[ch.name];if(!L)return;const b=ch.b;
   if(L.legs)for(const s of L.legs)for(const k of['leg.','shin.','foot.'])b[k+s].rotation.set(0,0,0);
   if(L.arms)for(const s of L.arms)for(const k of['arm.','fore.','hand.'])b[k+s].rotation.set(0,0,0);
-  if(L.seat){b.hips.position.y=ch.hip0;b.hips.rotation.set(0,b.hips.rotation.y,0)}}
+  if(L.seat){b.hips.position.y=ch.hip0-(L.sitLegs?.14:0);b.hips.rotation.set(0,b.hips.rotation.y,0)}
+  if(L.sitLegs)for(const s of'LR'){b['leg.'+s].rotation.x=-1.57;b['shin.'+s].rotation.x=.97;b['foot.'+s].rotation.x=.6}}
 function pose0(ch){for(const k in ch.b)if(k!=='root')ch.b[k].rotation.set(0,0,0);ch.b.hips.position.y=ch.hip0}
 const animChar=(ch,dt,T)=>{animChar0(ch,dt,T);poseLock(ch)};
 function animChar0(ch,dt,T){
@@ -1024,18 +1025,46 @@ stage.add(new THREE.HemisphereLight('#c8b6e0','#2a1a30',.5));
 const spot=new THREE.SpotLight('#ffe2a6',1.05,40,.42,.55,1);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);stage.add(spot,spot.target);
 const follow=new THREE.SpotLight('#ffffff',.35,40,.16,.6,1);stage.add(follow,follow.target);
 const fillL=new THREE.PointLight('#ffffff',.3,40);stage.add(fillL);
-function buildStages(){W.stages.stages.forEach((info,si)=>{const g=new THREE.Group();buildStatic(W.stages,g,{flt:x=>x===si,ox:info.ox,cell:12});g.visible=false;stage.add(g);
+function buildStages(){const D0=W.stages,MICP={};// mic stands become their own group so they can be swapped (Mubakki's flipchart)
+  D0.prims=D0.prims.filter(r=>{const si=r[16],info=D0.stages[si];if(!info)return true;const mc=info.markers.MIC;
+    const isMic=Math.abs(r[6]-info.ox-mc[0])<.3&&Math.abs(r[8]-mc[2])<.3&&r[2]<=.25&&r[7]>mc[1]-.1&&r[7]<mc[1]+2.2;if(isMic)(MICP[si]=MICP[si]||[]).push(r);return !isMic});
+  W.stages.stages.forEach((info,si)=>{const g=new THREE.Group();buildStatic(W.stages,g,{flt:x=>x===si,ox:info.ox,cell:12});g.visible=false;stage.add(g);
+  const micG=new THREE.Group();buildStatic({mats:D0.mats,boxes:[],prims:MICP[si]||[],meshes:[],inst:[],labels:[],__id:'stm'+si},micG,{ox:info.ox});g.add(micG);
   const spc=SPEC[info.key],mic=info.markers.MIC,cam=info.markers.CAM.slice();
   let wallZ=1e9;for(const r of W.stages.boxes){if(r[12]!==si||r[1]*r[2]<20||r[3]>.5||Math.abs(r[9])>.1||Math.abs(r[5]-info.ox)>3)continue;if(r[7]>mic[2]+4)wallZ=Math.min(wallZ,r[7]-r[3]/2)}
   if(cam[2]>wallZ-.6){const nz=wallZ-.6;cam[1]+=(cam[2]-nz)*.35;cam[2]=nz}
   const seats=info.seats.map(s=>({x:s[0],z:s[2],top:s[1]+((info.key!=='tim'&&Math.abs(s[1]-.45)<.01)?.06:.45)})).filter(s=>s.z>mic[2]+1.5).sort((a,b)=>Math.hypot(a.x-mic[0],a.z-mic[2])-Math.hypot(b.x-mic[0],b.z-mic[2])).slice(0,info.key==='tim'?34:26);
-  STG[info.key]={g,info,spc,mic,cam,seats,aud:[]}})}
+  STG[info.key]={g,info,spc,mic,cam,seats,aud:[],micG}})}
 const zoneFill=new THREE.Mesh(new THREE.CircleGeometry(1.45,40),new THREE.MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.12,depthWrite:false}));zoneFill.rotation.x=-Math.PI/2;stage.add(zoneFill);
 const zoneRing=new THREE.Mesh(new THREE.RingGeometry(1.37,1.51,48),new THREE.MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.85,depthWrite:false}));zoneRing.rotation.x=-Math.PI/2;stage.add(zoneRing);
+// Mubakki's flipchart (replaces the mic stand when he performs); the page shows his current bit and flips on every laugh
+const FC={cv:document.createElement('canvas')};FC.cv.width=512;FC.cv.height=640;FC.tex=new THREE.CanvasTexture(FC.cv);FC.tex.anisotropy=4;
+function fcDraw(text,n){const g=FC.cv.getContext('2d'),W_=512,H_=640;g.fillStyle='#fbfaf5';g.fillRect(0,0,W_,H_);
+  g.strokeStyle='#dfe6ef';g.lineWidth=2;for(let y=110;y<H_;y+=46){g.beginPath();g.moveTo(24,y);g.lineTo(W_-24,y);g.stroke()}
+  const ink=['#1f6f9e','#d6333f','#2f7a3a','#5a3a8a'][n%4];g.fillStyle=ink;g.font='800 40px Nunito, Arial, sans-serif';g.textAlign='left';g.fillText('MATERI #'+(n+1),34,70);
+  g.strokeStyle=ink;g.lineWidth=5;g.beginPath();g.moveTo(34,84);g.lineTo(300,80);g.stroke();
+  g.fillStyle='#26232a';g.font='700 36px Nunito, Arial, sans-serif';const words=String(text||'').split(' ');let line='',y=150;
+  for(const w of words){const t=line?line+' '+w:w;if(g.measureText(t).width>440){g.fillText(line,34,y);y+=46;line=w}else line=t}if(line)g.fillText(line,34,y);
+  g.strokeStyle='#d6333f';g.lineWidth=6;g.beginPath();g.ellipse(380,y+90,80,46,-.15,0,Math.PI*2);g.stroke();g.fillStyle='#d6333f';g.font='800 34px Nunito, Arial, sans-serif';g.fillText('LUCU?',326,y+102);
+  g.beginPath();g.moveTo(80,y+110);g.quadraticCurveTo(170,y+40,280,y+92);g.stroke();g.beginPath();g.moveTo(280,y+92);g.lineTo(252,y+70);g.moveTo(280,y+92);g.lineTo(250,y+108);g.stroke();
+  FC.tex.needsUpdate=true}
+function makeFlipchart(){const g=new THREE.Group(),leg=M('#7b5a3a'),frame=M('#3a3640'),white=M('#f4f2ee');
+  const L=(x,z,rx,rz)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.05,1.85,.05),leg);m.position.set(x,.9,z);m.rotation.set(rx,0,rz);m.castShadow=true;g.add(m)};
+  L(-.34,.06,-.1,-.06);L(.34,.06,-.1,.06);L(0,-.42,.32,0);
+  const bd=new THREE.Group();bd.position.set(0,1.28,.1);bd.rotation.x=-.1;g.add(bd);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(.86,1.06,.04),frame);back.castShadow=true;bd.add(back);
+  const pg=new THREE.Mesh(new THREE.PlaneGeometry(.78,.98),new THREE.MeshBasicMaterial({map:FC.tex}));pg.position.z=.026;bd.add(pg);
+  const clip=new THREE.Mesh(new THREE.BoxGeometry(.9,.07,.08),frame);clip.position.set(0,.53,.01);bd.add(clip);
+  const over=new THREE.Mesh(new THREE.BoxGeometry(.78,.32,.02),white);over.position.set(0,.4,-.06);over.rotation.x=.25;bd.add(over);
+  const tray=new THREE.Mesh(new THREE.BoxGeometry(.86,.04,.1),frame);tray.position.set(0,-.55,.05);bd.add(tray);
+  [['#d6333f',-.2],['#1f6f9e',-.05],['#2f7a3a',.1]].forEach(([c,x])=>{const mk=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.13,8),M(c));mk.rotation.z=Math.PI/2;mk.position.set(x,-.52,.07);bd.add(mk)});
+  return g}
+const flipchart=makeFlipchart();flipchart.visible=false;stage.add(flipchart);
 let ST=null,comicCh=null,ZONE=1.45;const cst={vx:0,vz:0,dash:0,cd:0};
 function setupStage(club){for(const k in STG)STG[k].g.visible=false;ST=STG[club.key];ST.g.visible=true;
   for(const a of ST.aud)stage.remove(a.g);ST.aud=ST.seats.map(s=>{const c=makeNPC({shadow:false,track:false});c.mode='sit';c.seat=s.top;c.g.position.set(s.x,0,s.z);c.g.rotation.y=face(s.x,s.z,ST.mic[0],ST.mic[2]);stage.add(c.g);c.thr=0;return c});
   if(comicCh)stage.remove(comicCh.g);comicCh=makeChar(chosen,null,{track:false});stage.add(comicCh.g);
+  {const fc=chosen==='Mubakki';ST.micG.visible=!fc;flipchart.visible=fc;flipchart.position.set(ST.mic[0],ST.mic[1],ST.mic[2]);FC.n=0;if(fc){const JK=JOKES.Mubakki;fcDraw(JK?JK[0][0]:'',0)}}
   const m=ST.mic;zoneFill.position.set(m[0],m[1]+.015,m[2]);zoneRing.position.set(m[0],m[1]+.02,m[2]);
   spot.position.set(m[0],m[1]+9,m[2]+5);spot.target.position.set(m[0],m[1],m[2]);spot.color.set(ST.spc.light);fillL.position.set(0,5,(ST.cam[2]+m[2])/2)}
 const sTop=()=>ST.mic[1];
@@ -1080,7 +1109,8 @@ function updStage(dt){const p=comicCh.g.position,top=sTop();S.t+=dt;
     if(S.inv>0){S.inv-=dt;comicCh.g.visible=Math.floor(S.inv*14)%2===0}else comicCh.g.visible=true;
     if(inZ&&s<.25)comicCh.mode='talk';animChar(comicCh,dt,T);
     comicCh.setMouth(inZ?TALK[Math.floor(T*7)%TALK.length]:'rest',Math.min(1,dt*18));
-    const b=$('sbubble');S.punchT=Math.max(0,S.punchT-dt);const JK=JOKES[chosen],setup=JK?JK[S.jk][0]:LINES[S.line];const pun=S.punchT>0;b.classList.toggle('punch',pun);b.textContent=pun?S.punch:inZ?setup:(S.meter>0?'…eh, sampai mana tadi?':'(balik ke mic!)');
+    if(flipchart.visible&&FC.n!==S.jk){FC.n=S.jk;const JK=JOKES[chosen];fcDraw(JK?JK[S.jk][0]:'',S.jk)}
+    const b=$('sbubble');S.punchT=Math.max(0,S.punchT-dt);const JK=JOKES[chosen],setup=JK?JK[S.jk][0]:LINES[S.line];const pun=S.punchT>0;b.classList.toggle('punch',pun);b.textContent=pun?S.punch:inZ?setup:(S.meter>0?'…eh, sampai mana tadi?':(chosen==='Mubakki'?'(balik ke flipchart!)':'(balik ke mic!)'));
     const v=headPos(comicCh);v.y+=.6;v.project(camS);b.style.left=((v.x+1)/2*innerWidth)+'px';b.style.top=((1-v.y)/2*innerHeight)+'px';
     $('mfill').style.width=Math.min(100,S.meter*100)+'%'}
   else if(mode==='stageOver'){S.over+=dt;comicCh.g.visible=true;comicCh.mode='stand';animChar(comicCh,dt,T);comicCh.setMouth('O',.3);comicCh.g.rotation.x=-Math.min(S.over*3,1.5);$('mfill').style.width='0%';if(S.over>1.5&&!S.shown){S.shown=true;showResult()}}
