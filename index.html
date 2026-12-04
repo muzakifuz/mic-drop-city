@@ -266,6 +266,12 @@ canvas.grabbing{cursor:grabbing}
   <div class="row"><button class="btn primary" id="quitHome">Ke beranda</button><button class="btn danger" id="quitSwitch">Ganti akun</button><button class="btn ghost" id="quitNo">Batal</button></div>
 </div></div>
 
+<div id="timCard" class="wrap hide" style="z-index:12"><div class="card" role="dialog" aria-modal="true" aria-labelledby="timTitle">
+  <p class="kick">TIM – Taman Ini Melucu</p>
+  <h2 id="timTitle"></h2>
+  <p id="timMsg"></p>
+  <div class="row"><button class="btn primary" id="timOk">Oke</button></div>
+</div></div>
 <div id="aboutCard" class="wrap hide"><div class="card about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
   <p class="kick">Dari pembuatnya</p>
   <h2 id="aboutTitle">About the author</h2>
@@ -1011,7 +1017,7 @@ function spawnPeople(){
   // idlers: bus stops, skate park watchers, kopi deck
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.5,14.0,Math.PI],[-15,12.5,Math.PI],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
-  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS}}
+  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult}}
 const _wk={x:0,z:0};
 function walkerFree(x,z,pl){_wk.x=x;_wk.z=z;if(collide(_wk,.28))return false;return !(pl&&Math.hypot(x-pl.x,z-pl.z)<.8)}
 function updMovers(dt){const pl=player&&player.g.position;for(const m of movers){const P=m.path,n=P.length;let a=P[m.i],b=m.pp?P[(m.i+1)%n]:P[(m.i+1)%n];
@@ -1209,7 +1215,7 @@ const ringG=new THREE.RingGeometry(.3,.46,28);
 const LINES=['Ini teks dummy materi stand up #1.','Ini teks dummy materi stand up #2.','Punchline dummy, nanti diganti ya.','Setup dummy… tunggu sebentar…','Bit dummy tentang macet Jakarta.','Bit dummy tentang ojek online.','Callback dummy, pura-pura lucu dulu.'];
 const S={club:null,proj:[],debris:[],fly:[],fx:[],pend:[]};
 function clearStage(){for(const a of[...S.proj.map(q=>q.m),...S.proj.map(q=>q.mk),...S.debris.map(d=>d.m),...S.fly.map(f=>f.m),...S.fx.map(f=>f.s)])stage.remove(a);S.proj=[];S.debris=[];S.fly=[];S.fx=[];S.pend=[]}
-function resetStage(){clearStage();Object.assign(S,{score:0,combo:1,best:1,laughs:0,lives:3,meter:0,t:0,next:1.6,inv:0,over:0,shown:false,line:(Math.random()*LINES.length)|0,laughT:0,shake:0,jk:0,punch:'',punchT:0});
+function resetStage(){$('timCard').classList.add('hide');clearStage();Object.assign(S,{score:0,combo:1,best:1,laughs:0,lives:3,meter:0,t:0,next:1.6,inv:0,over:0,shown:false,line:(Math.random()*LINES.length)|0,laughT:0,shake:0,jk:0,punch:'',punchT:0});
   const m=ST.mic;comicCh.g.position.set(m[0],m[1],m[2]+(chosen==='DaniAdotye'?.75:1.7));comicCh.g.rotation.set(0,0,0);comicCh.g.visible=true;Object.assign(cst,{vx:0,vz:0,dash:0,cd:0});
   for(const a of ST.aud)a.thr=0;updHud()}
 function updHud(){$('score').textContent=S.score.toLocaleString();$('combo').textContent='x'+S.combo;$('lives').innerHTML=[0,1,2].map(i=>`<span class="${i<S.lives?'':'off'}">&#9829;</span>`).join('')}
@@ -1274,7 +1280,13 @@ function showResult(){$('exitBtn').classList.add('hide');const pw=pecahCount(),c
   $('rStats').innerHTML=[['Skor',S.score.toLocaleString()],['Tawa',S.laughs],['Streak terbaik','x'+S.best],['Durasi',Math.round(S.t)+'s']].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('');
   let msg=nb?(prev?`Rekor baru di sini! Sebelumnya ${prev.toLocaleString()}`:'Set pertama di sini — ini rekormu.'):`Rekor di club ini: ${prev.toLocaleString()}`;
   const pn=pecahCount();if(TIM_CLUBS.includes(c.key)){if(pn>pw)msg+=pn>=3?' · 3 club pecah — TIM sekarang TERBUKA!':` · ${pn} dari 3 club pecah. ${3-pn} lagi buat buka TIM.`;else if(pn<3&&S.score<PECAH)msg+=` · Butuh ${PECAH.toLocaleString()} buat pecah di sini.`}
-  $('rBest').textContent=msg;$('rSave').textContent=PREVIEW?'Skor tersimpan di perangkat ini.':'Menyimpan skor…';accSave(c.key,S.score);$('stageHud').classList.add('hide');$('result').classList.remove('hide');$('encoreBtn').focus();mode='result'}
+  $('rBest').textContent=msg;$('rSave').textContent=PREVIEW?'Skor tersimpan di perangkat ini.':'Menyimpan skor…';accSave(c.key,S.score);$('stageHud').classList.add('hide');$('result').classList.remove('hide');$('encoreBtn').focus();mode='result';
+  if(c.key==='tim'){const pass=S.score>=600;
+    $('timTitle').textContent=pass?'Selamat! 🎉':'Belum lolos';
+    $('timMsg').innerHTML=pass?'Kamu telah menyelesaikan panggung terbesar di Mic Drop City: <b>TIM – Taman Ini Melucu</b>!<br><br>Terus open mic biar namamu tetap bertahan di leaderboard.'
+      :'Coba lagi! Kamu butuh minimal <b>Solid set</b> untuk lolos di panggung TIM.';
+    setTimeout(()=>{if(mode!=='result')return;$('timCard').classList.remove('hide');$('timOk').focus()},700)}}
+$('timOk').addEventListener('click',()=>{$('timCard').classList.add('hide');$('encoreBtn').focus()});
 
 
 /* =========================================================
@@ -1291,7 +1303,7 @@ let curClub=null;
 function enterClub(c){setMusic('openmic');sDing();cityHud(false);curClub=c;fadeTo(()=>{setMats(DAY);S.club=c;setupStage(c);resetStage();scene=stage;cam=camS;
   $('scName').textContent=c.name;$('scTag').textContent=c.tag;$('stageCard').classList.remove('hide');mode='stageIntro';sApplause(1);setTimeout(()=>$('goBtn').focus(),50)})}
 function startSet(){document.body.classList.add('onStage');camYaw=0;$('toast').classList.add('low');$('dashBtn').textContent='Dodge';initAudio();$('stageCard').classList.add('hide');$('result').classList.add('hide');resetStage();$('stageHud').classList.remove('hide');$('sbubble').classList.remove('hide');$('dashBtn').classList.toggle('hide',!coarse);mode='stage';$('exitBtn').classList.remove('hide');toast(chosen==='Blindhuman'?'Kontrol terbalik! Kiri jadi kanan.':chosen==='DaniAdotye'?'Kursi roda: nggak bisa jauh dari mic.':"You're on!")}
-function leaveStage(){setMusic('city');document.body.classList.remove('onStage');$('exitBtn').classList.add('hide');$('toast').classList.remove('low');$('stageCard').classList.add('hide');$('result').classList.add('hide');$('stageHud').classList.add('hide');$('sbubble').classList.add('hide');$('dashBtn').classList.add('hide');
+function leaveStage(){$('timCard').classList.add('hide');setMusic('city');document.body.classList.remove('onStage');$('exitBtn').classList.add('hide');$('toast').classList.remove('low');$('stageCard').classList.add('hide');$('result').classList.add('hide');$('stageHud').classList.add('hide');$('sbubble').classList.add('hide');$('dashBtn').classList.add('hide');
   fadeTo(()=>{clearStage();setMats(night?NITE:DAY);scene=city;cam=camC;const mk=W.meta.markers[curClub.m];curClub.lock=true;player.g.position.set(mk[0],0,mk[2]+2.2);player.g.rotation.y=0;Object.assign(pst,{vx:0,vz:0,vy:0,air:false});FOC.x=player.g.position.x;FOC.z=player.g.position.z;cityHud(true);mode='city'})}
 $('exitBtn').onclick=()=>{if(mode==='stage'||mode==='stageOver'){toast('Set dibatalkan');leaveStage()}};
 function openSwap(){if(mode!=='city')return;mode='menu';Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$('swapCareer').textContent=career.toLocaleString();$('swapCard').classList.remove('hide');setTimeout(()=>$('swapNo').focus(),30)}
