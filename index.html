@@ -155,13 +155,13 @@ canvas.grabbing{cursor:grabbing}
 @keyframes bubPop{from{opacity:0;margin-top:6px}to{opacity:1;margin-top:0}}
 @media (prefers-reduced-motion:reduce){#bubble.pop{animation:none}}
 @media(max-width:600px){#topL{gap:6px;top:10px;left:10px}#topR{gap:6px;top:10px;right:10px}#mute,#nightBtn{min-width:54px;padding:5px 7px;font-size:10px}#mute svg,#nightBtn svg{width:20px;height:20px}#swapBtn{font-size:11px;min-height:28px;padding:4px 10px}#meChip{padding:3px 10px 3px 3px;min-height:40px}#meAv{width:32px;height:32px}#meName{font-size:13px}}
-#topR{flex-direction:row!important;flex-wrap:wrap;justify-content:flex-end;align-items:stretch!important;max-width:min(420px,92vw)}#menuBtn{cursor:pointer;width:52px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;color:inherit}#menuBtn span{display:block;width:22px;height:3px;border-radius:2px;background:var(--ink)}#menuBtn[aria-expanded="true"]{background:var(--yel)}#menuBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}#menuDrop{flex-basis:100%;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-top:2px;margin-left:auto;width:210px;max-width:210px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:6px}#menuDrop.hide{display:none}#menuDrop button{all:unset;box-sizing:border-box;cursor:pointer;font:800 14px Nunito,sans-serif;color:var(--ink);padding:10px 12px;border-radius:9px;min-height:40px}#menuDrop button:hover,#menuDrop button:focus-visible{background:#fff3c4}#menuDrop button:focus-visible{outline:3px solid var(--pink)}#menuDrop .danger{color:#c4314b}#bubble.ronda{max-width:min(600px,94vw);padding:10px 12px 12px}#bubble .rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px;text-align:left}#bubble .rday{border:2px solid var(--ink);border-radius:9px;padding:5px 7px;background:#fffaf0}#bubble .rday h4{margin:0 0 3px;font:800 13px Nunito,sans-serif}#bubble .rday p{margin:0;font:400 12px/1.35 Nunito,sans-serif}@media(max-width:600px){#bubble .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}body.atStart #view{visibility:hidden}#startVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}#startCard:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(29,19,39,.55) 0%,rgba(29,19,39,.82) 70%,rgba(29,19,39,.92) 100%);pointer-events:none}#startCard .startIn{position:relative;z-index:2}@media (prefers-reduced-motion:reduce){#startVid{display:none}}</style>
+#topR{flex-direction:row!important;flex-wrap:wrap;justify-content:flex-end;align-items:stretch!important;max-width:min(420px,92vw)}#menuBtn{cursor:pointer;width:52px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;color:inherit}#menuBtn span{display:block;width:22px;height:3px;border-radius:2px;background:var(--ink)}#menuBtn[aria-expanded="true"]{background:var(--yel)}#menuBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}#menuDrop{flex-basis:100%;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-top:2px;margin-left:auto;width:210px;max-width:210px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:6px}#menuDrop.hide{display:none}#menuDrop button{all:unset;box-sizing:border-box;cursor:pointer;font:800 14px Nunito,sans-serif;color:var(--ink);padding:10px 12px;border-radius:9px;min-height:40px}#menuDrop button:hover,#menuDrop button:focus-visible{background:#fff3c4}#menuDrop button:focus-visible{outline:3px solid var(--pink)}#menuDrop .danger{color:#c4314b}#bubble.ronda{max-width:min(600px,94vw);padding:10px 12px 12px}#bubble .rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px;text-align:left}#bubble .rday{border:2px solid var(--ink);border-radius:9px;padding:5px 7px;background:#fffaf0}#bubble .rday h4{margin:0 0 3px;font:800 13px Nunito,sans-serif}#bubble .rday p{margin:0;font:400 12px/1.35 Nunito,sans-serif}@media(max-width:600px){#bubble .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}body.atStart #view{visibility:hidden}#startVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}#startCard:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(29,19,39,.55) 0%,rgba(29,19,39,.82) 70%,rgba(29,19,39,.92) 100%);pointer-events:none}#startCard .startIn{position:relative;z-index:2}@media (prefers-reduced-motion:reduce){#startVid{display:none}}#aboutCard .card{max-width:520px;text-align:left;max-height:86vh;overflow-y:auto}#aboutCard p{margin:0 0 10px;line-height:1.45}#aboutCard a{color:#c4314b;font-weight:800}#aboutCard .sign{margin-top:14px}#aboutCard .row{justify-content:flex-end}#startAbout{position:relative;z-index:2}</style>
 </head>
 <body class="atStart">
 <div id="loading"><div>Mic Drop City</div><div id="loadMsg">Memuat…</div></div>
 <div id="view"></div>
 <div id="topL"><div id="cityChip" class="chip hide"><b>Mic Drop City</b><span id="career">Career score 0</span></div><button id="mute" class="chip hide">Sound: on</button><button id="nightBtn" class="chip hide"></button><button id="exitBtn" class="chip hide" aria-label="Keluar panggung, kembali ke jalan">&#10005; Keluar panggung</button></div>
-<div id="topR"><button id="meChip" class="chip hide" aria-label="Akun"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="lbBtn" role="menuitem">&#9733; Leaderboard</button><button id="swapBtn" role="menuitem">&#8635; Ganti komika</button><button id="quitBtn" role="menuitem" class="danger">&#9211; Keluar game</button></div></div>
+<div id="topR"><button id="meChip" class="chip hide" aria-label="Akun"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="lbBtn" role="menuitem">&#9733; Leaderboard</button><button id="swapBtn" role="menuitem">&#8635; Ganti komika</button><button id="aboutBtn" role="menuitem">&#9432; Tentang game</button><button id="quitBtn" role="menuitem" class="danger">&#9211; Keluar game</button></div></div>
 <div id="prompt" class="chip hide"></div>
 <div id="hint" class="chip hide keyonly"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat</div>
 <div id="stageHud" class="chip hide">
@@ -210,6 +210,7 @@ canvas.grabbing{cursor:grabbing}
   <p class="startLead">Jalan-jalan keliling kota jadi komika, masuk comedy club, dan pecahkan panggung open mic.</p>
   <div class="row"><button class="btn primary" id="startGo">Main game</button></div>
   <p class="note" id="startNote"></p>
+  <p class="note"><button type="button" class="link" id="startAbout">Tentang game</button></p>
 </div></div>
 
 <div id="howCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="howComic">
@@ -252,6 +253,18 @@ canvas.grabbing{cursor:grabbing}
   <h2 id="quitTitle">Keluar game?</h2>
   <p id="quitNote">Progresmu sudah tersimpan otomatis.</p>
   <div class="row"><button class="btn primary" id="quitHome">Ke beranda</button><button class="btn danger" id="quitSwitch">Ganti akun</button><button class="btn ghost" id="quitNo">Batal</button></div>
+</div></div>
+
+<div id="aboutCard" class="wrap hide"><div class="card about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <p class="kick">Dari pembuatnya</p>
+  <h2 id="aboutTitle">Tentang game</h2>
+  <p>Hai, semuanya!</p>
+  <p>Terima kasih sudah main <b>Mic Drop City</b>. Semoga kalian suka, dan game ini bisa menemani kalian waktu lagi jenuh nulis materi stand-up.</p>
+  <p>Mohon maaf buat teman-teman yang karakternya belum ada di game ini. Kalau ada waktu luang, saya bakal terus update. Nama-nama di game ini sengaja saya plesetin biar lucu.</p>
+  <p>Kalau ada feedback, atau mau ubah teks dan jokes karakter kalian, bisa hubungi saya lewat Instagram <a href="https://instagram.com/muzakifuz" target="_blank" rel="noopener">@muzakifuz</a>. Atau datang aja pas saya lagi open mic.</p>
+  <p>Terima kasih banyak!</p>
+  <p class="sign"><b>Muzakki</b><br>StandupIndo Malang · Batavia Jokers</p>
+  <div class="row"><button class="btn primary" id="aboutOk">Tutup</button></div>
 </div></div>
 
 <div id="outCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="outTitle">
@@ -1234,7 +1247,7 @@ function menuOpen(o){$('menuDrop').classList.toggle('hide',!o);$('menuBtn').setA
 $('menuBtn').onclick=e=>{e.stopPropagation();const o=$('menuDrop').classList.contains('hide');menuOpen(o);if(o)setTimeout(()=>$('lbBtn').focus(),20)};
 document.addEventListener('pointerdown',e=>{if(!$('menuDrop').classList.contains('hide')&&!e.target.closest('#menuDrop,#menuBtn'))menuOpen(false)});
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('menuDrop').classList.contains('hide')){menuOpen(false);$('menuBtn').focus()}});
-for(const id of['lbBtn','swapBtn','quitBtn'])$(id).addEventListener('click',()=>menuOpen(false),true);
+for(const id of['lbBtn','swapBtn','aboutBtn','quitBtn'])$(id).addEventListener('click',()=>menuOpen(false),true);
 $('swapBtn').onclick=openSwap;$('swapNo').onclick=closeSwap;
 $('swapCard').addEventListener('click',e=>{if(e.target.id==='swapCard')closeSwap()});
 $('swapYes').onclick=()=>{store.set('career',0);for(const d of DOORS)store.set('best_'+d.key,0);location.reload()};
@@ -1269,14 +1282,14 @@ function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('
 function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:''}
 
 /* ---------- modal stack ---------- */
-const MODALS=['startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','quitCard'];
+const MODALS=['startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','quitCard','aboutCard'];
 let modalBack='city';
 function openModal(id,focus){for(const m of MODALS)if(m!==id&&m!=='startCard')$(m).classList.add('hide');if(mode!=='menu')modalBack=mode;mode='menu';
   Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$(id).classList.remove('hide');setTimeout(()=>{const f=focus&&$(focus);f&&f.focus()},40)}
 function closeModal(id){$(id).classList.add('hide');if(!MODALS.some(m=>!$(m).classList.contains('hide')))mode=modalBack}
-function accEsc(){for(const id of ['howCard','lbCard','outCard','swapCard','quitCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
+function accEsc(){for(const id of ['howCard','lbCard','outCard','swapCard','quitCard','aboutCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
   if(!$('authCard').classList.contains('hide')){$('authCard').classList.add('hide');showStart()}}
-for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard','quitCard'].includes(id))closeModal(id)});
+for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard','quitCard','aboutCard'].includes(id))closeModal(id)});
 
 /* ---------- start screen ---------- */
 async function accBoot(){
@@ -1378,6 +1391,10 @@ function openQuit(){if(mode!=='city')return;$('quitUser').textContent=ACC?'@'+AC
 $('quitBtn').onclick=openQuit;$('quitNo').onclick=()=>closeModal('quitCard');
 $('quitHome').onclick=async()=>{$('quitHome').disabled=true;try{await flushPending(false)}catch(e){}location.reload()};
 $('quitSwitch').onclick=()=>{closeModal('quitCard');openOut()};
+
+/* ---------- tentang game ---------- */
+function openAbout(){openModal('aboutCard','aboutOk')}
+$('aboutBtn').onclick=openAbout;$('startAbout').onclick=openAbout;$('aboutOk').onclick=()=>closeModal('aboutCard');
 
 boot().catch(e=>{console.error(e);setProg('Gagal memuat: '+e.message)});
 }
