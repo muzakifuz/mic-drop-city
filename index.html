@@ -632,6 +632,15 @@ async function boot(){
   W.city.__id='city';W.stages.__id='st';
   {// game-only world fixes (sync to Blender later)
    const C=W.city,cols=W.meta.cols,at=(x,z,X,Z,t=.06)=>Math.abs(x-X)<t&&Math.abs(z-Z)<t;
+   // Mad for Punch stage: drop the big yellow ring (confused with the mic zone) and make the red carpet brown
+   {const SG=W.stages,red=SG.mats.findIndex(m=>m[0]==='#d6333f'),yel=SG.mats.findIndex(m=>m[0]==='#ffc93c');
+    const onMFP=r=>r[16]===2&&Math.abs(r[6]-60)<.05&&Math.abs(r[8]+4.4)<.05&&r[1]===0;
+    SG.prims=SG.prims.filter(r=>!(onMFP(r)&&r[0]===yel));
+    if(red>=0){const bi=SG.mats.length;SG.mats.push(['#6e4a33',...SG.mats[red].slice(1)]);for(const r of SG.prims)if(onMFP(r)&&r[0]===red)r[0]=bi}}
+   // skateboard follows Adrion to his new spot behind the funbox
+   {const dx=-2.0,dz=-6.2,near=(x,z)=>Math.abs(x+16.4)<.5&&Math.abs(z-19.6)<.5;
+    for(const r of C.boxes)if(near(r[5],r[7])&&r[1]===.22){r[5]+=dx;r[7]+=dz}
+    for(const r of C.prims)if(near(r[6],r[8])&&r[2]===.03){r[6]+=dx;r[8]+=dz}}
    // (1) small "COMEDY ↑" sign at Mad for Punch stairs
    C.boxes=C.boxes.filter(r=>!at(r[5],r[7],-15.6,34.5));C.prims=C.prims.filter(r=>!(r[1]===0&&at(r[6],r[8],-15.6,34.45)));C.labels=C.labels.filter(l=>l[0]!=='COMEDY ↑');
    // (2) blue box right of Barak Komika's carpet (the club sign stands there now)
@@ -965,7 +974,7 @@ function spawnPeople(){
    F('Ziebab',-24.8,-6.6,0,'talk');                                                                      // in front of Barak Komika
    F('Andovo',-22.6,36.4,0,'talk');                                                                      // Mad for Punch terrace
    F('Geroll',11.7,-7.9,0,'talk');                                                                       // beside the es teh cart
-   F('Adrion',-16.5,19.5,face(-16.5,19.5,-15,12.5),'talk');                                                                      // skatepark
+   F('Adrion',-19.2,13.0,face(-19.2,13.0,-18.6,18),'talk');                                                                      // skatepark
    F('Nopak',46.6,-45.2,face(46.6,-45.2,40,-40),'look');                                                 // woods corner
    F('Reggey',-75.8,3.7,Math.PI,'idle');                                                                 // in front of his house
    F('Blindhuman',-84.2,33.7,Math.PI,'idle');                                                                  // in front of his house
