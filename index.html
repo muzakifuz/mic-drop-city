@@ -1158,6 +1158,7 @@ function buildStages(){const D0=W.stages,MICP={};// mic stands become their own 
   const spc=SPEC[info.key],mic=info.markers.MIC,cam=info.markers.CAM.slice();
   let wallZ=1e9;for(const r of W.stages.boxes){if(r[12]!==si||r[1]*r[2]<20||r[3]>.5||Math.abs(r[9])>.1||Math.abs(r[5]-info.ox)>3)continue;if(r[7]>mic[2]+4)wallZ=Math.min(wallZ,r[7]-r[3]/2)}
   if(cam[2]>wallZ-.6){const nz=wallZ-.6;cam[1]+=(cam[2]-nz)*.35;cam[2]=nz}
+  cam[1]+=2.4; // higher, more top-down view so the stage area is easier to read
   const seats=info.seats.map(s=>({x:s[0],z:s[2],top:s[1]+((info.key!=='tim'&&Math.abs(s[1]-.45)<.01)?.06:.45)})).filter(s=>s.z>mic[2]+1.5).sort((a,b)=>Math.hypot(a.x-mic[0],a.z-mic[2])-Math.hypot(b.x-mic[0],b.z-mic[2])).slice(0,info.key==='tim'?34:26);
   STG[info.key]={g,info,spc,mic,cam,seats,aud:[],micG}})}
 const zoneFill=new THREE.Mesh(new THREE.CircleGeometry(1.45,40),new THREE.MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.12,depthWrite:false}));zoneFill.rotation.x=-Math.PI/2;stage.add(zoneFill);
