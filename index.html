@@ -580,11 +580,19 @@ const MUS_VOL={opening:.5,city:.32,openmic:.26};let musWant=null,musCur=null,sfx
 function sndLoad(k){if(SND[k]!==undefined||!AC)return;SND[k]=null;fetch(SND_URL[k]).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{SND[k]=buf;if(k===musWant&&!musCur)setMusic(k,true)}).catch(()=>{})}
 function audioBoot(){if(!AC)return;if(muted)master.gain.value=0;if(!musBus){musBus=AC.createGain();musBus.connect(master);sfxBus=AC.createGain();sfxBus.gain.value=1.4;sfxBus.connect(master)}
   for(const k of['laugh_small','laugh_big','applause','boo'])sndLoad(k);if(musWant)setMusic(musWant,true)}
+// loop window per track: start (s), end (s) before the fade-out, crossfade length (s); next copy starts before the end
+const LOOPW={opening:[0,66.0,.8],city:[.25,53.6,1.6],openmic:[0,44.15,.5]};
+function musVoice(k,at,fadeIn){const buf=SND[k],[ls,le]=LOOPW[k]||[0,buf.duration,.5],s=AC.createBufferSource();s.buffer=buf;const g=AC.createGain(),v=MUS_VOL[k]||.3;
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+fadeIn);s.connect(g);g.connect(musBus);s.start(at,ls);return{s,g,at,ls,le}}
+function musSchedule(m){const[,,xf]=LOOPW[m.k]||[0,0,.5],v=m.v,next=v.at+(v.le-v.ls)-xf;
+  m.timer=setTimeout(()=>{if(musCur!==m)return;const t=Math.max(next,AC.currentTime+.05),o=m.v;
+    o.g.gain.setValueAtTime(MUS_VOL[m.k]||.3,t);o.g.gain.linearRampToValueAtTime(0,t+xf);try{o.s.stop(t+xf+.05)}catch(e){}
+    m.v=musVoice(m.k,t,xf);musSchedule(m)},Math.max(0,(next-AC.currentTime-2)*1000))}
 function setMusic(k,force){if(musWant===k&&!force&&musCur&&musCur.k===k)return;musWant=k;if(!AC)return;if(!musBus)audioBoot();
   if(musCur&&musCur.k===k)return;const t=AC.currentTime;
-  if(musCur){const o=musCur;o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+.9);try{o.s.stop(t+1)}catch(e){}musCur=null}
+  if(musCur){const o=musCur;clearTimeout(o.timer);const g=o.v.g;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.9);try{o.v.s.stop(t+1)}catch(e){}musCur=null}
   if(!k)return;const buf=SND[k];if(!buf){sndLoad(k);return}
-  const s=AC.createBufferSource();s.buffer=buf;s.loop=true;const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(MUS_VOL[k]||.3,t+1.2);s.connect(g);g.connect(musBus);s.start(t+.05);musCur={k,s,g}}
+  const m={k,v:musVoice(k,t+.05,1.2)};musCur=m;musSchedule(m)}
 function playSnd(k,vol,dur){if(!ok()||!SND[k])return false;const t=AC.currentTime,s=AC.createBufferSource();s.buffer=SND[k];const g=AC.createGain();g.gain.value=vol||1;
   if(dur&&dur<SND[k].duration){g.gain.setValueAtTime(vol||1,t+dur-.5);g.gain.linearRampToValueAtTime(0,t+dur)}s.connect(g);g.connect(sfxBus);s.start(t);if(dur)s.stop(t+dur+.05);return true}
 function sLaugh(n){if(!playSnd(n>=18?'laugh_big':'laugh_small',1))sLaugh0(n)}
@@ -667,7 +675,10 @@ async function boot(){
     const tilt=.36;for(const s of[-1,1])C.boxes.push([RED,3.9,.07,1.3,.02,-66.5,3.08,20.55+s*.58,s*Math.sin(tilt/2),0,0,Math.cos(tilt/2)]);
     C.boxes.push([RED,3.9,.12,.12,.02,-66.5,3.3,20.55,0,0,0,1]);
     const ang=Math.atan2(.27,1.6);for(const s of[-.42,.42])C.boxes.push([BLUE,.07,2.05,.07,0,-71.5+s,1.2,17.78,-Math.sin(ang/2),0,0,Math.cos(ang/2)]);
-    for(const r of C.boxes)if(at(r[5],r[7],-71.5,21.38)&&Math.abs(r[3]-3.2)<.01){r[8]=.28;r[11]=.96;r[7]=20.7}}
+    for(const r of C.boxes)if(at(r[5],r[7],-71.5,21.38)&&Math.abs(r[3]-3.2)<.01){r[8]=.28;r[11]=.96;r[7]=20.7}
+    // playground front fence: posts at both sides of the gate + solid colliders along the rails
+    {const FM=mat('#d6455b');if(FM>=0){for(const x of[-71.15,-68.85,-78.75,-76.25,-73.75,-66.25,-63.75,-61.25])C.boxes.push([FM,.1,.9,.1,0,x,.65,24.95,0,0,0,1]);
+      for(const[cx,hw]of[[-75.6,4.45],[-64.4,4.45]])W.meta.cols.push([cx,24.95,hw,.12])}}}
    for(const r of C.boxes){const bot=r[6]-r[2]/2;if(r[1]*r[3]>15&&r[2]>2.5&&bot<.6&&!W.meta.cols.some(c=>Math.abs(r[5]-c[0])<c[2]&&Math.abs(r[7]-c[1])<c[3])){
      const yaw=2*Math.atan2(r[9],r[11]),cs=Math.abs(Math.cos(yaw)),sn=Math.abs(Math.sin(yaw));W.meta.cols.push([r[5],r[7],cs*r[1]/2+sn*r[3]/2,sn*r[1]/2+cs*r[3]/2])}}
    // (6) utility poles on the outer roads: off the asphalt, onto the sidewalk (wires come along)
