@@ -481,6 +481,7 @@ function animChar0(ch,dt,T){
   else if(m==='bike'){sit(ch.seat);const p=ch.pedal||0;Lg('L',-1.15+Math.sin(p)*.42,1.35-Math.sin(p)*.55);Lg('R',-1.15-Math.sin(p)*.42,1.35+Math.sin(p)*.55);A('L',-1.0,0,-.35);A('R',-1.0,0,-.35);ch.setMouth('rest',dt*8)}
   else if(m==='kid'){sit(ch.seat);A('L',-.6+Math.sin(t*3)*.2,0,-.6);A('R',-.6+Math.sin(t*3)*.2,0,-.6);b.head.rotation.y=Math.sin(t*1.2)*.5;ch.setMouth(Math.sin(t*1.3)>.6?'A':'rest',dt*8)}
   else if(m==='stand'){A('L',0,0,-.1);A('R',0,0,-.1);ch.setMouth('rest',dt*8)}
+  else if(m==='sitGuitar'){sit(ch.seat);A('L',-.85,.35,-.95);A('R',-.45,-.45,-.95+Math.sin(t*9)*.3);b.head.rotation.x=.15+Math.sin(t*2.4)*.08;ch.setMouth(Math.sin(t*.9)>.7?'O':'rest',dt*8)}
   else if(m==='guitar'){A('L',-.85,.35,-.95);A('R',-.45,-.45,-.95+Math.sin(t*9)*.3);b.head.rotation.x=.15+Math.sin(t*2.4)*.08;b.spine.rotation.z=Math.sin(t*1.2)*.04;ch.setMouth(Math.sin(t*.9)>.7?'O':'rest',dt*8)}
   else if(m==='cajon'){sit(ch.seat);const k=Math.sin(t*7.5);A('L',-.3,-.25,-.75+Math.max(0,k)*.45);A('R',-.3,.25,-.75+Math.max(0,-k)*.45);b.spine.rotation.x=.18;b.head.rotation.x=Math.sin(t*3.75)*.1;ch.setMouth('rest',dt*8)}
   else if(m==='jump'){Lg('L',-1.0,1.55);Lg('R',-.3,.85);A('L',-2.3,-.4,-.45);A('R',-.6,.5,-.6);b.head.rotation.x=-.15;ch.setMouth('O',dt*10)}
@@ -837,7 +838,7 @@ function spawnPeople(){
    const l=comic('Ligweny',T0[0]+Math.cos(b),T0[2]-Math.sin(b),face(T0[0]+Math.cos(b),T0[2]-Math.sin(b),T0[0],T0[2]),'sitTalk',{seat:.67});
    const cp=cup();cp.position.set(T0[0]+.15,.97,T0[2]);city.add(cp)}
   // 5: Iceman at the corner near the woods
-  comic('Iceman',44.2,-44.2,face(44.2,-44.2,30,-30),'look');
+
   // 6: Bedur telling a story beside Terpingkal, people listening
   {const bx=34.5,bz=-20.8;if(comic('Bedur',bx,bz,0,'story'))ring(bx,bz,6,1.6,2.1,-1.25,1.25)}
   // 7: Abo carrying a pocong + rucksack near the woods (walks back and forth)
@@ -862,13 +863,28 @@ function spawnPeople(){
    const gt=makeNPC({tpl:'Base'});place(gt,sx-.2,sz+1.05,F-.3,top);gt.mode='guitar';gt.g.add(guitar());
    const cj=makeNPC({tpl:'Base'});place(cj,sx-.25,sz-1.05,F+.3,top);cj.mode='cajon';cj.seat=top+.47;const cb=cajon();cb.position.set(sx-.3,top,sz-1.05);cb.rotation.y=F+.3;city.add(cb);
    ring(sx,sz,6,2.7,3.3,F-.95,F+.95,i=>i%3===1?'clap':i%3===2?'cheer':'listen')}
+  // comics with chosen spots
+  const FIX={};{const F=(k,x,z,ry,md,ex)=>{FIX[k]=1;return comic(k,x,z,ry,md,ex)};
+   {const TB=[17.4,-34.2];F('Iceman',17.06,-33.21,face(17.06,-33.21,TB[0],TB[1]),'sit',{seat:.86})}        // deck behind Terpingkal
+   {const c=F('BantingBete',21.24,-33.48,0,'sitGuitar',{seat:.86});if(c)c.g.add(guitar())}                 // same deck, playing guitar
+   F('Mocidik',19.85,-6.9,0,'idle');                                                                     // left of Terpingkal's door
+   F('Ziebab',-24.8,-6.6,0,'talk');                                                                      // in front of Barak Komika
+   F('Andovo',-22.6,36.4,0,'talk');                                                                      // Mad for Punch terrace
+   F('Geroll',11.7,-7.9,0,'talk');                                                                       // beside the es teh cart
+   F('Adrion',-16.5,19.5,face(-16.5,19.5,-15,12.5),'talk');                                                                      // skatepark
+   F('Nopak',46.6,-45.2,face(46.6,-45.2,40,-40),'look');                                                 // woods corner
+   F('Reggey',-75.8,3.7,Math.PI,'idle');                                                                 // in front of his house
+   F('Blindhuman',-64.2,-3.7,0,'idle');                                                                  // in front of his house
+   if(chosen!=='Apes'){FIX.Apes=1;const a=comic('Apes',37.65,-37.65,0,'walk',{noCol:true});              // walks every street, city + neighbourhood
+     const path=[[37.65,-37.65],[-40,-37.65],[-40,-25.9],[-108,-25.9],[-108,-34.1],[-52,-34.1],[-40,-34.1],[-40,-4.1],[-108,-4.1],[-108,4.1],[-40,4.1],[-40,25.9],[-108,25.9],[-108,34.1],[-40,34.1],[-37.65,37.65],[37.65,37.65]];
+     movers.push({ch:a,path,speed:1.35,i:0,u:0,loop:true,md:'walk'})}}
   // new comics: fixed "random" spots (seeded) on open ground, away from clubs, other comics and moving paths
   {let sd=20261204;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};const MODES=['idle','look','talk','idle','listen'];
    const taken=ALL.filter(c=>c.g.parent===city||comics.includes(c)).map(c=>{const v=c.g.getWorldPosition(new THREE.Vector3());return[v.x,v.z]});for(const d of DOORS){const mk=W.meta.markers[d.m];taken.push([mk[0],mk[2]])}
    const sp=W.meta.markers.SPAWN;taken.push([sp[0],sp[2]]);
    const onPath=(x,z)=>Math.abs(Math.hypot(x,z)-7.8)<1.6||[-42,42].some(v=>(Math.abs(x-v)<1.6&&Math.abs(z)<44)||(Math.abs(z-v)<1.6&&Math.abs(x)<44))||(x<-50&&[-34.1,-25.9,-4.1,4.1,25.9,34.1].some(v=>Math.abs(z-v)<1.4));
    const pt={x:0,z:0},free=(x,z)=>{pt.x=x;pt.z=z;if(collide(pt,.9))return false;if(onPath(x,z))return false;if(Math.abs(hAt(x,z))>.45)return false;return taken.every(([a,b])=>Math.hypot(x-a,z-b)>4.5)};
-   for(const k of Object.keys(NEWC)){if(k===chosen)continue;let x=0,z=0,ok=false;
+   for(const k of Object.keys(NEWC)){if(k===chosen||FIX[k])continue;let x=0,z=0,ok=false;
      for(let t=0;t<400&&!ok;t++){const hood=rnd()<.25;x=hood?-106+rnd()*52:-45+rnd()*90;z=-45+rnd()*90;ok=free(x,z)}
      if(!ok)continue;taken.push([x,z]);const c=comic(k,x,z,rnd()*Math.PI*2,MODES[Math.floor(rnd()*MODES.length)]);if(c)c.ph+=rnd()*6}}
   // walkers on road edges + neighbourhood sidewalks
