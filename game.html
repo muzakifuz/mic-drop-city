@@ -1035,7 +1035,11 @@ function spawnPeople(){
     {city.add(wartegPlates());F('Darwismao',-33.6,-7.3,Math.PI,'sitTalk',{seat:.76,noCol:true})}     // warteg bench
     N('Wahoy',-63.4,9.6,(x,z)=>face(x,z,-64.6,11.4),'talk');                                          // Pos Ronda, by the campfire
     N('Andes',-7.6,-8.0,0,'talk');                                                                    // in front of the minimarket
-    N('Mubakki',31.5,-6.4,0,'idle');                                                                  // Halte Terpingkal
+    {const mx=30.5,mz=-11.6,c=F('Mubakki',mx,mz,Math.PI/2,'story');                                   // sidewalk by Terpingkal: flipchart set with a small crowd
+     const fc=makeFlipchart(),cv=document.createElement('canvas');cv.width=512;cv.height=640;const JK=JOKES.Mubakki;fcDraw(JK?JK[0][0]:'',0);cv.getContext('2d').drawImage(FC.cv,0,0);
+     const tx=new THREE.CanvasTexture(cv);fc.traverse(o=>{if(o.material&&o.material.map===FC.tex)o.material=new THREE.MeshBasicMaterial({map:tx})});
+     prop(fc,mx+.15,hAt(mx,mz-1.05),mz-1.05,Math.PI/2);addCol([mx+.15,mz-1.05,.45,.45]);
+     ring(mx+.1,mz-.45,6,2.2,2.7,Math.PI/2-.95,Math.PI/2+.95,i=>i%3===1?'clap':'listen')}
     N('Rasofyang',13.3,-14.9,(x,z)=>face(x,z,10.6,-14.9),'idle');                                     // beside a car near Terpingkal
     N('Arafat',-103.5,3.5,Math.PI,'talk');                                                            // neighbourhood sidewalk, left middle
     N('DaniAdotye',-74.6,23.2,(x,z)=>face(x,z,-70,20),'talk');                                        // Taman Bermain RT 05
@@ -1047,15 +1051,16 @@ function spawnPeople(){
      for(const[x,z,md]of[[27.75,29.0,'browse'],[25.95,28.95,'browse'],[29.15,28.75,'read']]){const c=makeNPC();place(c,x,z,face(x,z,x+(sx-x)*.3,sz));c.mode=md;if(md==='read')c.g.add(bookProp());addStatic(c,.35)}}
     N('ErwenWoy',-8.4,33.9,(x,z)=>face(x,z,-11.2,33.9),'talk');                                       // beside Adjes's car
     N('Hababi',-65.9,9.8,(x,z)=>face(x,z,-64.6,11.4),'talk');                                         // Pos Ronda with Wahoy
-    F('AkemBagel',30.6,-25.4,face(30.6,-25.4,30.6,-20),'dance');                                      // in front of Kopi Ketawa, act-out dancing
+    {FIX.AkemBagel=1;const a=comic('AkemBagel',5.85,-37.65,0,'walk',{noCol:true});                   // walks around the TIM / Terpingkal blocks
+     movers.push({ch:a,path:[[5.85,-37.65],[37.65,-37.65],[37.65,37.65],[5.85,37.65]],speed:1.25,i:0,u:.3,loop:true,md:'walk'})}
+    {const c=F('Raym',30.6,-25.4,face(30.6,-25.4,30.6,-20),'guitar');if(c)c.g.add(guitar())}       // in front of Kopi Ketawa, playing guitar
     N('Salviandu',-61.9,-41.2,0,'idle');                                                             // end of the driveway by the woods (teal scooter house)
     N('ArioKriting',-14.8,24.4,0,'talk');                                                             // by the Mad for Punch side wall, parking lot
     N('Nurjinni',-63.4,33.0,Math.PI,'look');                                                        // neighbourhood, in front of a house (north row)
     N('Sommy',12.4,31.0,(x,z)=>face(x,z,11,32),'idle');                                               // by the tree in front of TIM (left corner)
-    N('Yoni',32.0,18.9,(x,z)=>face(x,z,33,20),'idle');                                                // by the tree on the right side of TIM
+    N('Yoni',31.9,12.4,(x,z)=>face(x,z,35,12.4),'idle');                                              // right side of TIM, between the wall and the tree
     N('BanDaneo',26.6,-6.9,0,'talk');                                                                 // right side of Terpingkal
     N('Jupre',11.8,-23.0,(x,z)=>face(x,z,11,-26),'look');                                             // by the motorbikes beside the outdoor cafe
-    F('Raym',22.73,-33.17,face(22.73,-33.17,22.0,-34.1),'sitTalk',{seat:.86,noCol:true});           // cafe deck, at Banting Bete's table
     {const c=F('Ates',19.75,-31.58,face(19.75,-31.58,19.85,-30.85),'sip',{seat:.86,noCol:true});if(c)attach(c,'hand.R',cup(),0,-.13,.08)}  // cafe deck, sipping
     N('Megan',-15.2,18.4,(x,z)=>face(x,z,-18.6,15.6),'look');                                         // skatepark
     N('Reynaldo',-32.4,28.6,(x,z)=>face(x,z,-34.6,28.6),'idle');                                      // motorbike parking beside Mad for Punch
