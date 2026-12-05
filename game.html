@@ -109,6 +109,7 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 .startLead{font:800 clamp(16px,2.2vw,22px)/1.35 Nunito,sans-serif;margin:0 0 22px;max-width:34em;text-wrap:balance}
 #startCard .row{justify-content:center;flex-wrap:wrap}#startLb{display:inline-flex;align-items:center;justify-content:center;gap:8px}#startLb svg{width:22px;height:22px}#startCard .btn{min-width:180px;font-size:19px}
 #authForm{position:relative}.xClose{position:absolute;top:12px;right:12px;width:40px;height:40px;display:grid;place-items:center;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;cursor:pointer;padding:0;box-shadow:2px 2px 0 var(--ink)}.xClose svg{width:20px;height:20px}.xClose:hover{background:var(--yel)}.xClose:focus-visible{outline:3px solid var(--pink);outline-offset:2px}#authKick{padding-right:48px}
+#pickC{position:relative;width:min(560px,100%)}#pickC .kick{padding-right:48px}#pickName{margin:2px 0 4px}#pickBio{margin:0 0 10px;min-height:2.6em}#pickGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;max-height:min(40vh,340px);overflow-y:auto;overscroll-behavior:contain;padding:4px 6px 6px 2px;margin:0 0 8px;-webkit-overflow-scrolling:touch}.pickNote{font-size:13px;font-weight:700;opacity:.75;margin:0 0 10px}@media(max-height:500px){#pickBio{min-height:0;font-size:13px}#pickGrid{max-height:34vh;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}#pickGrid .ccard{font-size:10px}}
 #startNote{color:#fffaf3;opacity:.8;margin-top:16px}#startNote:empty{display:none}#startNote .link{color:var(--yel)}
 body.atStart #topL{z-index:12;left:auto;right:14px}
 .howMe{display:flex;align-items:center;gap:14px;margin:0 0 14px}.howMe img{width:72px;height:72px;border-radius:16px;border:3px solid var(--ink);background:#ece4f4;object-fit:cover;box-shadow:3px 3px 0 var(--ink)}.howMe p{margin:0;font-weight:800;color:var(--pink)}.howMe h2{margin:0}
@@ -191,10 +192,8 @@ canvas.grabbing{cursor:grabbing}
 <div id="select" class="hide"><div></div><div id="selPanel">
   <h1>Kota Komika</h1>
   <p id="selName"></p><p id="selMeta"></p>
-  <p class="rotHint">&#8634; Geser karakter untuk memutar</p>
   <div id="selGrid"></div>
   <div class="row"><button class="btn primary" id="selGo">Main</button></div>
-  <p class="note keyonly"><kbd>←</kbd><kbd>→</kbd> ganti komika · <kbd>Enter</kbd> mulai</p>
 </div></div>
 
 <div id="stageCard" class="wrap hide"><div class="card">
@@ -215,6 +214,15 @@ canvas.grabbing{cursor:grabbing}
   <p>Kamu bakal balik ke layar pilih komika.</p>
   <ul class="rules"><li>Skor karier (<b id="swapCareer">0</b>) dan rekor tiap club tetap kamu bawa.</li><li>Kalau TIM sudah kebuka, tetap kebuka.</li><li>Cuma karakternya yang ganti.</li></ul>
   <div class="row"><button class="btn primary" id="swapYes">Ya, ganti komika</button><button class="btn ghost" id="swapNo">Batal</button></div>
+</div></div>
+<div id="pickCard" class="wrap hide"><div class="card" id="pickC" role="dialog" aria-modal="true" aria-labelledby="pickName">
+  <button type="button" class="xClose" id="pickX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="kick">Ganti komika</p>
+  <h2 id="pickName"></h2>
+  <p id="pickBio"></p>
+  <div id="pickGrid" role="group" aria-label="Pilih komika"></div>
+  <p class="pickNote">Skor karier dan rekor club tetap kamu bawa.</p>
+  <div class="row"><button class="btn primary" id="pickGo">Pakai</button><button class="btn ghost" id="pickNo">Batal</button></div>
 </div></div>
 <div id="resetCard" class="wrap hide"><div class="card" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
   <p class="kick">Run baru</p>
@@ -811,7 +819,7 @@ function prop(g,x,y,z,ry=0){g.position.set(x,y,z);g.rotation.y=ry;city.add(g);re
 function ring(cx,cz,n,r0,r1,a0,a1,modeFn){const out=[];for(let i=0;i<n;i++){const a=a0+(a1-a0)*(n===1?.5:i/(n-1))+rand(-.08,.08),r=rand(r0,r1);const x=cx+Math.sin(a)*r,z=cz+Math.cos(a)*r;
   const c=makeNPC();place(c,x,z,face(x,z,cx,cz));c.mode=modeFn?modeFn(i):'listen';addStatic(c);out.push(c)}return out}
 const DUMMY=['Halo! Ini teks dummy dulu ya.','Nanti di sini ada dialog asli.','Lagi sibuk nih, nanti ngobrol lagi!','Udah coba open mic di Barak Komika?','Pecahin 3 club biar TIM kebuka!'];
-function comic(name,x,z,ry,modeName,extra={}){if(name===chosen)return null;const c=makeChar(name,null);place(c,x,z,ry,extra.y);c.mode=modeName;Object.assign(c,extra);c.isComic=true;comics.push(c);if(!extra.noCol)addStatic(c,.4);return c}
+function comic(name,x,z,ry,modeName,extra={}){if(name===chosen)return null;const c=makeChar(name,null);place(c,x,z,ry,extra.y);c.mode=modeName;Object.assign(c,extra);c.isComic=true;comics.push(c);if(!extra.noCol){addStatic(c,.4);c.col=COLS[COLS.length-1]}return c}
 function pocong(){const g=new THREE.Group(),w=M('#f4f2ee',{roughness:.95});const b=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,1.15,12),w);b.rotation.z=Math.PI/2;g.add(b);
   for(const s of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.17,12,8),w);e.position.x=s*.575;g.add(e);const t=new THREE.Mesh(new THREE.TorusGeometry(.06,.02,6,12),M('#cfc9be'));t.position.x=s*.66;t.rotation.y=Math.PI/2;g.add(t)}
   for(const x of[-.3,.15]){const bd=new THREE.Mesh(new THREE.TorusGeometry(.172,.015,6,16),M('#cfc9be'));bd.position.x=x;bd.rotation.y=Math.PI/2;g.add(bd)}
@@ -1058,7 +1066,7 @@ function updMovers(dt){const pl=player&&player.g.position;for(const m of movers)
 function updCity(dt){const p=player.g.position;let s=0;
   if(mode==='city'){const ox=p.x,oz=p.z;
     if(dashReq){dashReq=false;if(!pst.air){pst.vy=9.3;pst.air=true;sWhoosh()}}
-    s=mover(player,pst,dt,6.0);collide(p,.38,p.y);for(const mv of movers){const q=(mv.obj||mv.ch.g).position,rr=mv.bike?1.0:.7,dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz);if(d<rr&&Math.abs(p.y-q.y)<1.5){const k=d>1e-4?(rr-d)/d:0;p.x+=dx*k;p.z+=dz*k;if(d<=1e-4)p.x+=rr}}if(!inWorld(p.x,p.z)){p.x=ox;p.z=oz;pst.vx=pst.vz=0}
+    s=mover(player,pst,dt,6.0);collide(p,.38,p.y);for(const mv of movers){if(mv.ch&&mv.ch.hidden)continue;const q=(mv.obj||mv.ch.g).position,rr=mv.bike?1.0:.7,dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz);if(d<rr&&Math.abs(p.y-q.y)<1.5){const k=d>1e-4?(rr-d)/d:0;p.x+=dx*k;p.z+=dz*k;if(d<=1e-4)p.x+=rr}}if(!inWorld(p.x,p.z)){p.x=ox;p.z=oz;pst.vx=pst.vz=0}
     let ty=groundAt(p.x,p.z,p.y+(pst.air?0:.6));if(ty-p.y>(pst.air?.05:.6)){p.x=ox;p.z=oz;ty=groundAt(p.x,p.z,p.y)}
     if(pst.air){p.y+=pst.vy*dt-12*dt*dt;pst.vy-=24*dt;if(p.y<=ty&&pst.vy<=0){p.y=ty;pst.vy=0;pst.air=false;sPlop()}}
     else if(ty<p.y-.25){pst.air=true;pst.vy=0}else p.y+=(ty-p.y)*Math.min(1,dt*(ty>p.y?22:14));
@@ -1083,9 +1091,9 @@ function updCity(dt){const p=player.g.position;let s=0;
     for(const d of DOORS){if(!d.pad)continue;const lk=d.locked&&!timOpen();if(d.sign&&d.sign.locked!==lk){d.sign.face.material.map=signTex(d,lk);d.sign.face.material.needsUpdate=true;d.sign.locked=lk}if(lk!==d.pad.userData.locked){d.pad.material.map=padTex(d,lk);d.pad.material.needsUpdate=true;d.pad.userData.locked=lk}
     const k=1+Math.sin(T*3+d.neon.length)*.035;d.pad.scale.set(k,k,1);d.pad.material.opacity=lk?.85:.9+Math.sin(T*3)*.1}
   // dummy speech bubble near comics
-    let best=null,bd=4.5;for(const c of comics){const q=c.g.getWorldPosition(_p);const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<bd){bd=d;best=c}}
+    let best=null,bd=4.5;for(const c of comics){if(c.hidden)continue;const q=c.g.getWorldPosition(_p);const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<bd){bd=d;best=c}}
     const tagHost=$('tags');for(const c of comics){if(!c.tag){c.tag=document.createElement('div');c.tag.className='ntag';c.tag.textContent=dn(c.name);tagHost.appendChild(c.tag)}
-      const q=c.g.getWorldPosition(new THREE.Vector3());q.y+=2.25;const v=q.project(camC);const on=c!==best&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;
+      const q=c.g.getWorldPosition(new THREE.Vector3());q.y+=2.25;const v=q.project(camC);const on=!c.hidden&&c!==best&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;
       c.tag.style.display=on?'':'none';if(on)c.tag.style.transform=`translate(${((v.x+1)/2*innerWidth).toFixed(1)}px,${((1-v.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-100%)`}
     drawMini();
     if(RONDA)RONDA.tick(T);
@@ -1161,7 +1169,7 @@ function drawMini(){const cv=$('miniC');if(!MAPC)bakeMap();const g=cv.getContext
   g.fillStyle='#4f8f45';g.fillRect(0,0,S_,S_);g.save();g.translate(S_/2,S_/2);g.rotate(camYaw);g.translate(-S_/2,-S_/2);
   g.drawImage(MAPC,(cx-span/2-MB.x0)*MS,(cz-span/2-MB.z0)*MS,span*MS,span*MS,0,0,S_,S_);
   g.restore();const ca=Math.cos(camYaw),sa=Math.sin(camYaw);const P=(x,z)=>{const dx=x-cx,dz=z-cz;return[(dx*ca-dz*sa)*k+S_/2,(dx*sa+dz*ca)*k+S_/2]};
-  for(const c of comics){const q=c.g.getWorldPosition(_p);const[a,b]=P(q.x,q.z);g.fillStyle='#ff3d7f';g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(a,b,3.4,0,7);g.fill();g.stroke()}
+  for(const c of comics){if(c.hidden)continue;const q=c.g.getWorldPosition(_p);const[a,b]=P(q.x,q.z);g.fillStyle='#ff3d7f';g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(a,b,3.4,0,7);g.fill();g.stroke()}
   g.font=`${miniBig?9:10}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';
   for(const d of DOORS){const mk=W.meta.markers[d.m];let[a,b]=P(mk[0],mk[2]);const out=a<9||a>S_-9||b<9||b>S_-9;a=clamp(a,9,S_-9);b=clamp(b,9,S_-9);
     g.fillStyle=d.locked&&!timOpen()?'#7d7a80':d.neon;g.strokeStyle='#23142b';g.lineWidth=2;g.beginPath();g.arc(a,b,out?6:8,0,7);g.fill();g.stroke();
@@ -1327,6 +1335,14 @@ function leaveStage(){$('timCard').classList.add('hide');setMusic('city');docume
 $('exitBtn').onclick=()=>{if(mode==='stage'||mode==='stageOver'){toast('Set dibatalkan');leaveStage()}};
 function openSwap(){if(mode!=='city')return;mode='menu';Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$('swapCareer').textContent=career.toLocaleString();$('swapCard').classList.remove('hide');setTimeout(()=>$('swapNo').focus(),30)}
 function closeSwap(){$('swapCard').classList.add('hide');mode='city';$('menuBtn').focus()}
+// change comic in place: rebuild the player model, keep position; the city NPC of the new comic steps aside (hidden), the old one comes back
+function comicHide(c,h){c.hidden=h;c.g.visible=!h;if(c.tag&&h)c.tag.style.display='none';if(c.col){if(h){c.col0=c.col0||[c.col[2],c.col[3]];c.col[2]=c.col[3]=0}else if(c.col0){c.col[2]=c.col0[0];c.col[3]=c.col0[1]}}
+  for(const mv of movers)if(mv.ch===c&&mv.obj)mv.obj.visible=!h}
+function swapPlayer(n){if(!player||n===chosen)return;const o=player,p=o.g.position.clone(),ry=o.g.rotation.y,md=o.mode;
+  city.remove(o.g);const i=ALL.indexOf(o);if(i>=0)ALL.splice(i,1);
+  for(const c of comics){if(c.name===chosen&&c.hidden)comicHide(c,false);if(c.name===n)comicHide(c,true)}
+  chosen=n;store.set('chosen',n);player=makeChar(n,null);place(player,p.x,p.z,ry,p.y);player.isPlayer=true;player.mode=md;if(window.__mdc)window.__mdc.player=player;
+  $('meAv').src=AV[n]||'';$('meName').textContent=dn(n)}
 function openReset(){if(mode!=='city')return;mode='menu';Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$('resetCareer').textContent=career.toLocaleString();$('resetCard').classList.remove('hide');setTimeout(()=>$('resetNo').focus(),30)}
 function closeReset(){$('resetCard').classList.add('hide');mode='city';$('menuBtn').focus()}
 function menuOpen(o){$('menuDrop').classList.toggle('hide',!o);$('menuBtn').setAttribute('aria-expanded',String(!!o))}
@@ -1383,12 +1399,12 @@ function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('
 function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Guest':''}
 
 /* ---------- modal stack ---------- */
-const MODALS=['startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard'];
+const MODALS=['pickCard','startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard'];
 let modalBack='city';
 function openModal(id,focus){for(const m of MODALS)if(m!==id&&m!=='startCard')$(m).classList.add('hide');if(mode!=='menu')modalBack=mode;mode='menu';
   Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$(id).classList.remove('hide');setTimeout(()=>{const f=focus&&$(focus);f&&f.focus()},40)}
 function closeModal(id){$(id).classList.add('hide');if(!MODALS.some(m=>!$(m).classList.contains('hide')))mode=modalBack}
-function accEsc(){if(!$('resetCard').classList.contains('hide')){closeReset();return}for(const id of ['howCard','lbCard','outCard','swapCard','quitCard','aboutCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
+function accEsc(){if(!$('pickCard').classList.contains('hide')){closeModal('pickCard');return}if(!$('resetCard').classList.contains('hide')){closeReset();return}for(const id of ['howCard','lbCard','outCard','swapCard','quitCard','aboutCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
   if(!$('authCard').classList.contains('hide')){$('authCard').classList.add('hide');showStart()}}
 for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard','quitCard','aboutCard'].includes(id))closeModal(id)});
 
@@ -1509,6 +1525,21 @@ function guestGate(d){guestDoor=d;$('guestClub').textContent=d.name;openModal('g
 $('guestReg').onclick=()=>{$('guestCard').classList.add('hide');openAuth('daftar')};
 $('guestLogin').onclick=()=>{$('guestCard').classList.add('hide');openAuth('masuk')};
 $('guestNo').onclick=()=>{guestDoor=null;closeModal('guestCard')};
+
+/* ---------- ganti komika in a popup, keep playing ---------- */
+let pickIdx=0;
+function pickShow(){const n=NAMES[pickIdx];$('pickName').textContent=dn(n);$('pickBio').textContent=BIO[n]||'';$('pickGo').textContent=n===chosen?'Tetap pakai '+dn(n):'Pakai '+dn(n);
+  $('pickGrid').querySelectorAll('.ccard').forEach((b,i)=>{b.classList.toggle('on',i===pickIdx);b.setAttribute('aria-pressed',String(i===pickIdx))})}
+function openPick(){if(mode!=='city')return;Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;
+  if(!$('pickGrid').children.length){$('pickGrid').innerHTML=NAMES.map((n,i)=>`<button type="button" class="ccard" data-i="${i}" aria-pressed="false"><span class="cav"><img src="${AV[n]}" alt=""></span><span class="cname">${dn(n)}</span></button>`).join('');
+    $('pickGrid').querySelectorAll('.ccard').forEach(b=>b.onclick=()=>{pickIdx=+b.dataset.i;pickShow()})}
+  pickIdx=Math.max(0,NAMES.indexOf(chosen));pickShow();openModal('pickCard','pickGo');
+  const on=$('pickGrid').querySelector('.ccard.on');if(on)on.scrollIntoView({block:'center'})}
+function pickDone(){const n=NAMES[pickIdx];closeModal('pickCard');if(n===chosen)return;swapPlayer(n);selIdx=pickIdx;store.set('picked',true);
+  if(!PREVIEW&&ACC){rpc('mdc_set_comic',{p_token:tok(),p_comic:n}).then(p=>{hydrate(p);store.set('profile',p)}).catch(accFail);ACC.comic=n}
+  toast(`Sekarang kamu main sebagai ${dn(n)}`)}
+$('swapBtn').onclick=openPick;$('pickGo').onclick=pickDone;$('pickNo').onclick=()=>closeModal('pickCard');$('pickX').onclick=()=>closeModal('pickCard');
+$('pickCard').addEventListener('click',e=>{if(e.target.id==='pickCard')closeModal('pickCard')});
 
 boot().catch(e=>{console.error(e);setProg('Gagal memuat: '+e.message)});
 }
