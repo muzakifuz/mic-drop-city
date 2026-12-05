@@ -1275,7 +1275,7 @@ function updStage(dt){const p=comicCh.g.position,top=sTop();S.t+=dt;
   follow.target.position.copy(p);follow.position.set(p.x*.4,top+10,p.z+11);
   const c=ST.cam,m=ST.mic,k=1;const fv=camS.aspect<.8?66:45;if(camS.fov!==fv){camS.fov=fv;camS.updateProjectionMatrix()}S.shake=Math.max(0,(S.shake||0)-dt);const sh=S.shake*.6;
   camS.position.set(m[0]+(c[0]-m[0])*k+rand(-sh,sh),m[1]+(c[1]-m[1])*k+rand(-sh,sh),m[2]+(c[2]-m[2])*k);camS.lookAt(m[0],m[1]+.9,m[2]+.6)}
-function showResult(){$('exitBtn').classList.add('hide');const pw=pecahCount(),c=S.club,prev=store.get('best_'+c.key,0),nb=S.score>prev;if(nb)store.set('best_'+c.key,S.score);
+function showResult(){$('exitBtn').classList.add('hide');sApplause(S.score<600?1:1.4);const pw=pecahCount(),c=S.club,prev=store.get('best_'+c.key,0),nb=S.score>prev;if(nb)store.set('best_'+c.key,S.score);
   const was=career;career+=S.score;store.set('career',career);updCareer();
   $('rClub').textContent=c.name+' · '+dn(chosen);
   $('rTitle').textContent=S.score<600?'Tough room':S.score<1800?'Solid set':S.score<4000?'Pecah!':'Legendaris!';
