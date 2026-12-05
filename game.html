@@ -1039,7 +1039,10 @@ function spawnPeople(){
      const fc=makeFlipchart(),cv=document.createElement('canvas');cv.width=512;cv.height=640;const JK=JOKES.Mubakki;fcDraw(JK?JK[0][0]:'',0);cv.getContext('2d').drawImage(FC.cv,0,0);
      const tx=new THREE.CanvasTexture(cv);fc.traverse(o=>{if(o.material&&o.material.map===FC.tex)o.material=new THREE.MeshBasicMaterial({map:tx})});
      prop(fc,mx+.15,hAt(mx,mz-1.05),mz-1.05,Math.PI/2);addCol([mx+.15,mz-1.05,.45,.45]);
-     ring(mx+.1,mz-.45,6,2.2,2.7,Math.PI/2-.95,Math.PI/2+.95,i=>i%3===1?'clap':'listen')}
+     {const gx=mx+2.3,gz=mz-.5,g=makeNPC({tpl:'Base'});place(g,gx,gz,face(gx,gz,mx,mz-.5));g.mode='listen';addStatic(g,.35);  // one girl with a short bob watching
+      const hc=M('#2a1d1a'),H=g.b.head,hb=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),hc);m.position.set(x,y,z);m.castShadow=true;H.add(m)};
+      hb(.47,.1,.46,0,.45,0);hb(.06,.3,.4,.235,.27,-.01);hb(.06,.3,.4,-.235,.27,-.01);hb(.47,.34,.06,0,.27,-.235);hb(.42,.07,.05,0,.39,.215);
+      g.g.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.parent===g.b.spine)o.material=M('#e8a0b4')})}}
     N('Rasofyang',13.3,-14.9,(x,z)=>face(x,z,10.6,-14.9),'idle');                                     // beside a car near Terpingkal
     N('Arafat',-103.5,3.5,Math.PI,'talk');                                                            // neighbourhood sidewalk, left middle
     N('DaniAdotye',-74.6,23.2,(x,z)=>face(x,z,-70,20),'talk');                                        // Taman Bermain RT 05
