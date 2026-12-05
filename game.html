@@ -540,6 +540,7 @@ function animChar0(ch,dt,T){
     else if(c===1){A('L',-2.5+s*.5,-.35,-.6+s*.4);A('R',-.55-s*.55,.4,-1.3-s*.25);b.spine.rotation.z=s*.12;b.head.rotation.x=s*.1}
     else{A('L',-.9,-.6*s,-1.45);A('R',-.9,.6*s,-1.45);b.spine.rotation.y=s*.45;b.head.rotation.y=-s*.3}
     Lg('L',-Math.max(0,s)*.55,Math.max(0,s)*.9);Lg('R',-Math.max(0,-s)*.55,Math.max(0,-s)*.9);b.hips.position.y=ch.hip0-.02+Math.abs(s)*.05;ch.setMouth(s>.3?'O':'E',dt*8)}
+  else if(m==='guard'){const s=Math.sin(t*2.4),q=Math.sin(t*4.8);A('L',-.55+q*.1,-.95,-.35);A('R',-.55-q*.1,.95,-.35);Lg('L',-.35,.6);Lg('R',-.35,.6);b.hips.position.y=ch.hip0-.09+Math.abs(q)*.02;b.hips.position.x=s*.12;b.spine.rotation.x=.22;b.head.rotation.x=-.12;b.head.rotation.y=s*.2;ch.setMouth(Math.sin(t*1.1)>.8?'A':'rest',dt*8)}
   else if(m==='stand'){A('L',0,0,-.1);A('R',0,0,-.1);ch.setMouth('rest',dt*8)}
   else if(m==='dribble'){const k=t*5.2,up=Math.abs(Math.sin(k));A('R',-.55-(1-up)*.35,.15,-.5);A('L',-.25,0,-.3);Lg('L',-.25,.45);Lg('R',.1,.3);b.spine.rotation.x=.18;b.hips.position.y=ch.hip0-.06;b.head.rotation.x=.1;
     if(ch.ball)ch.ball.position.set(-.33,.14+up*.62,.32);ch.setMouth('rest',dt*8)}
@@ -1038,7 +1039,7 @@ function spawnPeople(){
     N('Rasofyang',13.3,-14.9,(x,z)=>face(x,z,10.6,-14.9),'idle');                                     // beside a car near Terpingkal
     N('Arafat',-103.5,3.5,Math.PI,'talk');                                                            // neighbourhood sidewalk, left middle
     N('DaniAdotye',-74.6,23.2,(x,z)=>face(x,z,-70,20),'talk');                                        // Taman Bermain RT 05
-    {const c=N('ArifBrate',-18.4,-28.2,Math.PI/2,'dribble',{noCol:true});if(c){c.ball=basketball();c.g.add(c.ball)}}  // basketball court
+    {const c=N('ArifBrate',-18.4,-28.2,Math.PI/2,'dribble',{noCol:true});if(c){c.ball=basketball();c.g.add(c.ball);const ry=c.g.rotation.y,ax=c.g.position.x+Math.sin(ry)*1.8,az=c.g.position.z+Math.cos(ry)*1.8;F('ArioKriting',ax,az,ry+Math.PI,'guard',{noCol:true})}}  // basketball court
     // book stall on the right side of the TIM plaza: Ulwin reading, Sanprak chatting, a few people browsing
     {const sx=27.6,sz=28.2;prop(bookShelf(),sx,hAt(sx,sz),sz,0);addCol([sx,sz,1.15,.26]);
      {const u=F('Ulwin',26.7,29.25,face(26.7,29.25,26.9,28.2),'read');if(u)u.g.add(bookProp())}
@@ -1047,7 +1048,8 @@ function spawnPeople(){
     N('ErwenWoy',-8.4,33.9,(x,z)=>face(x,z,-11.2,33.9),'talk');                                       // beside Adjes's car
     N('Hababi',-65.9,9.8,(x,z)=>face(x,z,-64.6,11.4),'talk');                                         // Pos Ronda with Wahoy
     F('AkemBagel',30.6,-25.4,face(30.6,-25.4,30.6,-20),'dance');                                      // in front of Kopi Ketawa, act-out dancing
-    F('Nurjinni',22.73,-33.17,face(22.73,-33.17,22.0,-34.1),'sitTalk',{seat:.86,noCol:true});        // outdoor cafe deck behind Terpingkal
+    F('Nurjinni',24.65,-32.07,face(24.65,-32.07,24.5,-31.1),'sitTalk',{seat:.86,noCol:true});         // outdoor cafe deck behind Terpingkal (own table)
+    F('Raym',22.73,-33.17,face(22.73,-33.17,22.0,-34.1),'sitTalk',{seat:.86,noCol:true});           // cafe deck, at Banting Bete's table
     {const c=F('Ates',19.75,-31.58,face(19.75,-31.58,19.85,-30.85),'sip',{seat:.86,noCol:true});if(c)attach(c,'hand.R',cup(),0,-.13,.08)}  // cafe deck, sipping
     N('Megan',-15.2,18.4,(x,z)=>face(x,z,-18.6,15.6),'look');                                         // skatepark
     N('Reynaldo',-32.4,28.6,(x,z)=>face(x,z,-34.6,28.6),'idle');                                      // motorbike parking beside Mad for Punch
