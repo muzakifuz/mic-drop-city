@@ -174,7 +174,7 @@ canvas.grabbing{cursor:grabbing}
   <h2>Putar HP kamu</h2><p>Kota Komika dimainkan dalam posisi miring (landscape).</p></div></div>
 
 <div id="topL"><div id="cityChip" class="chip hide"><b>Kota Komika</b><span id="career">Career score 0</span></div><button id="mute" class="chip hide">Sound: on</button><button id="nightBtn" class="chip hide"></button><button id="fsBtn" class="chip hide" aria-pressed="false"></button><button id="exitBtn" class="chip hide" aria-label="Keluar panggung, kembali ke jalan">&#10005; Keluar panggung</button></div>
-<div id="topR"><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="lbBtn" class="chip hide" aria-label="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Leaderboard</span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="swapBtn" role="menuitem">&#8635; Ganti komika</button><button id="quitBtn" role="menuitem" class="danger">&#9211; Keluar game</button></div></div>
+<div id="topR"><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="lbBtn" class="chip hide" aria-label="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Leaderboard</span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="swapBtn" role="menuitem">&#8635; Ganti komika</button><button id="resetBtn" role="menuitem">&#8634; Mulai dari nol</button><button id="quitBtn" role="menuitem" class="danger">&#9211; Keluar game</button></div></div>
 <button type="button" class="aboutFoot hide" id="aboutFoot">About the author</button><div id="prompt" class="chip hide"></div>
 <div id="hint" class="chip hide keyonly"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat</div>
 <div id="stageHud" class="chip hide">
@@ -213,8 +213,15 @@ canvas.grabbing{cursor:grabbing}
   <p class="kick">Mau ganti karakter?</p>
   <h2 id="swapTitle">Ganti komika?</h2>
   <p>Kamu bakal balik ke layar pilih komika.</p>
-  <ul class="rules"><li>Skor karier di kota (<b id="swapCareer">0</b>) mulai dari 0 lagi, dan rekor tiap club ikut kosong.</li><li>TIM terkunci lagi sampai 3 club pecah.</li><li id="swapKeep">Skor terbaik di leaderboard tetap aman.</li></ul>
-  <div class="row"><button class="btn danger" id="swapYes">Ya, ganti komika</button><button class="btn ghost" id="swapNo">Batal</button></div>
+  <ul class="rules"><li>Skor karier (<b id="swapCareer">0</b>) dan rekor tiap club tetap kamu bawa.</li><li>Kalau TIM sudah kebuka, tetap kebuka.</li><li>Cuma karakternya yang ganti.</li></ul>
+  <div class="row"><button class="btn primary" id="swapYes">Ya, ganti komika</button><button class="btn ghost" id="swapNo">Batal</button></div>
+</div></div>
+<div id="resetCard" class="wrap hide"><div class="card" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <p class="kick">Run baru</p>
+  <h2 id="resetTitle">Mulai dari nol?</h2>
+  <p>Kamu bakal balik ke layar pilih komika dan mulai karier baru.</p>
+  <ul class="rules"><li>Skor karier di kota (<b id="resetCareer">0</b>) mulai dari 0 lagi, dan rekor tiap club ikut kosong.</li><li>TIM terkunci lagi sampai 3 club pecah.</li><li id="swapKeep">Skor terbaik di leaderboard tetap aman.</li></ul>
+  <div class="row"><button class="btn danger" id="resetYes">Ya, mulai dari nol</button><button class="btn ghost" id="resetNo">Batal</button></div>
 </div></div>
 
 <div id="startCard" class="hide" role="dialog" aria-labelledby="startTitle"><video id="startVid" autoplay muted loop playsinline preload="auto" poster="bg.jpg" aria-hidden="true"><source src="bg.mp4" type="video/mp4"></video><button type="button" class="aboutFoot" id="startAbout">About the author</button><div class="startIn">
@@ -1320,14 +1327,16 @@ function leaveStage(){$('timCard').classList.add('hide');setMusic('city');docume
 $('exitBtn').onclick=()=>{if(mode==='stage'||mode==='stageOver'){toast('Set dibatalkan');leaveStage()}};
 function openSwap(){if(mode!=='city')return;mode='menu';Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$('swapCareer').textContent=career.toLocaleString();$('swapCard').classList.remove('hide');setTimeout(()=>$('swapNo').focus(),30)}
 function closeSwap(){$('swapCard').classList.add('hide');mode='city';$('menuBtn').focus()}
+function openReset(){if(mode!=='city')return;mode='menu';Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$('resetCareer').textContent=career.toLocaleString();$('resetCard').classList.remove('hide');setTimeout(()=>$('resetNo').focus(),30)}
+function closeReset(){$('resetCard').classList.add('hide');mode='city';$('menuBtn').focus()}
 function menuOpen(o){$('menuDrop').classList.toggle('hide',!o);$('menuBtn').setAttribute('aria-expanded',String(!!o))}
 $('menuBtn').onclick=e=>{e.stopPropagation();const o=$('menuDrop').classList.contains('hide');menuOpen(o);if(o)setTimeout(()=>$('swapBtn').focus(),20)};
 document.addEventListener('pointerdown',e=>{if(!$('menuDrop').classList.contains('hide')&&!e.target.closest('#menuDrop,#menuBtn'))menuOpen(false)});
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('menuDrop').classList.contains('hide')){menuOpen(false);$('menuBtn').focus()}});
-for(const id of['swapBtn','quitBtn'])$(id).addEventListener('click',()=>menuOpen(false),true);
+for(const id of['swapBtn','resetBtn','quitBtn'])$(id).addEventListener('click',()=>menuOpen(false),true);
 $('swapBtn').onclick=openSwap;$('swapNo').onclick=closeSwap;
 $('swapCard').addEventListener('click',e=>{if(e.target.id==='swapCard')closeSwap()});
-$('swapYes').onclick=()=>{store.set('career',0);for(const d of DOORS)store.set('best_'+d.key,0);location.reload()};
+$('resetBtn').onclick=openReset;$('resetNo').onclick=closeReset;$('resetCard').addEventListener('click',e=>{if(e.target.id==='resetCard')closeReset()});
 $('goBtn').onclick=startSet;$('encoreBtn').onclick=startSet;$('backBtn1').onclick=leaveStage;$('backBtn2').onclick=leaveStage;
 function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h);for(const c of[camC,camS,camSel]){c.aspect=w/h;c.updateProjectionMatrix()}}
 addEventListener('resize',resize);resize();
@@ -1374,12 +1383,12 @@ function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('
 function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Guest':''}
 
 /* ---------- modal stack ---------- */
-const MODALS=['startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','quitCard','aboutCard','guestCard'];
+const MODALS=['startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard'];
 let modalBack='city';
 function openModal(id,focus){for(const m of MODALS)if(m!==id&&m!=='startCard')$(m).classList.add('hide');if(mode!=='menu')modalBack=mode;mode='menu';
   Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$(id).classList.remove('hide');setTimeout(()=>{const f=focus&&$(focus);f&&f.focus()},40)}
 function closeModal(id){$(id).classList.add('hide');if(!MODALS.some(m=>!$(m).classList.contains('hide')))mode=modalBack}
-function accEsc(){for(const id of ['howCard','lbCard','outCard','swapCard','quitCard','aboutCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
+function accEsc(){if(!$('resetCard').classList.contains('hide')){closeReset();return}for(const id of ['howCard','lbCard','outCard','swapCard','quitCard','aboutCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
   if(!$('authCard').classList.contains('hide')){$('authCard').classList.add('hide');showStart()}}
 for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard','quitCard','aboutCard'].includes(id))closeModal(id)});
 
@@ -1399,9 +1408,9 @@ $('startGo').onclick=()=>{initAudio();wantLandscape();if(!PREVIEW&&!ACC){openAut
 $('howOk').onclick=()=>closeModal('howCard');
 function accCityIntro(){$('howAv').src=AV[chosen]||'';$('howComic').textContent=dn(chosen);$('howWho').textContent=ACC?'@'+ACC.username+' main sebagai':'Kamu main sebagai';setTimeout(()=>{if(mode==='city')openModal('howCard','howOk')},650)}
 function enterGame(){$('startCard').classList.add('hide');document.body.classList.remove('atStart');
-  if(accNewRun||!ACC||!ACC.comic||PREVIEW&&!store.get('picked',false)){openSelect();return}
+  if(accNewRun||store.get('swapComic',false)||!ACC||!ACC.comic||PREVIEW&&!store.get('picked',false)){openSelect();return}
   startCity()}
-function accPicked(){initAudio();chosen=NAMES[selIdx];store.set('chosen',chosen);store.set('picked',true);$('select').classList.add('hide');
+function accPicked(){initAudio();chosen=NAMES[selIdx];store.set('chosen',chosen);store.set('picked',true);store.set('swapComic',false);$('select').classList.add('hide');
   if(!PREVIEW&&ACC){const fn=accNewRun?'mdc_new_run':'mdc_set_comic';rpc(fn,{p_token:tok(),p_comic:chosen}).then(p=>{if(accNewRun){accNewRun=false;store.set('newRun',false)}hydrate(p);store.set('profile',p)}).catch(accFail);ACC.comic=chosen}
   else{accNewRun=false;store.set('newRun',false)}
   startCity();meLabel()}
@@ -1478,7 +1487,8 @@ $('meChip').onclick=()=>{if(mode==='city'){$('howAv').src=AV[chosen]||'';$('howC
 $('outYes').onclick=async()=>{$('outYes').disabled=true;try{await flushPending(false);await rpc('mdc_logout',{p_token:tok()})}catch(e){}wipeLocal();store.set('profile',null);store.set('picked',false);store.set('openLogin',true);location.reload()};
 
 /* ---------- ganti komika ---------- */
-$('swapYes').onclick=()=>{store.set('career',0);for(const d of DOORS)store.set('best_'+d.key,0);store.set('newRun',true);store.set('picked',false);location.reload()};
+$('swapYes').onclick=()=>{store.set('swapComic',true);store.set('picked',false);location.reload()};
+$('resetYes').onclick=()=>{store.set('career',0);for(const d of DOORS)store.set('best_'+d.key,0);store.set('newRun',true);store.set('swapComic',false);store.set('picked',false);location.reload()};
 $('swapNo').onclick=()=>closeModal('swapCard');
 window.__mdcT={S,showResult,enterClub,DOORS};
 
