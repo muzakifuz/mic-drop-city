@@ -819,7 +819,7 @@ function prop(g,x,y,z,ry=0){g.position.set(x,y,z);g.rotation.y=ry;city.add(g);re
 function ring(cx,cz,n,r0,r1,a0,a1,modeFn){const out=[];for(let i=0;i<n;i++){const a=a0+(a1-a0)*(n===1?.5:i/(n-1))+rand(-.08,.08),r=rand(r0,r1);const x=cx+Math.sin(a)*r,z=cz+Math.cos(a)*r;
   const c=makeNPC();place(c,x,z,face(x,z,cx,cz));c.mode=modeFn?modeFn(i):'listen';addStatic(c);out.push(c)}return out}
 const DUMMY=['Halo! Ini teks dummy dulu ya.','Nanti di sini ada dialog asli.','Lagi sibuk nih, nanti ngobrol lagi!','Udah coba open mic di Barak Komika?','Pecahin 3 club biar TIM kebuka!'];
-function comic(name,x,z,ry,modeName,extra={}){if(name===chosen)return null;const c=makeChar(name,null);place(c,x,z,ry,extra.y);c.mode=modeName;Object.assign(c,extra);c.isComic=true;comics.push(c);if(!extra.noCol){addStatic(c,.4);c.col=COLS[COLS.length-1]}return c}
+function comic(name,x,z,ry,modeName,extra={}){const c=makeChar(name,null);place(c,x,z,ry,extra.y);c.mode=modeName;Object.assign(c,extra);c.isComic=true;comics.push(c);if(!extra.noCol){addStatic(c,.4);c.col=COLS[COLS.length-1]}return c}
 function pocong(){const g=new THREE.Group(),w=M('#f4f2ee',{roughness:.95});const b=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,1.15,12),w);b.rotation.z=Math.PI/2;g.add(b);
   for(const s of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.17,12,8),w);e.position.x=s*.575;g.add(e);const t=new THREE.Mesh(new THREE.TorusGeometry(.06,.02,6,12),M('#cfc9be'));t.position.x=s*.66;t.rotation.y=Math.PI/2;g.add(t)}
   for(const x of[-.3,.15]){const bd=new THREE.Mesh(new THREE.TorusGeometry(.172,.015,6,16),M('#cfc9be'));bd.position.x=x;bd.rotation.y=Math.PI/2;g.add(bd)}
@@ -976,19 +976,19 @@ function spawnPeople(){
   // 6: Bedur telling a story beside Terpingkal, people listening
   {const bx=34.5,bz=-20.8;if(comic('Bedur',bx,bz,0,'story'))ring(bx,bz,6,1.6,2.1,-1.25,1.25)}
   // 7: Abo carrying a pocong + rucksack near the woods (walks back and forth)
-  if(chosen!=='Abo'){const ax=-46.7,az=46.9;comic('Abo',ax,az,face(ax,az,-40,44),'look');
+  {const ax=-46.7,az=46.9;comic('Abo',ax,az,face(ax,az,-40,44),'look');
     const ab=TPL.Abo&&null;const pc=pocong();pc.position.set(ax-1.05,hAt(ax-1.05,az-.35)+.17,az-.35);pc.rotation.y=.35;city.add(pc);addCol([ax-1.05,az-.35,.6,.25,.4]);
     const rs=new THREE.Mesh(new THREE.BoxGeometry(.32,.42,.2),M('#6e7b47'));const A=comics[comics.length-1];attach(A,'spine',rs,0,.18,-.2)}
   // 8: Adjip on top of a car giving a speech, crowd around
   {const bb=P.Car_C1_bb,cx=(bb[0]+bb[1])/2,cz=-(bb[2]+bb[3])/2;if(comic('Adjip',cx,cz,Math.PI/2,'speech',{y:bb[5]-.02,noCol:true}))ring(cx,cz,8,3.6,4.6,Math.PI*.18,Math.PI*.82,i=>i%3?'cheer':'clap')}
   // 9: Fato walking a loop around the roundabout, reporting
-  if(chosen!=='Fato'){const f=comic('Fato',8,0,0,'report',{noCol:true});const path=[];for(let i=0;i<24;i++){const a=i/24*Math.PI*2;path.push([Math.cos(a)*7.8,Math.sin(a)*7.8])}movers.push({ch:f,path,speed:1.3,i:0,u:0,loop:true,md:'report'})}
+  {const f=comic('Fato',8,0,0,'report',{noCol:true});const path=[];for(let i=0;i<24;i++){const a=i/24*Math.PI*2;path.push([Math.cos(a)*7.8,Math.sin(a)*7.8])}movers.push({ch:f,path,speed:1.3,i:0,u:0,loop:true,md:'report'})}
   // 10: Gilbag riding a bicycle with his kid on the ring road
-  if(chosen!=='Gilbag'){const bike=bicycle();city.add(bike);const gb=makeChar('Gilbag',null);gb.mode='bike';gb.seat=.94;bike.add(gb.g);gb.g.position.set(0,0,-.32);gb.isComic=true;comics.push(gb);
+  {const bike=bicycle();city.add(bike);const gb=makeChar('Gilbag',null);gb.mode='bike';gb.seat=.94;bike.add(gb.g);gb.g.position.set(0,0,-.32);gb.isComic=true;comics.push(gb);
     const kid=makeNPC({tpl:'Base'});kid.g.scale.setScalar(.55);kid.mode='kid';kid.seat=.93/.55;bike.add(kid.g);kid.g.position.set(0,0,.2);
     movers.push({obj:bike,riders:[gb],path:[[-42,-42],[42,-42],[42,42],[-42,42]],speed:2.4,i:0,u:0,loop:true,bike:true,crank:bike.userData.crank});gb.bike=bike}
   // 11: Ozi reading tarot on the street with a queue
-  {const ox=-6.6,oz=14.6;if(chosen!=='Ozi'){const o=comic('Ozi',ox,oz,0,'tarot',{seat:.45});prop(stool(),ox,0,oz);prop(tarotTable(),ox,0,oz+.8);addCol([ox,oz+.8,.35,.45]);
+  {const ox=-6.6,oz=14.6;{const o=comic('Ozi',ox,oz,0,'tarot',{seat:.45});prop(stool(),ox,0,oz);prop(tarotTable(),ox,0,oz+.8);addCol([ox,oz+.8,.35,.45]);
       [16.0,17.2,18.4,19.6,20.8].forEach((z,i)=>{const c=makeNPC();place(c,ox+(i%2?.12:-.08),z,Math.PI);c.mode=i?'idle':'stand';addStatic(c)})}}
   // 12: Himzi singing on a small street stage beside the basketball court, with guitar + cajon
   {const sx=-11.35,sz=-29.0,base=hAt(sx,sz),top=base+.3,F=Math.PI/2;
@@ -1023,7 +1023,7 @@ function spawnPeople(){
     N('DaniAdotye',-74.6,23.2,(x,z)=>face(x,z,-70,20),'talk');                                        // Taman Bermain RT 05
     {const c=N('ArifBrate',-18.4,-28.2,Math.PI/2,'dribble',{noCol:true});if(c){c.ball=basketball();c.g.add(c.ball)}}  // basketball court
    }
-   if(chosen!=='Apes'){FIX.Apes=1;const a=comic('Apes',37.65,-37.65,0,'walk',{noCol:true});              // walks every street, city + neighbourhood
+   {FIX.Apes=1;const a=comic('Apes',37.65,-37.65,0,'walk',{noCol:true});              // walks every street, city + neighbourhood
      const path=[[37.65,-37.65],[-40,-37.65],[-40,-25.9],[-108,-25.9],[-108,-34.1],[-52,-34.1],[-40,-34.1],[-40,-4.1],[-108,-4.1],[-108,4.1],[-40,4.1],[-40,25.9],[-108,25.9],[-108,34.1],[-40,34.1],[-37.65,37.65],[37.65,37.65]];
      movers.push({ch:a,path,speed:1.35,i:0,u:0,loop:true,md:'walk'})}}
   // new comics: fixed "random" spots (seeded) on open ground, away from clubs, other comics and moving paths
@@ -1032,7 +1032,7 @@ function spawnPeople(){
    const sp=W.meta.markers.SPAWN;taken.push([sp[0],sp[2]]);
    const onPath=(x,z)=>Math.abs(Math.hypot(x,z)-7.8)<1.6||[-42,42].some(v=>(Math.abs(x-v)<1.6&&Math.abs(z)<44)||(Math.abs(z-v)<1.6&&Math.abs(x)<44))||(x<-50&&[-34.1,-25.9,-4.1,4.1,25.9,34.1].some(v=>Math.abs(z-v)<1.4));
    const pt={x:0,z:0},free=(x,z)=>{pt.x=x;pt.z=z;if(collide(pt,.9))return false;if(onPath(x,z))return false;if(Math.abs(hAt(x,z))>.45)return false;return taken.every(([a,b])=>Math.hypot(x-a,z-b)>4.5)};
-   for(const k of Object.keys(NEWC)){if(k===chosen||FIX[k])continue;let x=0,z=0,ok=false;
+   for(const k of Object.keys(NEWC)){if(FIX[k])continue;let x=0,z=0,ok=false;
      for(let t=0;t<400&&!ok;t++){const hood=rnd()<.25;x=hood?-106+rnd()*52:-45+rnd()*90;z=-45+rnd()*90;ok=free(x,z)}
      if(!ok)continue;taken.push([x,z]);const c=comic(k,x,z,rnd()*Math.PI*2,MODES[Math.floor(rnd()*MODES.length)]);if(c)c.ph+=rnd()*6}}
   // walkers on road edges + neighbourhood sidewalks
@@ -1042,7 +1042,7 @@ function spawnPeople(){
   // idlers: bus stops, skate park watchers, kopi deck
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.5,14.0,Math.PI],[-15,12.5,Math.PI],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
-  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode}}
+  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode}}
 const _wk={x:0,z:0};
 function walkerFree(x,z,pl){_wk.x=x;_wk.z=z;if(collide(_wk,.28))return false;return !(pl&&Math.hypot(x-pl.x,z-pl.z)<.8)}
 function updMovers(dt){const pl=player&&player.g.position;for(const m of movers){const P=m.path,n=P.length;let a=P[m.i],b=m.pp?P[(m.i+1)%n]:P[(m.i+1)%n];
@@ -1066,7 +1066,7 @@ function updMovers(dt){const pl=player&&player.g.position;for(const m of movers)
 function updCity(dt){const p=player.g.position;let s=0;
   if(mode==='city'){const ox=p.x,oz=p.z;
     if(dashReq){dashReq=false;if(!pst.air){pst.vy=9.3;pst.air=true;sWhoosh()}}
-    s=mover(player,pst,dt,6.0);collide(p,.38,p.y);for(const mv of movers){if(mv.ch&&mv.ch.hidden)continue;const q=(mv.obj||mv.ch.g).position,rr=mv.bike?1.0:.7,dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz);if(d<rr&&Math.abs(p.y-q.y)<1.5){const k=d>1e-4?(rr-d)/d:0;p.x+=dx*k;p.z+=dz*k;if(d<=1e-4)p.x+=rr}}if(!inWorld(p.x,p.z)){p.x=ox;p.z=oz;pst.vx=pst.vz=0}
+    s=mover(player,pst,dt,6.0);collide(p,.38,p.y);for(const mv of movers){if(mv.hidden||(mv.ch&&mv.ch.hidden))continue;const q=(mv.obj||mv.ch.g).position,rr=mv.bike?1.0:.7,dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz);if(d<rr&&Math.abs(p.y-q.y)<1.5){const k=d>1e-4?(rr-d)/d:0;p.x+=dx*k;p.z+=dz*k;if(d<=1e-4)p.x+=rr}}if(!inWorld(p.x,p.z)){p.x=ox;p.z=oz;pst.vx=pst.vz=0}
     let ty=groundAt(p.x,p.z,p.y+(pst.air?0:.6));if(ty-p.y>(pst.air?.05:.6)){p.x=ox;p.z=oz;ty=groundAt(p.x,p.z,p.y)}
     if(pst.air){p.y+=pst.vy*dt-12*dt*dt;pst.vy-=24*dt;if(p.y<=ty&&pst.vy<=0){p.y=ty;pst.vy=0;pst.air=false;sPlop()}}
     else if(ty<p.y-.25){pst.air=true;pst.vy=0}else p.y+=(ty-p.y)*Math.min(1,dt*(ty>p.y?22:14));
@@ -1337,7 +1337,7 @@ function openSwap(){if(mode!=='city')return;mode='menu';Object.assign(pst,{vx:0,
 function closeSwap(){$('swapCard').classList.add('hide');mode='city';$('menuBtn').focus()}
 // change comic in place: rebuild the player model, keep position; the city NPC of the new comic steps aside (hidden), the old one comes back
 function comicHide(c,h){c.hidden=h;c.g.visible=!h;if(c.tag&&h)c.tag.style.display='none';if(c.col){if(h){c.col0=c.col0||[c.col[2],c.col[3]];c.col[2]=c.col[3]=0}else if(c.col0){c.col[2]=c.col0[0];c.col[3]=c.col0[1]}}
-  for(const mv of movers)if(mv.ch===c&&mv.obj)mv.obj.visible=!h}
+  for(const mv of movers)if(mv.obj&&(mv.ch===c||(mv.riders&&mv.riders.includes(c)))){mv.obj.visible=!h;mv.hidden=h}}
 function swapPlayer(n){if(!player||n===chosen)return;const o=player,p=o.g.position.clone(),ry=o.g.rotation.y,md=o.mode;
   city.remove(o.g);const i=ALL.indexOf(o);if(i>=0)ALL.splice(i,1);
   for(const c of comics){if(c.name===chosen&&c.hidden)comicHide(c,false);if(c.name===n)comicHide(c,true)}
