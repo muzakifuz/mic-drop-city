@@ -266,6 +266,12 @@ canvas.grabbing{cursor:grabbing}
   <div class="row"><button class="btn primary" id="quitHome">Ke beranda</button><button class="btn danger" id="quitSwitch">Ganti akun</button><button class="btn ghost" id="quitNo">Batal</button></div>
 </div></div>
 
+<div id="guestCard" class="wrap hide"><div class="card" role="dialog" aria-modal="true" aria-labelledby="guestTitle">
+  <p class="kick" id="guestClub"></p>
+  <h2 id="guestTitle">Daftar untuk mencoba open mic</h2>
+  <p>Kamu lagi main sebagai <b>Guest</b>. Guest bebas keliling kota, tapi buat naik panggung dan masuk leaderboard kamu perlu akun. Daftarnya gratis, cuma username dan password.</p>
+  <div class="row"><button class="btn primary" id="guestReg">Daftar</button><button class="btn ghost" id="guestLogin">Masuk</button><button class="btn ghost" id="guestNo">Nanti dulu</button></div>
+</div></div>
 <div id="timCard" class="wrap hide" style="z-index:12"><div class="card" role="dialog" aria-modal="true" aria-labelledby="timTitle">
   <p class="kick">TIM – Taman Ini Melucu</p>
   <h2 id="timTitle"></h2>
@@ -1019,7 +1025,7 @@ function spawnPeople(){
   // idlers: bus stops, skate park watchers, kopi deck
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.5,14.0,Math.PI],[-15,12.5,Math.PI],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
-  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult}}
+  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode}}
 const _wk={x:0,z:0};
 function walkerFree(x,z,pl){_wk.x=x;_wk.z=z;if(collide(_wk,.28))return false;return !(pl&&Math.hypot(x-pl.x,z-pl.z)<.8)}
 function updMovers(dt){const pl=player&&player.g.position;for(const m of movers){const P=m.path,n=P.length;let a=P[m.i],b=m.pp?P[(m.i+1)%n]:P[(m.i+1)%n];
@@ -1062,7 +1068,7 @@ function updCity(dt){const p=player.g.position;let s=0;
   // doors
   let near_=null,nd=1e9;
   for(const d of DOORS){const mk=W.meta.markers[d.m];const dd=Math.hypot(p.x-mk[0],p.z-mk[2]);if(dd<nd){nd=dd;near_=d}
-    if(mode==='city'&&dd<1.4&&!d.lock){if(d.locked&&!timOpen()){d.lock=true;toast(`TIM terkunci — pecahin dulu 3 club lain (${pecahCount()} dari 3)`);sDing()}else enterClub(d)}if(dd>2.8)d.lock=false}
+    if(mode==='city'&&dd<1.4&&!d.lock){if(d.locked&&!timOpen()){d.lock=true;toast(`TIM terkunci — pecahin dulu 3 club lain (${pecahCount()} dari 3)`);sDing()}else if(GUEST){d.lock=true;guestGate(d)}else enterClub(d)}if(dd>2.8)d.lock=false}
   if(mode==='city'){const mk=W.meta.markers[near_.m];
     const pr=$('prompt');if(false){const b=store.get('best_'+near_.key,0),lk=near_.locked&&!timOpen();pr.innerHTML=`<b>${near_.name}</b><br>${near_.tag}${b?` · Best ${b.toLocaleString()}`:''}<br>${lk?`Terkunci · pecahin Barak Komika, Terpingkal & Mad for Punch (${pecahCount()} dari 3)`:'Masuk lewat pintu untuk tampil'}`;pr.classList.remove('hide')}else pr.classList.add('hide');
     for(const d of DOORS){if(!d.pad)continue;const lk=d.locked&&!timOpen();if(d.sign&&d.sign.locked!==lk){d.sign.face.material.map=signTex(d,lk);d.sign.face.material.needsUpdate=true;d.sign.locked=lk}if(lk!==d.pad.userData.locked){d.pad.material.map=padTex(d,lk);d.pad.material.needsUpdate=true;d.pad.userData.locked=lk}
@@ -1349,7 +1355,7 @@ requestAnimationFrame(loop);
    Preview inside claude.ai can't reach Supabase, so it plays with local saves only.
    ========================================================= */
 const SB_URL='https://ekblyjbzdcdlrcfbfvps.supabase.co/rest/v1/rpc/',SB_KEY='sb_publishable_xRu4ceGLAvdk-6JHOL2ZQA_4jDqjAkb';
-let PREVIEW=false,ACC=null,accNewRun=store.get('newRun',false);
+let PREVIEW=false,ACC=null,GUEST=false,guestDoor=null,accNewRun=store.get('newRun',false);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function rpc(fn,body){let r;
   try{r=await fetch(SB_URL+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})})}
@@ -1363,10 +1369,10 @@ const tok=()=>store.get('token',null);
 function hydrate(p){ACC=p;career=p.career|0;store.set('career',career);for(const d of DOORS)store.set('best_'+d.key,(p.best&&p.best[d.key])|0);
   if(p.comic&&COMICS[p.comic]){chosen=p.comic;store.set('chosen',chosen);selIdx=Math.max(0,NAMES.indexOf(chosen))}updCareer();meLabel()}
 function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('career',0);for(const d of DOORS)store.set('best_'+d.key,0);career=0;ACC=null;updCareer()}
-function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:''}
+function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Guest':''}
 
 /* ---------- modal stack ---------- */
-const MODALS=['startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','quitCard','aboutCard'];
+const MODALS=['startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','quitCard','aboutCard','guestCard'];
 let modalBack='city';
 function openModal(id,focus){for(const m of MODALS)if(m!==id&&m!=='startCard')$(m).classList.add('hide');if(mode!=='menu')modalBack=mode;mode='menu';
   Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$(id).classList.remove('hide');setTimeout(()=>{const f=focus&&$(focus);f&&f.focus()},40)}
@@ -1377,15 +1383,16 @@ for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&[
 
 /* ---------- start screen ---------- */
 async function accBoot(){
-  if(self!==top){try{await Promise.race([rpc('mdc_leaderboard',{p_token:null}),new Promise((_,j)=>setTimeout(()=>j(new Error('NET')),6000))])}catch(e){PREVIEW=true}}
+  let inWrap=false;try{inWrap=self!==top&&!!parent.__kkWrap}catch(e){}
+  if(self!==top&&!inWrap){try{await Promise.race([rpc('mdc_leaderboard',{p_token:null}),new Promise((_,j)=>setTimeout(()=>j(new Error('NET')),6000))])}catch(e){PREVIEW=true}}
   if(PREVIEW){$('startNote').textContent='Versi preview: skor disimpan di perangkat ini.';$('swapKeep').classList.add('hide')}
   else if(tok()){try{hydrate(await rpc('mdc_me',{p_token:tok()}));flushPending()}
     catch(e){if(e.code==='NO_SESSION'){wipeLocal();showStart();openModal('goneCard','goneGo');return}
       if(e.code==='NET'&&store.get('profile',null)){ACC=store.get('profile');meLabel()}}}
   showStart();if(store.get('openLogin',false)){store.set('openLogin',false);if(!PREVIEW&&!ACC)openAuth('masuk')}}
 function showStart(){setMusic('opening');mode='menu';document.body.classList.add('atStart');$('startCard').classList.remove('hide');$('mute').classList.remove('hide');$('nightBtn').classList.remove('hide');
-  if(!PREVIEW)$('startNote').innerHTML=ACC?`Masuk sebagai <b>@${esc(ACC.username)}</b> · <button type="button" class="link" id="startOut">Keluar</button>`:'';
-  const o=$('startOut');if(o)o.onclick=()=>openOut();setTimeout(()=>$('startGo').focus(),40)}
+  if(!PREVIEW)$('startNote').innerHTML=ACC?`Masuk sebagai <b>@${esc(ACC.username)}</b> · <button type="button" class="link" id="startOut">Keluar</button>`:`Mau lihat-lihat dulu? <button type="button" class="link" id="startGuest">Jelajahi kota sebagai Guest</button>`;
+  const o=$('startOut');if(o)o.onclick=()=>openOut();const gb=$('startGuest');if(gb)gb.onclick=()=>{initAudio();wantLandscape();GUEST=true;meLabel();enterGame()};setTimeout(()=>$('startGo').focus(),40)}
 $('startGo').onclick=()=>{initAudio();wantLandscape();if(!PREVIEW&&!ACC){openAuth('masuk');return}enterGame()};
 $('howOk').onclick=()=>closeModal('howCard');
 function accCityIntro(){$('howAv').src=AV[chosen]||'';$('howComic').textContent=dn(chosen);$('howWho').textContent=ACC?'@'+ACC.username+' main sebagai':'Kamu main sebagai';setTimeout(()=>{if(mode==='city')openModal('howCard','howOk')},650)}
@@ -1409,7 +1416,7 @@ function openAuth(m){authMode=m;const d=m==='daftar';
 function agreeSync(){$('authGo').disabled=authMode==='daftar'&&!$('fAgree').checked}
 $('fAgree').onchange=agreeSync;
 $('authSwitch').onclick=()=>openAuth(authMode==='daftar'?'masuk':'daftar');
-$('authBack').onclick=()=>{$('authCard').classList.add('hide');mode='menu';showStart()};
+$('authBack').onclick=()=>{if(GUEST&&started){guestDoor=null;closeModal('authCard');return}$('authCard').classList.add('hide');mode='menu';showStart()};
 function fieldErr(inp,help,msg){const f=$(inp).closest('.fld');f.classList.add('bad');$(help).textContent=msg;$(help).classList.remove('hide');$(inp).focus()}
 function formErr(msg){$('authErr').textContent=msg;$('authErr').classList.remove('hide')}
 $('authForm').addEventListener('submit',async e=>{e.preventDefault();if($('authGo').disabled)return;
@@ -1422,7 +1429,11 @@ $('authForm').addEventListener('submit',async e=>{e.preventDefault();if($('authG
   $('authGo').disabled=true;const old=$('authGo').textContent;$('authGo').textContent='Sebentar…';
   try{const r=await rpc(d?'mdc_register':'mdc_login',{p_username:u,p_password:p});
     store.set('token',r.token);store.set('pending',[]);hydrate(r.profile);store.set('profile',r.profile);accNewRun=false;store.set('newRun',false);
-    $('authCard').classList.add('hide');mode='menu';toast(d?`Akun @${r.profile.username} jadi. Selamat datang!`:`Halo lagi, @${r.profile.username}!`);enterGame()}
+    const hi=d?`Akun @${r.profile.username} jadi. Selamat datang!`:`Halo lagi, @${r.profile.username}!`;
+    if(GUEST&&started){GUEST=false;meLabel();$('authCard').classList.add('hide');mode='city';toast(hi);
+      if(!ACC.comic){rpc('mdc_set_comic',{p_token:tok(),p_comic:chosen}).then(p=>{hydrate(p);store.set('profile',p)}).catch(accFail);ACC.comic=chosen}
+      $('howWho').textContent='@'+ACC.username+' main sebagai';const gd=guestDoor;guestDoor=null;if(gd)setTimeout(()=>{if(mode==='city')enterClub(gd)},500);return}
+    $('authCard').classList.add('hide');mode='menu';toast(hi);enterGame()}
   catch(err){const c=err.code;
     if(c==='USERNAME_TAKEN')fieldErr('fUser','hUser',`Username sudah dipakai. Coba ${u.slice(0,14)}2?`);
     else if(c==='RUDE_USERNAME')fieldErr('fUser','hUser','Username ini nggak bisa dipakai. Pilih yang lain ya.');
@@ -1479,6 +1490,12 @@ $('quitSwitch').onclick=()=>{closeModal('quitCard');openOut()};
 /* ---------- tentang game ---------- */
 function openAbout(){openModal('aboutCard','aboutOk')}
 $('startAbout').onclick=openAbout;$('aboutFoot').onclick=openAbout;$('aboutOk').onclick=()=>closeModal('aboutCard');
+
+/* ---------- guest mode: explore the city, no open mic, nothing saved ---------- */
+function guestGate(d){guestDoor=d;$('guestClub').textContent=d.name;openModal('guestCard','guestReg')}
+$('guestReg').onclick=()=>{$('guestCard').classList.add('hide');openAuth('daftar')};
+$('guestLogin').onclick=()=>{$('guestCard').classList.add('hide');openAuth('masuk')};
+$('guestNo').onclick=()=>{guestDoor=null;closeModal('guestCard')};
 
 boot().catch(e=>{console.error(e);setProg('Gagal memuat: '+e.message)});
 }
