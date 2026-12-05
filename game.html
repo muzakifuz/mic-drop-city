@@ -108,6 +108,7 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 #startTitle{font-size:clamp(56px,12vw,150px);line-height:.92;margin:0 0 18px;color:var(--pink);text-shadow:5px 5px 0 #0e0815;text-transform:uppercase;text-wrap:balance}
 .startLead{font:800 clamp(16px,2.2vw,22px)/1.35 Nunito,sans-serif;margin:0 0 22px;max-width:34em;text-wrap:balance}
 #startCard .row{justify-content:center;flex-wrap:wrap}#startLb{display:inline-flex;align-items:center;justify-content:center;gap:8px}#startLb svg{width:22px;height:22px}#startCard .btn{min-width:180px;font-size:19px}
+#authForm{position:relative}.xClose{position:absolute;top:12px;right:12px;width:40px;height:40px;display:grid;place-items:center;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;cursor:pointer;padding:0;box-shadow:2px 2px 0 var(--ink)}.xClose svg{width:20px;height:20px}.xClose:hover{background:var(--yel)}.xClose:focus-visible{outline:3px solid var(--pink);outline-offset:2px}#authKick{padding-right:48px}
 #startNote{color:#fffaf3;opacity:.8;margin-top:16px}#startNote:empty{display:none}#startNote .link{color:var(--yel)}
 body.atStart #topL{z-index:12;left:auto;right:14px}
 .howMe{display:flex;align-items:center;gap:14px;margin:0 0 14px}.howMe img{width:72px;height:72px;border-radius:16px;border:3px solid var(--ink);background:#ece4f4;object-fit:cover;box-shadow:3px 3px 0 var(--ink)}.howMe p{margin:0;font-weight:800;color:var(--pink)}.howMe h2{margin:0}
@@ -237,6 +238,7 @@ canvas.grabbing{cursor:grabbing}
 </div></div>
 
 <div id="authCard" class="wrap hide"><form class="card" id="authForm" novalidate role="dialog" aria-labelledby="authTitle">
+  <button type="button" class="xClose" id="authX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <p class="kick" id="authKick">Akun baru</p>
   <h2 id="authTitle">Daftar</h2>
   <p id="authLead" class="hide"></p>
@@ -1416,6 +1418,7 @@ function openAuth(m){authMode=m;const d=m==='daftar';
 function agreeSync(){$('authGo').disabled=authMode==='daftar'&&!$('fAgree').checked}
 $('fAgree').onchange=agreeSync;
 $('authSwitch').onclick=()=>openAuth(authMode==='daftar'?'masuk':'daftar');
+$('authX').onclick=()=>$('authBack').onclick();
 $('authBack').onclick=()=>{if(GUEST&&started){guestDoor=null;closeModal('authCard');return}$('authCard').classList.add('hide');mode='menu';showStart()};
 function fieldErr(inp,help,msg){const f=$(inp).closest('.fld');f.classList.add('bad');$(help).textContent=msg;$(help).classList.remove('hide');$(inp).focus()}
 function formErr(msg){$('authErr').textContent=msg;$('authErr').classList.remove('hide')}
