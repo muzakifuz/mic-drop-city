@@ -137,6 +137,9 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 .textBtn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .textBtn:disabled{opacity:.6;cursor:wait}
 
+.shareBtns{display:flex;gap:10px;margin-top:10px}.shareBtns .btn{flex:1 1 0;min-width:0;margin:0;justify-content:center;text-align:center}
+#shareImg{max-height:min(54vh,600px)!important}.shareBtns .btn{white-space:nowrap;padding-left:8px!important;padding-right:8px!important}#shareCard .shareRow{margin-top:6px}
+
 #bubble,#sbubble{max-width:260px;line-height:1.22}
 #bubble.wide{max-width:min(380px,90vw)}#bubble .rd{font-weight:700;font-size:13px;margin-top:3px}
 #meChip{cursor:pointer;font:inherit;color:inherit;text-align:left}#meChip:focus-visible,#lbBtn:focus-visible,#swapBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
@@ -345,7 +348,8 @@ canvas.grabbing{cursor:grabbing}
   <h2 id="shareTitle">Bagikan set kamu</h2>
   <img id="shareImg" alt="Kartu hasil set kamu">
   <p class="note" id="shareMsg" aria-live="polite"></p>
-  <div class="row"><button class="btn primary hide" id="shareGo">📤 Bagikan</button><button class="btn" id="shareSave">⬇️ Simpan gambar</button><button class="btn ghost" id="shareClose">Tutup</button></div>
+  <div class="shareBtns"><button class="btn primary hide" id="shareGo">Bagikan</button><button class="btn ghost" id="shareSave">Simpan gambar</button></div>
+  <div class="shareRow"><button type="button" class="textBtn" id="shareClose">Tutup</button></div>
 </div></div>
 <div id="bdgPop" class="hide" role="status" aria-live="polite"></div>
 
