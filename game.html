@@ -123,6 +123,7 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 @media(max-width:600px){#cityChip{max-width:calc(100vw - 262px);overflow:hidden}}
 @media(max-width:600px){#cityChip{max-width:calc(100vw - 292px)}#lbBtn span{display:none}#lbBtn{min-width:44px!important}}
 @media(max-width:600px){#meAv{width:32px!important;height:32px!important}#cityChip span{display:none!important}#cityChip{max-width:none}}
+#lvCard .card{position:relative}#lvCard .kick,#lvCard h2#lvTitle{padding-right:48px}
 
 #bubble,#sbubble{max-width:260px;line-height:1.22}
 #bubble.wide{max-width:min(380px,90vw)}#bubble .rd{font-weight:700;font-size:13px;margin-top:3px}
@@ -316,6 +317,7 @@ canvas.grabbing{cursor:grabbing}
 </form></div>
 
 <div id="lvCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="lvTitle">
+  <button type="button" class="xClose" id="lvX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <p class="kick">Level kamu</p>
   <h2 id="lvTitle"></h2>
   <p class="lvNext" id="lvNext"></p>
@@ -1798,7 +1800,7 @@ function lvFill(){const i=myLv(),nx=LEVELS[i+1],cur=LEVELS[i][0],f=n=>n.toLocale
   $('bdgCount').textContent=PROG.badges.length+' dari '+BADGE_N;
   $('bdgList').innerHTML=BADGES.map(([g,L])=>`<h3>${esc(g)} <small>${L.filter(b=>hasB(b[0])).length}/${L.length}</small></h3><div class="bdgGrid">${L.map(b=>{const on=hasB(b[0]);return `<div class="bdg ${on?'on':'off'}" title="${esc(b[3])}"><span class="bi">${on?b[1]:'🔒'}</span><b>${esc(b[2])}</b><small>${esc(b[3])}</small></div>`}).join('')}</div>`).join('')}
 function openLv(){openModal('lvCard','lvClose');lvFill();const c=$('lvCard').querySelector('.card');c.scrollTop=0;setTimeout(()=>{c.scrollTop=0},80)}
-$('lvBtn').onclick=openLv;$('lvClose').onclick=()=>closeModal('lvCard');
+$('lvBtn').onclick=openLv;$('lvClose').onclick=()=>closeModal('lvCard');$('lvX').onclick=()=>closeModal('lvCard');
 // account hooks: merge server progress on login, clear on logout
 {const h0=hydrate;hydrate=function(p){h0(p);if(p&&p.prog){progMerge(p.prog)}checkAll(true);progSync();lvRefresh()};
  const w0=wipeLocal;wipeLocal=function(){w0();PROG=progNorm(null);progSave();lvRefresh()}}
