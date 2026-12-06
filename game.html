@@ -125,6 +125,11 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 @media(max-width:600px){#meAv{width:32px!important;height:32px!important}#cityChip span{display:none!important}#cityChip{max-width:none}}
 #lvCard .card{position:relative}#lvCard .kick,#lvCard h2#lvTitle{padding-right:48px}
 
+#shareCard .card{position:relative;width:min(460px,100%)}#shareCard .kick,#shareTitle{padding-right:48px}
+#shareImg{display:block;width:100%;max-height:min(62vh,640px);object-fit:contain;border:3px solid var(--ink);border-radius:16px;background:#2a1636;margin:6px 0 4px}
+@media (max-height:500px){#shareImg{max-height:52vh}}
+#shareCard{z-index:35}
+
 #bubble,#sbubble{max-width:260px;line-height:1.22}
 #bubble.wide{max-width:min(380px,90vw)}#bubble .rd{font-weight:700;font-size:13px;margin-top:3px}
 #meChip{cursor:pointer;font:inherit;color:inherit;text-align:left}#meChip:focus-visible,#lbBtn:focus-visible,#swapBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
@@ -327,6 +332,14 @@ canvas.grabbing{cursor:grabbing}
   <div id="bdgList"></div>
   <div class="row"><button class="btn primary" id="lvClose">Tutup</button></div>
 </div></div>
+<div id="shareCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="shareTitle">
+  <button type="button" class="xClose" id="shareX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="kick">Story Instagram, WhatsApp, dll.</p>
+  <h2 id="shareTitle">Bagikan set kamu</h2>
+  <img id="shareImg" alt="Kartu hasil set kamu">
+  <p class="note" id="shareMsg" aria-live="polite"></p>
+  <div class="row"><button class="btn primary hide" id="shareGo">📤 Bagikan</button><button class="btn" id="shareSave">⬇️ Simpan gambar</button><button class="btn ghost" id="shareClose">Tutup</button></div>
+</div></div>
 <div id="bdgPop" class="hide" role="status" aria-live="polite"></div>
 
 <div id="lbCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="lbTitle">
@@ -389,7 +402,7 @@ canvas.grabbing{cursor:grabbing}
   <p id="rBest"></p>
   <p id="rLevel" class="lvUp hide"></p>
   <p class="note" id="rSave" aria-live="polite"></p>
-  <div class="row"><button class="btn primary" id="encoreBtn">Encore</button><button class="btn ghost" id="backBtn2">Kembali ke jalan</button></div>
+  <div class="row"><button class="btn primary" id="encoreBtn">Encore</button><button class="btn" id="shareBtn">📤 Bagikan</button><button class="btn ghost" id="backBtn2">Kembali ke jalan</button></div>
 </div></div>
 
 <div id="stick" class="hide"><div id="knob"></div></div>
@@ -1454,7 +1467,7 @@ function showResult(){const lvA=myLv();$('exitBtn').classList.add('hide');sAppla
   $('rStats').innerHTML=[['Skor',S.score.toLocaleString()],['Tawa',S.laughs],['Streak terbaik','x'+S.best],['Durasi',Math.round(S.t)+'s']].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('');
   let msg=nb?(prev?`Rekor baru di sini! Sebelumnya ${prev.toLocaleString()}`:'Set pertama di sini — ini rekormu.'):`Rekor di club ini: ${prev.toLocaleString()}`;
   const pn=pecahCount();if(TIM_CLUBS.includes(c.key)){if(pn>pw)msg+=pn>=3?' · 3 club pecah — TIM sekarang TERBUKA!':` · ${pn} dari 3 club pecah. ${3-pn} lagi buat buka TIM.`;else if(pn<3&&S.score<PECAH)msg+=` · Butuh ${PECAH.toLocaleString()} buat pecah di sini.`}
-  $('rBest').textContent=msg;$('rSave').textContent=PREVIEW?'Skor tersimpan di perangkat ini.':'Menyimpan skor…';accSave(c.key,S.score);bdgAfterSet(lvA);$('stageHud').classList.add('hide');$('result').classList.remove('hide');$('encoreBtn').focus();mode='result';
+  $('rBest').textContent=msg;$('rSave').textContent=PREVIEW?'Skor tersimpan di perangkat ini.':'Menyimpan skor…';accSave(c.key,S.score);bdgAfterSet(lvA);shareRecord(nb);$('stageHud').classList.add('hide');$('result').classList.remove('hide');$('encoreBtn').focus();mode='result';
   if(c.key==='tim'){const pass=S.score>=600;timPass=pass;
     $('timTitle').textContent=pass?'Selamat! 🎉':'Belum lolos';
     $('timMsg').innerHTML=pass?'Kamu telah menyelesaikan panggung terbesar di Kota Komika: <b>TIM – Taman Ini Melucu</b>!<br><br>Terus open mic biar namamu tetap bertahan di leaderboard.'
@@ -1554,12 +1567,12 @@ function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('
 function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Guest':''}
 
 /* ---------- modal stack ---------- */
-const MODALS=['pickCard','startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard','lvCard'];
+const MODALS=['pickCard','startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard','lvCard','shareCard'];
 let modalBack='city';
 function openModal(id,focus){for(const m of MODALS)if(m!==id&&m!=='startCard')$(m).classList.add('hide');if(mode!=='menu')modalBack=mode;mode='menu';
   Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$(id).classList.remove('hide');setTimeout(()=>{const f=focus&&$(focus);f&&f.focus()},40)}
 function closeModal(id){$(id).classList.add('hide');if(!MODALS.some(m=>!$(m).classList.contains('hide')))mode=modalBack}
-function accEsc(){if(!$('pickCard').classList.contains('hide')){closeModal('pickCard');return}if(!$('resetCard').classList.contains('hide')){closeReset();return}for(const id of ['howCard','lbCard','lvCard','outCard','swapCard','quitCard','aboutCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
+function accEsc(){if(!$('pickCard').classList.contains('hide')){closeModal('pickCard');return}if(!$('resetCard').classList.contains('hide')){closeReset();return}for(const id of ['howCard','lbCard','lvCard','shareCard','outCard','swapCard','quitCard','aboutCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
   if(!$('authCard').classList.contains('hide')){$('authCard').classList.add('hide');showStart()}}
 for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard','quitCard','aboutCard'].includes(id))closeModal(id)});
 
@@ -1805,6 +1818,58 @@ $('lvBtn').onclick=openLv;$('lvClose').onclick=()=>closeModal('lvCard');$('lvX')
 {const h0=hydrate;hydrate=function(p){h0(p);if(p&&p.prog){progMerge(p.prog)}checkAll(true);progSync();lvRefresh()};
  const w0=wipeLocal;wipeLocal=function(){w0();PROG=progNorm(null);progSave();lvRefresh()}}
 lvRefresh();
+
+/* =========================================================
+   SHARE CARD — 1080x1920 story image of the last set
+   ========================================================= */
+let LAST=null,shareBlob=null,shareURL='';
+function shareRecord(isRec){const c=S.club;LAST={club:c.name,key:c.key,score:S.score,laughs:S.laughs,best:S.best,t:Math.round(S.t),comic:dn(chosen),av:AV[chosen]||'',
+  tier:S.score<600?'Tough room':S.score<1800?'Solid set':S.score<4000?'Pecah!':'Legendaris!',lv:myLv(),nb:PROG.badges.length,user:(ACC&&ACC.username)||'',record:!!isRec&&S.score>0}}
+function scImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function scRR(x,X,y,w,h,r){x.beginPath();x.moveTo(X+r,y);x.arcTo(X+w,y,X+w,y+h,r);x.arcTo(X+w,y+h,X,y+h,r);x.arcTo(X,y+h,X,y,r);x.arcTo(X,y,X+w,y,r);x.closePath()}
+function scBox(x,X,y,w,h,r,fill,sh=10){x.fillStyle='#23142b';scRR(x,X+sh,y+sh,w,h,r);x.fill();x.fillStyle=fill;scRR(x,X,y,w,h,r);x.fill();x.lineWidth=8;x.strokeStyle='#23142b';scRR(x,X,y,w,h,r);x.stroke()}
+function scFit(x,txt,font,size,maxW){let s=size;do{x.font=font.replace('#',s);s-=4}while(x.measureText(txt).width>maxW&&s>20)}
+async function makeShareCard(){
+  const L=LAST,W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);await Promise.all([document.fonts.load('80px Bungee'),document.fonts.load('800 40px Nunito')])}catch(e){}
+  // night-club backdrop: plum wall, brick rows, spotlight
+  x.fillStyle='#2a1636';x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,255,255,.035)';for(let r=0;r<40;r++)for(let k=-1;k<9;k++)x.fillRect(k*150+(r%2?75:0)+6,r*52+6,138,40);
+  const g=x.createRadialGradient(W/2,760,40,W/2,760,720);g.addColorStop(0,'rgba(255,214,120,.55)');g.addColorStop(1,'rgba(255,214,120,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.textAlign='center';x.textBaseline='alphabetic';
+  // header
+  x.fillStyle='#ffd23f';x.font='96px Bungee, sans-serif';x.fillText('KOTA KOMIKA',W/2,190);
+  x.fillStyle='#fffaf3';x.font='800 38px Nunito, sans-serif';x.fillText('StandupIndie Community',W/2,250);
+  // club pill
+  x.font='800 40px Nunito, sans-serif';const cw=Math.min(900,x.measureText(L.club).width+90);scBox(x,(W-cw)/2,300,cw,84,42,'#ff3d7f',8);x.fillStyle='#fff';x.fillText(L.club,W/2,357);
+  // avatar
+  const av=await scImg(L.av);scBox(x,W/2-260,450,520,520,60,'#fffaf3',12);
+  if(av){x.save();scRR(x,W/2-256,454,512,512,56);x.clip();x.fillStyle='#ffe9b0';x.fillRect(W/2-256,454,512,512);x.imageSmoothingEnabled=true;x.drawImage(av,W/2-256,454,512,512);x.restore()}
+  // comic name
+  x.fillStyle='#fffaf3';scFit(x,L.comic,'# Bungee, sans-serif',76,960);x.fillText(L.comic,W/2,1075);
+  // tier + score
+  const tw=760;scBox(x,(W-tw)/2,1120,tw,150,36,L.score>=1800?'#ffd23f':'#fffaf3',12);
+  x.fillStyle='#23142b';scFit(x,L.tier.toUpperCase(),'# Bungee, sans-serif',92,tw-80);x.fillText(L.tier.toUpperCase(),W/2,1228);
+  x.fillStyle='#ffd23f';x.font='150px Bungee, sans-serif';x.fillText(L.score.toLocaleString('id-ID'),W/2,1440);
+  x.fillStyle='#fffaf3';x.font='800 38px Nunito, sans-serif';x.fillText(L.record?'SKOR · REKOR BARU DI CLUB INI!':'SKOR',W/2,1494);
+  // stats row
+  const st=[[String(L.laughs),'Tawa'],['x'+L.best,'Streak'],[L.t+'s','Durasi']],bw=290,gap=30,x0=(W-(bw*3+gap*2))/2;
+  st.forEach(([v,l],i)=>{const X=x0+i*(bw+gap);scBox(x,X,1550,bw,150,30,'#fffaf3',8);x.fillStyle='#23142b';x.font='64px Bungee, sans-serif';x.fillText(v,X+bw/2,1628);x.fillStyle='#7a5c86';x.font='800 32px Nunito, sans-serif';x.fillText(l,X+bw/2,1676)});
+  // level + who
+  x.fillStyle='#ffd23f';x.font='800 44px Nunito, sans-serif';x.fillText(`🏆 ${lvLabel(L.lv)}  ·  🏅 ${L.nb} badge`,W/2,1780);
+  x.fillStyle='rgba(255,250,243,.85)';x.font='700 34px Nunito, sans-serif';x.fillText((L.user?'@'+L.user+'  ·  ':'')+'Main gratis di standupindie.vercel.app',W/2,1850);
+  return new Promise(r=>cv.toBlob(b=>r(b),'image/png'))}
+async function openShare(){if(!LAST)return;const btn=$('shareBtn');btn.disabled=true;btn.textContent='Menyiapkan…';
+  try{shareBlob=await makeShareCard();if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(shareBlob);$('shareImg').src=shareURL;
+    const f=new File([shareBlob],'kota-komika.png',{type:'image/png'});$('shareGo').classList.toggle('hide',!(navigator.canShare&&navigator.canShare({files:[f]})));
+    $('shareMsg').textContent='';openModal('shareCard','shareSave')}
+  finally{btn.disabled=false;btn.textContent='📤 Bagikan'}}
+function shareFileName(){return 'kota-komika-'+(LAST.comic||'set').replace(/[^A-Za-z0-9]+/g,'-').toLowerCase()+'-'+LAST.score+'.png'}
+$('shareBtn').onclick=openShare;
+$('shareSave').onclick=()=>{if(!shareURL)return;const a=document.createElement('a');a.href=shareURL;a.download=shareFileName();document.body.appendChild(a);a.click();a.remove();$('shareMsg').textContent='Gambar tersimpan. Tinggal upload ke story kamu!'};
+$('shareGo').onclick=async()=>{if(!shareBlob)return;const f=new File([shareBlob],shareFileName(),{type:'image/png'});
+  try{await navigator.share({files:[f],title:'Kota Komika',text:`${LAST.tier} ${LAST.score.toLocaleString('id-ID')} di ${LAST.club} pakai ${LAST.comic}! Main di standupindie.vercel.app`})}catch(e){}};
+const shareClose=()=>{closeModal('shareCard');$('shareBtn').focus()};$('shareX').onclick=shareClose;$('shareClose').onclick=shareClose;
 
 boot().catch(e=>{console.error(e);setProg('Gagal memuat: '+e.message)});
 }
