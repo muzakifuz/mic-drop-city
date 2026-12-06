@@ -140,6 +140,13 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 .shareBtns{display:flex;gap:10px;margin-top:10px}.shareBtns .btn{flex:1 1 0;min-width:0;margin:0;justify-content:center;text-align:center}
 #shareImg{max-height:min(54vh,600px)!important}.shareBtns .btn{white-space:nowrap;padding-left:8px!important;padding-right:8px!important}#shareCard .shareRow{margin-top:6px}
 
+#stageCard .rules{margin:0 0 10px}#stageCard .rules li{margin:1px 0;line-height:1.3}
+#stageCard .tierHead{margin:0 0 4px}#stageCard .tier{line-height:1.15;padding:5px 7px}#stageCard .tiers{margin:0 0 8px}#stageCard .scGoal{line-height:1.3;margin:0 0 18px}
+.iconBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}.iconBtn svg{width:18px;height:18px;flex:none}
+.resBtns{flex-wrap:nowrap}.resBtns .btn{flex:1 1 auto}
+@media(max-width:480px){.shareBtns .btn{font-size:12px!important;padding-left:6px!important;padding-right:6px!important}}
+#result .card{width:min(580px,100%)}#shareCard .card{width:min(560px,100%)!important}.shareBtns .btn{font-size:13.5px!important;padding:12px 8px!important;white-space:nowrap}
+
 #bubble,#sbubble{max-width:260px;line-height:1.22}
 #bubble.wide{max-width:min(380px,90vw)}#bubble .rd{font-weight:700;font-size:13px;margin-top:3px}
 #meChip{cursor:pointer;font:inherit;color:inherit;text-align:left}#meChip:focus-visible,#lbBtn:focus-visible,#swapBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
@@ -323,7 +330,7 @@ canvas.grabbing{cursor:grabbing}
   <label class="fld"><span>Username</span><input id="fUser" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="15" placeholder="komika_baru"><small id="hUser">3–15 huruf, angka, atau _. Tampil di leaderboard.</small></label>
   <label class="fld"><span>Password</span><input id="fPass" name="password" type="password" maxlength="72" placeholder="••••••••"><small id="hPass">Minimal 8 karakter.</small></label>
   <label class="fld" id="rowPass2"><span>Ulangi password</span><input id="fPass2" type="password" maxlength="72" autocomplete="new-password" placeholder="••••••••"><small id="hPass2"></small></label>
-  <div class="warn" id="authWarn"><p>Nggak ada reset password. Lupa password = akun hilang.</p><p>Akun terhapus otomatis kalau 7 hari nggak main. Skormu ikut hilang.</p>
+  <div class="warn" id="authWarn"><p>Nggak ada reset password. Lupa password = akun hilang.</p><p>Akun terhapus otomatis kalau 90 hari nggak main. Skormu ikut hilang.</p>
     <label class="chk"><input type="checkbox" id="fAgree"><span>Aku paham, siap ambil risiko.</span></label></div>
   <p class="err hide" id="authErr" role="alert"></p>
   <div class="row"><button class="btn primary" id="authGo" type="submit">Daftar</button><button class="btn ghost" id="authBack" type="button">Kembali</button></div>
@@ -348,8 +355,7 @@ canvas.grabbing{cursor:grabbing}
   <h2 id="shareTitle">Bagikan set kamu</h2>
   <img id="shareImg" alt="Kartu hasil set kamu">
   <p class="note" id="shareMsg" aria-live="polite"></p>
-  <div class="shareBtns"><button class="btn primary hide" id="shareGo">Bagikan</button><button class="btn ghost" id="shareSave">Simpan gambar</button></div>
-  <div class="shareRow"><button type="button" class="textBtn" id="shareClose">Tutup</button></div>
+  <div class="shareBtns"><button class="btn primary hide" id="shareGo">Bagikan</button><button class="btn ghost" id="shareSave">Simpan gambar</button><button class="btn ghost" id="shareClose">Tutup</button></div>
 </div></div>
 <div id="bdgPop" class="hide" role="status" aria-live="polite"></div>
 
@@ -357,7 +363,7 @@ canvas.grabbing{cursor:grabbing}
   <p class="kick">Komika aktif minggu ini</p>
   <h2 id="lbTitle">Leaderboard</h2>
   <ol id="lbList" class="lb"></ol>
-  <p class="note" id="lbNote">Akun yang 7 hari nggak main hilang dari daftar.</p>
+  <p class="note" id="lbNote">Akun yang 90 hari nggak main hilang dari daftar.</p>
   <div class="row"><button class="btn primary" id="lbClose">Tutup</button></div>
 </div></div>
 
@@ -403,7 +409,7 @@ canvas.grabbing{cursor:grabbing}
 <div id="goneCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="goneTitle">
   <p class="kick">Akun sudah terhapus</p>
   <h2 id="goneTitle">Sampai jumpa lagi</h2>
-  <p>Akun ini 7 hari nggak dipakai, jadi sudah dihapus. Daftar lagi yuk.</p>
+  <p>Akun ini 90 hari nggak dipakai, jadi sudah dihapus. Daftar lagi yuk.</p>
   <div class="row"><button class="btn primary" id="goneGo">Daftar</button></div>
 </div></div>
 <div id="result" class="wrap hide"><div class="card">
@@ -413,8 +419,7 @@ canvas.grabbing{cursor:grabbing}
   <p id="rBest"></p>
   <p id="rLevel" class="lvUp hide"></p>
   <p class="note" id="rSave" aria-live="polite"></p>
-  <div class="shareBtns resBtns"><button class="btn primary" id="encoreBtn">Coba lagi</button><button class="btn ghost" id="backBtn2">Kembali ke jalan</button></div>
-  <div class="shareRow"><button type="button" class="textBtn" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Bagikan</button></div>
+  <div class="shareBtns resBtns"><button class="btn primary" id="encoreBtn">Coba lagi</button><button class="btn ghost" id="backBtn2">Kembali ke jalan</button><button type="button" class="btn ghost iconBtn" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Bagikan</button></div>
 </div></div>
 
 <div id="stick" class="hide"><div id="knob"></div></div>
@@ -1373,7 +1378,7 @@ function buildStages(){const D0=W.stages,MICP={};// mic stands become their own 
   let wallZ=1e9;for(const r of W.stages.boxes){if(r[12]!==si||r[1]*r[2]<20||r[3]>.5||Math.abs(r[9])>.1||Math.abs(r[5]-info.ox)>3)continue;if(r[7]>mic[2]+4)wallZ=Math.min(wallZ,r[7]-r[3]/2)}
   if(cam[2]>wallZ-.6){const nz=wallZ-.6;cam[1]+=(cam[2]-nz)*.35;cam[2]=nz}
   cam[1]+=2.4; // higher, more top-down view so the stage area is easier to read
-  const seats=info.seats.map(s=>({x:s[0],z:s[2],top:s[1]+((info.key!=='tim'&&Math.abs(s[1]-.45)<.01)?.06:.45)})).filter(s=>s.z>mic[2]+1.5).sort((a,b)=>Math.hypot(a.x-mic[0],a.z-mic[2])-Math.hypot(b.x-mic[0],b.z-mic[2])).slice(0,info.key==='tim'?(matchMedia('(pointer:coarse)').matches?80:120):26);
+  const seats=info.seats.map(s=>({x:s[0],z:s[2],top:s[1]+((info.key!=='tim'&&Math.abs(s[1]-.45)<.01)?.06:.45)})).filter(s=>s.z>mic[2]+1.5).sort((a,b)=>Math.hypot(a.x-mic[0],a.z-mic[2])-Math.hypot(b.x-mic[0],b.z-mic[2])).slice(0,info.key==='tim'?120:26);
   STG[info.key]={g,info,spc,mic,cam,seats,aud:[],micG}})}
 const zoneFill=new THREE.Mesh(new THREE.CircleGeometry(1.45,40),new THREE.MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.12,depthWrite:false}));zoneFill.rotation.x=-Math.PI/2;stage.add(zoneFill);
 const zoneRing=new THREE.Mesh(new THREE.RingGeometry(1.37,1.51,48),new THREE.MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.85,depthWrite:false}));zoneRing.rotation.x=-Math.PI/2;stage.add(zoneRing);
