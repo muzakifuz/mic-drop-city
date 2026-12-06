@@ -1326,7 +1326,7 @@ function makeFlipchart(){const g=new THREE.Group(),leg=M('#7b5a3a'),frame=M('#3a
 const flipchart=makeFlipchart();flipchart.visible=false;stage.add(flipchart);
 let ST=null,comicCh=null,ZONE=1.45;const cst={vx:0,vz:0,dash:0,cd:0};
 function setupStage(club){for(const k in STG)STG[k].g.visible=false;ST=STG[club.key];ST.g.visible=true;
-  for(const a of ST.aud)stage.remove(a.g);ST.aud=ST.seats.map(s=>{const c=makeNPC({shadow:false,track:false});c.mode='sit';c.seat=s.top;c.g.position.set(s.x,0,s.z);c.g.rotation.y=face(s.x,s.z,ST.mic[0],ST.mic[2]);stage.add(c.g);c.thr=0;return c});
+  for(const k in STG){for(const a of STG[k].aud)stage.remove(a.g);STG[k].aud=[]}ST.aud=ST.seats.map(s=>{const c=makeNPC({shadow:false,track:false});c.mode='sit';c.seat=s.top;c.g.position.set(s.x,0,s.z);c.g.rotation.y=face(s.x,s.z,ST.mic[0],ST.mic[2]);stage.add(c.g);c.thr=0;return c});
   if(comicCh)stage.remove(comicCh.g);comicCh=makeChar(chosen,BAGS[chosen]?{noBag:true}:null,{track:false});stage.add(comicCh.g);
   {const fc=chosen==='Mubakki';ST.micG.visible=!fc;flipchart.visible=fc;flipchart.position.set(ST.mic[0],ST.mic[1],ST.mic[2]);FC.n=0;if(fc){const JK=JOKES.Mubakki;fcDraw(JK?JK[0][0]:'',0)}}
   const m=ST.mic;zoneFill.position.set(m[0],m[1]+.015,m[2]);zoneRing.position.set(m[0],m[1]+.02,m[2]);
