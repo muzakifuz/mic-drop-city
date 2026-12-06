@@ -1087,10 +1087,10 @@ function spawnPeople(){
     N('BanDaneo',26.6,-6.9,0,'talk');                                                                 // right side of Terpingkal
     N('Jupre',9.0,-30.15,(x,z)=>face(x,z,5,-30),'look');                                             // by the motorbikes beside the outdoor cafe
     {const c=F('Ates',24.65,-32.07,face(24.65,-32.07,24.5,-31.1),'sip',{seat:.86,noCol:true});if(c)attach(c,'hand.R',cup(),0,-.13,.08)}  // cafe deck, sipping
-    {const c=F('Megan',-50.6,-5.25,face(-50.6,-5.25,-50.6,0),'protest',{noCol:true});if(c){c.sign=protestSign('TOLAK!');c.g.add(c.sign);addCol([-50.6,-5.25,.35,.35])}}   // protest by the tree at the Perumahan Tawa Indah gate
+    {const MX=-48.5,MZ=-4.9,c=F('Megan',MX,MZ,face(MX,MZ,MX,0),'protest',{noCol:true});if(c){c.sign=protestSign('TOLAK!');c.g.add(c.sign);addCol([MX,MZ,.35,.35])}}   // protest by the tree at the Perumahan Tawa Indah gate
     N('Reynaldo',-32.4,28.6,(x,z)=>face(x,z,-34.6,28.6),'idle');                                      // motorbike parking beside Mad for Punch
     F('Rizko',-64.2,-3.55,0,'idle');                                                                 // in front of his house
-    N('Igeg',-83.2,27.35,0,'talk');                                         // by the red scooter beside a house
+    F('Igeg',-111.1,-36.3,face(-111.1,-36.3,-106,-32),'look');     // corner sidewalk by the porch house                                         // by the red scooter beside a house
     N('Dzawig',-43.6,-45.6,(x,z)=>face(x,z,-38,-44),'look');                                          // woods corner near Mamot Gunshop
    }
    {FIX.Apes=1;const a=comic('Apes',37.65,-37.65,0,'walk',{noCol:true});              // walks every street, city + neighbourhood
