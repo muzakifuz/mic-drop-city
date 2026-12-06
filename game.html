@@ -1284,7 +1284,7 @@ function buildStages(){const D0=W.stages,MICP={};// mic stands become their own 
   let wallZ=1e9;for(const r of W.stages.boxes){if(r[12]!==si||r[1]*r[2]<20||r[3]>.5||Math.abs(r[9])>.1||Math.abs(r[5]-info.ox)>3)continue;if(r[7]>mic[2]+4)wallZ=Math.min(wallZ,r[7]-r[3]/2)}
   if(cam[2]>wallZ-.6){const nz=wallZ-.6;cam[1]+=(cam[2]-nz)*.35;cam[2]=nz}
   cam[1]+=2.4; // higher, more top-down view so the stage area is easier to read
-  const seats=info.seats.map(s=>({x:s[0],z:s[2],top:s[1]+((info.key!=='tim'&&Math.abs(s[1]-.45)<.01)?.06:.45)})).filter(s=>s.z>mic[2]+1.5).sort((a,b)=>Math.hypot(a.x-mic[0],a.z-mic[2])-Math.hypot(b.x-mic[0],b.z-mic[2])).slice(0,info.key==='tim'?34:26);
+  const seats=info.seats.map(s=>({x:s[0],z:s[2],top:s[1]+((info.key!=='tim'&&Math.abs(s[1]-.45)<.01)?.06:.45)})).filter(s=>s.z>mic[2]+1.5).sort((a,b)=>Math.hypot(a.x-mic[0],a.z-mic[2])-Math.hypot(b.x-mic[0],b.z-mic[2])).slice(0,info.key==='tim'?(matchMedia('(pointer:coarse)').matches?80:120):26);
   STG[info.key]={g,info,spc,mic,cam,seats,aud:[],micG}})}
 const zoneFill=new THREE.Mesh(new THREE.CircleGeometry(1.45,40),new THREE.MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.12,depthWrite:false}));zoneFill.rotation.x=-Math.PI/2;stage.add(zoneFill);
 const zoneRing=new THREE.Mesh(new THREE.RingGeometry(1.37,1.51,48),new THREE.MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.85,depthWrite:false}));zoneRing.rotation.x=-Math.PI/2;stage.add(zoneRing);
@@ -1377,7 +1377,7 @@ function updStage(dt){const p=comicCh.g.position,top=sTop();S.t+=dt;
   S.debris=S.debris.filter(d=>d.t>0);while(S.debris.length>30)stage.remove(S.debris.shift().m);
   for(const f of S.fx){f.t-=dt;f.s.position.y+=f.vy*dt;f.s.material.opacity=Math.min(1,f.t*1.5);if(f.t<=0)stage.remove(f.s)}S.fx=S.fx.filter(f=>f.t>0);
   S.laughT=Math.max(0,(S.laughT||0)-dt);const L=Math.min(S.laughT,1);
-  for(const a of ST.aud){animChar(a,dt,T);const b=a.b,t=T+a.ph;b.head.rotation.x=-L*.35;b.hips.position.y+=Math.abs(Math.sin(t*15))*.06*L;a.setMouth(L>.1?'A':'rest',dt*10);
+  ST.frm=(ST.frm||0)+1;for(let ai=0;ai<ST.aud.length;ai++){const a=ST.aud[ai];if(ai>=40&&((ST.frm+ai)&1))continue;animChar(a,ai>=40?dt*2:dt,T);const b=a.b,t=T+a.ph;b.head.rotation.x=-L*.35;b.hips.position.y+=Math.abs(Math.sin(t*15))*.06*L;a.setMouth(L>.1?'A':'rest',dt*10);
     b['arm.L'].rotation.x=-.25-L*1.9+Math.sin(t*12)*.3*L;b['fore.L'].rotation.x=-.6-L*.5;
     if(a.thr>0){a.thr-=dt;b['arm.R'].rotation.x=-2.8+(.5-a.thr)*7;b['fore.R'].rotation.x=-1.2+(.5-a.thr)*2.4}else{b['arm.R'].rotation.x=-.25-L*1.9+Math.cos(t*12)*.3*L;b['fore.R'].rotation.x=-.6-L*.5}}
   follow.target.position.copy(p);follow.position.set(p.x*.4,top+10,p.z+11);
