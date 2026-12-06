@@ -533,6 +533,7 @@ function animChar0(ch,dt,T){
   else if(m==='tarot'){sit(ch.seat);const f=Math.sin(t*1.4);A('L',-.55+Math.max(0,f)*.2,0,-.75);A('R',-.55+Math.max(0,-f)*.2,0,-.75);b.head.rotation.x=.25;talk(5)}
   else if(m==='protest'){const q=Math.max(0,Math.sin(t*3.2));A('L',-2.1-q*.2,-.32,-.35);A('R',-1.75-q*.2,.32,-.45);b.spine.rotation.x=-.04;b.head.rotation.x=-.1-q*.06;
     if(ch.sign)ch.sign.position.y=q*.09;ch.setMouth(q>.5?'A':'rest',dt*10)}
+  else if(m==='moto'){sit(ch.seat);Lg('L',-1.3,1.15);Lg('R',-1.3,1.15);b['leg.L'].rotation.z=.18;b['leg.R'].rotation.z=-.18;b.spine.rotation.x=.18;b.head.rotation.x=-.18;A('L',-1.25,.18,-.35);A('R',-1.25,-.18,-.35);ch.setMouth('rest',dt*8)}
   else if(m==='skate'){const w=Math.sin(t*1.3),q=Math.sin(t*2.6);b['leg.L'].rotation.set(-.18,0,.2);b['leg.R'].rotation.set(-.18,0,-.2);b['shin.L'].rotation.x=.42;b['shin.R'].rotation.x=.42;
     b.hips.position.y=ch.hip0-.07+q*.012;b.hips.rotation.z=w*.06;b.spine.rotation.y=-.35+w*.08;b.head.rotation.y=-1.0;A('L',.1,1.05+w*.18,-.25);A('R',.1,-1.05+w*.18,-.25);ch.setMouth('rest',dt*8)}
   else if(m==='bike'){sit(ch.seat);const p=ch.pedal||0;Lg('L',-1.15+Math.sin(p)*.42,1.35-Math.sin(p)*.55);Lg('R',-1.15-Math.sin(p)*.42,1.35+Math.sin(p)*.55);A('L',-1.0,0,-.35);A('R',-1.0,0,-.35);ch.setMouth('rest',dt*8)}
@@ -982,6 +983,10 @@ function protestSign(txt){const g=new THREE.Group(),pole=new THREE.Mesh(new THRE
   const tx=canvasTex(256,160,(x,w,h)=>{x.fillStyle='#fff7e6';x.fillRect(0,0,w,h);x.strokeStyle='#d6333f';x.lineWidth=12;x.strokeRect(6,6,w-12,h-12);x.fillStyle='#d6333f';x.font='900 66px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h/2+4)});
   for(const sd of[1,-1]){const bd=new THREE.Mesh(new THREE.PlaneGeometry(.92,.58),new THREE.MeshBasicMaterial({map:tx}));bd.position.set(0,2.45,.032*sd);if(sd<0)bd.rotation.y=Math.PI;g.add(bd)}
   const back=new THREE.Mesh(new THREE.BoxGeometry(.94,.6,.05),M('#c9b48f'));back.position.y=2.45;g.add(back);g.position.set(0,0,.3);g.traverse(o=>{if(o.isMesh&&o.geometry.type!=='PlaneGeometry')o.castShadow=true});return g}
+function motorbike(){const g=new THREE.Group(),red=M('#2f6fd6'),dk=M('#26232a'),mt=M('#b8bcc4');const B=(w,h,d,m,x,y,z,rx=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.rotation.x=rx;g.add(o);return o};
+  const wheels=[];for(const z of[-.56,.58]){const w=new THREE.Group();w.position.set(0,.27,z);const t=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.13,14),dk);t.rotation.z=Math.PI/2;w.add(t);const h=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.14,8),mt);h.rotation.z=Math.PI/2;w.add(h);g.add(w);wheels.push(w)}
+  B(.34,.3,.8,red,0,.52,-.12);B(.3,.1,.58,dk,0,.72,-.2);B(.36,.12,.36,red,0,.58,-.5);B(.3,.5,.16,red,0,.7,.36,-.25);B(.06,.5,.06,mt,0,.62,.55,-.3);B(.62,.05,.05,dk,0,1.0,.46);B(.14,.1,.06,M('#fff4c2'),0,.86,.47);
+  B(.24,.06,.36,mt,0,.2,-.1);g.userData.wheels=wheels;g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
 function skateboard(){const g=new THREE.Group(),dk=new THREE.Mesh(new THREE.BoxGeometry(.26,.04,.86),M('#ff3d7f'));dk.position.y=.11;g.add(dk);
   const tp=new THREE.Mesh(new THREE.BoxGeometry(.25,.005,.84),M('#2a2230'));tp.position.y=.132;g.add(tp);
   for(const z of[-.28,.28]){const tr=new THREE.Mesh(new THREE.BoxGeometry(.2,.03,.05),M('#b8bcc4'));tr.position.set(0,.075,z);g.add(tr);
@@ -1041,7 +1046,7 @@ function spawnPeople(){
    F('Geroll',11.7,-7.9,0,'talk');                                                                       // beside the es teh cart
    F('Adrion',-19.2,13.0,face(-19.2,13.0,-18.6,18),'talk');                                                                      // skatepark
    F('Nopak',46.6,-45.2,face(46.6,-45.2,40,-40),'look');                                                 // woods corner
-   F('Reggey',-75.8,3.7,Math.PI,'idle');                                                                 // in front of his house
+   F('Reggey',-97.2,-36.1,0,'idle');                                                                     // at the gate of the house on the north road block
    F('Blindhuman',-84.2,33.7,Math.PI,'idle');                                                                  // in front of his house
    {const pt={x:0,z:0},free=(x,z)=>{pt.x=x;pt.z=z;return !collide(pt,.42)},near=(x,z)=>{if(free(x,z))return[x,z];for(let r=.4;r<3;r+=.3)for(let a=0;a<6.28;a+=.5){const X=x+Math.cos(a)*r,Z=z+Math.sin(a)*r;if(free(X,Z))return[X,Z]}return[x,z]};
     const N=(k,x,z,ry,md,ex)=>{const[X,Z]=near(x,z);return F(k,X,Z,typeof ry==='function'?ry(X,Z):ry,md,ex)};
@@ -1071,7 +1076,9 @@ function spawnPeople(){
     N('Hababi',-65.9,9.8,(x,z)=>face(x,z,-64.6,11.4),'talk');                                         // Pos Ronda with Wahoy
     {FIX.AkemBagel=1;const R=43.3;skater('AkemBagel',[[-R,R],[R,R],[R,-R],[-R,-R]],3.3)}            // skateboards the city ring road (opposite lane to Gilbag)
     {const c=F('BantingBete',30.6,-25.4,face(30.6,-25.4,30.6,-20),'guitar');if(c)c.g.add(guitar())}       // in front of Kopi Ketawa, playing guitar
-    N('Yasril',-108.4,-31.7,0,'talk');                                                               // in front of his house (porch house at the west corner)
+    {FIX.Yasril=1;const R=40.8,mb=motorbike();city.add(mb);const c=makeChar('Yasril',null);c.mode='moto';c.seat=.8;mb.add(c.g);c.g.position.set(0,0,-.16);c.isComic=true;comics.push(c);c.skate=mb;   // rides a motorbike round the city ring road + every neighbourhood road
+     const nb=(z,d)=>[[-R,z-d],[-103,z-d],[-104.6,z],[-103,z+d],[-R,z+d]],path=[[R,-R],[-R,-R],...nb(-30,1.2),...nb(0,1.2),...nb(30,1.2),[-R,R],[R,R]];
+     mb.position.set(R,0,-R);movers.push({obj:mb,riders:[c],path,speed:4.2,i:0,u:0,loop:true,bike:true,crank:null})}
     N('Salviandu',-61.9,-42.7,0,'idle');                                                             // end of the driveway by the woods (teal scooter house)
     N('ArioKriting',-14.8,24.4,0,'talk');                                                             // by the Mad for Punch side wall, parking lot
     N('Nurjinni',-63.4,33.0,Math.PI,'look');                                                        // neighbourhood, in front of a house (north row)
