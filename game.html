@@ -147,6 +147,8 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 @media(max-width:480px){.shareBtns .btn{font-size:12px!important;padding-left:6px!important;padding-right:6px!important}}
 #result .card{width:min(580px,100%)}#shareCard .card{width:min(560px,100%)!important}.shareBtns .btn{font-size:13.5px!important;padding:12px 8px!important;white-space:nowrap}
 
+#errBox{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;background:#fff0f3;color:#8a1230;border:2px solid #8a1230;border-radius:10px;padding:6px 10px;font:700 11px/1.35 Nunito,sans-serif;max-height:30vh;overflow:auto;word-break:break-word}
+
 #bubble,#sbubble{max-width:260px;line-height:1.22}
 #bubble.wide{max-width:min(380px,90vw)}#bubble .rd{font-weight:700;font-size:13px;margin-top:3px}
 #meChip{cursor:pointer;font:inherit;color:inherit;text-align:left}#meChip:focus-visible,#lbBtn:focus-visible,#swapBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
@@ -1559,8 +1561,15 @@ function wantLandscape(){if(!coarse)return;try{if(isFs())return;const el=FSEL,p=
 function loop(now){if(PORTRAIT.matches&&document.body.classList.contains('playing')){last=now;for(const k in K)K[k]=false;joy.x=joy.y=0;R.render(scene,cam);requestAnimationFrame(loop);return}
   const dt=Math.min((now-last)/1000,.05);last=now;T+=dt;
   if(scene===sel&&selChar){if(!selDrag){selRot+=selVel*dt;selVel*=Math.exp(-dt*3.2)}selChar.g.rotation.y=selRot;animChar(selChar,dt,T);const narrow=camSel.aspect<.9;if(narrow){camSel.position.set(0,1.0,10);camSel.lookAt(0,-.45,0)}else{camSel.position.set(.55,1.25,5.2);camSel.lookAt(.55,1.0,0)}}
-  else if(scene===city&&player)updCity(dt);else if(scene===stage&&ST)updStage(dt);
-  R.render(scene,cam);requestAnimationFrame(loop)}
+  try{if(scene===city&&player)updCity(dt);else if(scene===stage&&ST)updStage(dt)}catch(e){reportErr(e,'loop')}
+  try{R.render(scene,cam)}catch(e){reportErr(e,'render')}requestAnimationFrame(loop)}
+const ERR_SENT=new Set();
+function reportErr(e,where){try{const msg=String(e&&e.message||e).slice(0,300),k=where+':'+msg;if(ERR_SENT.has(k)||ERR_SENT.size>8)return;ERR_SENT.add(k);console.error('[KK]',where,e);
+  const p=player&&player.g?player.g.position:null;
+  let el=document.getElementById('errBox');if(!el){el=document.createElement('div');el.id='errBox';el.setAttribute('role','alert');el.onclick=()=>el.remove();document.body.appendChild(el)}
+  const st=String(e&&e.stack||'').split('\n').slice(0,3).join(' ⟩ ');
+  el.textContent='⚠️ Error ('+where+'): '+msg+(st?' — '+st:'')+' · mode '+mode+(p?' · pos '+p.x.toFixed(1)+','+p.z.toFixed(1):'')+' · '+(typeof chosen!=='undefined'?chosen:'')+' · tap to close'}catch(_){}}
+addEventListener('error',ev=>reportErr(ev.error||ev.message,'window'));addEventListener('unhandledrejection',ev=>reportErr(ev.reason,'promise'));
 requestAnimationFrame(loop);
 /* =========================================================
    ACCOUNTS · AUTOSAVE · LEADERBOARD (Supabase)
