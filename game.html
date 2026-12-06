@@ -1081,12 +1081,13 @@ function spawnPeople(){
      mb.position.set(R,0,-R);movers.push({obj:mb,riders:[c],path,speed:4.2,i:0,u:0,loop:true,bike:true,crank:null})}
     N('Salviandu',-61.9,-42.7,0,'idle');                                                             // end of the driveway by the woods (teal scooter house)
     N('ArioKriting',-14.8,24.4,0,'talk');                                                             // by the Mad for Punch side wall, parking lot
-    N('Nurjinni',-63.4,33.0,Math.PI,'look');                                                        // neighbourhood, in front of a house (north row)
+    F('Nurjinni',-101.0,15.0,face(-101.0,15.0,-103,14.3),'talk');                                                      // neighbourhood, in front of a house (north row)
     N('Sommy',12.4,31.0,(x,z)=>face(x,z,11,32),'idle');                                               // by the tree in front of TIM (left corner)
     N('Yoni',31.9,12.4,(x,z)=>face(x,z,35,12.4),'idle');                                              // right side of TIM, between the wall and the tree
     N('BanDaneo',26.6,-6.9,0,'talk');                                                                 // right side of Terpingkal
     N('Jupre',9.0,-30.15,(x,z)=>face(x,z,5,-30),'look');                                             // by the motorbikes beside the outdoor cafe
     {const c=F('Ates',24.65,-32.07,face(24.65,-32.07,24.5,-31.1),'sip',{seat:.86,noCol:true});if(c)attach(c,'hand.R',cup(),0,-.13,.08)}  // cafe deck, sipping
+    F('Restu',-64.3,23.3,face(-64.3,23.3,-66,26),'talk');                                       // Taman Bermain, beside the swings
     {const MX=-48.5,MZ=-4.9,c=F('Megan',MX,MZ,face(MX,MZ,MX,0),'protest',{noCol:true});if(c){c.sign=protestSign('TOLAK!');c.g.add(c.sign);addCol([MX,MZ,.35,.35])}}   // protest by the tree at the Perumahan Tawa Indah gate
     N('Reynaldo',-32.4,28.6,(x,z)=>face(x,z,-34.6,28.6),'idle');                                      // motorbike parking beside Mad for Punch
     F('Rizko',-64.2,-3.55,0,'idle');                                                                 // in front of his house
