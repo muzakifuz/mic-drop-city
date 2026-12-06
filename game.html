@@ -80,6 +80,16 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 @media(max-width:600px){#cityChip b{font-size:15px}#compass{top:72px}#hint{display:none}#prompt{bottom:180px;font-size:14px}.stats b{font-size:21px}}
 .hide{display:none!important}
 
+.tierHead{margin:0 0 6px;font-weight:800}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
+.tier{border:2px solid var(--ink);border-radius:12px;padding:6px 8px;background:#fff;font-size:12px;line-height:1.25}
+.tier b{display:block;font-size:13.5px}
+.tier i{display:block;font-style:normal;font-weight:800;color:var(--pink);margin:1px 0 2px}
+.tier span{opacity:.75}
+.tier.goal{background:#ffd23f;box-shadow:3px 3px 0 var(--ink)}
+.scGoal{margin:0 0 14px;font-size:14px}
+@media(max-width:560px){.tiers{grid-template-columns:repeat(2,1fr)}}
+
 #bubble,#sbubble{max-width:260px;line-height:1.22}
 #bubble.wide{max-width:min(380px,90vw)}#bubble .rd{font-weight:700;font-size:13px;margin-top:3px}
 #meChip{cursor:pointer;font:inherit;color:inherit;text-align:left}#meChip:focus-visible,#lbBtn:focus-visible,#swapBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
@@ -205,6 +215,9 @@ canvas.grabbing{cursor:grabbing}
     <li>Penonton melempar gelas, hot dog gigitan, dan sampah lain. Cincin merah = titik jatuhnya.</li>
     <li>Kena tiga kali, kamu turun panggung.</li>
   </ol>
+  <p class="tierHead">Hasil set ditentukan skor kamu:</p>
+  <div class="tiers" id="scTiers"></div>
+  <p class="scGoal" id="scGoal"></p>
   <div class="row"><button class="btn primary" id="goBtn">Naik panggung</button><button class="btn ghost" id="backBtn1">Kembali ke jalan</button></div>
 </div></div>
 
@@ -1412,7 +1425,13 @@ addEventListener('resize',()=>requestAnimationFrame(syncMe));try{document.fonts.
 function startCity(){document.body.classList.add('playing');setMusic('city');$('meAv').src=AV[chosen]||'';$('meName').textContent=dn(chosen);if(!started){spawnPeople();started=true}scene=city;cam=camC;const p=player.g.position;FOC.x=p.x;FOC.z=p.z;cityHud(true);requestAnimationFrame(syncMe);mode='city';accCityIntro();toast(`Kamu main sebagai ${dn(chosen)}`)}
 let curClub=null;
 function enterClub(c){setMusic('openmic');sDing();cityHud(false);curClub=c;fadeTo(()=>{setMats(DAY);S.club=c;setupStage(c);resetStage();scene=stage;cam=camS;
-  $('scName').textContent=c.name;$('scTag').textContent=c.tag;$('stageCard').classList.remove('hide');mode='stageIntro';sApplause(1);setTimeout(()=>$('goBtn').focus(),50)})}
+  $('scName').textContent=c.name;$('scTag').textContent=c.tag;{const tim=c.key==='tim',b=store.get('best_'+c.key,0),f=n=>n.toLocaleString('id-ID'),pecahDone=TIM_CLUBS.includes(c.key)&&b>=PECAH;
+   const goal=tim?0:pecahDone?3:2;
+   const T=[['Tough room','di bawah 600','Penonton dingin, belum ada yang nempel.'],['Solid set','600+',tim?'Cukup buat lolos TIM.':'Set aman, penonton ikut.'],['Pecah!',f(PECAH)+'+',tim?'Penonton TIM meledak.':'Dihitung buat buka TIM.'],['Legendaris!','4.000+','Dibahas sampai open mic berikutnya.']];
+   $('scTiers').innerHTML=T.map(([n,r,d],i)=>`<div class="tier${i===(tim?1:goal)?' goal':''}"><b>${n}</b><i>${r}</i><span>${d}</span></div>`).join('');
+   $('scGoal').innerHTML=tim?`🎯 Target: minimal <b>Solid set</b> (600) buat lolos panggung TIM.${b?` Rekor kamu di sini: ${f(b)}.`:''}`
+     :pecahDone?`✅ Kamu sudah <b>pecah</b> di sini (rekor ${f(b)}). Kejar <b>Legendaris!</b>`
+     :`🎯 Target: <b>Pecah!</b> (${f(PECAH)}). Pecah di 3 club = panggung TIM terbuka.${b?` Rekor kamu di sini: ${f(b)}.`:''}`}$('stageCard').classList.remove('hide');mode='stageIntro';sApplause(1);setTimeout(()=>$('goBtn').focus(),50)})}
 function startSet(){document.body.classList.add('onStage');camYaw=0;$('toast').classList.add('low');$('dashBtn').textContent='Dodge';initAudio();$('stageCard').classList.add('hide');$('result').classList.add('hide');resetStage();$('stageHud').classList.remove('hide');$('sbubble').classList.remove('hide');$('dashBtn').classList.toggle('hide',!coarse);mode='stage';$('exitBtn').classList.remove('hide');toast(chosen==='Blindhuman'?'Kontrol terbalik! Kiri jadi kanan.':chosen==='DaniAdotye'?'Kursi roda: nggak bisa jauh dari mic.':"You're on!")}
 function leaveStage(){$('timCard').classList.add('hide');setMusic('city');document.body.classList.remove('onStage');$('exitBtn').classList.add('hide');$('toast').classList.remove('low');$('stageCard').classList.add('hide');$('result').classList.add('hide');$('stageHud').classList.add('hide');$('sbubble').classList.add('hide');$('dashBtn').classList.add('hide');
   fadeTo(()=>{clearStage();setMats(night?NITE:DAY);scene=city;cam=camC;const mk=W.meta.markers[curClub.m];curClub.lock=true;player.g.position.set(mk[0],0,mk[2]+2.2);player.g.rotation.y=0;Object.assign(pst,{vx:0,vz:0,vy:0,air:false});FOC.x=player.g.position.x;FOC.z=player.g.position.z;cityHud(true);mode='city';
