@@ -117,6 +117,13 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 #bdgPop .bi{font-size:28px}#bdgPop small{display:block;font:800 11px Nunito,sans-serif;color:#c4314b}#bdgPop b{display:block;font:800 16px Nunito,sans-serif}
 .lvUp{background:var(--yel);border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;margin:0 0 10px}
 
+#topR{flex-wrap:nowrap!important;max-width:none!important}#topL{align-items:stretch}#menuDrop #mNight{border-bottom:2px dashed #e6dccb;border-radius:9px 9px 0 0;margin-bottom:2px}
+@media(max-width:600px){#meChip .meTxt{display:none}#meChip{padding:2px 4px!important}#cityChip{min-width:0;flex:0 1 auto}#cityChip span{font-size:10px!important}}
+@media(max-width:600px){#topL{max-width:calc(100vw - 190px)}#cityChip span{white-space:normal!important;display:block;line-height:1.2}#cityChip b{font-size:12px!important}}
+@media(max-width:600px){#cityChip{max-width:calc(100vw - 262px);overflow:hidden}}
+@media(max-width:600px){#cityChip{max-width:calc(100vw - 292px)}#lbBtn span{display:none}#lbBtn{min-width:44px!important}}
+@media(max-width:600px){#meAv{width:32px!important;height:32px!important}#cityChip span{display:none!important}#cityChip{max-width:none}}
+
 #bubble,#sbubble{max-width:260px;line-height:1.22}
 #bubble.wide{max-width:min(380px,90vw)}#bubble .rd{font-weight:700;font-size:13px;margin-top:3px}
 #meChip{cursor:pointer;font:inherit;color:inherit;text-align:left}#meChip:focus-visible,#lbBtn:focus-visible,#swapBtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
@@ -211,8 +218,8 @@ canvas.grabbing{cursor:grabbing}
   <path d="M18 70 a42 42 0 0 1 14 -40" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><path d="M26 24 l7 6 -9 3z" fill="#ffd23f"/></svg>
   <h2>Putar HP kamu</h2><p>Kota Komika dimainkan dalam posisi miring (landscape).</p></div></div>
 
-<div id="topL"><div id="cityChip" class="chip hide"><b>Kota Komika</b><span id="career">Career score 0</span></div><button id="mute" class="chip hide">Sound: on</button><button id="nightBtn" class="chip hide"></button><button id="fsBtn" class="chip hide" aria-pressed="false"></button><button id="exitBtn" class="chip hide" aria-label="Keluar panggung, kembali ke jalan">&#10005; Keluar panggung</button></div>
-<div id="topR"><button id="lvBtn" class="chip hide" aria-label="Level"><span class="lvTop"><span aria-hidden="true">🏆</span><b id="lvNum">Lv 1</b></span><span id="lvName">Penonton</span><span class="lvBar"><i id="lvFill"></i></span></button><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="lbBtn" class="chip hide" aria-label="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Leaderboard</span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="swapBtn" role="menuitem">&#8635; Ganti komika</button><button id="resetBtn" role="menuitem">&#8634; Mulai dari nol</button><button id="quitBtn" role="menuitem" class="danger">&#9211; Keluar game</button></div></div>
+<div id="topL"><div id="cityChip" class="chip hide"><b>Kota Komika</b><span id="career">Career score 0</span></div><button id="lbBtn" class="chip hide" aria-label="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Leaderboard</span></button><button id="mute" class="chip hide">Sound: on</button><button id="nightBtn" class="chip hide"></button><button id="fsBtn" class="chip hide" aria-pressed="false"></button><button id="exitBtn" class="chip hide" aria-label="Keluar panggung, kembali ke jalan">&#10005; Keluar panggung</button></div>
+<div id="topR"><button id="lvBtn" class="chip hide" aria-label="Level"><span class="lvTop"><span aria-hidden="true">🏆</span><b id="lvNum">Lv 1</b></span><span id="lvName">Penonton</span><span class="lvBar"><i id="lvFill"></i></span></button><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="mSound" role="menuitem"></button><button id="mNight" role="menuitem"></button><button id="swapBtn" role="menuitem">&#8635; Ganti komika</button><button id="resetBtn" role="menuitem">&#8634; Mulai dari nol</button><button id="quitBtn" role="menuitem" class="danger">&#9211; Keluar game</button></div></div>
 <button type="button" class="aboutFoot hide" id="aboutFoot">About the author</button><div id="prompt" class="chip hide"></div>
 <div id="hint" class="chip hide keyonly"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat</div>
 <div id="stageHud" class="chip hide">
@@ -1271,6 +1278,8 @@ function setMats(P){for(const k in MATC){const m=MATC[k];if(k[0]==='e')m.emissiv
 const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>',
       SUNI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
 $('nightBtn').onclick=()=>setNight(!night);
+function menuLbl(){$('mSound').textContent=muted?'🔇 Suara: mati':'🔊 Suara: nyala';$('mNight').textContent=night?'🌙 Mode: malam':'☀️ Mode: siang'}
+$('mSound').onclick=()=>{setMute(!muted);menuLbl()};$('mNight').onclick=()=>{setNight(!night);menuLbl()};
 
 /* ---------- walkable heights ---------- */
 const HG={x0:-122,z0:-52,c:.25,w:696,h:416,a:null};
@@ -1457,7 +1466,7 @@ $('timOk').addEventListener('click',()=>{$('timCard').classList.add('hide');if(m
    FLOW
    ========================================================= */
 let scene=sel,cam=camSel;
-function cityHud(on){$('dashBtn').textContent=on?'Lompat':'Dodge';['cityChip','nightBtn','lvBtn','meChip','lbBtn','menuBtn','hint','minimap','tags','aboutFoot'].forEach(i=>$(i).classList.toggle('hide',!on));menuOpen(false);$('mute').classList.remove('hide');$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
+function cityHud(on){$('dashBtn').textContent=on?'Lompat':'Dodge';['cityChip','lvBtn','meChip','lbBtn','menuBtn','hint','minimap','tags','aboutFoot'].forEach(i=>$(i).classList.toggle('hide',!on));$('nightBtn').classList.add('hide');menuOpen(false);$('mute').classList.toggle('hide',on);menuLbl();$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
 function fadeTo(fn){mode='fade';$('fade').classList.add('on');setTimeout(()=>{fn();$('fade').classList.remove('on')},480)}
 let started=false;
 function syncMe(){const c=$('cityChip').getBoundingClientRect().height;if(!c)return;const me=$('meChip');me.style.height=c+'px';const a=Math.round(c-16);$('meAv').style.width=$('meAv').style.height=a+'px';$('meName').style.fontSize=Math.round(c*.29)+'px'}
