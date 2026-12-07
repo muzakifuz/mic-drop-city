@@ -1105,7 +1105,7 @@ function crossTex(){return canvasTex(128,128,(x,w,h)=>{x.fillStyle='#ffffff';x.f
 let KK=null;
 function kkTitle(){const F={K:['10001','10010','10100','11000','10100','10010','10001'],O:['01110','10001','10001','10001','10001','10001','01110'],T:['11111','00100','00100','00100','00100','00100','00100'],
   A:['01110','10001','10001','11111','10001','10001','10001'],M:['10001','11011','10101','10101','10001','10001','10001'],I:['111','010','010','010','010','010','111']};
-  const px=.3,dep=.55,g=new THREE.Group(),front=[],back=[];
+  const px=.22,dep=.45,g=new THREE.Group(),front=[],back=[];
   const line=(w,row)=>{const ws=[...w].map(c=>F[c][0].length);const tot=ws.reduce((a,b)=>a+b,0)+ws.length-1;let x0=-tot/2;
     [...w].forEach((c,ci)=>{F[c].forEach((r,ry)=>[...r].forEach((b,cx)=>{if(b!=='1')return;const X=(x0+cx+.5)*px,Y=(row*8+(6-ry)+.5)*px;
       const f=new THREE.BoxGeometry(px*1.02,px*1.02,dep);f.translate(X,Y,0);front.push(f);const k=new THREE.BoxGeometry(px*1.02,px*1.02,dep);k.translate(X+px*.28,Y-px*.28,-dep*.55);back.push(k)}));x0+=ws[ci]+1})};
@@ -1113,9 +1113,9 @@ function kkTitle(){const F={K:['10001','10010','10100','11000','10100','10010','
   const mf=M('#ffd23f'),mb=M('#ff3d7f');mf.transparent=mb.transparent=true;
   const a=new THREE.Mesh(THREE.BufferGeometryUtils.mergeBufferGeometries(front,false),mf),b=new THREE.Mesh(THREE.BufferGeometryUtils.mergeBufferGeometries(back,false),mb);
   for(const m of[a,b]){m.castShadow=true;g.add(m)}
-  const piv=new THREE.Group();g.position.y=0;piv.add(g);g.rotation.x=-.42;piv.rotation.y=CAM_YAW;piv.position.set(0,.9,2.6);
+  const piv=new THREE.Group();g.position.y=0;piv.add(g);g.rotation.x=-.42;piv.rotation.y=CAM_YAW;piv.position.set(0,.75,1.7);
   KK={g:piv,mats:[mf,mb],o:1};return piv}
-function kkUpdate(dt,p){if(!KK)return;const near=Math.abs(p.x)<7&&p.z<2.2&&p.z>-11;const t=near?.22:1;KK.o+=(t-KK.o)*Math.min(1,dt*5);
+function kkUpdate(dt,p){if(!KK)return;const near=Math.abs(p.x)<5.5&&p.z<1.4&&p.z>-9;const t=near?.22:1;KK.o+=(t-KK.o)*Math.min(1,dt*5);
   for(const m of KK.mats){m.opacity=KK.o;m.depthWrite=KK.o>.9}KK.g.children[0].position.y=Math.sin(performance.now()*.0012)*.08}
 function clinicSign(){const g=new THREE.Group(),bk=new THREE.Mesh(new THREE.BoxGeometry(3.3,.62,.06),M('#e23b3b'));bk.position.y=3.72;g.add(bk);for(const px of[-1.2,1.2]){const pp=new THREE.Mesh(new THREE.BoxGeometry(.07,.5,.07),M('#c9ccd3'));pp.position.set(px,3.25,-.06);g.add(pp)}
   const tx=canvasTex(512,96,(x,w,h)=>{x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.fillStyle='#e23b3b';x.fillRect(22,22,52,52);x.fillStyle='#fff';x.fillRect(41,28,14,40);x.fillRect(28,41,40,14);
