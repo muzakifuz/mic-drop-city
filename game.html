@@ -1188,7 +1188,7 @@ function spawnPeople(){
     {FIX.Yasril=1;const R=40.8,mb=motorbike();city.add(mb);const c=makeChar('Yasril',null);c.mode='moto';c.seat=.8;mb.add(c.g);c.g.position.set(0,0,-.16);c.isComic=true;comics.push(c);c.skate=mb;   // rides a motorbike round the city ring road + every neighbourhood road
      const nb=(z,d)=>[[-R,z-d],[-103,z-d],[-104.6,z],[-103,z+d],[-R,z+d]],path=[[R,-R],[-R,-R],...nb(-30,1.2),...nb(0,1.2),...nb(30,1.2),[-R,R],[R,R]];
      mb.position.set(R,0,-R);movers.push({obj:mb,riders:[c],path,speed:4.2,i:0,u:0,loop:true,bike:true,crank:null})}
-    N('Salviandu',-61.9,-42.7,0,'idle');                                                             // end of the driveway by the woods (teal scooter house)
+    F('Salviandu',-110.5,39.6,face(-110.5,39.6,-112,43),'idle');                                     // north-west corner sidewalk, where the street dead-ends at the woods
     N('ArioKriting',-14.8,24.4,0,'talk');                                                             // by the Mad for Punch side wall, parking lot
     F('Nurjinni',-101.0,15.0,face(-101.0,15.0,-103,14.3),'talk');                                                      // neighbourhood, in front of a house (north row)
     N('Sommy',12.4,31.0,(x,z)=>face(x,z,11,32),'idle');                                               // by the tree in front of TIM (left corner)
