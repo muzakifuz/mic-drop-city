@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Kota Komika">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Kota Komika</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,6 +148,24 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 #result .card{width:min(580px,100%)}#shareCard .card{width:min(560px,100%)!important}.shareBtns .btn{font-size:13.5px!important;padding:12px 8px!important;white-space:nowrap}
 
 #errBox{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;background:#fff0f3;color:#8a1230;border:2px solid #8a1230;border-radius:10px;padding:6px 10px;font:700 11px/1.35 Nunito,sans-serif;max-height:30vh;overflow:auto;word-break:break-word}
+
+/* login/register on short landscape screens (phone keyboard open): pin to top, two-column fields, hide extras */
+body:has(#authCard:not(.hide)) #topL,body:has(#authCard:not(.hide)) #topR{display:none!important}
+@media (max-height:520px){
+#authCard{place-items:start center;padding:6px 10px;bottom:auto;height:var(--vvh,100dvh)}
+#authCard .card{position:relative;width:min(760px,100%);max-height:calc(var(--vvh,100dvh) - 12px);padding:10px 16px 12px;box-shadow:5px 5px 0 var(--ink);border-width:3px;border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;align-content:start}
+#authCard .card>*{grid-column:1/-1}
+#authCard .card>.fld{grid-column:auto;margin:0}
+#authCard .card>.xClose{top:6px;right:8px;width:34px;height:34px}
+#authCard .kick,#authLead,#authForgot,#authCard .fld small{display:none!important}
+#authCard h2{font-size:20px;margin:0 46px 2px 0}
+#authCard .fld span{font-size:13px;margin-bottom:2px}
+#authCard .fld input{min-height:40px;padding:6px 10px;font-size:15px}
+#authCard .warn{font-size:12px;padding:6px 10px;margin:4px 0}#authCard .warn p{margin:0 0 3px}
+#authCard .row{margin-top:6px}#authCard .row .btn{min-height:40px;padding:6px 18px;font-size:15px}
+#authCard .note{margin:4px 0 0;font-size:12px}
+}
+@media (max-height:520px){#authCard .card:has(#rowPass2:not(.hide)){grid-template-columns:1fr 1fr 1fr}#authCard .warn .chk{margin-top:2px}}
 
 #bubble,#sbubble{max-width:260px;line-height:1.22}
 #bubble.wide{max-width:min(380px,90vw)}#bubble .rd{font-weight:700;font-size:13px;margin-top:3px}
@@ -1739,6 +1757,12 @@ function pickDone(){const n=NAMES[pickIdx];closeModal('pickCard');if(n===chosen)
   toast(`Sekarang kamu main sebagai ${dn(n)}`)}
 $('swapBtn').onclick=openPick;$('pickGo').onclick=pickDone;$('pickNo').onclick=()=>closeModal('pickCard');$('pickX').onclick=()=>closeModal('pickCard');
 $('pickCard').addEventListener('click',e=>{if(e.target.id==='pickCard')closeModal('pickCard')});
+// keep the login form inside the visible area when the phone keyboard opens (landscape especially)
+{const vv=window.visualViewport,setVH=()=>document.documentElement.style.setProperty('--vvh',(vv?vv.height:innerHeight)+'px');
+ setVH();if(vv){vv.addEventListener('resize',setVH);vv.addEventListener('scroll',setVH)}addEventListener('resize',setVH);
+ const seen=el=>{setTimeout(()=>{try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},280)};
+ for(const id of['fUser','fPass','fPass2'])$(id).addEventListener('focus',e=>seen(e.target));
+ if(vv)vv.addEventListener('resize',()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#authForm'))seen(a)});}
 
 /* =========================================================
    LEVEL + BADGES
