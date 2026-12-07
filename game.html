@@ -798,7 +798,7 @@ async function boot(){
     for(const r of C.boxes)if(near(r[5],r[7])&&r[1]===.22){r[5]+=dx;r[7]+=dz}
     for(const r of C.prims)if(near(r[6],r[8])&&r[2]===.03){r[6]+=dx;r[8]+=dz}}
    // game renamed: roundabout statue plaque
-   for(const l of C.labels)if(l[0]==='MIC DROP CITY')l[0]='KOTA KOMIKA';
+   C.labels=C.labels.filter(l=>l[0]!=='MIC DROP CITY');   // small plaque removed: the big 3D KOTA KOMIKA title replaces it
    // corner house on the middle street (west end) -> small clinic: white walls, teal roof, glass door, no porch lamps
    {const mk=(hex,base)=>{C.mats.push([hex,...C.mats[base].slice(1)]);return C.mats.length-1};
     for(const r of C.boxes){if(at(r[5],r[7],-106.5,-11.05)&&r[1]===6&&r[2]===3)r[0]=mk('#f6f6f2',r[0]);else if(at(r[5],r[7],-108.0,-8.01)&&r[2]===2.2)r[0]=mk('#9fd4e6',r[0])}
