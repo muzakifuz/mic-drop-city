@@ -1113,7 +1113,7 @@ function kkTitle(){const F={K:['10001','10010','10100','11000','10100','10010','
   const mf=M('#ffd23f'),mb=M('#ff3d7f');mf.transparent=mb.transparent=true;
   const a=new THREE.Mesh(THREE.BufferGeometryUtils.mergeBufferGeometries(front,false),mf),b=new THREE.Mesh(THREE.BufferGeometryUtils.mergeBufferGeometries(back,false),mb);
   for(const m of[a,b]){m.castShadow=true;g.add(m)}
-  const piv=new THREE.Group();g.position.y=0;piv.add(g);g.rotation.x=-.42;piv.rotation.y=CAM_YAW;piv.position.set(0,1.32,1.55);
+  const piv=new THREE.Group();g.position.y=0;piv.add(g);g.rotation.x=-.42;piv.rotation.y=CAM_YAW;piv.position.set(Math.sin(CAM_YAW)*1.55,1.32,Math.cos(CAM_YAW)*1.55);
   KK={g:piv,mats:[mf,mb],o:1};return piv}
 function kkUpdate(dt,p){if(!KK)return;const near=Math.abs(p.x)<4.5&&p.z<1.2&&p.z>-8;const t=near?.22:1;KK.o+=(t-KK.o)*Math.min(1,dt*5);
   for(const m of KK.mats){m.opacity=KK.o;m.depthWrite=KK.o>.9}KK.g.children[0].position.y=Math.sin(performance.now()*.0012)*.08}
