@@ -1200,7 +1200,8 @@ function spawnPeople(){
     {const MX=-48.5,MZ=-4.9,c=F('Megan',MX,MZ,face(MX,MZ,MX,0),'protest',{noCol:true});if(c){c.sign=protestSign('TOLAK!');c.g.add(c.sign);addCol([MX,MZ,.35,.35])}}   // protest by the tree at the Perumahan Tawa Indah gate
     N('Reynaldo',-32.4,28.6,(x,z)=>face(x,z,-34.6,28.6),'idle');                                      // motorbike parking beside Mad for Punch
     F('Rizko',-64.2,-3.55,0,'idle');
-    F('AlemanAko',-48.6,5.4,face(-48.6,5.4,-44,6.5),'look');                                       // Perumahan Tawa Indah gate, sizing up whoever walks in                                                                 // in front of his house
+    {const ax=4.4,az=47.45,c=F('AlemanAko',ax,az,face(ax,az,ax+1,az-.25),'talk');                     // grass verge south of the ring road below TIM, chatting with two locals
+     for(const[x,z,md]of[[ax+1.15,az-.35,'listen'],[ax+.75,az+.45,'talk']]){const n=makeNPC();place(n,x,z,face(x,z,ax+.5,az));n.mode=md;addStatic(n,.35)}}                                                                 // in front of his house
     F('Igeg',-111.1,-36.3,face(-111.1,-36.3,-106,-32),'look');     // corner sidewalk by the porch house                                         // by the red scooter beside a house
     N('Dzawig',-43.6,-45.6,(x,z)=>face(x,z,-38,-44),'look');                                          // woods corner near Mamot Gunshop
    }
