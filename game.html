@@ -849,7 +849,7 @@ async function boot(){
    // Roast Battle venue lot (north side of the top road): clear hedge + trees under the building
    {const inLot=(x,z)=>x>-3.4&&x<11.4&&z>-61&&z<-46;C.inst=C.inst.filter(r=>!inLot(r[2],r[4]));C.prims=C.prims.filter(r=>!(r[7]>.25&&inLot(r[6],r[8])));W.meta.cols=W.meta.cols.filter(c=>!inLot(c[0],c[1]));
     // paved lot: sidewalk curb + top, same materials as the city blocks
-    C.boxes.push([69,14,.2,14.2,.08,4,.1,-53.6,0,0,0,1],[70,13.7,.04,13.9,.02,4,.2,-53.6,0,0,0,1])}   // small plaque removed: the big 3D KOTA KOMIKA title replaces it
+    C.boxes.push([69,14,.2,13.5,.08,4,.1,-53.95,0,0,0,1],[70,13.7,.04,13.2,.02,4,.2,-53.95,0,0,0,1])}   // small plaque removed: the big 3D KOTA KOMIKA title replaces it
    // corner house on the middle street (west end) -> small clinic: white walls, teal roof, glass door, no porch lamps
    {const mk=(hex,base)=>{C.mats.push([hex,...C.mats[base].slice(1)]);return C.mats.length-1};
     for(const r of C.boxes){if(at(r[5],r[7],-106.5,-11.05)&&r[1]===6&&r[2]===3)r[0]=mk('#f6f6f2',r[0]);else if(at(r[5],r[7],-108.0,-8.01)&&r[2]===2.2)r[0]=mk('#9fd4e6',r[0])}
