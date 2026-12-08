@@ -847,7 +847,9 @@ async function boot(){
    // game renamed: roundabout statue plaque
    C.labels=C.labels.filter(l=>l[0]!=='MIC DROP CITY');
    // Roast Battle venue lot (north side of the top road): clear hedge + trees under the building
-   {const inLot=(x,z)=>x>-1.3&&x<9.6&&z>-57.6&&z<-47.4;C.inst=C.inst.filter(r=>!inLot(r[2],r[4]));C.prims=C.prims.filter(r=>!(r[7]>.25&&inLot(r[6],r[8])));W.meta.cols=W.meta.cols.filter(c=>!inLot(c[0],c[1]))}   // small plaque removed: the big 3D KOTA KOMIKA title replaces it
+   {const inLot=(x,z)=>x>-3.4&&x<11.4&&z>-61&&z<-46;C.inst=C.inst.filter(r=>!inLot(r[2],r[4]));C.prims=C.prims.filter(r=>!(r[7]>.25&&inLot(r[6],r[8])));W.meta.cols=W.meta.cols.filter(c=>!inLot(c[0],c[1]));
+    // paved lot: sidewalk curb + top, same materials as the city blocks
+    C.boxes.push([69,14,.2,14.2,.08,4,.1,-53.6,0,0,0,1],[70,13.7,.04,13.9,.02,4,.2,-53.6,0,0,0,1])}   // small plaque removed: the big 3D KOTA KOMIKA title replaces it
    // corner house on the middle street (west end) -> small clinic: white walls, teal roof, glass door, no porch lamps
    {const mk=(hex,base)=>{C.mats.push([hex,...C.mats[base].slice(1)]);return C.mats.length-1};
     for(const r of C.boxes){if(at(r[5],r[7],-106.5,-11.05)&&r[1]===6&&r[2]===3)r[0]=mk('#f6f6f2',r[0]);else if(at(r[5],r[7],-108.0,-8.01)&&r[2]===2.2)r[0]=mk('#9fd4e6',r[0])}
@@ -1628,7 +1630,7 @@ $('timOk').addEventListener('click',()=>{$('timCard').classList.add('hide');if(m
    MC applause verdict. Without a waiting player you roast a CPU comic.
    ========================================================= */
 let RB=null,AIV=null;
-const RCLUB={key:'roast',stg:'terpingkal',name:'Roast Battle',m:'DOOR_roast',tag:'Saling roasting · 2 komika',laugh:2.3,rate:.95,flight:1.45,neon:'#ff6a3d'};
+const RCLUB={key:'roast',stg:'roast',name:'Roast Battle',m:'DOOR_roast',tag:'Saling roasting · 2 komika',laugh:2.3,rate:.95,flight:1.45,neon:'#ff6a3d'};
 const ROAST_LEN=45;
 const curJK=()=>RB&&RB.jokes?RB.jokes:JOKES[chosen];
 const ROAST_T=[
@@ -1669,7 +1671,7 @@ const myRid=(()=>{let id=sessionStorage.getItem('kkRid');if(!id){id=Math.random(
 const myRName=()=>ACC&&ACC.username?ACC.username:dn(chosen);
 
 /* ---------- venue in the city ---------- */
-const RV={x:4,z:-52.5,ry:0};
+const RV={x:4,z:-54.4,ry:0};
 let rvPad=null;
 function roastVenue(){const g=new THREE.Group(),A=(m,x,y,z)=>{m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;g.add(m);return m};
   const wall=M('#2b2433'),trim=M('#ff6a3d'),dark=M('#141018');
@@ -1681,9 +1683,17 @@ function roastVenue(){const g=new THREE.Group(),A=(m,x,y,z)=>{m.position.set(x,y
   const sub=canvasTex(512,96,(c,w,h)=>{c.font=`44px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffd23f';c.fillText('Berani saling roasting?',w/2,h/2)});
   const sb=new THREE.Mesh(new THREE.PlaneGeometry(3.4,.64),new THREE.MeshBasicMaterial({map:sub,transparent:true}));sb.position.set(0,3.02,4.09);g.add(sb);
   const pad=new THREE.Mesh(new THREE.CircleGeometry(.9,32),new THREE.MeshBasicMaterial({color:'#ff6a3d',transparent:true,opacity:.75,depthWrite:false}));pad.rotation.x=-Math.PI/2;pad.position.set(0,.03,5.2);g.add(pad);rvPad=pad;
+  // lot props: street lamps, bench, planters, A-frame board
+  {const pole=M('#3a3440'),glow=new THREE.MeshBasicMaterial({color:'#ffe2a6'}),wood=M('#a8703f'),pot=M('#c96f45'),leaf=M('#4f9a4a',{flatShading:true});
+   for(const x of[-6.3,6.3]){A(box(.14,3.6,.14,pole),x,1.8,3.4);A(box(.9,.1,.14,pole),x+(x<0?.38:-.38),3.6,3.4);const b=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),glow);b.position.set(x+(x<0?.75:-.75),3.48,3.4);g.add(b)}
+   A(box(1.8,.08,.5,wood),-4.2,.5,2.1);A(box(1.8,.45,.08,wood),-4.2,.8,1.85);for(const x of[-4.95,-3.45])A(box(.08,.5,.45,pole),x,.25,2.1);
+   for(const x of[-2.3,2.3]){A(new THREE.Mesh(new THREE.CylinderGeometry(.42,.34,.6,10),pot),x,.3,4.7);A(new THREE.Mesh(new THREE.IcosahedronGeometry(.55,0),leaf),x,.95,4.7)}
+   const bt=canvasTex(256,320,(c,w,h)=>{c.fillStyle='#141018';c.fillRect(0,0,w,h);c.strokeStyle='#ff6a3d';c.lineWidth=8;c.strokeRect(8,8,w-16,h-16);c.textAlign='center';c.fillStyle='#ffd23f';c.font=`46px ${FONT}`;c.fillText('ROAST',w/2,82);c.fillText('MALAM',w/2,140);c.fillText('INI',w/2,198);c.fillStyle='#fff';c.font='bold 26px sans-serif';c.fillText('Lawan siapa aja',w/2,250);c.fillText('masuk aja 🔥',w/2,286)});
+   const fr=new THREE.Group();for(const sgn of[1,-1]){const pl=new THREE.Mesh(new THREE.PlaneGeometry(.8,1),new THREE.MeshBasicMaterial({map:bt,side:THREE.DoubleSide}));pl.position.set(0,.55,sgn*.14);pl.rotation.x=-sgn*.28;fr.add(pl)}fr.position.set(2.9,0,2.6);fr.rotation.y=-.5;g.add(fr)}
   g.position.set(RV.x,hAt(RV.x,RV.z),RV.z);g.rotation.y=RV.ry;city.add(g);
   const c=Math.cos(RV.ry),s=Math.sin(RV.ry),fx=s*5.2,fz=c*5.2;W.meta.markers.DOOR_roast=[RV.x+fx,.22,RV.z+fz,1,1];
-  const hw=Math.abs(c)>.5?5:4,hd=Math.abs(c)>.5?4:5;addCol([RV.x,RV.z,hw,hd])}
+  const hw=Math.abs(c)>.5?5:4,hd=Math.abs(c)>.5?4:5;addCol([RV.x,RV.z,hw,hd]);
+  const L=(lx,lz,r)=>addCol([RV.x+lx*c+lz*s,RV.z-lx*s+lz*c,r,r]);L(-6.3,3.4,.15);L(6.3,3.4,.15);L(-2.3,4.7,.42);L(2.3,4.7,.42);addCol([RV.x-4.2*c+2.1*s,RV.z+4.2*s+2.1*c,.95,.3])}
 let rvLock=false;
 function roastDoor(p){const mk=W.meta.markers.DOOR_roast;if(!mk)return;const d=Math.hypot(p.x-mk[0],p.z-mk[2]);
   if(rvPad){const k=1+Math.sin(T*3)*.05;rvPad.scale.set(k,k,1)}
@@ -1696,7 +1706,7 @@ function roastProps(on){
   if(rbStool&&rbStool.parent)rbStool.parent.remove(rbStool);if(!on||!RB)return;
   if(!rbStool){const g=new THREE.Group(),W_=M('#a8703f'),D=M('#5a3a1c');const a=(m,x,y,z)=>{m.position.set(x,y,z);m.castShadow=true;g.add(m)};
     a(new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,.07,16),W_),0,.6,0);for(const[x,z]of[[.16,.16],[-.16,.16],[.16,-.16],[-.16,-.16]])a(box(.04,.6,.04,D),x,.3,z);rbStool=g}
-  const s=ST.spc,top=sTop(),m=ST.mic;RB.sideP={x:s.x0+.9,z:m[2]+.3};RB.mcP={x:s.x1-.9,z:m[2]+.3};
+  const s=ST.spc,top=sTop(),m=ST.mic;RB.sideP={x:s.side!=null?s.side:s.x0+.9,z:m[2]+.3};RB.mcP={x:s.mcx!=null?s.mcx:s.x1-.9,z:m[2]+.3};
   rbStool.position.set(RB.sideP.x,top,RB.sideP.z);stage.add(rbStool)}
 function roastSideChar(name){if(RB.sideCh)stage.remove(RB.sideCh.g);const c=makeChar(name,BAGS[name]?{noBag:true}:null,{track:false});c.mode='sit';c.seat=sTop()+.64;
   c.g.position.set(RB.sideP.x,sTop(),RB.sideP.z);c.g.rotation.y=face(RB.sideP.x,RB.sideP.z,ST.mic[0],ST.mic[2]+.6);stage.add(c.g);RB.sideCh=c;
@@ -1715,7 +1725,7 @@ function rxSprite(e){if(!rxTex[e])rxTex[e]=canvasTex(128,128,(c,w,h)=>{c.font='9
 function newR(){return{phase:'lobby',net:false,wait:false,peers:{},opp:null,mid:null,host:false,order:null,setIdx:0,scores:{me:null,opp:null},fl:[],rps:{r:0,me:null,op:null},jokes:null,
   remote:false,cpu:false,inSet:false,rs:null,lastRx:0,lastSeen:0,sideFx:null,sideLaugh:0,stT:0,pgT:0,hereT:0,chal:null,ai:null}}
 function enterRoast(){if(GUEST&&false)return;setMusic('openmic');sDing();cityHud(false);curClub=RCLUB;
-  fadeTo(()=>{setMats(DAY);S.club=RCLUB;RB=newR();setupStage(RCLUB);roastPerformer(chosen);roastProps(true);roastSideChar(pick(cpuPool()));RB.sideCh.g.visible=false;resetStage();
+  fadeTo(()=>{setMats(DAY);S.club=RCLUB;RB=newR();buildRoastRoom();setupStage(RCLUB);roastPerformer(chosen);roastProps(true);roastSideChar(pick(cpuPool()));RB.sideCh.g.visible=false;resetStage();
     scene=stage;cam=camS;mode='roastUI';$('stageHud').classList.add('hide');showLobby();mcSay('Selamat datang di Roast Battle! Siapa berani?',3500)})}
 function cpuPool(){const s=new Set();for(const c of comics)if(c.isComic&&c.name&&TPL[c.name]&&c.name!==chosen)s.add(c.name);const a=[...s];return a.length?a:['Ozi']}
 function roastUI(id){for(const k of['roastCard','rpsCard','ordCard','rrCard'])$(k).classList.toggle('hide',k!==id)}
@@ -1873,6 +1883,45 @@ setInterval(()=>{if(!RB)return;const now=performance.now();
     if(RB.phase!=='result'&&RB.phase!=='verdict'){RT.send(rbTopic(),'pg',{});
       if(now-RB.lastSeen>15000){toast(`${RB.opp.n} terputus. Kamu menang!`);finish('forfeitWin')}
       else if(RB.remote&&RB.inSet&&now-(RB.lastSt||RB.t0)>20000){toast(`${RB.opp.n} nggak gerak lagi. Kamu menang!`);finish('forfeitWin')}}}},1000);
+
+/* ---------- Roast Battle interior (own stage set, built on first visit) ---------- */
+function buildRoastRoom(){if(STG.roast)return;const g=new THREE.Group(),A=(m,x,y,z,ry)=>{m.position.set(x,y,z);if(ry)m.rotation.y=ry;m.castShadow=true;m.receiveShadow=true;g.add(m);return m};
+  const TOP=.7,MZ=-3.8;
+  const brick=canvasTex(512,256,(c,w,h)=>{c.fillStyle='#1c1418';c.fillRect(0,0,w,h);for(let r=0;r<8;r++)for(let k=-1;k<9;k++){const x=k*64+(r%2?32:0);c.fillStyle=['#4a2a2c','#3e2326','#52302f','#442729'][(r*7+k*3)&3];c.fillRect(x+3,r*32+3,58,26)}});
+  brick.wrapS=brick.wrapT=THREE.RepeatWrapping;
+  const brickM=(rx,ry)=>{const t=brick.clone();t.needsUpdate=true;t.repeat.set(rx,ry);return new THREE.MeshStandardMaterial({map:t,roughness:.95})};
+  // floor + walls
+  A(box(17,.1,18,M('#2a2530',{roughness:.9})),0,-.05,.5);
+  for(let i=0;i<6;i++)A(box(17,.012,.08,M('#3a3440')),0,.006,-6+i*3);
+  A(box(17,7,.3,brickM(4,2)),0,3.5,-8.2);
+  for(const x of[-8.5,8.5])A(box(.3,7,18,brickM(4,2)),x,3.5,.5);
+  // neon sign on the back wall
+  const sign=canvasTex(1024,320,(c,w,h)=>{c.textAlign='center';c.textBaseline='middle';c.font=`150px ${FONT}`;c.shadowColor='#ff6a3d';c.shadowBlur=40;c.fillStyle='#ffb08a';c.fillText('ROAST',w/2,96);c.font=`110px ${FONT}`;c.shadowColor='#ff3d7f';c.fillStyle='#ffc2d6';c.fillText('BATTLE',w/2,232);
+    c.shadowBlur=24;c.shadowColor='#ffd23f';c.fillStyle='#ffd23f';for(const x of[120,w-120]){c.beginPath();c.moveTo(x,250);c.quadraticCurveTo(x-60,170,x-6,70);c.quadraticCurveTo(x+10,140,x+34,120);c.quadraticCurveTo(x+64,190,x,250);c.fill()}});
+  const sm=new THREE.Mesh(new THREE.PlaneGeometry(7.2,2.23),new THREE.MeshBasicMaterial({map:sign,transparent:true}));sm.position.set(0,3.75,-8.03);g.add(sm);
+  // posters on the side walls
+  const poster=(t1,t2,bg)=>canvasTex(256,360,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle='#141018';c.fillRect(14,14,w-28,h-28);c.textAlign='center';c.fillStyle=bg;c.font=`54px ${FONT}`;c.fillText(t1,w/2,140);c.fillStyle='#fff';c.font=`34px ${FONT}`;c.fillText(t2,w/2,210);c.font='64px sans-serif';c.fillText('🎤',w/2,300)});
+  [['NO','MERCY','#ff6a3d',-8.33,-4.5],['ROAST','TIAP MALAM','#ffd23f',-8.33,.5],['VS','KOMIKA','#ff3d7f',8.33,-4.5],['BALES','DONG!','#3dd6ff',8.33,.5]].forEach(([a,b,col,x,z])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.5,2.1),new THREE.MeshBasicMaterial({map:poster(a,b,col)}));m.position.set(x,3,z);m.rotation.y=x<0?Math.PI/2:-Math.PI/2;g.add(m)});
+  // ring-style stage: dark platform, orange LED edge, red/blue corner posts, ropes on 3 sides
+  A(box(13,TOP,6.6,M('#231d28')),0,TOP/2,-4.9);
+  const mat=canvasTex(512,256,(c,w,h)=>{c.fillStyle='#3a3046';c.fillRect(0,0,w,h);c.strokeStyle='#ff6a3d';c.lineWidth=10;c.strokeRect(14,14,w-28,h-28);c.globalAlpha=.25;c.fillStyle='#ff6a3d';c.font=`90px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('ROAST',w/2,h/2)});
+  const top=new THREE.Mesh(new THREE.PlaneGeometry(12.6,6.2),new THREE.MeshStandardMaterial({map:mat,roughness:.8}));top.rotation.x=-Math.PI/2;top.position.set(0,TOP+.005,-4.9);top.receiveShadow=true;g.add(top);
+  A(box(13.02,.07,.06,new THREE.MeshBasicMaterial({color:'#ff6a3d'})),0,TOP-.05,-1.6);
+  for(const x of[-6.2,6.2])for(const z of[-7.9,-1.9]){A(new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1.6,10),M(x<0?'#e0393b':'#2e7fe0')),x,TOP+.8,z);A(box(.26,.3,.26,M('#f4f1ea')),x,TOP+1.55,z)}
+  const rope=M('#f4f1ea');for(const y of[.55,.95,1.35]){A(box(12.4,.04,.04,rope),0,TOP+y,-7.9);for(const x of[-6.2,6.2])A(box(.04,.04,6,rope),x,TOP+y,-4.9)}
+  A(box(1.2,.6,.6,M('#2a2230')),-3.4,TOP+.3,-7.4);A(box(.9,.5,.06,new THREE.MeshBasicMaterial({color:'#ff3d7f'})),-3.4,TOP+.3,-7.08);
+  // truss + can lights
+  const tr=M('#2b2b30',{metalness:.5,roughness:.5});A(box(14,.18,.18,tr),0,6.6,-6.2);
+  for(const x of[-5,-2.5,0,2.5,5]){A(new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,.4,10),tr),x,6.3,-6.2);const l=new THREE.Mesh(new THREE.CircleGeometry(.14,12),new THREE.MeshBasicMaterial({color:x===0?'#ffe2a6':'#ff8a5c'}));l.rotation.x=Math.PI/2;l.position.set(x,6.09,-6.2);g.add(l)}
+  // audience chairs: 4 rows of 7, alternating orange/black
+  const seats=[];const cm=[M('#ff6a3d'),M('#24202a')],leg=M('#1a1a1e');
+  for(let r=0;r<4;r++)for(let k=0;k<7;k++){const x=-4.2+k*1.4+(r%2?.35:0),z=.6+r*1.45,m=cm[(r+k)&1];
+    A(box(.5,.06,.46,m),x,.45,z);A(box(.5,.5,.06,m),x,.72,z+.22);for(const dx of[-.2,.2])for(const dz of[-.18,.18])A(box(.04,.45,.04,leg),x+dx,.225,z+dz);seats.push([x,.45,z])}
+  g.visible=false;stage.add(g);
+  const micG=STG.terpingkal.micG.clone();micG.position.y+=TOP-STG.terpingkal.mic[1];g.add(micG);
+  const info={key:'roast'},mic=[0,TOP,MZ],cam=[0,8.6,13.4];
+  const sts=seats.map(s=>({x:s[0],z:s[2],top:s[1]+.06})).sort((a,b)=>Math.hypot(a.x-mic[0],a.z-mic[2])-Math.hypot(b.x-mic[0],b.z-mic[2])).slice(0,26);
+  STG.roast={g,info,spc:{x0:-3.7,x1:3.7,z0:-6.9,z1:-2.3,side:-5.1,mcx:5.1,light:'#ffc9a8'},mic,cam,seats:sts,aud:[],micG}}
 
 
 /* =========================================================
