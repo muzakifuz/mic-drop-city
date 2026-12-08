@@ -444,7 +444,7 @@ canvas.grabbing{cursor:grabbing}
   <p id="rBest"></p>
   <p id="rLevel" class="lvUp hide"></p>
   <p class="note" id="rSave" aria-live="polite"></p>
-  <div class="shareBtns resBtns"><button class="btn primary" id="encoreBtn">Coba lagi</button><button class="btn ghost" id="backBtn2">🎤 Closing, Terima Kasih!</button><button type="button" class="btn ghost iconBtn" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Bagikan</button></div>
+  <div class="shareBtns resBtns"><button class="btn primary" id="encoreBtn">Coba lagi</button><button class="btn ghost" id="backBtn2">Kembali ke jalan</button><button type="button" class="btn ghost iconBtn" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Bagikan</button></div>
 </div></div>
 
 <div id="stick" class="hide"><div id="knob"></div></div>
@@ -602,7 +602,7 @@ function makeChar(name,rc,opt={}){
   for(const bn of['hips','spine','neck','head','arm.L','fore.L','hand.L','arm.R','fore.R','hand.R','leg.L','shin.L','foot.L','leg.R','shin.R','foot.R']){
     const grp=new THREE.Group(),par=PARENT[bn],pp=par==='root'?root:pv[par];grp.position.set(pv[bn][0]-pp[0],pv[bn][1]-pp[1],pv[bn][2]-pp[2]);b[bn]=grp;b[par].add(grp);
     if(geo[bn])for(const cls in geo[bn]){const m=new THREE.Mesh(geo[bn][cls],classMat(cls));m.castShadow=opt.shadow!==false;m.receiveShadow=true;grp.add(m)}}
-  if(geo.root)for(const cls in geo.root){const m=new THREE.Mesh(geo.root[cls],classMat(cls));m.castShadow=opt.shadow!==false;m.receiveShadow=true;g.add(m)}
+  if(geo.root)for(const cls in geo.root){const m=new THREE.Mesh(geo.root[cls],classMat(cls));m.userData.rootPart=true;m.castShadow=opt.shadow!==false;m.receiveShadow=true;g.add(m)}
   const mo=new THREE.Group(),mp=t.mouth;mo.position.set(mp[0]-pv.head[0],mp[1]-pv.head[1],mp[2]-pv.head[2]+.002);b.head.add(mo);
   const dk=new THREE.Mesh(unitBox,mouthMat),te=new THREE.Mesh(unitBox,teethMat);te.position.z=.0015;mo.add(dk,te);
   const cur=MOUTHV.rest.slice();
@@ -1472,18 +1472,20 @@ function clampStage(p){const s=ST.spc;if(s.circle){const dx=p.x,dz=p.z-s.cz,d=Ma
 const HA=['HA!','HAHA','LOL','HA HA','HEH','BOO'].map((t,i)=>canvasTex(256,128,(g,W_,H_)=>{g.font=`64px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=12;g.strokeStyle='#23142b';g.strokeText(t,W_/2,H_/2);g.fillStyle=i===5?'#9aa0b5':(i%2?'#ffd23f':'#ff3d7f');g.fillText(t,W_/2,H_/2)}));
 const ringG=new THREE.RingGeometry(.3,.46,28);
 const LINES=['Ini teks dummy materi stand up #1.','Ini teks dummy materi stand up #2.','Punchline dummy, nanti diganti ya.','Setup dummy… tunggu sebentar…','Bit dummy tentang macet Jakarta.','Bit dummy tentang ojek online.','Callback dummy, pura-pura lucu dulu.'];
-const HOME_LIM=60;
 function isHome(){const k=S.club&&S.club.key;return(chosen==='Mocidik'&&k==='terpingkal')||(chosen==='Andovo'&&k==='madforpunch')||(chosen==='DaniAdotye'&&k==='tim')}
-const HECKLES=[['Jangan bercandain Gen Z!','Tenang, Dek. Jokes gue pendek kok, attention span kamu aman.','Oke, maaf… gue skip deh.'],
- ['Gak lucu, Bang!','Santai, Mas. Ketawanya bayar belakangan.','Hehe iya, maaf ya…'],
- ['Turun! Turun!','Saya juga mau turun, tapi tangganya Mas dudukin.','Bentar lagi kok, Mas.'],
- ['Materinya basi!','Kayak nasi di rumah Mas ya, dipanasin terus.','Ini materi baru kok…']];
+const HECKLES=[["Jangan bercandain Gen Z!", "Tenang, Dek. Jokes gue pendek kok, attention span kamu aman.", "Oke, maaf… gue skip deh."], ["Gak lucu, Bang!", "Santai, Mas. Ketawanya bayar belakangan.", "Hehe iya, maaf ya…"], ["Turun! Turun!", "Saya juga mau turun, tapi tangganya Mas dudukin.", "Bentar lagi kok, Mas."], ["Materinya basi!", "Kayak nasi di rumah Mas ya, dipanasin terus.", "Ini materi baru kok…"]];
 const MONEY={name:'saweran',money:true,make(){const g=new THREE.Group();const b=box(.38,.02,.18,M('#5fb86a'));g.add(b);const c=box(.12,.024,.12,M('#2e7d3a'));g.add(c);return g}};
-let HES=null;
+let HES=null,stChair=null;
+function daniChair(on){const g=comicCh.g;for(const m of g.children)if(m.userData.rootPart)m.visible=!on;
+  if(stChair&&stChair.parent)stChair.parent.remove(stChair);if(!on)return;
+  if(!stChair){const W=M('#a8703f'),D=M('#7a4c26'),c=new THREE.Group(),A=(m,x,y,z)=>{m.position.set(x,y,z);m.castShadow=true;c.add(m)};
+    A(box(.6,.06,.5,W),0,.43,.04);for(const x of[-.27,.27])for(const z of[-.17,.25])A(box(.05,.41,.05,D),x,.205,z);
+    for(const x of[-.27,.27])A(box(.05,.82,.05,D),x,.84,-.19);A(box(.6,.2,.04,W),0,1.14,-.19);A(box(.6,.06,.04,W),0,.8,-.19);stChair=c}
+  g.add(stChair)}
 const S={club:null,proj:[],debris:[],fly:[],fx:[],pend:[]};
 function clearStage(){for(const a of[...S.proj.map(q=>q.m),...S.proj.map(q=>q.mk),...S.debris.map(d=>d.m),...S.fly.map(f=>f.m),...S.fx.map(f=>f.s)])stage.remove(a);S.proj=[];S.debris=[];S.fly=[];S.fx=[];S.pend=[]}
 function resetStage(){$('timCard').classList.add('hide');$('hkBox').classList.add('hide');clearStage();Object.assign(S,{clean:false,score:0,combo:1,best:1,laughs:0,lives:3,meter:0,t:0,next:1.6,inv:0,over:0,shown:false,line:(Math.random()*LINES.length)|0,laughT:0,shake:0,jk:0,punch:'',punchT:0,akT:rand(3,4),akY:0,akV:0,home:isHome(),timeup:false,warn10:false,hk:null,hkN:0,hkGap:6,hkOrder:[...HECKLES.keys()].sort(()=>Math.random()-.5)});
-  const m=ST.mic;comicCh.g.position.set(m[0],m[1],m[2]+(chosen==='DaniAdotye'?.75:1.7));comicCh.g.rotation.set(0,0,0);comicCh.g.visible=true;Object.assign(cst,{vx:0,vz:0,dash:0,cd:0});
+  const m=ST.mic;comicCh.g.position.set(m[0],m[1],m[2]+(chosen==='DaniAdotye'?.75:1.7));comicCh.g.rotation.set(0,0,0);comicCh.g.visible=true;daniChair(chosen==='DaniAdotye');Object.assign(cst,{vx:0,vz:0,dash:0,cd:0});
   for(const a of ST.aud)a.thr=0;updHud()}
 function updHud(){if(S.lives===3&&S.score>=PECAH)S.clean=true;$('score').textContent=S.score.toLocaleString();$('combo').textContent='x'+S.combo;$('lives').innerHTML=[0,1,2].map(i=>`<span class="${i<S.lives?'':'off'}">&#9829;</span>`).join('')}
 let toastT=null;function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,1500)}
@@ -1503,6 +1505,7 @@ function hkAnswer(i){const k=S.hk;if(!k)return;S.hk=null;$('hkBox').classList.ad
   updHud()}
 $('hkA0').onclick=()=>hkAnswer(0);$('hkA1').onclick=()=>hkAnswer(1);
 addEventListener('keydown',e=>{if(!S.hk)return;if(e.code==='Digit1'||e.code==='Numpad1')hkAnswer(0);if(e.code==='Digit2'||e.code==='Numpad2')hkAnswer(1)});
+function homeClose(){if(mode!=='stage'||!S.home)return;S.timeup=true;mode='stageOver';S.over=0;sApplause(1.6);toast('Closing! Terima kasih 🎤');$('sbubble').classList.add('hide');$('exitBtn').classList.add('hide')}
 function hit(q){if(q.type.money){stage.remove(q.mk);q.gone=true;stage.remove(q.m);S.score+=150;sDing();toast('Saweran! +150 💵');const p=comicCh.g.position;fxText(1,p.x,p.y+2.6,p.z);updHud();return}
   S.lives--;S.combo=1;S.meter=Math.max(0,S.meter-.35);S.inv=1.3;S.shake=.35;sHit();const p=comicCh.g.position;
   const dx=p.x-q.m.position.x,dz=p.z-q.m.position.z,l=Math.hypot(dx,dz)||1;cst.vx=dx/l*7;cst.vz=dz/l*7;cst.dash=.12;
@@ -1525,8 +1528,7 @@ function updStage(dt){const p=comicCh.g.position,top=sTop();
     const inZ=md<ZONE,lt=S.club.laugh+Math.min(S.laughs*.04,1.2);
     if(S.punchT>0){}else if(inZ)S.meter+=dt/lt*(chosen==='BantingBete'?2:1);else S.meter=Math.max(0,S.meter-dt*.35);if(S.meter>=1)laugh();
     zoneRing.material.opacity=inZ?.95:.45+Math.sin(T*5)*.25;zoneFill.material.opacity=inZ?.22:.08;
-    if(S.home){S.next-=dt;if(S.next<=0){S.next=rand(2.2,3.6);const a=pick(ST.aud);if(a){a.hes=1.4;if(!HES)HES=canvasTex(256,128,(g,W_,H_)=>{g.font=`44px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=10;g.strokeStyle='#23142b';g.strokeText('GAK JADI',W_/2,H_/2);g.fillStyle='#9aa0b5';g.fillText('GAK JADI',W_/2,H_/2)});const h=headPos(a),s=new THREE.Sprite(new THREE.SpriteMaterial({map:HES,transparent:true,depthTest:false}));s.scale.set(1.3,.65,1);s.position.set(h.x,h.y+.9,h.z);s.renderOrder=6;stage.add(s);S.fx.push({s,t:1.2,vy:.6})}}
-      if(!S.warn10&&S.t>=HOME_LIM-10){S.warn10=true;toast('⏱️ 10 detik lagi')}if(S.t>=HOME_LIM){S.timeup=true;mode='stageOver';S.over=0;sApplause(1.6);toast('Waktu habis! Closing 🎤');$('sbubble').classList.add('hide')}}
+    if(S.home){S.next-=dt;if(S.next<=0){S.next=rand(2.2,3.6);const a=pick(ST.aud);if(a){a.hes=1.4;if(!HES)HES=canvasTex(256,128,(g,W_,H_)=>{g.font=`44px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=10;g.strokeStyle='#23142b';g.strokeText('GAK JADI',W_/2,H_/2);g.fillStyle='#9aa0b5';g.fillText('GAK JADI',W_/2,H_/2)});const h=headPos(a),s=new THREE.Sprite(new THREE.SpriteMaterial({map:HES,transparent:true,depthTest:false}));s.scale.set(1.3,.65,1);s.position.set(h.x,h.y+.9,h.z);s.renderOrder=6;stage.add(s);S.fx.push({s,t:1.2,vy:.6})}}}
     else{S.next-=dt;if(S.next<=0){const n=Math.random()<Math.min(.45,.05+S.t*.006+(S.club.rate>1.3?.15:0))?2+(Math.random()<.3?1:0):1;for(let i=0;i<n;i++)S.pend.push(i*.18);S.next=Math.max(.32,1.9-S.t*.02-S.laughs*.05)/S.club.rate*rand(.75,1.25)}}
     S.pend=S.pend.map(t=>t-dt).filter(t=>{if(t<=0){launch();return false}return true});
     if(S.inv>0){S.inv-=dt;comicCh.g.visible=Math.floor(S.inv*14)%2===0}else comicCh.g.visible=true;
@@ -1556,7 +1558,6 @@ function updStage(dt){const p=comicCh.g.position,top=sTop();
   const c=ST.cam,m=ST.mic,k=1;const fv=camS.aspect<.8?66:45;if(camS.fov!==fv){camS.fov=fv;camS.updateProjectionMatrix()}S.shake=Math.max(0,(S.shake||0)-dt);const sh=S.shake*.6;
   camS.position.set(m[0]+(c[0]-m[0])*k+rand(-sh,sh),m[1]+(c[1]-m[1])*k+rand(-sh,sh),m[2]+(c[2]-m[2])*k);camS.lookAt(m[0],m[1]+.9,m[2]+.6)}
 function showResult(){const lvA=myLv();$('exitBtn').classList.add('hide');sApplause(S.score<600?1:1.4);const H=S.home,pw=pecahCount(),c=S.club,prev=store.get('best_'+c.key,0),nb=!H&&S.score>prev;if(nb)store.set('best_'+c.key,S.score);
-  $('backBtn2').textContent=H?'🎤 Closing di Kandang Sendiri':'🎤 Closing, Terima Kasih!';
   if(!H){career+=S.score;store.set('career',career);updCareer()}
   $('rClub').textContent=c.name+' · '+dn(chosen);
   $('rTitle').textContent=S.score<600?'Tough room':S.score<1800?'Solid set':S.score<4000?'Pecah!':'Legendaris!';
@@ -1593,11 +1594,11 @@ function enterClub(c){setMusic('openmic');sDing();cityHud(false);curClub=c;fadeT
    $('scGoal').innerHTML=tim?`🎯 Target: minimal <b>Solid set</b> (600) buat lolos panggung TIM.${b?` Rekor kamu di sini: ${f(b)}.`:''}`
      :pecahDone?`✅ Kamu sudah <b>pecah</b> di sini (rekor ${f(b)}). Kejar <b>Legendaris!</b>`
      :`🎯 Target: <b>Pecah!</b> (${f(PECAH)}). Pecah di 3 club = panggung TIM terbuka.${b?` Rekor kamu di sini: ${f(b)}.`:''}`}$('stageCard').classList.remove('hide');mode='stageIntro';sApplause(1);setTimeout(()=>$('goBtn').focus(),50)})}
-function startSet(){document.body.classList.add('onStage');camYaw=0;$('toast').classList.add('low');$('dashBtn').textContent='Dodge';initAudio();$('stageCard').classList.add('hide');$('result').classList.add('hide');resetStage();$('stageHud').classList.remove('hide');$('sbubble').classList.remove('hide');$('dashBtn').classList.toggle('hide',!coarse);mode='stage';$('exitBtn').classList.remove('hide');toast(chosen==='Blindhuman'?'Kontrol terbalik! Kiri jadi kanan.':chosen==='DaniAdotye'?'Kursi roda macet. Nggak bisa ke mana-mana. Semoga beruntung!':chosen==='Restu'?'Mata kanan nggak lihat: ke kiri jadi pelan.':S.home?(chosen==='DaniAdotye'?'Di TIM nggak ada yang berani lempar 😅':'Kandang sendiri, nggak ada yang berani lempar 😅')+' · skor nggak masuk leaderboard':chosen==='BantingBete'?'Raja one-liner: tawa 2× cepat, skor ½ per joke':chosen==='Apes'?'Ada saweran! Tangkap uangnya 💵':chosen==='Ozi'?'Awas, ada heckler! Pilih jawaban dalam 3 detik.':"You're on!")}
+function startSet(){document.body.classList.add('onStage');camYaw=0;$('toast').classList.add('low');$('dashBtn').textContent='Dodge';initAudio();$('stageCard').classList.add('hide');$('result').classList.add('hide');resetStage();$('stageHud').classList.remove('hide');$('sbubble').classList.remove('hide');$('dashBtn').classList.toggle('hide',!coarse);mode='stage';{const eb=$('exitBtn');eb.innerHTML=S.home?'🎤 Closing, Terima Kasih!':'&#10005; Keluar panggung';eb.setAttribute('aria-label',S.home?'Closing, akhiri set dan lihat skor':'Keluar panggung, kembali ke jalan');eb.classList.remove('hide')}toast(chosen==='Blindhuman'?'Kontrol terbalik! Kiri jadi kanan.':chosen==='DaniAdotye'?'Kursi roda macet. Nggak bisa ke mana-mana. Semoga beruntung!':chosen==='Restu'?'Mata kanan nggak lihat: ke kiri jadi pelan.':S.home?(chosen==='DaniAdotye'?'Di TIM nggak ada yang berani lempar 😅':'Kandang sendiri, nggak ada yang berani lempar 😅')+' · skor nggak masuk leaderboard':chosen==='BantingBete'?'Raja one-liner: tawa 2× cepat, skor ½ per joke':chosen==='Apes'?'Ada saweran! Tangkap uangnya 💵':chosen==='Ozi'?'Awas, ada heckler! Pilih jawaban dalam 3 detik.':"You're on!")}
 function leaveStage(){$('timCard').classList.add('hide');setMusic('city');document.body.classList.remove('onStage');$('exitBtn').classList.add('hide');$('toast').classList.remove('low');$('stageCard').classList.add('hide');$('result').classList.add('hide');$('stageHud').classList.add('hide');$('sbubble').classList.add('hide');$('dashBtn').classList.add('hide');
   fadeTo(()=>{clearStage();setMats(night?NITE:DAY);scene=city;cam=camC;const mk=W.meta.markers[curClub.m];curClub.lock=true;player.g.position.set(mk[0],0,mk[2]+2.2);player.g.rotation.y=0;Object.assign(pst,{vx:0,vz:0,vy:0,air:false});FOC.x=player.g.position.x;FOC.z=player.g.position.z;cityHud(true);mode='city';
     if(timPass){timPass=false;setTimeout(()=>{if(mode!=='city')return;$('timCard').classList.remove('hide');$('timOk').focus()},700)}})}
-$('exitBtn').onclick=()=>{if(mode==='stage'||mode==='stageOver'){toast('Set dibatalkan');leaveStage()}};
+$('exitBtn').onclick=()=>{if(S.home&&mode==='stage'){homeClose();return}if(mode==='stage'||mode==='stageOver'){toast('Set dibatalkan');leaveStage()}};
 function openSwap(){if(mode!=='city')return;mode='menu';Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$('swapCareer').textContent=career.toLocaleString();$('swapCard').classList.remove('hide');setTimeout(()=>$('swapNo').focus(),30)}
 function closeSwap(){$('swapCard').classList.add('hide');mode='city';$('menuBtn').focus()}
 // change comic in place: rebuild the player model, keep position; the city NPC of the new comic steps aside (hidden), the old one comes back
