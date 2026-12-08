@@ -247,6 +247,11 @@ canvas.grabbing{cursor:grabbing}
 #meName{font:15px Bungee,sans-serif;color:var(--ink)}
 #bubble.pop{animation:bubPop .35s ease-out}
 #toast.low{top:auto;bottom:28px}
+.rwAnim{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 2px;height:56px}.rwAnim span{font-size:2.4em;animation:rwBob 1.2s ease-in-out infinite}
+.rwAnim i{width:12px;height:12px;border-radius:50%;background:#ff6a3d;animation:rwDot 1.2s ease-in-out infinite}.rwAnim i:nth-child(3){animation-delay:.2s}.rwAnim i:nth-child(4){animation-delay:.4s}
+@keyframes rwDot{0%,80%,100%{transform:scale(.5);opacity:.35}40%{transform:scale(1);opacity:1}}@keyframes rwBob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(8deg)}}
+#rwCard h2,#rwCard .rwTime{text-align:center}.rwTime{font-weight:800;font-size:1.1em;margin:6px 0}#rwCard .row{justify-content:center}
+@media (prefers-reduced-motion:reduce){.rwAnim span,.rwAnim i{animation:none}}
 #rqList{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px;max-height:210px;overflow:auto}#rqList li{display:flex;align-items:center;gap:10px;background:#fff6e8;border-radius:12px;padding:6px 8px}#rqList li img{width:38px;height:38px;border-radius:8px;background:#eee}
 #rqList li span{flex:1;display:flex;flex-direction:column;line-height:1.15}#rqList li small{opacity:.7}#rqList li .btn{padding:8px 14px;min-height:40px}#rqList li.empty{display:block;opacity:.75;font-size:.92em}#rqWait.on{background:var(--yel)}
 .rpsBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.rpsBtns button{font:inherit;font-size:2.4em;line-height:1;padding:12px 4px 8px;border-radius:16px;border:3px solid #23142b;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -458,6 +463,15 @@ canvas.grabbing{cursor:grabbing}
   <ul id="rqList" class="rqList"></ul>
   <p class="note" id="rqNote"></p>
   <div class="row"><button class="btn primary" id="rqCpu">Lawan komputer</button><button class="btn ghost" id="rqWait">Tunggu lawan</button><button class="btn ghost" id="rqBack">Kembali ke jalan</button></div>
+</div></div>
+<div id="rwCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="rwTitle">
+  <p class="kick">Roast Battle</p>
+  <div class="rwAnim" aria-hidden="true"><span>🎤</span><i></i><i></i><i></i></div>
+  <h2 id="rwTitle">Nunggu lawan…</h2>
+  <p>Kamu masuk daftar tunggu. Begitu ada pemain yang nantang, kamu langsung dapat notifikasi buat terima atau tolak.</p>
+  <p class="rwTime" id="rwTime" aria-live="off">Udah nunggu 0:00</p>
+  <p class="note" id="rwTip"></p>
+  <div class="row"><button class="btn ghost" id="rwBack">Kembali</button></div>
 </div></div>
 <div id="rpsCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="rpsTitle">
   <p class="kick">Roast Battle</p><h2 id="rpsTitle">Suit dulu!</h2>
@@ -1728,14 +1742,14 @@ function enterRoast(){if(GUEST&&false)return;setMusic('openmic');sDing();cityHud
   fadeTo(()=>{setMats(DAY);S.club=RCLUB;RB=newR();buildRoastRoom();setupStage(RCLUB);roastPerformer(chosen);roastProps(true);roastSideChar(pick(cpuPool()));RB.sideCh.g.visible=false;resetStage();
     scene=stage;cam=camS;mode='roastUI';$('stageHud').classList.add('hide');showLobby();mcSay('Selamat datang di Roast Battle! Siapa berani?',3500)})}
 function cpuPool(){const s=new Set();for(const c of comics)if(c.isComic&&c.name&&TPL[c.name]&&c.name!==chosen)s.add(c.name);const a=[...s];return a.length?a:['Ozi']}
-function roastUI(id){for(const k of['roastCard','rpsCard','ordCard','rrCard'])$(k).classList.toggle('hide',k!==id)}
+function roastUI(id){for(const k of['roastCard','rwCard','rpsCard','ordCard','rrCard'])$(k).classList.toggle('hide',k!==id)}
 function roastCleanup(){if(!RB)return;try{if(RB.mid){RT.send(rbTopic(),'quit',{});RT.leave(rbTopic())}RT.send(LOBBY,'bye',{id:myRid});RT.leave(LOBBY)}catch(e){}
   roastUI(null);for(const k of['rxBar','rvBox','rChal','rHud','mcb'])$(k).classList.add('hide');roastProps(false);if(RB.mcCh)stage.remove(RB.mcCh.g);if(RB.sideCh)stage.remove(RB.sideCh.g);for(const f of RB.fl)stage.remove(f.s);AIV=null;RB=null;
   const eb=$('exitBtn');eb.innerHTML='&#10005; Keluar panggung';eb.setAttribute('aria-label','Keluar panggung, kembali ke jalan')}
 const rbTopic=()=>'kk-roast-'+RB.mid;
 
 /* ---------- lobby ---------- */
-function showLobby(){RB.phase='lobby';RB.net=false;RB.opp=null;RB.mid=null;RB.order=null;RB.setIdx=0;RB.scores={me:null,opp:null};RB.inSet=false;RB.remote=false;RB.cpu=false;
+function showLobby(){RB.phase='lobby';RB.wait=false;RB.net=false;RB.opp=null;RB.mid=null;RB.order=null;RB.setIdx=0;RB.scores={me:null,opp:null};RB.inSet=false;RB.remote=false;RB.cpu=false;
   $('rxBar').classList.add('hide');$('rvBox').classList.add('hide');$('rHud').classList.add('hide');$('exitBtn').classList.add('hide');
   if(RB.sideCh)RB.sideCh.g.visible=false;roastUI('roastCard');RT.join(LOBBY,lobbyMsg);RB.hereT=0;lobbyRender();setTimeout(()=>{try{$('rqCpu').focus({preventScroll:true})}catch(e){}},60)}
 function lobbyMsg(ev,p){if(!RB)return;
@@ -1752,11 +1766,14 @@ function lobbyBeat(){if(!RB||RB.phase!=='lobby')return;RT.send(LOBBY,'here',{id:
 function lobbyRender(){if(!RB)return;const L=Object.values(RB.peers).filter(p=>p.w&&!p.b).sort((a,b)=>a.n.localeCompare(b.n));
   $('rqList').innerHTML=L.length?L.map(p=>`<li><img src="${AV[p.c]||''}" alt=""><span><b>${esc(p.n)}</b><small>${esc(dn(p.c)||'')}</small></span><button class="btn primary" data-rid="${esc(p.id)}" ${RB.pend?'disabled':''}>${RB.pend&&RB.pend.id===p.id?'Nunggu…':'Tantang'}</button></li>`).join('')
     :'<li class="empty">Belum ada yang nunggu lawan. Tunggu di sini, atau lawan komputer dulu.</li>';
-  $('rqWait').textContent=RB.wait?'Batal nunggu':'Tunggu lawan';$('rqWait').classList.toggle('on',RB.wait);
-  $('rqNote').textContent=RB.wait?'Kamu ada di daftar tunggu. Pemain lain bisa nantang kamu.':'Masuk daftar tunggu supaya pemain lain bisa nantang kamu.'}
+  $('rqNote').textContent='Masuk daftar tunggu supaya pemain lain bisa nantang kamu.'}
 $('rqList').addEventListener('click',e=>{const b=e.target.closest('button[data-rid]');if(!b||!RB||RB.pend)return;const p=RB.peers[b.dataset.rid];if(!p)return;
   const mid=Math.random().toString(36).slice(2,10);RB.pend={id:p.id,n:p.n,c:p.c,mid,until:performance.now()+12000};RT.send(LOBBY,'chal',{to:p.id,from:myRid,n:myRName(),c:chosen,mid});lobbyRender();toast(`Nantang ${p.n}…`)});
-$('rqWait').onclick=()=>{if(!RB)return;RB.wait=!RB.wait;lobbyRender();lobbyBeat()};
+const RW_TIPS=['Sambil nunggu, siapin roasting terbaikmu.','Tips: berdiri di lingkaran kuning biar laugh meter naik.','Yang menang suit boleh pilih tampil duluan atau belakangan.','Reaksi 👎😭😴🤡👏 bisa dipakai pas lawan lagi tampil.'];
+function showWait(){RB.wait=true;RB.waitT0=performance.now();lobbyBeat();roastUI('rwCard');$('rwTip').textContent=pick(RW_TIPS);rwTick();setTimeout(()=>{try{$('rwBack').focus({preventScroll:true})}catch(e){}},60)}
+function rwTick(){if(!RB||!RB.wait)return;const s=Math.floor((performance.now()-RB.waitT0)/1000);$('rwTime').textContent=`Udah nunggu ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s>0&&s%15===0)$('rwTip').textContent=pick(RW_TIPS)}
+$('rqWait').onclick=()=>{if(!RB||RB.phase!=='lobby')return;showWait()};
+$('rwBack').onclick=()=>{if(!RB)return;RB.wait=false;lobbyBeat();roastUI('roastCard');lobbyRender();setTimeout(()=>{try{$('rqWait').focus({preventScroll:true})}catch(e){}},60)};
 $('rqCpu').onclick=()=>{if(!RB)return;const c=pick(cpuPool());RB.wait=false;lobbyBeat();startMatch({id:'cpu',n:dn(c),c,cpu:true},null,true)};
 $('rqBack').onclick=()=>leaveStage();
 function chalAnswer(ok){if(!RB||!RB.chal)return;const c=RB.chal;RB.chal=null;$('rChal').classList.add('hide');
@@ -1877,7 +1894,7 @@ document.querySelectorAll('#rxBar button').forEach(b=>b.onclick=()=>{if(!RB||!RB
   b.classList.add('cd');setTimeout(()=>b.classList.remove('cd'),2000)});
 
 // timers that must keep running in background tabs (rAF pauses there)
-setInterval(()=>{if(!RB)return;const now=performance.now();
+setInterval(()=>{if(!RB)return;const now=performance.now();if(RB.phase==='lobby'&&RB.wait)rwTick();
   if(RB.phase==='lobby'){RB.hereT-=1;if(RB.hereT<=0){RB.hereT=3;lobbyBeat()}}
   if(RB.net&&RB.mid){if(!RB.hiOk)RT.send(rbTopic(),'hi',{});
     if(RB.phase!=='result'&&RB.phase!=='verdict'){RT.send(rbTopic(),'pg',{});
