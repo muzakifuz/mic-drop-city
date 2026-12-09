@@ -269,7 +269,7 @@ canvas.grabbing{cursor:grabbing}
 #rvBox{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:55;width:min(520px,94vw);background:#fffaf2;color:#23142b;border:3px solid #23142b;border-radius:18px;padding:10px 14px;box-shadow:0 8px 0 rgba(0,0,0,.3)}
 #rvBox small{font-weight:800;opacity:.7}.rvRow{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin-top:8px}.rvRow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rvRow span{text-align:right;font-weight:800}
 .rvM{height:18px;background:#eee3d3;border-radius:9px;overflow:hidden}.rvM i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff3d7f);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-#rHud{position:fixed;top:14px;right:14px;z-index:40;padding:8px 14px;font-weight:700}
+#rHud{font-weight:700;justify-content:center;gap:6px;border-bottom:1px dashed rgba(35,20,43,.2);padding-bottom:3px;margin-bottom:3px}#rHud b{color:var(--pink)}#rHud.hide{display:none}
 #mcb{position:fixed;transform:translate(-50%,-100%);z-index:3;pointer-events:none;background:#23142b;color:#fff}#mcb:after{border-top-color:#23142b}
 #hkBox{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(520px,94vw);background:#23142b;color:#fff;border:3px solid var(--yel);border-radius:18px;padding:12px 14px 12px;box-shadow:0 8px 0 rgba(0,0,0,.35);text-align:center}
 #hkBox small{opacity:.8;font-weight:700}#hkQ{margin:4px 0 10px;font-size:1.15em;font-weight:800;color:var(--yel)}
@@ -294,6 +294,7 @@ canvas.grabbing{cursor:grabbing}
 <button type="button" class="aboutFoot hide" id="aboutFoot">About the author</button><div id="prompt" class="chip hide"></div>
 <div id="hint" class="chip hide keyonly"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat</div>
 <div id="stageHud" class="chip hide">
+  <div class="mrow hide" id="rHud"></div>
   <div class="mrow"><span class="disp">Laugh meter</span><span id="combo">x1</span></div>
   <div class="meter"><i id="mfill"></i></div>
   <div class="mrow"><span id="score">0</span><span id="lives"></span></div>
@@ -502,7 +503,6 @@ canvas.grabbing{cursor:grabbing}
 <div id="rChal" class="hide" role="alertdialog" aria-labelledby="rChalTxt"><p id="rChalTxt"></p><div class="row"><button class="btn primary" id="rChalYes">Terima</button><button class="btn ghost" id="rChalNo">Tolak</button></div></div>
 <div id="rxBar" class="hide" aria-label="Reaksi"><button type="button" data-i="0" aria-label="Jempol bawah">👎</button><button type="button" data-i="1" aria-label="Nangis">😭</button><button type="button" data-i="2" aria-label="Ngantuk">😴</button><button type="button" data-i="3" aria-label="Badut">🤡</button><button type="button" data-i="4" aria-label="Respect">👏</button></div>
 <div id="rvBox" class="hide" aria-live="polite"><small>Applause meter</small><div class="rvRow"><b id="rvA"></b><div class="rvM"><i id="rvAf"></i></div><span id="rvAs"></span></div><div class="rvRow"><b id="rvB"></b><div class="rvM"><i id="rvBf"></i></div><span id="rvBs"></span></div></div>
-<div id="rHud" class="chip hide"></div>
 <div id="mcb" class="hide"></div>
 <div id="result" class="wrap hide"><div class="card">
   <p class="kick" id="rClub"></p>
