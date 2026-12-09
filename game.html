@@ -247,6 +247,12 @@ canvas.grabbing{cursor:grabbing}
 #meName{font:15px Bungee,sans-serif;color:var(--ink)}
 #bubble.pop{animation:bubPop .35s ease-out}
 #toast.low{top:auto;bottom:28px}
+.rqBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.rqBtns .btn{width:100%;margin:0}#rqBack{grid-column:1/-1}
+.rsGrid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:12px 0 4px;text-align:center}.rsGrid b{display:block;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rsTile{font-size:2.4em;line-height:1;padding:12px 4px 8px;border-radius:16px;border:3px solid #23142b;background:#fff;display:flex;flex-direction:column;align-items:center;gap:4px}.rsTile small{font-size:.32em;font-weight:800}
+.rsTile.win{background:var(--yel)}.rsTile.wait{animation:rsPulse 1s ease-in-out infinite;color:#999}@keyframes rsPulse{50%{opacity:.4}}
+.rsVs{font-weight:900;font-size:1.3em;color:#ff3d7f}.rsMsg{text-align:center;font-weight:800;font-size:1.1em;min-height:1.4em}#rsTitle{text-align:center}
+@media (prefers-reduced-motion:reduce){.rsTile.wait{animation:none}}
 .rwAnim{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 2px;height:56px}.rwAnim span{font-size:2.4em;animation:rwBob 1.2s ease-in-out infinite}
 .rwAnim i{width:12px;height:12px;border-radius:50%;background:#ff6a3d;animation:rwDot 1.2s ease-in-out infinite}.rwAnim i:nth-child(3){animation-delay:.2s}.rwAnim i:nth-child(4){animation-delay:.4s}
 @keyframes rwDot{0%,80%,100%{transform:scale(.5);opacity:.35}40%{transform:scale(1);opacity:1}}@keyframes rwBob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(8deg)}}
@@ -462,7 +468,7 @@ canvas.grabbing{cursor:grabbing}
   <p class="tierHead">Lagi nunggu lawan:</p>
   <ul id="rqList" class="rqList"></ul>
   <p class="note" id="rqNote"></p>
-  <div class="row"><button class="btn primary" id="rqCpu">Lawan komputer</button><button class="btn ghost" id="rqWait">Tunggu lawan</button><button class="btn ghost" id="rqBack">Kembali ke jalan</button></div>
+  <div class="rqBtns"><button class="btn primary" id="rqCpu">Lawan komputer</button><button class="btn ghost" id="rqWait">Tunggu lawan</button><button class="btn ghost" id="rqBack">Kembali ke jalan</button></div>
 </div></div>
 <div id="rwCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="rwTitle">
   <p class="kick">Roast Battle</p>
@@ -476,7 +482,12 @@ canvas.grabbing{cursor:grabbing}
 <div id="rpsCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="rpsTitle">
   <p class="kick">Roast Battle</p><h2 id="rpsTitle">Suit dulu!</h2>
   <div id="rpsBtns" class="rpsBtns"><button type="button" data-i="0" aria-label="Batu">✊<small>Batu</small></button><button type="button" data-i="1" aria-label="Kertas">✋<small>Kertas</small></button><button type="button" data-i="2" aria-label="Gunting">✌️<small>Gunting</small></button></div>
-  <p class="rpsVs" id="rpsVs"></p><p id="rpsMsg" aria-live="polite"></p><div class="hkT"><i id="rpsBar"></i></div>
+  <p id="rpsMsg" aria-live="polite"></p><div class="hkT"><i id="rpsBar"></i></div>
+</div></div>
+<div id="rpsShowCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="rsTitle">
+  <p class="kick">Roast Battle</p><h2 id="rsTitle">Suit!</h2>
+  <div class="rsGrid"><div><div class="rsTile" id="rsMeT"></div><b id="rsMeN">Kamu</b></div><span class="rsVs">VS</span><div><div class="rsTile" id="rsOpT"></div><b id="rsOpN"></b></div></div>
+  <p class="rsMsg" id="rsMsg" aria-live="polite"></p>
 </div></div>
 <div id="ordCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="ordTitle">
   <p class="kick">Roast Battle</p><h2 id="ordTitle">Siapa duluan?</h2>
@@ -1742,7 +1753,7 @@ function enterRoast(){if(GUEST&&false)return;setMusic('openmic');sDing();cityHud
   fadeTo(()=>{setMats(DAY);S.club=RCLUB;RB=newR();buildRoastRoom();setupStage(RCLUB);roastPerformer(chosen);roastProps(true);roastSideChar(pick(cpuPool()));RB.sideCh.g.visible=false;resetStage();
     scene=stage;cam=camS;mode='roastUI';$('stageHud').classList.add('hide');showLobby();mcSay('Selamat datang di Roast Battle! Siapa berani?',3500)})}
 function cpuPool(){const s=new Set();for(const c of comics)if(c.isComic&&c.name&&TPL[c.name]&&c.name!==chosen)s.add(c.name);const a=[...s];return a.length?a:['Ozi']}
-function roastUI(id){for(const k of['roastCard','rwCard','rpsCard','ordCard','rrCard'])$(k).classList.toggle('hide',k!==id)}
+function roastUI(id){for(const k of['roastCard','rwCard','rpsCard','rpsShowCard','ordCard','rrCard'])$(k).classList.toggle('hide',k!==id)}
 function roastCleanup(){if(!RB)return;try{if(RB.mid){RT.send(rbTopic(),'quit',{});RT.leave(rbTopic())}RT.send(LOBBY,'bye',{id:myRid});RT.leave(LOBBY)}catch(e){}
   roastUI(null);for(const k of['rxBar','rvBox','rChal','rHud','mcb'])$(k).classList.add('hide');roastProps(false);if(RB.mcCh)stage.remove(RB.mcCh.g);if(RB.sideCh)stage.remove(RB.sideCh.g);for(const f of RB.fl)stage.remove(f.s);AIV=null;RB=null;
   const eb=$('exitBtn');eb.innerHTML='&#10005; Keluar panggung';eb.setAttribute('aria-label','Keluar panggung, kembali ke jalan')}
@@ -1769,7 +1780,7 @@ function lobbyRender(){if(!RB)return;const L=Object.values(RB.peers).filter(p=>p
   $('rqNote').textContent='Masuk daftar tunggu supaya pemain lain bisa nantang kamu.'}
 $('rqList').addEventListener('click',e=>{const b=e.target.closest('button[data-rid]');if(!b||!RB||RB.pend)return;const p=RB.peers[b.dataset.rid];if(!p)return;
   const mid=Math.random().toString(36).slice(2,10);RB.pend={id:p.id,n:p.n,c:p.c,mid,until:performance.now()+12000};RT.send(LOBBY,'chal',{to:p.id,from:myRid,n:myRName(),c:chosen,mid});lobbyRender();toast(`Nantang ${p.n}…`)});
-const RW_TIPS=['Sambil nunggu, siapin roasting terbaikmu.','Tips: berdiri di lingkaran kuning biar laugh meter naik.','Yang menang suit boleh pilih tampil duluan atau belakangan.','Reaksi 👎😭😴🤡👏 bisa dipakai pas lawan lagi tampil.'];
+const RW_TIPS=['Tips: berdiri di lingkaran kuning biar laugh meter naik.','Yang menang suit boleh pilih tampil duluan atau belakangan.','Reaksi 👎😭😴🤡👏 bisa dipakai pas lawan lagi tampil.'];
 function showWait(){RB.wait=true;RB.waitT0=performance.now();lobbyBeat();roastUI('rwCard');$('rwTip').textContent=pick(RW_TIPS);rwTick();setTimeout(()=>{try{$('rwBack').focus({preventScroll:true})}catch(e){}},60)}
 function rwTick(){if(!RB||!RB.wait)return;const s=Math.floor((performance.now()-RB.waitT0)/1000);$('rwTime').textContent=`Udah nunggu ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s>0&&s%15===0)$('rwTip').textContent=pick(RW_TIPS)}
 $('rqWait').onclick=()=>{if(!RB||RB.phase!=='lobby')return;showWait()};
@@ -1796,21 +1807,24 @@ function matchMsg(ev,p){if(!RB||!RB.mid)return;RB.lastSeen=performance.now();
   else if(ev==='quit'){if(RB.phase!=='result'){toast(`${RB.opp.n} keluar. Kamu menang!`);finish('forfeitWin')}}}
 function rpsLeft(){return Math.max(0,Math.ceil((RB.rps.until-performance.now())/1000))}
 function startRps(){RB.phase='rps';RB.rps={r:(RB.rps.r||0)+1,me:null,op:null,until:performance.now()+6000};roastUI('rpsCard');$('rpsMsg').textContent='Pilih dalam 6 detik';
-  for(const b of document.querySelectorAll('#rpsBtns button'))b.classList.remove('on'),b.disabled=false;$('rpsVs').textContent='';
+  for(const b of document.querySelectorAll('#rpsBtns button'))b.classList.remove('on'),b.disabled=false;for(const k of['rsMeT','rsOpT'])$(k).classList.remove('win');
   const e=RB.rps.early;if(e&&e.r===RB.rps.r){RB.rps.op=e.p;RB.rps.early=null}
   if(RB.opp.cpu)RB.rps.op=(Math.random()*3)|0}
-function rpsPick(i){if(!RB||RB.phase!=='rps'||RB.rps.me!=null)return;RB.rps.me=i;for(const b of document.querySelectorAll('#rpsBtns button')){b.disabled=true;b.classList.toggle('on',+b.dataset.i===i)}
-  if(RB.net)RT.send(rbTopic(),'rps',{r:RB.rps.r,p:i});$('rpsMsg').textContent=RB.rps.op==null?`Nunggu ${RB.opp.n}…`:'';rpsCheck()}
+function rpsPick(i){if(!RB||RB.phase!=='rps'||RB.rps.me!=null)return;RB.rps.me=i;
+  if(RB.net)RT.send(rbTopic(),'rps',{r:RB.rps.r,p:i});
+  $('rsMeT').innerHTML=`${RPS[i]}<small>${RPS_N[i]}</small>`;$('rsOpT').innerHTML='?<small>…</small>';$('rsOpT').classList.add('wait');$('rsOpN').textContent=RB.opp.n;$('rsMeN').textContent='Kamu';
+  $('rsMsg').textContent=RB.rps.op==null?`Nunggu ${RB.opp.n} milih…`:'';roastUI('rpsShowCard');rpsCheck()}
 document.querySelectorAll('#rpsBtns button').forEach(b=>b.onclick=()=>rpsPick(+b.dataset.i));
-const RPS=['✊','✋','✌️'];
-function rpsCheck(){const a=RB.rps.me,b=RB.rps.op;if(a==null||b==null||RB.phase!=='rps')return;RB.phase='rpsShow';$('rpsVs').textContent=`${RPS[a]}  vs  ${RPS[b]}`;
-  if(a===b){$('rpsMsg').textContent='Seri! Suit lagi…';setTimeout(()=>{if(RB&&RB.phase==='rpsShow')startRps()},1400);return}
+const RPS=['✊','✋','✌️'],RPS_N=['Batu','Kertas','Gunting'];
+function rpsCheck(){const a=RB.rps.me,b=RB.rps.op;if(a==null||b==null||RB.phase!=='rps')return;RB.phase='rpsShow';
+  $('rsOpT').classList.remove('wait');$('rsOpT').innerHTML=`${RPS[b]}<small>${RPS_N[b]}</small>`;
+  if(a===b){$('rsMsg').textContent='Seri! Suit lagi…';setTimeout(()=>{if(RB&&RB.phase==='rpsShow')startRps()},1800);return}
   const win=(a+2)%3===b?false:(b+2)%3===a;// rock(0)>scissors(2), paper(1)>rock(0), scissors(2)>paper(1)
   const meWin=(a===0&&b===2)||(a===1&&b===0)||(a===2&&b===1);
-  $('rpsMsg').textContent=meWin?'Kamu menang suit!':`${RB.opp.n} menang suit.`;sDing();
+  $('rsMsg').textContent=meWin?'Kamu menang suit! 🎉':`${RB.opp.n} menang suit.`;$('rsMeT').classList.toggle('win',meWin);$('rsOpT').classList.toggle('win',!meWin);sDing();
   setTimeout(()=>{if(!RB)return;RB.phase='order';roastUI('ordCard');$('ordWin').classList.toggle('hide',!meWin);$('ordWait').classList.toggle('hide',meWin);
     $('ordWaitTxt').textContent=`${RB.opp.n} lagi milih mau tampil duluan atau belakangan…`;RB.ordUntil=performance.now()+12000;RB.ordMine=meWin;
-    if(!meWin&&RB.opp.cpu)setTimeout(()=>{if(RB&&RB.phase==='order')setOrder(Math.random()<.5?'me':'opp')},1600)},1300)}
+    if(!meWin&&RB.opp.cpu)setTimeout(()=>{if(RB&&RB.phase==='order')setOrder(Math.random()<.5?'me':'opp')},1600)},2200)}
 function pickOrder(first){if(!RB||RB.phase!=='order'||!RB.ordMine)return;if(RB.net)RT.send(rbTopic(),'ord',{first:first==='me'?myRid:RB.opp.id});setOrder(first)}
 $('ordFirst').onclick=()=>pickOrder('me');$('ordSecond').onclick=()=>pickOrder('opp');
 function setOrder(first){RB.phase='sets';RB.order=first==='me'?['me','opp']:['opp','me'];RB.setIdx=0;roastUI(null);beginSet()}
@@ -1821,7 +1835,7 @@ function beginSet(){const who=RB.order[RB.setIdx],me=who==='me';
   RB.ai=RB.cpu?{react:rand(.22,.5),ox:rand(-.5,.5),oz:rand(-.4,.4),wt:0}:null;
   resetStage();updHud();$('stageHud').classList.remove('hide');$('sbubble').classList.remove('hide');$('dashBtn').classList.toggle('hide',!(coarse&&me));
   const eb=$('exitBtn');eb.innerHTML=me?'🏳️ Menyerah':RB.cpu?'⏩ Lewati':'🏳️ Menyerah';eb.setAttribute('aria-label',me?'Menyerah':RB.cpu?'Lewati set komputer':'Menyerah');eb.classList.remove('hide');
-  $('rxBar').classList.toggle('hide',!RB.remote);$('rHud').classList.remove('hide');
+  $('rxBar').classList.toggle('hide',me);$('rHud').classList.remove('hide');
   const perfName=me?myRName():RB.opp.n,tgt=me?RB.opp.n:myRName();
   mcSay(`Set ${RB.setIdx+1}: ${perfName} roasting ${tgt}!`,2600);toast(me?`Giliranmu! Roasting ${tgt}`:`${perfName} lagi roasting kamu…`);
   RB.inSet=true;RB.t0=performance.now();mode='stage';sApplause(1)}
@@ -1890,7 +1904,7 @@ function finish(kind){if(!RB||RB.phase==='result')return;RB.phase='result';RB.in
   $('rrStats').innerHTML=[[f(RB.scores.me),'Skor kamu'],[f(RB.scores.opp),RB.opp.n],[store.get('roastW',0),'Total menang'],[store.get('roastL',0),'Total kalah']].map(([a,b])=>`<div><b>${a}</b><span>${esc(String(b))}</span></div>`).join('');
   $('rrNote').textContent='Skor roasting nggak masuk leaderboard open mic.';roastUI('rrCard');if(win)sApplause(1.6);setTimeout(()=>{try{$('rrAgain').focus({preventScroll:true})}catch(e){}},60)}
 $('rrAgain').onclick=()=>{if(!RB)return;mcSay('Siapa lagi yang berani?',2500);showLobby()};$('rrBack').onclick=()=>leaveStage();
-document.querySelectorAll('#rxBar button').forEach(b=>b.onclick=()=>{if(!RB||!RB.remote||!RB.inSet)return;const now=performance.now();if(now-RB.lastRx<2000)return;RB.lastRx=now;const i=+b.dataset.i;rxSprite(RX[i]);RT.send(rbTopic(),'rx',{e:i});
+document.querySelectorAll('#rxBar button').forEach(b=>b.onclick=()=>{if(!RB||!RB.inSet||RB.order[RB.setIdx]==='me')return;const now=performance.now();if(now-RB.lastRx<2000)return;RB.lastRx=now;const i=+b.dataset.i;rxSprite(RX[i]);if(RB.net)RT.send(rbTopic(),'rx',{e:i});
   b.classList.add('cd');setTimeout(()=>b.classList.remove('cd'),2000)});
 
 // timers that must keep running in background tabs (rAF pauses there)
