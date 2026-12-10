@@ -699,12 +699,12 @@ function makeNPC(opt={}){const n=opt.tpl||pick(NPC_TPL);const rc={top:pick(PAL.t
   const ch=makeChar(n,rc,opt);ch.npc=true;return ch}
 const TALK='AEAUOOAAIEAOEI';
 // characters whose pose is built into the model: keep those bones still
-// hold: [arm.x, arm.z, fore.x] keeps that arm still in a fixed pose (Adrion's puppet stays up on his left hand)
-const POSE_LOCK={DaniAdotye:{legs:'LR',seat:true,sitLegs:true},Rasofyang:{arms:'LR'},Andovo:{arms:'R'},Adrion:{hold:{L:[-.45,-.12,-1.0]}}};
+// hold: [arm.x, arm.z, fore.x, hand.x] keeps that arm still in a fixed pose (Adrion's puppet stays up on his left hand)
+const POSE_LOCK={DaniAdotye:{legs:'LR',seat:true,sitLegs:true},Rasofyang:{arms:'LR'},Andovo:{arms:'R'},Adrion:{hold:{L:[-.45,-.12,-1.0,1.45]}}};
 function poseLock(ch){const L=POSE_LOCK[ch.name];if(!L)return;const b=ch.b;
   if(L.legs)for(const s of L.legs)for(const k of['leg.','shin.','foot.'])b[k+s].rotation.set(0,0,0);
   if(L.arms)for(const s of L.arms)for(const k of['arm.','fore.','hand.'])b[k+s].rotation.set(0,0,0);
-  if(L.hold)for(const s in L.hold){const[x,z,f]=L.hold[s];b['arm.'+s].rotation.set(x,0,z);b['fore.'+s].rotation.set(f,0,0);b['hand.'+s].rotation.set(0,0,0)}
+  if(L.hold)for(const s in L.hold){const[x,z,f,h=0]=L.hold[s];b['arm.'+s].rotation.set(x,0,z);b['fore.'+s].rotation.set(f,0,0);b['hand.'+s].rotation.set(h,0,0)}
   if(L.seat){b.hips.position.y=ch.hip0-(L.sitLegs?.14:0);b.hips.rotation.set(0,b.hips.rotation.y,0)}
   if(L.sitLegs)for(const s of'LR'){b['leg.'+s].rotation.x=-1.57;b['shin.'+s].rotation.x=.97;b['foot.'+s].rotation.x=.6}}
 function pose0(ch){for(const k in ch.b)if(k!=='root')ch.b[k].rotation.set(0,0,0);ch.b.hips.position.y=ch.hip0}
