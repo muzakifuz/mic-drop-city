@@ -2074,7 +2074,7 @@ const olNm=(r)=>r.member?'@'+r.name:'Tamu';
 async function olLoad(){const L=$('olList');if(PREVIEW){L.innerHTML='<li class="empty">Daftar online cuma aktif di versi online.</li>';return}
   try{const rows=await rpc('mdc_online',{});$('olT0').textContent=`Online (${rows.length})`;
     L.innerHTML=rows.length?rows.map(r=>{const me=r.cid===myRid,can=!me&&r.status==='kota'&&ACC&&inCity()&&!SOC.out;
-      return `<li class="${me?'me':''}">${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>${esc(olNm(r))}${r.member?aTag(r.name):''}${me?' (kamu)':''}</b><small>${esc(r.comic?dn(r.comic):'')} · ${ST_TXT[r.status]||''}</small></span>${(!me&&r.status==='panggung'&&inCity()&&!SP)?`<button class="btn ghost olInv" data-watch="${esc(r.cid)}" data-n="${esc(olNm(r))}" data-c="${esc(r.comic||'')}" aria-label="Tonton ${esc(olNm(r))}"><span aria-hidden="true">👀</span>Tonton</button>`:''}${can?`<button class="btn primary olInv" data-cid="${esc(r.cid)}" data-n="${esc(r.name)}" data-c="${esc(r.comic||'')}" aria-label="Ajak ${esc(olNm(r))} Roast Battle"><span aria-hidden="true">⚔️</span>Ajak</button>`:''}</li>`}).join('')
+      return `<li class="${me?'me':''}">${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>${esc(olNm(r))}${me?' (kamu)':''}</b><small>${esc(r.comic?dn(r.comic):'')} · ${ST_TXT[r.status]||''}</small></span>${(!me&&r.status==='panggung'&&inCity()&&!SP)?`<button class="btn ghost olInv" data-watch="${esc(r.cid)}" data-n="${esc(olNm(r))}" data-c="${esc(r.comic||'')}" aria-label="Tonton ${esc(olNm(r))}"><span aria-hidden="true">👀</span>Tonton</button>`:''}${can?`<button class="btn primary olInv" data-cid="${esc(r.cid)}" data-n="${esc(r.name)}" data-c="${esc(r.comic||'')}" aria-label="Ajak ${esc(olNm(r))} Roast Battle"><span aria-hidden="true">⚔️</span>Ajak</button>`:''}</li>`}).join('')
       :'<li class="empty">Lagi sepi. Ajak temanmu main!</li>';
     $('olNote').textContent=ACC?'Ajak pemain yang lagi di kota buat Roast Battle.':'Login dulu buat ngajak battle dan ikut chat.'}
   catch(e){L.innerHTML='<li class="empty">Gagal memuat. Coba lagi nanti.</li>'}}
@@ -2119,7 +2119,7 @@ async function chatLoad(reset){if(PREVIEW){$('chList').innerHTML='<li class="emp
     for(const r of rows)if(r.id>SOC.chatLast){SOC.chat.push(r);SOC.chatLast=r.id}SOC.chat=SOC.chat.slice(-50);chatRender();chSeen(SOC.chatLast)}catch(e){}}
 function chatRender(){const L=$('chList'),stick=L.scrollHeight-L.scrollTop-L.clientHeight<40,mu=chMuted(),me=ACC&&ACC.username;
   const rows=SOC.chat.filter(r=>!mu.includes(r.u));
-  L.innerHTML=rows.length?rows.map(r=>{const t=new Date(r.t);return `<li class="${r.u===me?'me':''}">${AV[r.c]?`<img src="${AV[r.c]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<div><p class="chH"><b>@${esc(r.u)}${aTag(r.u)}</b><time>${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}</time>${r.u!==me?`<button type="button" class="chMute" data-u="${esc(r.u)}" aria-label="Sembunyikan pesan dari @${esc(r.u)}">Sembunyikan</button>`:''}</p><p class="chB">${esc(r.b)}</p></div></li>`}).join('')
+  L.innerHTML=rows.length?rows.map(r=>{const t=new Date(r.t);return `<li class="${r.u===me?'me':''}">${AV[r.c]?`<img src="${AV[r.c]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<div><p class="chH"><b>@${esc(r.u)}</b><time>${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}</time>${r.u!==me?`<button type="button" class="chMute" data-u="${esc(r.u)}" aria-label="Sembunyikan pesan dari @${esc(r.u)}">Sembunyikan</button>`:''}</p><p class="chB">${esc(r.b)}</p></div></li>`}).join('')
     :'<li class="empty">Belum ada obrolan. Sapa yang lain!</li>';
   if(stick)L.scrollTop=L.scrollHeight}
 $('chList').addEventListener('click',e=>{const b=e.target.closest('.chMute');if(!b)return;const m=chMuted();if(!m.includes(b.dataset.u)){m.push(b.dataset.u);store.set('chatMuted',m.slice(-100))}chatRender();toast(`Pesan dari @${b.dataset.u} disembunyikan.`)});
@@ -2148,7 +2148,7 @@ function ghSync(list){const seen=new Set();
     if(g&&g.comic!==cm){ghDrop(r.cid);g=null}
     if(!g){const ch=makeChar(cm,BAGS[cm]?{noBag:true}:null,{track:false});ch.mode='idle';ch.g.position.set(r.x,hAt(r.x,r.z),r.z);ch.g.rotation.y=r.ry||0;city.add(ch.g);
       const tag=document.createElement('div');tag.className='ntag ptag';$('tags').appendChild(tag);g={ch,comic:cm,tag};GH.set(r.cid,g)}
-    g.tx=r.x;g.tz=r.z;g.ry=r.ry||0;g.name=r.name;g.member=r.member;g.tag.textContent=r.member?'@'+r.name+(TAGS[r.name]==='author'?' ✍️':''):'Tamu · '+(dn(cm)||'');g.cid=r.cid}
+    g.tx=r.x;g.tz=r.z;g.ry=r.ry||0;g.name=r.name;g.member=r.member;g.tag.textContent=r.member?'@'+r.name:'Tamu · '+(dn(cm)||'');g.cid=r.cid}
   for(const k of[...GH.keys()])if(!seen.has(k))ghDrop(k)}
 function ghDrop(k){const g=GH.get(k);if(!g)return;city.remove(g.ch.g);g.tag.remove();GH.delete(k)}
 function socGhosts(dt,p){let best=null,bd=2.4;
@@ -2446,10 +2446,7 @@ function hydrate(p){ACC=p;career=p.career|0;store.set('career',career);for(const
   if(p.comic&&COMICS[p.comic]&&!HIDDEN_COMICS.has(p.comic)){chosen=p.comic;store.set('chosen',chosen);selIdx=Math.max(0,NAMES.indexOf(chosen))}updCareer();meLabel()}
 function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('career',0);for(const d of DOORS)store.set('best_'+d.key,0);career=0;ACC=null;updCareer()}
 function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Guest':'';$('mPoster').classList.toggle('hide',!(ACC&&ACC.admin))}
-// special account tags (e.g. muz = author), shown next to names
-const TAGS={},TAG_TXT={author:'✍️ Author'};
-const aTag=u=>TAG_TXT[TAGS[u]]?`<span class="atag">${TAG_TXT[TAGS[u]]}</span>`:'';
-async function tagsLoad(){try{Object.assign(TAGS,await rpc('mdc_tags',{})||{})}catch(e){}}
+
 
 /* ---------- modal stack ---------- */
 const MODALS=['paCard','pickCard','startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard','lvCard','shareCard','olCard'];
@@ -2465,7 +2462,6 @@ for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&[
 async function accBoot(){
   let inWrap=false;try{inWrap=self!==top&&!!parent.__kkWrap}catch(e){}
   if(self!==top&&!inWrap){try{await Promise.race([rpc('mdc_leaderboard',{p_token:null}),new Promise((_,j)=>setTimeout(()=>j(new Error('NET')),6000))])}catch(e){PREVIEW=true}}
-  if(!PREVIEW)tagsLoad();
   if(PREVIEW){$('startNote').textContent='Versi preview: skor disimpan di perangkat ini.';$('swapKeep').classList.add('hide')}
   else if(tok()){try{hydrate(await rpc('mdc_me',{p_token:tok()}));flushPending()}
     catch(e){if(e.code==='NO_SESSION'){wipeLocal();showStart();openModal('goneCard','goneGo');return}
@@ -2541,8 +2537,8 @@ addEventListener('online',()=>flushPending(false));setInterval(()=>{if(store.get
 $('goneGo').onclick=()=>{$('goneCard').classList.add('hide');if(scene!==sel)location.reload();else openAuth('daftar')};
 
 /* ---------- leaderboard ---------- */
-const lbRow=r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rank|0}</span>${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>@${esc(r.username)}${aTag(r.username)}</b><small>${esc(r.comic?dn(r.comic):'Belum pilih komika')} · Lv ${lvIdx(r.score|0,!!r.leg)+1} ${esc(LEVELS[lvIdx(r.score|0,!!r.leg)][1])}${r.nb?` · 🏅${r.nb|0}`:''}</small></span><span class="sc">${(r.score|0).toLocaleString('id-ID')}</span></li>`;
-const rbRow=r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rank|0}</span>${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>@${esc(r.username)}${aTag(r.username)}</b><small>${esc(r.comic?dn(r.comic):'Belum pilih komika')} · ${(r.w|0)+(r.l|0)} battle</small></span><span class="wl">${r.w|0}–${r.l|0}<small>menang–kalah</small></span></li>`;
+const lbRow=r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rank|0}</span>${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>@${esc(r.username)}</b><small>${esc(r.comic?dn(r.comic):'Belum pilih komika')} · Lv ${lvIdx(r.score|0,!!r.leg)+1} ${esc(LEVELS[lvIdx(r.score|0,!!r.leg)][1])}${r.nb?` · 🏅${r.nb|0}`:''}</small></span><span class="sc">${(r.score|0).toLocaleString('id-ID')}</span></li>`;
+const rbRow=r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rank|0}</span>${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>@${esc(r.username)}</b><small>${esc(r.comic?dn(r.comic):'Belum pilih komika')} · ${(r.w|0)+(r.l|0)} battle</small></span><span class="wl">${r.w|0}–${r.l|0}<small>menang–kalah</small></span></li>`;
 let lbTab=0,lbSeq=0;
 function lbTabs(t){lbTab=t;for(const i of[0,1]){const b=$('lbT'+i);b.setAttribute('aria-selected',String(i===t));b.tabIndex=i===t?0:-1}
   $('lbNote').textContent=t?'Cuma battle lawan pemain lain yang dua-duanya login. Lawan komputer nggak dihitung.':'Akun yang 90 hari nggak main hilang dari daftar.'}
