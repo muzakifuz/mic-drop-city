@@ -283,7 +283,7 @@ canvas.grabbing{cursor:grabbing}
 #olCard .card{position:relative}@media (pointer:coarse){.lbTabs{border-width:2px;border-radius:11px;margin:2px 0 8px}.lbTabs button{padding:4px 6px;font-size:.9em}.lbTabs button+button{border-left-width:2px}}#olCard h2{padding-right:48px}
 #olCard.kb .card{position:fixed;left:50%;transform:translateX(-50%);top:4px;width:min(640px,96vw);display:flex;flex-direction:column;padding:8px 56px 8px 12px;overflow:hidden;margin:0}#olCard.kb .xClose{top:6px;right:6px;width:36px;height:36px}
 #olCard.kb .kick,#olCard.kb h2,#olCard.kb .lbTabs,#olCard.kb .note,#olCard.kb .row{display:none}
-#olCard.kb #olP1{display:flex;flex-direction:column;flex:1;min-height:0}#olCard.kb .chList{flex:1;min-height:0;max-height:none;margin:0 0 6px}#olCard.kb .chRow{margin:0}
+#olCard.kb #olP1{display:flex;flex-direction:column;flex:1;min-height:0}#olCard.kb .chRow{order:-1;margin:0 46px 6px 0}#olCard.kb .chList{flex:1;min-height:0;max-height:none;margin:0}
 .olList,.chList{max-height:min(46vh,360px);overflow:auto;margin:6px 0}
 .lb .btn.sm,.btn.sm{padding:7px 10px;min-height:36px;font-size:.85em;white-space:nowrap}
 .chList{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}.chList li{display:flex;gap:8px;align-items:flex-start}.chList li img,.chList .noAv{width:30px;height:30px;border-radius:8px;flex:none;background:#eee}
@@ -2096,8 +2096,8 @@ $('chIn').addEventListener('keyup',e=>e.stopPropagation());$('chIn').addEventLis
 
 /* on phones the keyboard covers the popup: while typing, shrink the card to the visible area above it */
 function chKb(){const c=$('olCard'),on=c.classList.contains('kb');if(!on)return;const vv=window.visualViewport,h=vv?vv.height:innerHeight,t=vv?vv.offsetTop:0;
-  const card=c.querySelector('.card');card.style.top=(t+4)+'px';card.style.height=card.style.maxHeight=Math.max(120,h-8)+'px';const L=$('chList');L.scrollTop=L.scrollHeight;$('chIn').scrollIntoView({block:'nearest'})}
-function chKbSet(on){const c=$('olCard');if(!coarse)return;c.classList.toggle('kb',on);const card=c.querySelector('.card');if(!on){card.style.top='';card.style.maxHeight='';card.style.height=''}else{chKb();setTimeout(chKb,250);setTimeout(chKb,600)}}
+  const card=c.querySelector('.card');card.style.top=(t+4)+'px';card.style.height=card.style.maxHeight=Math.max(120,h-8)+'px';const L=$('chList');L.scrollTop=L.scrollHeight;window.scrollTo(0,0)}
+function chKbSet(on){const c=$('olCard');if(on&&!(coarse||innerHeight<560||matchMedia('(pointer:coarse)').matches))return;c.classList.toggle('kb',on);const card=c.querySelector('.card');if(!on){card.style.top='';card.style.maxHeight='';card.style.height=''}else{chKb();setTimeout(chKb,250);setTimeout(chKb,600)}}
 $('chIn').addEventListener('focus',()=>chKbSet(true));$('chIn').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('chIn'))chKbSet(false)},120));
 $('chSend').addEventListener('pointerdown',e=>{if(document.activeElement===$('chIn'))e.preventDefault()});
 if(window.visualViewport){visualViewport.addEventListener('resize',chKb);visualViewport.addEventListener('scroll',chKb)}
