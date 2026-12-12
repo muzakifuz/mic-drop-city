@@ -840,7 +840,8 @@ function collide(p,r,fy=0){const i0=Math.floor((p.x-r)/CELL),i1=Math.floor((p.x+
     for(const c of L){if(c[4]<=fy+.12)continue;const cx=clamp(p.x,c[0]-c[2],c[0]+c[2]),cz=clamp(p.z,c[1]-c[3],c[1]+c[3]),dx=p.x-cx,dz=p.z-cz,d2=dx*dx+dz*dz;
       if(d2<r*r){hit=true;if(d2>1e-8){const d=Math.sqrt(d2);p.x=cx+dx/d*r;p.z=cz+dz/d*r}else{const l=p.x-(c[0]-c[2]),rt=c[0]+c[2]-p.x,t=p.z-(c[1]-c[3]),bt=c[1]+c[3]-p.z,mn=Math.min(l,rt,t,bt);
         if(mn===l)p.x=c[0]-c[2]-r;else if(mn===rt)p.x=c[0]+c[2]+r;else if(mn===t)p.z=c[1]-c[3]-r;else p.z=c[1]+c[3]+r}}}}return hit}
-const inWorld=(x,z)=>(Math.abs(x)<=48.4&&Math.abs(z)<=48.4)||(x>=-118&&x<=-47.5&&Math.abs(z)<=44);
+// + the poster park and Roast Battle lot on the north side of the top road
+const inWorld=(x,z)=>(Math.abs(x)<=48.4&&Math.abs(z)<=48.4)||(x>=-118&&x<=-47.5&&Math.abs(z)<=44)||(x>=-16.9&&x<=10.6&&z>=-60.3&&z<=-46);
 
 /* ---------- audio + trash (same as before) ---------- */
 /* ---------- audio (synthesised) ---------- */
@@ -1407,7 +1408,7 @@ function spawnPeople(){
   // idlers: bus stops, skate park watchers, kopi deck
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.5,14.0,Math.PI],[-15,12.5,Math.PI],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
-  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode,dbg:{get c(){return comicCh},K,get ST(){return ST},sTop,setChosen:n=>{chosen=n},S,get PROG(){return PROG},store,get career(){return career},get mode(){return mode},get RB(){return RB},enterRoast:()=>enterRoast(),ghSync:l=>ghSync(l),chUnread:l=>chUnread(l),spwViewers:l=>spwViewers(l),spBegin:(c,n,k)=>spBegin(c,n,k),get myRid(){return myRid},get SP(){return SP},get SPW(){return SPW},get SPF(){return SPF}}}}
+  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode,dbg:{get c(){return comicCh},K,get ST(){return ST},sTop,setChosen:n=>{chosen=n},S,get PROG(){return PROG},store,get career(){return career},get mode(){return mode},get RB(){return RB},enterRoast:()=>enterRoast(),ghSync:l=>ghSync(l),chUnread:l=>chUnread(l),spwViewers:l=>spwViewers(l),spBegin:(c,n,k)=>spBegin(c,n,k),get myRid(){return myRid},get SP(){return SP},get SPW(){return SPW},get SPF(){return SPF},}}}
 const _wk={x:0,z:0};
 function walkerFree(x,z,pl){_wk.x=x;_wk.z=z;if(collide(_wk,.28))return false;return !(pl&&Math.hypot(x-pl.x,z-pl.z)<.8)}
 function updMovers(dt){const pl=player&&player.g.position;for(const m of movers){const P=m.path,n=P.length;let a=P[m.i],b=m.pp?P[(m.i+1)%n]:P[(m.i+1)%n];
@@ -2238,16 +2239,15 @@ function spReact(i){if(!SP||!SP.started||mode!=='stage')return false;const now=p
    Replace `img` with a real file (e.g. 'posters/show1.jpg') when the designs arrive.
    ========================================================= */
 const PARK_POSTERS=[
-  {title:'Poster 1',sub:'Show stand-up · segera',img:null,bg:'#ff6a3d'},
-  {title:'Poster 2',sub:'Show stand-up · segera',img:null,bg:'#3dd6ff'},
-  {title:'Poster 3',sub:'Show stand-up · segera',img:null,bg:'#ffd23f'},
-  {title:'Poster 4',sub:'Show stand-up · segera',img:null,bg:'#ff3d7f'}];
+  {title:'WHO DAT? Vol. 2',sub:'Sabtu, 26 Des 2026 · Taman Ismail Marzuki',img:'posters/whodat2.jpg',sm:'posters/whodat2_sm.jpg',bg:'#ffd23f'},
+  {title:'Jambore StandupIndo',sub:'Terima kasih, penonton Jambore!',img:'posters/jambore.jpg',sm:'posters/jambore_sm.jpg',bg:'#2e7d3a'},
+  {title:'Anak Lamakera',sub:'Abdur Arsyad · live streaming',img:'posters/anak-lamakera.jpg',sm:'posters/anak-lamakera_sm.jpg',bg:'#3dd6ff'},
+  {title:'SUCAI 7 · Top 6',sub:'Jumat, 27 Nov 2026 · Lounge 78',img:'posters/sucai7.jpg',sm:'posters/sucai7_sm.jpg',bg:'#b07a3c'}];
 const PARK={x:-10,boardZ:-56.7,xs:[-14.5,-11.5,-8.5,-5.5],boards:[],near:-1};
 function posterCanvas(p,i){const c=document.createElement('canvas');c.width=512;c.height=640;const g=c.getContext('2d');
   g.fillStyle=p.bg;g.fillRect(0,0,512,640);g.fillStyle='#141018';g.fillRect(24,24,464,592);
   g.fillStyle=p.bg;g.font=`64px ${FONT}`;g.textAlign='center';g.fillText('SHOW',256,170);g.font=`150px ${FONT}`;g.fillText(String(i+1),256,330);
-  g.fillStyle='#fff';g.font='bold 30px sans-serif';g.fillText('Poster asli segera',256,430);g.fillText('ditempel di sini',256,470);
-  g.font='bold 24px sans-serif';g.fillStyle='rgba(255,255,255,.6)';g.fillText('Ukuran 4:5 · 1080 × 1350',256,560);return c}
+  g.fillStyle='#fff';g.font='bold 30px sans-serif';g.fillText('Memuat poster…',256,450);return c}
 function parkBuild(){const at=(m,x,y,z)=>{m.position.set(x,y,z);return m};const g=new THREE.Group(),A=(m,x,y,z,ry)=>{m.position.set(x,y,z);if(ry)m.rotation.y=ry;m.castShadow=true;m.receiveShadow=true;g.add(m);return m};
   const dark=M('#2b2433'),pole=M('#3a3440'),wood=M('#a8703f'),pot=M('#c96f45'),leaf=M('#4f9a4a',{flatShading:true}),leaf2=M('#5fb35a',{flatShading:true}),glow=new THREE.MeshBasicMaterial({color:'#ffe2a6'});
   const y0=hAt(PARK.x,-53.6);
@@ -2261,7 +2261,7 @@ function parkBuild(){const at=(m,x,y,z)=>{m.position.set(x,y,z);return m};const 
     const spot=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,.16,8),pole);spot.position.set(0,3.12,.3);b.add(spot);
     b.traverse(o=>{if(o.isMesh){o.castShadow=true}});b.position.set(bx,y0,bz);g.add(b);addCol([bx,bz,1.05,.12]);
     PARK.boards.push({x:bx,z:bz,mesh:pm,tex,p});
-    if(p.img)parkLoadImg(i)});
+  });
   // benches facing the posters
   for(const bx of[-14.5,-5.5]){const z=-51.9;A(box(1.8,.08,.5,wood),bx,y0+.5,z);A(box(1.8,.45,.08,wood),bx,y0+.8,z+.24);for(const dx of[-.75,.75])A(box(.08,.5,.45,pole),bx+dx,y0+.25,z);addCol([bx,z,.95,.3])}
   // lamps at the path entrance and plaza corners
@@ -2273,10 +2273,10 @@ function parkBuild(){const at=(m,x,y,z)=>{m.position.set(x,y,z);return m};const 
   const st=canvasTex(512,128,(c,w,h)=>{c.fillStyle='#141018';c.fillRect(0,0,w,h);c.strokeStyle='#ffd23f';c.lineWidth=8;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#ffd23f';c.font=`52px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('INFO SHOW',w/2,h/2+4)});
   const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.55),new THREE.MeshBasicMaterial({map:st,side:THREE.DoubleSide}));sg.position.set(PARK.x,y0+3.1,-47.4);g.add(sg);A(box(3.3,.08,.08,pole),PARK.x,y0+3.42,-47.4);
   city.add(g)}
-function parkLoadImg(i){const b=PARK.boards[i];if(!b||!b.p.img)return;new THREE.TextureLoader().load(b.p.img,t=>{if('colorSpace' in t)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;b.mesh.material.map=t;b.mesh.material.needsUpdate=true})}
+function parkLoadImg(i){const b=PARK.boards[i];if(!b||!b.p.sm||b.loaded)return;b.loaded=true;new THREE.TextureLoader().load(b.p.sm,t=>{if('colorSpace' in t)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;b.mesh.material.map=t;b.mesh.material.needsUpdate=true})}
 function parkPosterSrc(i){const b=PARK.boards[i];return b.p.img||b.tex.image.toDataURL('image/png')}
 // walking up to a board shows its poster large
-function parkNear(p){if(!PARK.boards.length)return;let n=-1;
+function parkNear(p){if(!PARK.boards.length)return;if(!PARK.lazy&&Math.hypot(p.x-PARK.x,p.z+53)<45){PARK.lazy=true;PARK.boards.forEach((b,i)=>parkLoadImg(i))}let n=-1;
   if(mode==='city')PARK.boards.forEach((b,i)=>{const dz=p.z-b.z;if(dz>.2&&dz<3.2&&Math.abs(p.x-b.x)<1.3)n=i});
   if(n===PARK.near)return;PARK.near=n;const v=$('posterView');
   if(n<0){v.classList.add('hide');PARK.closed=-1;return}
