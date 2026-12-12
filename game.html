@@ -321,6 +321,7 @@ canvas.grabbing{cursor:grabbing}
 @media(max-width:760px){.paList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .atag{display:inline-block;margin-left:5px;padding:0 6px;border:1.5px solid var(--ink);border-radius:999px;background:#ffd23f;color:var(--ink);font:800 10px/1.5 Nunito,sans-serif;vertical-align:1px;white-space:nowrap}
 #pvCap.hide{display:none}
+#menuDrop button.hide{display:none!important}
 </style>
 </head>
 <body class="atStart">
@@ -2444,7 +2445,7 @@ const tok=()=>store.get('token',null);
 // put the server's run into the local save the game already reads
 function hydrate(p){ACC=p;career=p.career|0;store.set('career',career);for(const d of DOORS)store.set('best_'+d.key,(p.best&&p.best[d.key])|0);
   if(p.comic&&COMICS[p.comic]&&!HIDDEN_COMICS.has(p.comic)){chosen=p.comic;store.set('chosen',chosen);selIdx=Math.max(0,NAMES.indexOf(chosen))}updCareer();meLabel()}
-function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('career',0);for(const d of DOORS)store.set('best_'+d.key,0);career=0;ACC=null;updCareer()}
+function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('career',0);for(const d of DOORS)store.set('best_'+d.key,0);career=0;ACC=null;updCareer();meLabel()}
 function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Guest':'';$('mPoster').classList.toggle('hide',!(ACC&&ACC.admin))}
 
 
