@@ -280,6 +280,9 @@ canvas.grabbing{cursor:grabbing}
 @media (prefers-reduced-motion:reduce){.olDot{animation:none}}
 #olList li{grid-template-columns:40px minmax(0,1fr) auto!important}#olList .who b{white-space:normal;overflow-wrap:anywhere}
 #olList .btn.olInv{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 10px;min-height:0;width:auto;min-width:0;flex:none;justify-self:end;font-size:.72em;line-height:1.1;margin:0}#olList .olInv span{font-size:1.5em;line-height:1}
+#olCard.kb .card{position:fixed;left:50%;transform:translateX(-50%);top:4px;width:min(640px,96vw);display:flex;flex-direction:column;padding:8px 12px;overflow:hidden}
+#olCard.kb .kick,#olCard.kb h2,#olCard.kb .lbTabs,#olCard.kb .note,#olCard.kb .row{display:none}
+#olCard.kb #olP1{display:flex;flex-direction:column;flex:1;min-height:0}#olCard.kb .chList{flex:1;min-height:0;max-height:none;margin:0 0 6px}#olCard.kb .chRow{margin:0}
 .olList,.chList{max-height:min(46vh,360px);overflow:auto;margin:6px 0}
 .lb .btn.sm,.btn.sm{padding:7px 10px;min-height:36px;font-size:.85em;white-space:nowrap}
 .chList{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}.chList li{display:flex;gap:8px;align-items:flex-start}.chList li img,.chList .noAv{width:30px;height:30px;border-radius:8px;flex:none;background:#eee}
@@ -2067,7 +2070,7 @@ async function invAnswer(ok){const v=SOC.inv;if(!v)return;SOC.inv=null;$('invIn'
 $('invYes').onclick=()=>invAnswer(true);$('invNo').onclick=()=>invAnswer(false);
 
 /* ---------- chat ---------- */
-const chMuted=()=>store.get('muted',[]);
+const chMuted=()=>{const m=store.get('chatMuted',[]);return Array.isArray(m)?m:[]};
 function chatGate(){const can=!!ACC&&!PREVIEW;$('chIn').disabled=!can;$('chSend').disabled=!can;$('chIn').placeholder=can?'Tulis pesan… (maks. 120 huruf)':'Login dulu buat ikut ngobrol';}
 async function chatLoad(reset){if(PREVIEW){$('chList').innerHTML='<li class="empty">Chat cuma aktif di versi online.</li>';return}
   if(reset===true){SOC.chat=[];SOC.chatLast=0}
@@ -2078,7 +2081,7 @@ function chatRender(){const L=$('chList'),stick=L.scrollHeight-L.scrollTop-L.cli
   L.innerHTML=rows.length?rows.map(r=>{const t=new Date(r.t);return `<li class="${r.u===me?'me':''}">${AV[r.c]?`<img src="${AV[r.c]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<div><p class="chH"><b>@${esc(r.u)}</b><time>${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}</time>${r.u!==me?`<button type="button" class="chMute" data-u="${esc(r.u)}" aria-label="Sembunyikan pesan dari @${esc(r.u)}">Sembunyikan</button>`:''}</p><p class="chB">${esc(r.b)}</p></div></li>`}).join('')
     :'<li class="empty">Belum ada obrolan. Sapa yang lain!</li>';
   if(stick)L.scrollTop=L.scrollHeight}
-$('chList').addEventListener('click',e=>{const b=e.target.closest('.chMute');if(!b)return;const m=chMuted();if(!m.includes(b.dataset.u)){m.push(b.dataset.u);store.set('muted',m.slice(-100))}chatRender();toast(`Pesan dari @${b.dataset.u} disembunyikan.`)});
+$('chList').addEventListener('click',e=>{const b=e.target.closest('.chMute');if(!b)return;const m=chMuted();if(!m.includes(b.dataset.u)){m.push(b.dataset.u);store.set('chatMuted',m.slice(-100))}chatRender();toast(`Pesan dari @${b.dataset.u} disembunyikan.`)});
 let chBusy=false;
 async function chatSend(){if(chBusy||!ACC)return;const v=$('chIn').value.trim();if(!v)return;chBusy=true;$('chSend').disabled=true;
   try{const r=await rpc('mdc_chat_send',{p_token:tok(),p_body:v});
@@ -2088,6 +2091,14 @@ async function chatSend(){if(chBusy||!ACC)return;const v=$('chIn').value.trim();
   chBusy=false;$('chSend').disabled=false;$('chIn').focus()}
 $('chSend').onclick=chatSend;$('chIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
 $('chIn').addEventListener('keyup',e=>e.stopPropagation());$('chIn').addEventListener('input',()=>{$('chCount').textContent=$('chIn').value.length+'/120'});
+
+/* on phones the keyboard covers the popup: while typing, shrink the card to the visible area above it */
+function chKb(){const c=$('olCard'),on=c.classList.contains('kb');if(!on)return;const vv=window.visualViewport,h=vv?vv.height:innerHeight,t=vv?vv.offsetTop:0;
+  const card=c.querySelector('.card');card.style.top=(t+4)+'px';card.style.maxHeight=(h-8)+'px';const L=$('chList');L.scrollTop=L.scrollHeight}
+function chKbSet(on){const c=$('olCard');if(!coarse)return;c.classList.toggle('kb',on);const card=c.querySelector('.card');if(!on){card.style.top='';card.style.maxHeight=''}else{chKb();setTimeout(chKb,250);setTimeout(chKb,600)}}
+$('chIn').addEventListener('focus',()=>chKbSet(true));$('chIn').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('chIn'))chKbSet(false)},120));
+$('chSend').addEventListener('pointerdown',e=>{if(document.activeElement===$('chIn'))e.preventDefault()});
+if(window.visualViewport){visualViewport.addEventListener('resize',chKb);visualViewport.addEventListener('scroll',chKb)}
 
 
 /* =========================================================
