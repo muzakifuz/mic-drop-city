@@ -1564,7 +1564,7 @@ function clampStage(p){const s=ST.spc;if(s.circle){const dx=p.x,dz=p.z-s.cz,d=Ma
 const HA=['HA!','HAHA','LOL','HA HA','HEH','BOO'].map((t,i)=>canvasTex(256,128,(g,W_,H_)=>{g.font=`64px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=12;g.strokeStyle='#23142b';g.strokeText(t,W_/2,H_/2);g.fillStyle=i===5?'#9aa0b5':(i%2?'#ffd23f':'#ff3d7f');g.fillText(t,W_/2,H_/2)}));
 const ringG=new THREE.RingGeometry(.3,.46,28);
 const LINES=['Ini teks dummy materi stand up #1.','Ini teks dummy materi stand up #2.','Punchline dummy, nanti diganti ya.','Setup dummy… tunggu sebentar…','Bit dummy tentang macet Jakarta.','Bit dummy tentang ojek online.','Callback dummy, pura-pura lucu dulu.'];
-function isHome(){const k=S.club&&S.club.key;return(pk==='Mocidik'&&k==='terpingkal')||(pk==='Andovo'&&k==='madforpunch')||(pk==='DaniAdotye'&&k==='tim')}
+function isHome(){const k=S.club&&S.club.key;return(pk==='Mocidik'&&k==='terpingkal')||(pk==='Andovo'&&k==='madforpunch')||(pk==='Pandju'&&k==='barak')||(pk==='DaniAdotye'&&k==='tim')}
 const HECKLES=[["Jangan bercandain Gen Z!", "Santai. Lima tahun lagi kamu juga bercandain Gen Alpha", "Oke, maaf… gue skip deh."], ["Gak lucu, Bang!", "Iya, yang lucu itu Gen Z percaya zodiak.", "Hehe iya, maaf ya…"], ["Turun! Turun!", "Saya juga mau turun, tapi tangganya Mas dudukin.", "Bentar lagi kok, Mas."], ["Materinya basi!", "Kayak nasi di rumah Mas ya, dipanasin terus.", "Ini materi baru kok…"]];
 const MONEY={name:'saweran',money:true,make(){const g=new THREE.Group();const b=box(.38,.02,.18,M('#5fb86a'));g.add(b);const c=box(.12,.024,.12,M('#2e7d3a'));g.add(c);return g}};
 let HES=null,stChair=null,pk='';
