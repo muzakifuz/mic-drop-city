@@ -275,7 +275,7 @@ canvas.grabbing{cursor:grabbing}
 #mcb{position:fixed;transform:translate(-50%,-100%);z-index:3;pointer-events:none;background:#23142b;color:#fff}#mcb:after{border-top-color:#23142b}
 #olChip{position:fixed;left:14px;bottom:14px;z-index:6;display:flex;align-items:center;gap:6px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:8px 12px}#olChip.hide{display:none}
 .olDot{width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.25);animation:olP 2s ease-in-out infinite}@keyframes olP{50%{box-shadow:0 0 0 6px rgba(46,204,113,.05)}}
-#hint{bottom:64px!important}
+@media (pointer:fine){#olChip{bottom:62px}}
 @media (pointer:coarse){#olChip{left:8px;bottom:8px;font-size:13px;padding:6px 10px}}
 @media (prefers-reduced-motion:reduce){.olDot{animation:none}}
 .olList,.chList{max-height:min(46vh,360px);overflow:auto;margin:6px 0}
