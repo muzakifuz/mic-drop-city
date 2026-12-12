@@ -294,6 +294,9 @@ canvas.grabbing{cursor:grabbing}
 .chRow{display:flex;gap:8px;margin-top:6px}.chRow input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:3px solid var(--ink);border-radius:12px}.chRow input:disabled{background:#f1ece4}
 #invIn{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:70;width:min(440px,92vw);background:#23142b;color:#fff;border:3px solid var(--yel);border-radius:18px;padding:12px 14px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.35)}#invIn p{margin:0 0 10px}#invIn .row{justify-content:center}
 #invOut{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:69;display:flex;align-items:center;gap:10px;background:#fffaf2;border:3px solid var(--ink);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 5px 0 rgba(0,0,0,.25);max-width:94vw}#invOut p{margin:0}#invOutTime{font-weight:800;color:var(--pink)}#invOut.hide,#invIn.hide{display:none}
+#posterView{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:8;margin:0;background:#fffaf2;border:3px solid var(--ink);border-radius:16px;padding:10px;box-shadow:4px 4px 0 var(--ink);width:min(320px,calc((100vh - 120px)*.8 + 20px),44vw);animation:pvIn .25s ease-out}#posterView.hide{display:none}
+#posterView img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#222}#posterView figcaption{font-weight:800;font-size:.85em;margin-top:6px;text-align:center}#posterView .xClose{top:-14px;right:-14px;width:36px;height:36px}
+@keyframes pvIn{from{opacity:0;transform:translate(20px,-50%)}}@media (prefers-reduced-motion:reduce){#posterView{animation:none}}
 #ghBtn{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:7;padding:8px 14px;min-height:0;font-size:.85em}#ghBtn.hide{display:none}.ntag.ptag{background:#2ecc71;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 #hkBox{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(520px,94vw);background:#23142b;color:#fff;border:3px solid var(--yel);border-radius:18px;padding:12px 14px 12px;box-shadow:0 8px 0 rgba(0,0,0,.35);text-align:center}
 #hkBox small{opacity:.8;font-weight:700}#hkQ{margin:4px 0 10px;font-size:1.15em;font-weight:800;color:var(--yel)}
@@ -318,6 +321,7 @@ canvas.grabbing{cursor:grabbing}
 <div id="topR"><button id="lvBtn" class="chip hide" aria-label="Level"><span class="lvTop"><span aria-hidden="true">🏆</span><b id="lvNum">Lv 1</b></span><span id="lvName">Penonton</span><span class="lvBar"><i id="lvFill"></i></span></button><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="mSound" role="menuitem"></button><div id="mVolRow" role="group" aria-label="Volume"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><input id="mVol" type="range" min="0" max="100" step="5" aria-label="Volume"><b id="mVolN">100</b></div><button id="mNight" role="menuitem"></button><button id="swapBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Ganti komika</span></button><button id="resetBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Mulai dari nol</span></button><button id="quitBtn" role="menuitem" class="danger"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>Keluar game</span></button></div></div>
 <button type="button" class="aboutFoot hide" id="aboutFoot">About the author</button><div id="prompt" class="chip hide"></div>
 <button type="button" id="olChip" class="chip hide" aria-label="Pemain online. Buka daftar online dan chat"><i class="olDot" aria-hidden="true"></i><b id="olN">…</b> online · 💬 Chat<span id="olBadge" class="hide" aria-hidden="true"></span></button>
+<figure id="posterView" class="hide" aria-live="polite"><button type="button" class="xClose" id="pvX" aria-label="Tutup poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="pvImg" alt=""><figcaption id="pvCap"></figcaption></figure>
 <button type="button" id="ghBtn" class="btn primary hide"></button>
 <div id="invIn" class="hide" role="alertdialog" aria-labelledby="invInTxt"><p id="invInTxt"></p><div class="row"><button class="btn primary" id="invYes">Gas!</button><button class="btn ghost" id="invNo">Nanti</button></div></div>
 <div id="invOut" class="hide" role="status"><p id="invOutTxt"></p><span id="invOutTime"></span><button class="btn ghost sm" id="invOutCancel">Batal</button></div>
@@ -930,7 +934,10 @@ async function boot(){
    // Roast Battle venue lot (north side of the top road): clear hedge + trees under the building
    {const inLot=(x,z)=>x>-3.4&&x<11.4&&z>-61&&z<-46;C.inst=C.inst.filter(r=>!inLot(r[2],r[4]));C.prims=C.prims.filter(r=>!(r[7]>.25&&inLot(r[6],r[8])));W.meta.cols=W.meta.cols.filter(c=>!inLot(c[0],c[1]));
     // paved lot: sidewalk curb + top, same materials as the city blocks
-    C.boxes.push([69,14,.2,13.72,.04,4,.1,-53.85,0,0,0,1],[70,13.7,.04,13.42,.02,4,.2,-53.85,0,0,0,1])}   // small plaque removed: the big 3D KOTA KOMIKA title replaces it
+    C.boxes.push([69,14,.2,13.72,.04,4,.1,-53.85,0,0,0,1],[70,13.7,.04,13.42,.02,4,.2,-53.85,0,0,0,1])}
+   // poster park west of the Roast Battle lot: clear trees and bushes, lay a path and a small plaza
+   {const inPark=(x,z)=>x>-17.2&&x<-3.2&&z>-59.5&&z<-46.4;C.inst=C.inst.filter(r=>!inPark(r[2],r[4]));W.meta.cols=W.meta.cols.filter(c=>!inPark(c[0],c[1]));
+    C.boxes.push([69,2.6,.08,4.2,.03,-10,.04,-49.05,0,0,0,1],[70,2.3,.02,4.0,.01,-10,.085,-49.05,0,0,0,1],[69,12.4,.08,5.2,.03,-10,.04,-53.6,0,0,0,1],[70,12.1,.02,4.9,.01,-10,.085,-53.6,0,0,0,1])}   // small plaque removed: the big 3D KOTA KOMIKA title replaces it
    // corner house on the middle street (west end) -> small clinic: white walls, teal roof, glass door, no porch lamps
    {const mk=(hex,base)=>{C.mats.push([hex,...C.mats[base].slice(1)]);return C.mats.length-1};
     for(const r of C.boxes){if(at(r[5],r[7],-106.5,-11.05)&&r[1]===6&&r[2]===3)r[0]=mk('#f6f6f2',r[0]);else if(at(r[5],r[7],-108.0,-8.01)&&r[2]===2.2)r[0]=mk('#9fd4e6',r[0])}
@@ -1005,7 +1012,7 @@ async function boot(){
    const gone=(x,z)=>LAMPS.some(([a,b])=>Math.hypot(x-a,z-b)<.4)||Math.hypot(x-FX,z-FZ)<2.7;
    W.city.prims=W.city.prims.filter(r=>!(r[7]>.3&&gone(r[6],r[8])));
    W.meta.cols=W.meta.cols.filter(c=>!gone(c[0],c[1]))}
-  bakeHeights();buildNightGlow();roastVenue();BIGCOLS=W.meta.cols.filter(c=>c[2]*c[3]>=5);
+  bakeHeights();buildNightGlow();roastVenue();parkBuild();BIGCOLS=W.meta.cols.filter(c=>c[2]*c[3]>=5);
   for(const r of W.city.boxes){const top=r[6]+r[2]/2;if(top<3.2||r[1]*r[3]<4||Math.abs(r[0])>1e9)continue;const yaw=2*Math.atan2(r[9],r[11]),cs=Math.abs(Math.cos(yaw)),sn=Math.abs(Math.sin(yaw));
     BIGCOLS.push([r[5],r[7],cs*r[1]/2+sn*r[3]/2,sn*r[1]/2+cs*r[3]/2])}const g=new THREE.Group();buildStatic(W.city,g,{fade:true});city.add(g);
   const far=mesh(new THREE.PlaneGeometry(900,900),M('#8ccf72'),false,true);far.rotation.x=-Math.PI/2;far.position.y=-.12;city.add(far);
@@ -1440,7 +1447,7 @@ function updCity(dt){const p=player.g.position;let s=0;
   let near_=null,nd=1e9;
   for(const d of DOORS){const mk=W.meta.markers[d.m];const dd=Math.hypot(p.x-mk[0],p.z-mk[2]);if(dd<nd){nd=dd;near_=d}
     if(mode==='city'&&dd<1.4&&!d.lock){if(d.locked&&!timOpen()){d.lock=true;toast(`TIM terkunci — pecahin dulu 3 club lain (${pecahCount()} dari 3)`);sDing()}else if(GUEST){d.lock=true;guestGate(d)}else enterClub(d)}if(dd>2.8)d.lock=false}
-  roastDoor(p);socGhosts(dt,p);
+  roastDoor(p);socGhosts(dt,p);parkNear(p);
   if(mode==='city'){const mk=W.meta.markers[near_.m];
     const pr=$('prompt');if(false){const b=store.get('best_'+near_.key,0),lk=near_.locked&&!timOpen();pr.innerHTML=`<b>${near_.name}</b><br>${near_.tag}${b?` · Best ${b.toLocaleString()}`:''}<br>${lk?`Terkunci · pecahin Barak Komika, Terpingkal & Mad for Punch (${pecahCount()} dari 3)`:'Masuk lewat pintu untuk tampil'}`;pr.classList.remove('hide')}else pr.classList.add('hide');
     for(const d of DOORS){if(!d.pad)continue;const lk=d.locked&&!timOpen();if(d.sign&&d.sign.locked!==lk){d.sign.face.material.map=signTex(d,lk);d.sign.face.material.needsUpdate=true;d.sign.locked=lk}if(lk!==d.pad.userData.locked){d.pad.material.map=padTex(d,lk);d.pad.material.needsUpdate=true;d.pad.userData.locked=lk}
@@ -2140,12 +2147,63 @@ function chBadge(){const seen=store.get('chatSeen',0),me=ACC&&ACC.username,mu=ch
   const n=chLastIds.filter(([id,u])=>id>seen&&u!==me&&!mu.includes(u)).length,b=$('olBadge');
   b.textContent=n>9?'9+':String(n);b.classList.toggle('hide',!n);$('olChip').setAttribute('aria-label',`${SOC.online??''} pemain online${n?`, ${n} pesan baru`:''}. Buka daftar online dan chat`)}
 
+/* =========================================================
+   POSTER PARK (north side of the top road, west of Roast Battle)
+   4 boards with 4:5 posters. Walking up to a board shows its poster large.
+   Replace `img` with a real file (e.g. 'posters/show1.jpg') when the designs arrive.
+   ========================================================= */
+const PARK_POSTERS=[
+  {title:'Poster 1',sub:'Show stand-up · segera',img:null,bg:'#ff6a3d'},
+  {title:'Poster 2',sub:'Show stand-up · segera',img:null,bg:'#3dd6ff'},
+  {title:'Poster 3',sub:'Show stand-up · segera',img:null,bg:'#ffd23f'},
+  {title:'Poster 4',sub:'Show stand-up · segera',img:null,bg:'#ff3d7f'}];
+const PARK={x:-10,boardZ:-56.7,xs:[-14.5,-11.5,-8.5,-5.5],boards:[],near:-1};
+function posterCanvas(p,i){const c=document.createElement('canvas');c.width=512;c.height=640;const g=c.getContext('2d');
+  g.fillStyle=p.bg;g.fillRect(0,0,512,640);g.fillStyle='#141018';g.fillRect(24,24,464,592);
+  g.fillStyle=p.bg;g.font=`64px ${FONT}`;g.textAlign='center';g.fillText('SHOW',256,170);g.font=`150px ${FONT}`;g.fillText(String(i+1),256,330);
+  g.fillStyle='#fff';g.font='bold 30px sans-serif';g.fillText('Poster asli segera',256,430);g.fillText('ditempel di sini',256,470);
+  g.font='bold 24px sans-serif';g.fillStyle='rgba(255,255,255,.6)';g.fillText('Ukuran 4:5 · 1080 × 1350',256,560);return c}
+function parkBuild(){const at=(m,x,y,z)=>{m.position.set(x,y,z);return m};const g=new THREE.Group(),A=(m,x,y,z,ry)=>{m.position.set(x,y,z);if(ry)m.rotation.y=ry;m.castShadow=true;m.receiveShadow=true;g.add(m);return m};
+  const dark=M('#2b2433'),pole=M('#3a3440'),wood=M('#a8703f'),pot=M('#c96f45'),leaf=M('#4f9a4a',{flatShading:true}),leaf2=M('#5fb35a',{flatShading:true}),glow=new THREE.MeshBasicMaterial({color:'#ffe2a6'});
+  const y0=hAt(PARK.x,-53.6);
+  // 4 poster boards facing the road
+  PARK_POSTERS.forEach((p,i)=>{const bx=PARK.xs[i],bz=PARK.boardZ,b=new THREE.Group();
+    for(const sx of[-.98,.98])b.add(at(box(.12,3.1,.12,pole),sx,1.55,0));
+    b.add(at(box(1.86,2.26,.1,dark),0,2.03,0));
+    b.add(at(box(2.1,.1,.34,M('#ff6a3d')),0,3.2,.05));
+    const tex=new THREE.CanvasTexture(posterCanvas(p,i));tex.anisotropy=4;if('colorSpace' in tex)tex.colorSpace=THREE.SRGBColorSpace;
+    const pm=new THREE.Mesh(new THREE.PlaneGeometry(1.6,2.0),new THREE.MeshBasicMaterial({map:tex}));pm.position.set(0,2.03,.056);b.add(pm);
+    const spot=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,.16,8),pole);spot.position.set(0,3.12,.3);b.add(spot);
+    b.traverse(o=>{if(o.isMesh){o.castShadow=true}});b.position.set(bx,y0,bz);g.add(b);addCol([bx,bz,1.05,.12]);
+    PARK.boards.push({x:bx,z:bz,mesh:pm,tex,p});
+    if(p.img)parkLoadImg(i)});
+  // benches facing the posters
+  for(const bx of[-14.5,-5.5]){const z=-51.9;A(box(1.8,.08,.5,wood),bx,y0+.5,z);A(box(1.8,.45,.08,wood),bx,y0+.8,z+.24);for(const dx of[-.75,.75])A(box(.08,.5,.45,pole),bx+dx,y0+.25,z);addCol([bx,z,.95,.3])}
+  // lamps at the path entrance and plaza corners
+  for(const[lx,lz]of[[-11.6,-47.4],[-8.4,-47.4],[-16.4,-55.8],[-3.6,-55.8]]){A(box(.12,3.4,.12,pole),lx,y0+1.7,lz);const h=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),glow);h.position.set(lx,y0+3.48,lz);g.add(h);addCol([lx,lz,.12,.12])}
+  // planters and round bushes
+  for(const[px,pz]of[[-16.4,-52.2],[-3.6,-52.2],[-13,-58.5],[-7,-58.5]]){A(new THREE.Mesh(new THREE.CylinderGeometry(.5,.4,.6,10),pot),px,y0+.3,pz);A(new THREE.Mesh(new THREE.IcosahedronGeometry(.6,0),leaf),px,y0+.95,pz);addCol([px,pz,.5,.5])}
+  for(const[bx,bz,r]of[[-16.6,-58.6,.9],[-3.6,-58.8,.9],[-10,-59,1.1],[-16.8,-48.2,.8],[-3.4,-48.2,.8]])A(new THREE.Mesh(new THREE.IcosahedronGeometry(r,0),leaf2),bx,y0+r*.7,bz);
+  // little entrance sign
+  const st=canvasTex(512,128,(c,w,h)=>{c.fillStyle='#141018';c.fillRect(0,0,w,h);c.strokeStyle='#ffd23f';c.lineWidth=8;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#ffd23f';c.font=`52px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('INFO SHOW',w/2,h/2+4)});
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.55),new THREE.MeshBasicMaterial({map:st,side:THREE.DoubleSide}));sg.position.set(PARK.x,y0+3.1,-47.4);g.add(sg);A(box(3.3,.08,.08,pole),PARK.x,y0+3.42,-47.4);
+  city.add(g)}
+function parkLoadImg(i){const b=PARK.boards[i];if(!b||!b.p.img)return;new THREE.TextureLoader().load(b.p.img,t=>{if('colorSpace' in t)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;b.mesh.material.map=t;b.mesh.material.needsUpdate=true})}
+function parkPosterSrc(i){const b=PARK.boards[i];return b.p.img||b.tex.image.toDataURL('image/png')}
+// walking up to a board shows its poster large
+function parkNear(p){if(!PARK.boards.length)return;let n=-1;
+  if(mode==='city')PARK.boards.forEach((b,i)=>{const dz=p.z-b.z;if(dz>.2&&dz<3.2&&Math.abs(p.x-b.x)<1.3)n=i});
+  if(n===PARK.near)return;PARK.near=n;const v=$('posterView');
+  if(n<0){v.classList.add('hide');PARK.closed=-1;return}
+  if(PARK.closed===n)return;PARK.closed=-1;const b=PARK.boards[n];$('pvImg').src=parkPosterSrc(n);$('pvImg').alt=b.p.title;$('pvCap').textContent=b.p.sub?`${b.p.title} · ${b.p.sub}`:b.p.title;v.classList.remove('hide')}
+$('pvX').onclick=()=>{PARK.closed=PARK.near;$('posterView').classList.add('hide')};
+
 
 /* =========================================================
    FLOW
    ========================================================= */
 let scene=sel,cam=camSel;
-function cityHud(on){$('dashBtn').textContent=on?'Lompat':'Dodge';['cityChip','lvBtn','meChip','lbBtn','menuBtn','hint','minimap','tags','aboutFoot','olChip'].forEach(i=>$(i).classList.toggle('hide',!on));if(on)socStart();if(!on){$('invIn').classList.add('hide');SOC.inv=null;ghHide()}$('nightBtn').classList.add('hide');menuOpen(false);$('mute').classList.toggle('hide',on);menuLbl();$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
+function cityHud(on){$('dashBtn').textContent=on?'Lompat':'Dodge';['cityChip','lvBtn','meChip','lbBtn','menuBtn','hint','minimap','tags','aboutFoot','olChip'].forEach(i=>$(i).classList.toggle('hide',!on));if(on)socStart();if(!on){$('invIn').classList.add('hide');SOC.inv=null;ghHide();$('posterView').classList.add('hide');PARK.near=-1}$('nightBtn').classList.add('hide');menuOpen(false);$('mute').classList.toggle('hide',on);menuLbl();$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
 function fadeTo(fn){mode='fade';$('fade').classList.add('on');setTimeout(()=>{fn();$('fade').classList.remove('on')},480)}
 let started=false;
 function syncMe(){const c=$('cityChip').getBoundingClientRect().height;if(!c)return;const me=$('meChip');me.style.height=c+'px';const a=Math.round(c-16);$('meAv').style.width=$('meAv').style.height=a+'px';$('meName').style.fontSize=Math.round(c*.29)+'px'}
