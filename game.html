@@ -293,6 +293,7 @@ canvas.grabbing{cursor:grabbing}
 .chRow{display:flex;gap:8px;margin-top:6px}.chRow input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:3px solid var(--ink);border-radius:12px}.chRow input:disabled{background:#f1ece4}
 #invIn{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:70;width:min(440px,92vw);background:#23142b;color:#fff;border:3px solid var(--yel);border-radius:18px;padding:12px 14px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.35)}#invIn p{margin:0 0 10px}#invIn .row{justify-content:center}
 #invOut{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:69;display:flex;align-items:center;gap:10px;background:#fffaf2;border:3px solid var(--ink);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 5px 0 rgba(0,0,0,.25);max-width:94vw}#invOut p{margin:0}#invOutTime{font-weight:800;color:var(--pink)}#invOut.hide,#invIn.hide{display:none}
+#ghBtn{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:7;padding:8px 14px;min-height:0;font-size:.85em}#ghBtn.hide{display:none}.ntag.ptag{background:#2ecc71;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 #hkBox{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(520px,94vw);background:#23142b;color:#fff;border:3px solid var(--yel);border-radius:18px;padding:12px 14px 12px;box-shadow:0 8px 0 rgba(0,0,0,.35);text-align:center}
 #hkBox small{opacity:.8;font-weight:700}#hkQ{margin:4px 0 10px;font-size:1.15em;font-weight:800;color:var(--yel)}
 #hkBox .hkBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}#hkBox button{font:inherit;font-weight:800;font-size:.95em;line-height:1.2;padding:10px 8px;border-radius:12px;border:0;background:#fff;color:#23142b;cursor:pointer;min-height:48px}
@@ -316,6 +317,7 @@ canvas.grabbing{cursor:grabbing}
 <div id="topR"><button id="lvBtn" class="chip hide" aria-label="Level"><span class="lvTop"><span aria-hidden="true">🏆</span><b id="lvNum">Lv 1</b></span><span id="lvName">Penonton</span><span class="lvBar"><i id="lvFill"></i></span></button><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="mSound" role="menuitem"></button><div id="mVolRow" role="group" aria-label="Volume"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><input id="mVol" type="range" min="0" max="100" step="5" aria-label="Volume"><b id="mVolN">100</b></div><button id="mNight" role="menuitem"></button><button id="swapBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Ganti komika</span></button><button id="resetBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Mulai dari nol</span></button><button id="quitBtn" role="menuitem" class="danger"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>Keluar game</span></button></div></div>
 <button type="button" class="aboutFoot hide" id="aboutFoot">About the author</button><div id="prompt" class="chip hide"></div>
 <button type="button" id="olChip" class="chip hide" aria-label="Pemain online. Buka daftar online dan chat"><i class="olDot" aria-hidden="true"></i><b id="olN">…</b> online · 💬 Chat</button>
+<button type="button" id="ghBtn" class="btn primary hide"></button>
 <div id="invIn" class="hide" role="alertdialog" aria-labelledby="invInTxt"><p id="invInTxt"></p><div class="row"><button class="btn primary" id="invYes">Gas!</button><button class="btn ghost" id="invNo">Nanti</button></div></div>
 <div id="invOut" class="hide" role="status"><p id="invOutTxt"></p><span id="invOutTime"></span><button class="btn ghost sm" id="invOutCancel">Batal</button></div>
 <div id="hint" class="chip hide keyonly"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat</div>
@@ -1393,7 +1395,7 @@ function spawnPeople(){
   // idlers: bus stops, skate park watchers, kopi deck
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.5,14.0,Math.PI],[-15,12.5,Math.PI],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
-  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode,dbg:{get c(){return comicCh},K,get ST(){return ST},sTop,setChosen:n=>{chosen=n},S,get PROG(){return PROG},store,get career(){return career},get mode(){return mode},get RB(){return RB},enterRoast:()=>enterRoast()}}}
+  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode,dbg:{get c(){return comicCh},K,get ST(){return ST},sTop,setChosen:n=>{chosen=n},S,get PROG(){return PROG},store,get career(){return career},get mode(){return mode},get RB(){return RB},enterRoast:()=>enterRoast(),ghSync:l=>ghSync(l)}}}
 const _wk={x:0,z:0};
 function walkerFree(x,z,pl){_wk.x=x;_wk.z=z;if(collide(_wk,.28))return false;return !(pl&&Math.hypot(x-pl.x,z-pl.z)<.8)}
 function updMovers(dt){const pl=player&&player.g.position;for(const m of movers){const P=m.path,n=P.length;let a=P[m.i],b=m.pp?P[(m.i+1)%n]:P[(m.i+1)%n];
@@ -1437,7 +1439,7 @@ function updCity(dt){const p=player.g.position;let s=0;
   let near_=null,nd=1e9;
   for(const d of DOORS){const mk=W.meta.markers[d.m];const dd=Math.hypot(p.x-mk[0],p.z-mk[2]);if(dd<nd){nd=dd;near_=d}
     if(mode==='city'&&dd<1.4&&!d.lock){if(d.locked&&!timOpen()){d.lock=true;toast(`TIM terkunci — pecahin dulu 3 club lain (${pecahCount()} dari 3)`);sDing()}else if(GUEST){d.lock=true;guestGate(d)}else enterClub(d)}if(dd>2.8)d.lock=false}
-  roastDoor(p);
+  roastDoor(p);socGhosts(dt,p);
   if(mode==='city'){const mk=W.meta.markers[near_.m];
     const pr=$('prompt');if(false){const b=store.get('best_'+near_.key,0),lk=near_.locked&&!timOpen();pr.innerHTML=`<b>${near_.name}</b><br>${near_.tag}${b?` · Best ${b.toLocaleString()}`:''}<br>${lk?`Terkunci · pecahin Barak Komika, Terpingkal & Mad for Punch (${pecahCount()} dari 3)`:'Masuk lewat pintu untuk tampil'}`;pr.classList.remove('hide')}else pr.classList.add('hide');
     for(const d of DOORS){if(!d.pad)continue;const lk=d.locked&&!timOpen();if(d.sign&&d.sign.locked!==lk){d.sign.face.material.map=signTex(d,lk);d.sign.face.material.needsUpdate=true;d.sign.locked=lk}if(lk!==d.pad.userData.locked){d.pad.material.map=padTex(d,lk);d.pad.material.needsUpdate=true;d.pad.userData.locked=lk}
@@ -2019,10 +2021,12 @@ const ST_TXT={kota:'di kota',panggung:'lagi open mic',roast:'di Roast Battle',ba
 const inCity=()=>mode==='city'||(mode==='menu'&&modalBack==='city');
 function socStatus(){if(RB)return RB.inSet?'battle':'roast';if(inCity())return 'kota';return 'panggung'}
 async function socPing(){if(!player||document.hidden)return;
-  try{const d=await rpc('mdc_ping',{p_cid:myRid,p_did:DID,p_token:tok()||null,p_name:'Tamu',p_comic:chosen,p_status:socStatus()});
+  const st=socStatus(),pp=player.g.position;
+  try{const d=await rpc('mdc_ping2',{p_cid:myRid,p_did:DID,p_token:tok()||null,p_name:'Tamu',p_comic:chosen,p_status:st,p_x:+pp.x.toFixed(2),p_z:+pp.z.toFixed(2),p_ry:+player.g.rotation.y.toFixed(2)});
+    ghSync(st==='kota'?d.near||[]:[]);
     SOC.online=d.online|0;$('olN').textContent=SOC.online;$('olChip').setAttribute('aria-label',`${SOC.online} pemain online. Buka daftar online dan chat`);
     if(inCity()&&!SOC.inv)for(const v of d.invites||[])if(!SOC.shown.has(v.id)){SOC.shown.add(v.id);invShow(v);break}}catch(e){}}
-setInterval(socPing,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)socPing()});
+setInterval(socPing,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)socPing()});
 let socStarted=false;function socStart(){if(socStarted)return;socStarted=true;socPing()}
 
 /* ---------- popup ---------- */
@@ -2042,10 +2046,12 @@ async function olLoad(){const L=$('olList');if(PREVIEW){L.innerHTML='<li class="
     $('olNote').textContent=ACC?'Ajak pemain yang lagi di kota buat Roast Battle.':'Login dulu buat ngajak battle dan ikut chat.'}
   catch(e){L.innerHTML='<li class="empty">Gagal memuat. Coba lagi nanti.</li>'}}
 $('olList').addEventListener('click',async e=>{const b=e.target.closest('button[data-cid]');if(!b||SOC.out)return;b.disabled=true;
-  try{const r=await rpc('mdc_invite',{p_token:tok(),p_from_cid:myRid,p_to_cid:b.dataset.cid});
-    if(!r.ok){toast({offline:'Dia udah offline.',busy:'Dia lagi sibuk, coba nanti.',slow:'Tunggu sebentar sebelum ngajak lagi.',limit:'Kebanyakan ngajak, coba lagi nanti.',self:'Itu kamu sendiri 😅'}[r.reason]||'Gagal ngajak.');b.disabled=false;return}
-    SOC.out={id:r.id,mid:r.mid,cid:b.dataset.cid,n:b.dataset.n,c:b.dataset.c,until:performance.now()+62000};olClose();invOutShow()}
-  catch(x){toast('Gagal ngajak. Coba lagi.');b.disabled=false}});
+  const ok=await socInvite(b.dataset.cid,b.dataset.n,b.dataset.c);if(ok)olClose();else b.disabled=false});
+async function socInvite(cid,n,c){if(SOC.out)return false;if(!ACC){toast('Login dulu buat ngajak battle.');return false}
+  try{const r=await rpc('mdc_invite',{p_token:tok(),p_from_cid:myRid,p_to_cid:cid});
+    if(!r.ok){toast({offline:'Dia udah offline.',busy:'Dia lagi sibuk, coba nanti.',slow:'Tunggu sebentar sebelum ngajak lagi.',limit:'Kebanyakan ngajak, coba lagi nanti.',self:'Itu kamu sendiri 😅'}[r.reason]||'Gagal ngajak.');return false}
+    SOC.out={id:r.id,mid:r.mid,cid,n,c,until:performance.now()+62000};invOutShow();return true}
+  catch(x){toast('Gagal ngajak. Coba lagi.');return false}}
 
 /* ---------- outgoing invite: wait for the answer ---------- */
 function invOutShow(){const o=SOC.out;$('invOutTxt').innerHTML=`Ngajak <b>@${esc(o.n)}</b> Roast Battle… nunggu jawaban`;$('invOut').classList.remove('hide');invOutTick()}
@@ -2102,12 +2108,34 @@ $('chIn').addEventListener('focus',()=>chKbSet(true));$('chIn').addEventListener
 $('chSend').addEventListener('pointerdown',e=>{if(document.activeElement===$('chIn'))e.preventDefault()});
 if(window.visualViewport){visualViewport.addEventListener('resize',chKb);visualViewport.addEventListener('scroll',chKb)}
 
+/* ---------- other players walking around the city (up to 5 nearest, positions every ~10 s) ---------- */
+const GH=new Map();let ghNear=null;
+function ghSync(list){const seen=new Set();
+  for(const r of list){if(!r||r.cid===myRid||r.x==null)continue;seen.add(r.cid);let g=GH.get(r.cid);const cm=TPL[r.comic]?r.comic:'Pandju';
+    if(g&&g.comic!==cm){ghDrop(r.cid);g=null}
+    if(!g){const ch=makeChar(cm,BAGS[cm]?{noBag:true}:null,{track:false});ch.mode='idle';ch.g.position.set(r.x,hAt(r.x,r.z),r.z);ch.g.rotation.y=r.ry||0;city.add(ch.g);
+      const tag=document.createElement('div');tag.className='ntag ptag';$('tags').appendChild(tag);g={ch,comic:cm,tag};GH.set(r.cid,g)}
+    g.tx=r.x;g.tz=r.z;g.ry=r.ry||0;g.name=r.name;g.member=r.member;g.tag.textContent=r.member?'@'+r.name:'Tamu · '+(dn(cm)||'');g.cid=r.cid}
+  for(const k of[...GH.keys()])if(!seen.has(k))ghDrop(k)}
+function ghDrop(k){const g=GH.get(k);if(!g)return;city.remove(g.ch.g);g.tag.remove();GH.delete(k)}
+function socGhosts(dt,p){let best=null,bd=2.4;
+  for(const g of GH.values()){const q=g.ch.g.position,dx=g.tx-q.x,dz=g.tz-q.z,d=Math.hypot(dx,dz);
+    if(d>30){q.x=g.tx;q.z=g.tz}else if(d>.15){const st=Math.min(d,2.6*dt);q.x+=dx/d*st;q.z+=dz/d*st;g.ch.mode='walk';g.ch.wph=(g.ch.wph||0)+dt*9;let a=Math.atan2(dx,dz)-g.ch.g.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));g.ch.g.rotation.y+=a*Math.min(1,dt*8)}
+    else{g.ch.mode='idle';let a=g.ry-g.ch.g.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));g.ch.g.rotation.y+=a*Math.min(1,dt*4)}
+    q.y=hAt(q.x,q.z);animChar(g.ch,dt,T);
+    const v=new THREE.Vector3(q.x,q.y+2.25,q.z).project(camC),on=mode==='city'&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;
+    g.tag.style.display=on?'':'none';if(on)g.tag.style.transform=`translate(${((v.x+1)/2*innerWidth).toFixed(1)}px,${((1-v.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;
+    const pd=Math.hypot(p.x-q.x,p.z-q.z);if(pd<bd){bd=pd;best=g}}
+  const b=$('ghBtn');if(best&&mode==='city'&&!SOC.out){if(ghNear!==best){ghNear=best;b.innerHTML=`<span aria-hidden="true">⚔️</span> Ajak ${esc(best.member?'@'+best.name:'Tamu')} battle`}b.classList.remove('hide')}else{ghNear=null;b.classList.add('hide')}}
+$('ghBtn').onclick=async()=>{const g=ghNear;if(!g)return;$('ghBtn').disabled=true;await socInvite(g.cid,g.name,g.comic);$('ghBtn').disabled=false};
+function ghHide(){for(const g of GH.values())g.tag.style.display='none';$('ghBtn').classList.add('hide')}
+
 
 /* =========================================================
    FLOW
    ========================================================= */
 let scene=sel,cam=camSel;
-function cityHud(on){$('dashBtn').textContent=on?'Lompat':'Dodge';['cityChip','lvBtn','meChip','lbBtn','menuBtn','hint','minimap','tags','aboutFoot','olChip'].forEach(i=>$(i).classList.toggle('hide',!on));if(on)socStart();if(!on){$('invIn').classList.add('hide');SOC.inv=null}$('nightBtn').classList.add('hide');menuOpen(false);$('mute').classList.toggle('hide',on);menuLbl();$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
+function cityHud(on){$('dashBtn').textContent=on?'Lompat':'Dodge';['cityChip','lvBtn','meChip','lbBtn','menuBtn','hint','minimap','tags','aboutFoot','olChip'].forEach(i=>$(i).classList.toggle('hide',!on));if(on)socStart();if(!on){$('invIn').classList.add('hide');SOC.inv=null;ghHide()}$('nightBtn').classList.add('hide');menuOpen(false);$('mute').classList.toggle('hide',on);menuLbl();$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
 function fadeTo(fn){mode='fade';$('fade').classList.add('on');setTimeout(()=>{fn();$('fade').classList.remove('on')},480)}
 let started=false;
 function syncMe(){const c=$('cityChip').getBoundingClientRect().height;if(!c)return;const me=$('meChip');me.style.height=c+'px';const a=Math.round(c-16);$('meAv').style.width=$('meAv').style.height=a+'px';$('meName').style.fontSize=Math.round(c*.29)+'px'}
