@@ -273,6 +273,20 @@ canvas.grabbing{cursor:grabbing}
 .rvM{height:18px;background:#eee3d3;border-radius:9px;overflow:hidden}.rvM i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff3d7f);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
 #rHud{font-weight:700;justify-content:center;gap:6px;border-bottom:1px dashed rgba(35,20,43,.2);padding-bottom:3px;margin-bottom:3px}#rHud b{color:var(--pink)}#rHud.hide{display:none}
 #mcb{position:fixed;transform:translate(-50%,-100%);z-index:3;pointer-events:none;background:#23142b;color:#fff}#mcb:after{border-top-color:#23142b}
+#olChip{position:fixed;left:14px;bottom:14px;z-index:6;display:flex;align-items:center;gap:6px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:8px 12px}#olChip.hide{display:none}
+.olDot{width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.25);animation:olP 2s ease-in-out infinite}@keyframes olP{50%{box-shadow:0 0 0 6px rgba(46,204,113,.05)}}
+#hint{bottom:64px!important}
+@media (pointer:coarse){#olChip{left:8px;bottom:8px;font-size:13px;padding:6px 10px}}
+@media (prefers-reduced-motion:reduce){.olDot{animation:none}}
+.olList,.chList{max-height:min(46vh,360px);overflow:auto;margin:6px 0}
+.lb .btn.sm,.btn.sm{padding:7px 10px;min-height:36px;font-size:.85em;white-space:nowrap}
+.chList{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}.chList li{display:flex;gap:8px;align-items:flex-start}.chList li img,.chList .noAv{width:30px;height:30px;border-radius:8px;flex:none;background:#eee}
+.chList li>div{background:#fff6e8;border-radius:12px;padding:6px 10px;flex:1;min-width:0}.chList li.me>div{background:#fff0b3}.chList li.empty{display:block;opacity:.75;text-align:center;padding:16px 0}
+.chH{margin:0;display:flex;gap:8px;align-items:baseline;font-size:.82em}.chH time{opacity:.55}.chMute{margin-left:auto;border:0;background:none;font:inherit;font-size:.95em;opacity:.55;cursor:pointer;text-decoration:underline;padding:0}.chMute:hover,.chMute:focus-visible{opacity:1}
+.chB{margin:2px 0 0;overflow-wrap:anywhere}
+.chRow{display:flex;gap:8px;margin-top:6px}.chRow input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:3px solid var(--ink);border-radius:12px}.chRow input:disabled{background:#f1ece4}
+#invIn{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:70;width:min(440px,92vw);background:#23142b;color:#fff;border:3px solid var(--yel);border-radius:18px;padding:12px 14px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.35)}#invIn p{margin:0 0 10px}#invIn .row{justify-content:center}
+#invOut{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:69;display:flex;align-items:center;gap:10px;background:#fffaf2;border:3px solid var(--ink);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 5px 0 rgba(0,0,0,.25);max-width:94vw}#invOut p{margin:0}#invOutTime{font-weight:800;color:var(--pink)}#invOut.hide,#invIn.hide{display:none}
 #hkBox{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(520px,94vw);background:#23142b;color:#fff;border:3px solid var(--yel);border-radius:18px;padding:12px 14px 12px;box-shadow:0 8px 0 rgba(0,0,0,.35);text-align:center}
 #hkBox small{opacity:.8;font-weight:700}#hkQ{margin:4px 0 10px;font-size:1.15em;font-weight:800;color:var(--yel)}
 #hkBox .hkBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}#hkBox button{font:inherit;font-weight:800;font-size:.95em;line-height:1.2;padding:10px 8px;border-radius:12px;border:0;background:#fff;color:#23142b;cursor:pointer;min-height:48px}
@@ -295,6 +309,9 @@ canvas.grabbing{cursor:grabbing}
 <div id="topL"><div id="cityChip" class="chip hide"><b>Kota Komika</b><span id="career">Career score 0</span></div><button id="lbBtn" class="chip hide" aria-label="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Leaderboard</span></button><button id="mute" class="chip hide">Sound: on</button><button id="nightBtn" class="chip hide"></button><button id="fsBtn" class="chip hide" aria-pressed="false"></button><button id="exitBtn" class="chip hide" aria-label="Keluar panggung, kembali ke jalan">&#10005; Keluar panggung</button></div>
 <div id="topR"><button id="lvBtn" class="chip hide" aria-label="Level"><span class="lvTop"><span aria-hidden="true">🏆</span><b id="lvNum">Lv 1</b></span><span id="lvName">Penonton</span><span class="lvBar"><i id="lvFill"></i></span></button><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="mSound" role="menuitem"></button><div id="mVolRow" role="group" aria-label="Volume"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><input id="mVol" type="range" min="0" max="100" step="5" aria-label="Volume"><b id="mVolN">100</b></div><button id="mNight" role="menuitem"></button><button id="swapBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Ganti komika</span></button><button id="resetBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Mulai dari nol</span></button><button id="quitBtn" role="menuitem" class="danger"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>Keluar game</span></button></div></div>
 <button type="button" class="aboutFoot hide" id="aboutFoot">About the author</button><div id="prompt" class="chip hide"></div>
+<button type="button" id="olChip" class="chip hide" aria-label="Pemain online. Buka daftar online dan chat"><i class="olDot" aria-hidden="true"></i><b id="olN">…</b> online · 💬 Chat</button>
+<div id="invIn" class="hide" role="alertdialog" aria-labelledby="invInTxt"><p id="invInTxt"></p><div class="row"><button class="btn primary" id="invYes">Gas!</button><button class="btn ghost" id="invNo">Nanti</button></div></div>
+<div id="invOut" class="hide" role="status"><p id="invOutTxt"></p><span id="invOutTime"></span><button class="btn ghost sm" id="invOutCancel">Batal</button></div>
 <div id="hint" class="chip hide keyonly"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat</div>
 <div id="stageHud" class="chip hide">
   <div class="mrow hide" id="rHud"></div>
@@ -477,6 +494,15 @@ canvas.grabbing{cursor:grabbing}
   <h2 id="goneTitle">Sampai jumpa lagi</h2>
   <p>Akun ini 90 hari nggak dipakai, jadi sudah dihapus. Daftar lagi yuk.</p>
   <div class="row"><button class="btn primary" id="goneGo">Daftar</button></div>
+</div></div>
+<div id="olCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="olTitle">
+  <p class="kick">Kota Komika</p><h2 id="olTitle">Siapa yang online?</h2>
+  <div class="lbTabs" role="tablist" aria-label="Online dan chat"><button type="button" role="tab" id="olT0" aria-selected="true" aria-controls="olP0">Online</button><button type="button" role="tab" id="olT1" aria-selected="false" aria-controls="olP1" tabindex="-1">Chat</button></div>
+  <div id="olP0" role="tabpanel" aria-labelledby="olT0"><ol id="olList" class="lb olList"></ol><p class="note" id="olNote"></p></div>
+  <div id="olP1" role="tabpanel" aria-labelledby="olT1" class="hide"><ul id="chList" class="chList" aria-live="polite"></ul>
+    <div class="chRow"><input id="chIn" type="text" maxlength="120" autocomplete="off" aria-label="Pesan chat"><button class="btn primary" id="chSend">Kirim</button></div>
+    <p class="note"><span id="chCount">0/120</span> · Maks. 8 pesan per menit. Pesan hilang setelah 24 jam. Jaga omongan ya 🙏</p></div>
+  <div class="row"><button class="btn ghost" id="olClose">Tutup</button></div>
 </div></div>
 <div id="roastCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="rqTitle">
   <p class="kick">Roast Battle</p>
@@ -1769,9 +1795,9 @@ function rxSprite(e){if(!rxTex[e])rxTex[e]=canvasTex(128,128,(c,w,h)=>{c.font='9
 /* ---------- state ---------- */
 function newR(){return{phase:'lobby',net:false,wait:false,peers:{},opp:null,mid:null,host:false,order:null,setIdx:0,scores:{me:null,opp:null},fl:[],rps:{r:0,me:null,op:null},jokes:null,
   remote:false,cpu:false,inSet:false,rs:null,lastRx:0,lastSeen:0,sideFx:null,sideLaugh:0,stT:0,pgT:0,hereT:0,chal:null,ai:null}}
-function enterRoast(){if(GUEST&&false)return;setMusic('openmic');sDing();cityHud(false);curClub=RCLUB;
+function enterRoast(after){setMusic('openmic');sDing();cityHud(false);curClub=RCLUB;
   fadeTo(()=>{setMats(DAY);S.club=RCLUB;RB=newR();buildRoastRoom();setupStage(RCLUB);roastPerformer(chosen);roastProps(true);roastSideChar(pick(cpuPool()));RB.sideCh.g.visible=false;resetStage();
-    scene=stage;cam=camS;mode='roastUI';$('stageHud').classList.add('hide');showLobby();mcSay('Selamat datang di Roast Battle! Siapa berani?',3500)})}
+    scene=stage;cam=camS;mode='roastUI';$('stageHud').classList.add('hide');if(after){after();return}showLobby();mcSay('Selamat datang di Roast Battle! Siapa berani?',3500)})}
 function cpuPool(){const s=new Set();for(const c of comics)if(c.isComic&&c.name&&TPL[c.name]&&c.name!==chosen)s.add(c.name);const a=[...s];return a.length?a:['Ozi']}
 function roastUI(id){for(const k of['roastCard','rwCard','rpsCard','rpsShowCard','ordCard','rrCard'])$(k).classList.toggle('hide',k!==id)}
 function roastCleanup(){if(!RB)return;try{if(RB.mid){RT.send(rbTopic(),'quit',{});RT.leave(rbTopic())}RT.send(LOBBY,'bye',{id:myRid});RT.leave(LOBBY)}catch(e){}
@@ -1975,12 +2001,98 @@ function buildRoastRoom(){if(STG.roast)return;const g=new THREE.Group(),A=(m,x,y
   const sts=seats.map(s=>({x:s[0],z:s[2],top:s[1]+.06})).sort((a,b)=>Math.hypot(a.x-mic[0],a.z-mic[2])-Math.hypot(b.x-mic[0],b.z-mic[2])).slice(0,26);
   STG.roast={g,info,spc:{x0:-3.7,x1:3.7,z0:-6.9,z1:-2.3,side:-5.1,mcx:5.1,light:'#ffc9a8'},mic,cam,seats:sts,aud:[],micG}}
 
+/* =========================================================
+   ONLINE + GLOBAL CHAT + BATTLE INVITES
+   No live connection in the city: the game checks in with the server every
+   15 s (ordinary request). Chat is fetched only while the chat tab is open.
+   ========================================================= */
+const DID=(()=>{let d=store.get('did',null);if(!d||!/^[a-z0-9]{6,24}$/.test(d)){d=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,14);store.set('did',d)}return d})();
+const SOC={online:null,shown:new Set(),inv:null,out:null,chatLast:0,chat:[],tab:0,chatT:null,listT:null};
+const ST_TXT={kota:'di kota',panggung:'lagi open mic',roast:'di Roast Battle',battle:'lagi battle'};
+const inCity=()=>mode==='city'||(mode==='menu'&&modalBack==='city');
+function socStatus(){if(RB)return RB.inSet?'battle':'roast';if(inCity())return 'kota';return 'panggung'}
+async function socPing(){if(!player||document.hidden)return;
+  try{const d=await rpc('mdc_ping',{p_cid:myRid,p_did:DID,p_token:tok()||null,p_name:'Tamu',p_comic:chosen,p_status:socStatus()});
+    SOC.online=d.online|0;$('olN').textContent=SOC.online;$('olChip').setAttribute('aria-label',`${SOC.online} pemain online. Buka daftar online dan chat`);
+    if(inCity()&&!SOC.inv)for(const v of d.invites||[])if(!SOC.shown.has(v.id)){SOC.shown.add(v.id);invShow(v);break}}catch(e){}}
+setInterval(socPing,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)socPing()});
+let socStarted=false;function socStart(){if(socStarted)return;socStarted=true;socPing()}
+
+/* ---------- popup ---------- */
+function olTabs(t){SOC.tab=t;for(const i of[0,1]){const b=$('olT'+i);b.setAttribute('aria-selected',String(i===t));b.tabIndex=i===t?0:-1;$('olP'+i).classList.toggle('hide',i!==t)}
+  clearInterval(SOC.chatT);clearInterval(SOC.listT);
+  if(t===0){olLoad();SOC.listT=setInterval(olLoad,15000)}else{chatLoad(true);SOC.chatT=setInterval(chatLoad,3000);setTimeout(()=>{const l=$('chList');l.scrollTop=l.scrollHeight},50)}}
+function olOpen(){if(!inCity())return;openModal('olCard','olClose');olTabs(SOC.tab);chatGate()}
+function olClose(){clearInterval(SOC.chatT);clearInterval(SOC.listT);closeModal('olCard')}
+$('olChip').onclick=olOpen;$('olClose').onclick=olClose;$('olT0').onclick=()=>olTabs(0);$('olT1').onclick=()=>olTabs(1);
+$('olCard').querySelector('.lbTabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const t=SOC.tab?0:1;olTabs(t);$('olT'+t).focus()}});
+const olNm=(r)=>r.member?'@'+r.name:'Tamu';
+async function olLoad(){const L=$('olList');if(PREVIEW){L.innerHTML='<li class="empty">Daftar online cuma aktif di versi online.</li>';return}
+  try{const rows=await rpc('mdc_online',{});$('olT0').textContent=`Online (${rows.length})`;
+    L.innerHTML=rows.length?rows.map(r=>{const me=r.cid===myRid,can=!me&&r.status==='kota'&&ACC&&inCity()&&!SOC.out;
+      return `<li class="${me?'me':''}">${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>${esc(olNm(r))}${me?' (kamu)':''}</b><small>${esc(r.comic?dn(r.comic):'')} · ${ST_TXT[r.status]||''}</small></span>${can?`<button class="btn primary sm" data-cid="${esc(r.cid)}" data-n="${esc(r.name)}" data-c="${esc(r.comic||'')}">Ajak battle ⚔️</button>`:''}</li>`}).join('')
+      :'<li class="empty">Lagi sepi. Ajak temanmu main!</li>';
+    $('olNote').textContent=ACC?'Ajak pemain yang lagi di kota buat Roast Battle.':'Login dulu buat ngajak battle dan ikut chat.'}
+  catch(e){L.innerHTML='<li class="empty">Gagal memuat. Coba lagi nanti.</li>'}}
+$('olList').addEventListener('click',async e=>{const b=e.target.closest('button[data-cid]');if(!b||SOC.out)return;b.disabled=true;
+  try{const r=await rpc('mdc_invite',{p_token:tok(),p_from_cid:myRid,p_to_cid:b.dataset.cid});
+    if(!r.ok){toast({offline:'Dia udah offline.',busy:'Dia lagi sibuk, coba nanti.',slow:'Tunggu sebentar sebelum ngajak lagi.',limit:'Kebanyakan ngajak, coba lagi nanti.',self:'Itu kamu sendiri 😅'}[r.reason]||'Gagal ngajak.');b.disabled=false;return}
+    SOC.out={id:r.id,mid:r.mid,cid:b.dataset.cid,n:b.dataset.n,c:b.dataset.c,until:performance.now()+62000};olClose();invOutShow()}
+  catch(x){toast('Gagal ngajak. Coba lagi.');b.disabled=false}});
+
+/* ---------- outgoing invite: wait for the answer ---------- */
+function invOutShow(){const o=SOC.out;$('invOutTxt').innerHTML=`Ngajak <b>@${esc(o.n)}</b> Roast Battle… nunggu jawaban`;$('invOut').classList.remove('hide');invOutTick()}
+async function invOutTick(){const o=SOC.out;if(!o)return;const left=Math.max(0,Math.ceil((o.until-performance.now())/1000));$('invOutTime').textContent=left+'s';
+  let st='sent';try{st=(await rpc('mdc_invite_status',{p_token:tok(),p_id:o.id})).status}catch(e){}
+  if(SOC.out!==o)return;
+  if(st==='accepted'){SOC.out=null;$('invOut').classList.add('hide');if(mode==='menu')for(const m of MODALS)if(!$(m).classList.contains('hide'))closeModal(m);
+    if(mode!=='city'){toast('Batal: kamu lagi nggak di kota.');return}toast(`@${o.n} nerima! Gas ke Roast Battle 🔥`);enterRoast(()=>startMatch({id:o.cid,n:'@'+o.n,c:o.c},o.mid,true));return}
+  if(st==='declined'){SOC.out=null;$('invOut').classList.add('hide');toast(`@${o.n} belum mau battle sekarang.`);return}
+  if(st==='expired'||st==='gone'||left<=0){SOC.out=null;$('invOut').classList.add('hide');toast(`@${o.n} nggak jawab.`);return}
+  setTimeout(invOutTick,3000)}
+$('invOutCancel').onclick=()=>{SOC.out=null;$('invOut').classList.add('hide')};
+
+/* ---------- incoming invite ---------- */
+function invShow(v){if(!inCity()||SOC.inv)return;SOC.inv=Object.assign({},v,{until:performance.now()+55000});
+  $('invInTxt').innerHTML=`<b>@${esc(v.from_name)}</b>${v.from_comic?` (${esc(dn(v.from_comic)||'')})`:''} ngajak kamu Roast Battle! ⚔️`;$('invIn').classList.remove('hide');sDing();
+  clearTimeout(SOC.invT);SOC.invT=setTimeout(()=>{if(SOC.inv&&SOC.inv.id===v.id){SOC.inv=null;$('invIn').classList.add('hide')}},55000)}
+async function invAnswer(ok){const v=SOC.inv;if(!v)return;SOC.inv=null;$('invIn').classList.add('hide');clearTimeout(SOC.invT);
+  let r={ok:false};try{r=await rpc('mdc_invite_answer',{p_cid:myRid,p_id:v.id,p_accept:ok})}catch(e){}
+  if(!ok)return;if(!r.ok){toast('Ajakannya udah kedaluwarsa.');return}
+  if(mode==='menu')for(const m of MODALS)if(!$(m).classList.contains('hide'))closeModal(m);
+  if(mode!=='city'){toast('Kamu lagi nggak di kota.');return}
+  enterRoast(()=>startMatch({id:v.from_cid,n:'@'+v.from_name,c:v.from_comic},v.mid,false))}
+$('invYes').onclick=()=>invAnswer(true);$('invNo').onclick=()=>invAnswer(false);
+
+/* ---------- chat ---------- */
+const chMuted=()=>store.get('muted',[]);
+function chatGate(){const can=!!ACC&&!PREVIEW;$('chIn').disabled=!can;$('chSend').disabled=!can;$('chIn').placeholder=can?'Tulis pesan… (maks. 120 huruf)':'Login dulu buat ikut ngobrol';}
+async function chatLoad(reset){if(PREVIEW){$('chList').innerHTML='<li class="empty">Chat cuma aktif di versi online.</li>';return}
+  if(reset===true){SOC.chat=[];SOC.chatLast=0}
+  try{const rows=await rpc('mdc_chat_list',{p_after:SOC.chatLast});if(!rows.length&&reset!==true)return;
+    for(const r of rows)if(r.id>SOC.chatLast){SOC.chat.push(r);SOC.chatLast=r.id}SOC.chat=SOC.chat.slice(-50);chatRender()}catch(e){}}
+function chatRender(){const L=$('chList'),stick=L.scrollHeight-L.scrollTop-L.clientHeight<40,mu=chMuted(),me=ACC&&ACC.username;
+  const rows=SOC.chat.filter(r=>!mu.includes(r.u));
+  L.innerHTML=rows.length?rows.map(r=>{const t=new Date(r.t);return `<li class="${r.u===me?'me':''}">${AV[r.c]?`<img src="${AV[r.c]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<div><p class="chH"><b>@${esc(r.u)}</b><time>${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}</time>${r.u!==me?`<button type="button" class="chMute" data-u="${esc(r.u)}" aria-label="Sembunyikan pesan dari @${esc(r.u)}">Sembunyikan</button>`:''}</p><p class="chB">${esc(r.b)}</p></div></li>`}).join('')
+    :'<li class="empty">Belum ada obrolan. Sapa yang lain!</li>';
+  if(stick)L.scrollTop=L.scrollHeight}
+$('chList').addEventListener('click',e=>{const b=e.target.closest('.chMute');if(!b)return;const m=chMuted();if(!m.includes(b.dataset.u)){m.push(b.dataset.u);store.set('muted',m.slice(-100))}chatRender();toast(`Pesan dari @${b.dataset.u} disembunyikan.`)});
+let chBusy=false;
+async function chatSend(){if(chBusy||!ACC)return;const v=$('chIn').value.trim();if(!v)return;chBusy=true;$('chSend').disabled=true;
+  try{const r=await rpc('mdc_chat_send',{p_token:tok(),p_body:v});
+    if(r.ok){$('chIn').value='';$('chCount').textContent='0/120';await chatLoad();const L=$('chList');L.scrollTop=L.scrollHeight}
+    else toast({slow:`Santai dulu, tunggu ${r.wait||3} detik 😅`,minute:'Kebanyakan pesan. Tunggu sebentar ya 😅',dup:'Pesannya sama kayak tadi.',empty:'Tulis sesuatu dulu.'}[r.reason]||'Pesan gagal dikirim.')}
+  catch(e){toast(e&&e.code==='NO_SESSION'?'Login dulu buat ngobrol.':'Pesan gagal dikirim.')}
+  chBusy=false;$('chSend').disabled=false;$('chIn').focus()}
+$('chSend').onclick=chatSend;$('chIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
+$('chIn').addEventListener('keyup',e=>e.stopPropagation());$('chIn').addEventListener('input',()=>{$('chCount').textContent=$('chIn').value.length+'/120'});
+
 
 /* =========================================================
    FLOW
    ========================================================= */
 let scene=sel,cam=camSel;
-function cityHud(on){$('dashBtn').textContent=on?'Lompat':'Dodge';['cityChip','lvBtn','meChip','lbBtn','menuBtn','hint','minimap','tags','aboutFoot'].forEach(i=>$(i).classList.toggle('hide',!on));$('nightBtn').classList.add('hide');menuOpen(false);$('mute').classList.toggle('hide',on);menuLbl();$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
+function cityHud(on){$('dashBtn').textContent=on?'Lompat':'Dodge';['cityChip','lvBtn','meChip','lbBtn','menuBtn','hint','minimap','tags','aboutFoot','olChip'].forEach(i=>$(i).classList.toggle('hide',!on));if(on)socStart();if(!on){$('invIn').classList.add('hide');SOC.inv=null}$('nightBtn').classList.add('hide');menuOpen(false);$('mute').classList.toggle('hide',on);menuLbl();$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
 function fadeTo(fn){mode='fade';$('fade').classList.add('on');setTimeout(()=>{fn();$('fade').classList.remove('on')},480)}
 let started=false;
 function syncMe(){const c=$('cityChip').getBoundingClientRect().height;if(!c)return;const me=$('meChip');me.style.height=c+'px';const a=Math.round(c-16);$('meAv').style.width=$('meAv').style.height=a+'px';$('meName').style.fontSize=Math.round(c*.29)+'px'}
@@ -2073,12 +2185,12 @@ function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('
 function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Guest':''}
 
 /* ---------- modal stack ---------- */
-const MODALS=['pickCard','startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard','lvCard','shareCard'];
+const MODALS=['pickCard','startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard','lvCard','shareCard','olCard'];
 let modalBack='city';
 function openModal(id,focus){for(const m of MODALS)if(m!==id&&m!=='startCard')$(m).classList.add('hide');if(mode!=='menu')modalBack=mode;mode='menu';
   Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$(id).classList.remove('hide');setTimeout(()=>{const f=focus&&$(focus);f&&f.focus()},40)}
 function closeModal(id){$(id).classList.add('hide');if(!MODALS.some(m=>!$(m).classList.contains('hide')))mode=modalBack}
-function accEsc(){if(!$('pickCard').classList.contains('hide')){closeModal('pickCard');return}if(!$('resetCard').classList.contains('hide')){closeReset();return}for(const id of ['howCard','lbCard','lvCard','shareCard','outCard','swapCard','quitCard','aboutCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
+function accEsc(){if(!$('pickCard').classList.contains('hide')){closeModal('pickCard');return}if(!$('resetCard').classList.contains('hide')){closeReset();return}if(!$('olCard').classList.contains('hide')){olClose();return}for(const id of ['howCard','lbCard','lvCard','shareCard','outCard','swapCard','quitCard','aboutCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
   if(!$('authCard').classList.contains('hide')){$('authCard').classList.add('hide');showStart()}}
 for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard','quitCard','aboutCard'].includes(id))closeModal(id)});
 
