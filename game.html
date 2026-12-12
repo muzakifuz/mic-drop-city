@@ -293,7 +293,9 @@ canvas.grabbing{cursor:grabbing}
 .chB{margin:2px 0 0;overflow-wrap:anywhere}
 .chRow{display:flex;gap:8px;margin-top:6px}.chRow input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:3px solid var(--ink);border-radius:12px}.chRow input:disabled{background:#f1ece4}
 #invIn{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:70;width:min(440px,92vw);background:#23142b;color:#fff;border:3px solid var(--yel);border-radius:18px;padding:12px 14px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.35)}#invIn p{margin:0 0 10px}#invIn .row{justify-content:center}
-#invOut{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:69;display:flex;align-items:center;gap:10px;background:#fffaf2;border:3px solid var(--ink);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 5px 0 rgba(0,0,0,.25);max-width:94vw}#invOut p{margin:0}#invOutTime{font-weight:800;color:var(--pink)}#invOut.hide,#invIn.hide{display:none}
+#invOut{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:69;display:flex;align-items:center;gap:10px;background:#fffaf2;border:3px solid var(--ink);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 5px 0 rgba(0,0,0,.25);max-width:94vw}#invOut p{margin:0}#invOutTime{font-weight:800;color:var(--pink)}#invOut.hide,#invIn.hide,#spWait.hide,#spEnd.hide{display:none}
+#spWait{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:69;display:flex;align-items:center;gap:10px;background:#fffaf2;border:3px solid var(--ink);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 5px 0 rgba(0,0,0,.25);max-width:94vw}#spWait p{margin:0;font-weight:700}
+#spEnd{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;width:min(420px,92vw);background:#fffaf2;border:3px solid var(--ink);border-radius:18px;padding:16px;text-align:center;box-shadow:4px 4px 0 var(--ink)}#spEnd p{font-weight:800;margin:0 0 12px}
 #posterView{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:8;margin:0;background:#fffaf2;border:3px solid var(--ink);border-radius:16px;padding:10px;box-shadow:4px 4px 0 var(--ink);width:min(320px,calc((100vh - 120px)*.8 + 20px),44vw);animation:pvIn .25s ease-out}#posterView.hide{display:none}
 #posterView img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#222}#posterView figcaption{font-weight:800;font-size:.85em;margin-top:6px;text-align:center}#posterView .xClose{top:-14px;right:-14px;width:36px;height:36px}
 @keyframes pvIn{from{opacity:0;transform:translate(20px,-50%)}}@media (prefers-reduced-motion:reduce){#posterView{animation:none}}
@@ -323,6 +325,8 @@ canvas.grabbing{cursor:grabbing}
 <button type="button" id="olChip" class="chip hide" aria-label="Pemain online. Buka daftar online dan chat"><i class="olDot" aria-hidden="true"></i><b id="olN">…</b> online · 💬 Chat<span id="olBadge" class="hide" aria-hidden="true"></span></button>
 <figure id="posterView" class="hide" aria-live="polite"><button type="button" class="xClose" id="pvX" aria-label="Tutup poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="pvImg" alt=""><figcaption id="pvCap"></figcaption></figure>
 <button type="button" id="ghBtn" class="btn primary hide"></button>
+<div id="spWait" class="hide" role="status"><p id="spWaitTxt"></p><button class="btn ghost sm" id="spWaitX">Batal</button></div>
+<div id="spEnd" class="hide" role="dialog" aria-labelledby="spEndTxt"><p id="spEndTxt"></p><button class="btn primary" id="spEndOk">Kembali ke kota</button></div>
 <div id="invIn" class="hide" role="alertdialog" aria-labelledby="invInTxt"><p id="invInTxt"></p><div class="row"><button class="btn primary" id="invYes">Gas!</button><button class="btn ghost" id="invNo">Nanti</button></div></div>
 <div id="invOut" class="hide" role="status"><p id="invOutTxt"></p><span id="invOutTime"></span><button class="btn ghost sm" id="invOutCancel">Batal</button></div>
 <div id="hint" class="chip hide keyonly"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat</div>
@@ -1403,7 +1407,7 @@ function spawnPeople(){
   // idlers: bus stops, skate park watchers, kopi deck
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.5,14.0,Math.PI],[-15,12.5,Math.PI],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
-  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode,dbg:{get c(){return comicCh},K,get ST(){return ST},sTop,setChosen:n=>{chosen=n},S,get PROG(){return PROG},store,get career(){return career},get mode(){return mode},get RB(){return RB},enterRoast:()=>enterRoast(),ghSync:l=>ghSync(l),chUnread:l=>chUnread(l)}}}
+  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode,dbg:{get c(){return comicCh},K,get ST(){return ST},sTop,setChosen:n=>{chosen=n},S,get PROG(){return PROG},store,get career(){return career},get mode(){return mode},get RB(){return RB},enterRoast:()=>enterRoast(),ghSync:l=>ghSync(l),chUnread:l=>chUnread(l),spwViewers:l=>spwViewers(l),spBegin:(c,n,k)=>spBegin(c,n,k),get myRid(){return myRid},get SP(){return SP},get SPW(){return SPW},get SPF(){return SPF}}}}
 const _wk={x:0,z:0};
 function walkerFree(x,z,pl){_wk.x=x;_wk.z=z;if(collide(_wk,.28))return false;return !(pl&&Math.hypot(x-pl.x,z-pl.z)<.8)}
 function updMovers(dt){const pl=player&&player.g.position;for(const m of movers){const P=m.path,n=P.length;let a=P[m.i],b=m.pp?P[(m.i+1)%n]:P[(m.i+1)%n];
@@ -1619,7 +1623,7 @@ function daniChair(on){const g=comicCh.g;for(const m of g.children)if(m.userData
   g.add(stChair)}
 const S={club:null,proj:[],debris:[],fly:[],fx:[],pend:[]};
 function clearStage(){for(const a of[...S.proj.map(q=>q.m),...S.proj.map(q=>q.mk),...S.debris.map(d=>d.m),...S.fly.map(f=>f.m),...S.fx.map(f=>f.s)])stage.remove(a);S.proj=[];S.debris=[];S.fly=[];S.fx=[];S.pend=[]}
-function resetStage(){pk=RB?'':chosen;$('timCard').classList.add('hide');$('hkBox').classList.add('hide');clearStage();Object.assign(S,{clean:false,score:0,combo:1,best:1,laughs:0,lives:3,meter:0,t:0,next:1.6,inv:0,over:0,shown:false,line:(Math.random()*LINES.length)|0,laughT:0,shake:0,jk:0,punch:'',punchT:0,akT:rand(3,4),akY:0,akV:0,home:isHome(),timeup:false,warn10:false,hk:null,hkN:0,hkGap:6,hkOrder:[...HECKLES.keys()].sort(()=>Math.random()-.5)});
+function resetStage(){pk=(RB||SP)?'':chosen;$('timCard').classList.add('hide');$('hkBox').classList.add('hide');clearStage();Object.assign(S,{clean:false,score:0,combo:1,best:1,laughs:0,lives:3,meter:0,t:0,next:1.6,inv:0,over:0,shown:false,line:(Math.random()*LINES.length)|0,laughT:0,shake:0,jk:0,punch:'',punchT:0,akT:rand(3,4),akY:0,akV:0,home:isHome(),timeup:false,warn10:false,hk:null,hkN:0,hkGap:6,hkOrder:[...HECKLES.keys()].sort(()=>Math.random()-.5)});
   const m=ST.mic;comicCh.g.position.set(m[0],m[1],m[2]+(pk==='DaniAdotye'?.75:1.7));comicCh.g.rotation.set(0,0,0);comicCh.g.visible=true;daniChair(pk==='DaniAdotye');Object.assign(cst,{vx:0,vz:0,dash:0,cd:0});
   for(const a of ST.aud)a.thr=0;updHud()}
 function updHud(){if(S.lives===3&&S.score>=PECAH)S.clean=true;$('score').textContent=S.score.toLocaleString();$('combo').textContent='x'+S.combo;$('lives').innerHTML=[0,1,2].map(i=>`<span class="${i<S.lives?'':'off'}">&#9829;</span>`).join('')}
@@ -1653,11 +1657,12 @@ function launch(){const a=pick(ST.aud);if(!a)return;a.thr=.5;const st=headPos(a)
   const tp={x:tx,z:tz};clampStage(tp);
   const ty=pk==='Apes'&&Math.random()<.3?MONEY:pick(TRASH),m=ty.make();m.traverse(o=>{if(o.isMesh)o.castShadow=true});m.position.copy(st);stage.add(m);
   const mk=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:ty.money?'#3ecf5a':'#ff3355',transparent:true,opacity:.2,depthWrite:false}));mk.rotation.x=-Math.PI/2;mk.position.set(tp.x,top+.03,tp.z);stage.add(mk);
-  S.proj.push({m,mk,type:ty,s:st,e:new THREE.Vector3(tp.x,top+.12,tp.z),u:0,dur:S.club.flight*rand(.9,1.1)*Math.max(.7,1-S.t*.004),h:rand(3,5),sp:[rand(-9,9),rand(-9,9),rand(-9,9)]});if(RB)roastLaunched(S.proj[S.proj.length-1]);sThrow()}
-function updStage(dt){const p=comicCh.g.position,top=sTop();if(RB)roastFrame(dt);
+  S.proj.push({m,mk,type:ty,s:st,e:new THREE.Vector3(tp.x,top+.12,tp.z),u:0,dur:S.club.flight*rand(.9,1.1)*Math.max(.7,1-S.t*.004),h:rand(3,5),sp:[rand(-9,9),rand(-9,9),rand(-9,9)]});if(RB)roastLaunched(S.proj[S.proj.length-1]);else spLaunched(S.proj[S.proj.length-1]);sThrow()}
+function updStage(dt){const p=comicCh.g.position,top=sTop();if(RB)roastFrame(dt);spFrame(dt);
   if(S.hk){if(mode!=='stage'){S.hk=null;$('hkBox').classList.add('hide')}else{const r=(S.hk.end-performance.now())/3000;$('hkBar').style.width=Math.max(0,r*100)+'%';const b=S.hk.a.b;b['arm.R'].rotation.x=-2.6;if(r<=0)hkAnswer(-1);else dt*=.1}}
   S.t+=dt;S.hkGap-=dt;
   if(mode==='stage'&&RB&&RB.remote)roastRemote(dt,p,top);
+  else if(mode==='stage'&&SP)spRemote(dt,p,top);
   else if(mode==='stage'){const DANI=pk==='DaniAdotye';INVERT=pk==='Blindhuman';LEFTSLOW=pk==='Restu';let s=0;if(DANI){dashReq=false;cst.vx=cst.vz=0;comicCh.mode='idle'}else s=mover(comicCh,cst,dt,5.3);INVERT=false;LEFTSLOW=false;p.y=top;clampStage(p);if(pk==='AkemBagel'){S.akT-=dt;if(S.akT<=0&&S.akY<=0){S.akV=7.5;S.akT=rand(3,4)}if(S.akV||S.akY>0){S.akV-=22*dt;S.akY=Math.max(0,S.akY+S.akV*dt);if(S.akY<=0)S.akV=0}p.y=top+S.akY}
     if(DANI){const dx=p.x-ST.mic[0],dz=p.z-ST.mic[2],d=Math.hypot(dx,dz),R=ZONE*.85;if(d>R){p.x=ST.mic[0]+dx/d*R;p.z=ST.mic[2]+dz/d*R}}
     const mx=p.x-ST.mic[0],mz=p.z-ST.mic[2],md=Math.hypot(mx,mz);if(md<.42&&md>1e-4){p.x=ST.mic[0]+mx/md*.42;p.z=ST.mic[2]+mz/md*.42}
@@ -1673,12 +1678,12 @@ function updStage(dt){const p=comicCh.g.position,top=sTop();if(RB)roastFrame(dt)
     if(flipchart.visible&&FC.n!==S.jk){FC.n=S.jk;const JK=curJK();fcDraw(JK?JK[S.jk][0]:'',S.jk)}
     const b=$('sbubble');S.punchT=Math.max(0,S.punchT-dt);const JK=curJK(),setup=JK?JK[S.jk][0]:LINES[S.line];const pun=S.punchT>0;b.classList.toggle('punch',pun);b.textContent=pun?S.punch:inZ?setup:(S.meter>0?'…eh, sampai mana tadi?':(pk==='Mubakki'?'(balik ke flipchart!)':'(balik ke mic!)'));
     const v=headPos(comicCh);v.y+=.6;v.project(camS);b.style.left=((v.x+1)/2*innerWidth)+'px';b.style.top=((1-v.y)/2*innerHeight)+'px';
-    $('mfill').style.width=Math.min(100,S.meter*100)+'%';if(RB)roastTick(dt)}
+    $('mfill').style.width=Math.min(100,S.meter*100)+'%';if(RB)roastTick(dt);else spTick(dt)}
   else if(mode==='stageOver'){S.over+=dt;comicCh.g.visible=true;comicCh.mode='stand';animChar(comicCh,dt,T);if(S.timeup){comicCh.setMouth('A',.3);comicCh.g.rotation.x=Math.min(S.over*1.5,.45)}else{comicCh.setMouth('O',.3);comicCh.g.rotation.x=-Math.min(S.over*3,1.5)}$('mfill').style.width='0%';if(S.over>1.5&&!S.shown){S.shown=true;RB?roastSetEnd():showResult()}}
   else{comicCh.mode='idle';animChar(comicCh,dt,T);p.y=top}
   for(const q of S.proj){if(q.gone)continue;q.u+=dt/q.dur;const u=Math.min(q.u,1);q.m.position.lerpVectors(q.s,q.e,u);q.m.position.y+=q.h*4*u*(1-u);
     q.m.rotation.x+=q.sp[0]*dt;q.m.rotation.y+=q.sp[1]*dt;q.m.rotation.z+=q.sp[2]*dt;q.mk.material.opacity=.2+.7*u;const sc=1.7-.7*u;q.mk.scale.set(sc,sc,sc);
-    if(mode==='stage'&&!(RB&&RB.remote)&&S.inv<=0&&u>.75){const dx=q.m.position.x-p.x,dz=q.m.position.z-p.z,hy=q.m.position.y-top;if(dx*dx+dz*dz<.5&&hy<2.3&&hy>-.3){hit(q);continue}}
+    if(mode==='stage'&&!(RB&&RB.remote)&&!SP&&S.inv<=0&&u>.75){const dx=q.m.position.x-p.x,dz=q.m.position.z-p.z,hy=q.m.position.y-top;if(dx*dx+dz*dz<.5&&hy<2.3&&hy>-.3){hit(q);continue}}
     if(q.u>=1){stage.remove(q.mk);q.gone=true;q.m.position.y=top+.12;q.m.rotation.set(Math.PI/2*(Math.random()<.5?1:0),rand(0,6),0);S.debris.push({m:q.m,t:7});sPlop()}}
   S.proj=S.proj.filter(q=>!q.gone);
   for(const f of S.fly){f.vy-=14*dt;f.m.position.x+=f.vx*dt;f.m.position.y+=f.vy*dt;f.m.position.z+=f.vz*dt;f.m.rotation.x+=dt*8;if(f.m.position.y<=top+.12&&f.vy<0){f.m.position.y=top+.12;f.done=true;S.debris.push({m:f.m,t:7})}}
@@ -1693,7 +1698,7 @@ function updStage(dt){const p=comicCh.g.position,top=sTop();if(RB)roastFrame(dt)
   follow.target.position.copy(p);follow.position.set(p.x*.4,top+10,p.z+11);
   const c=ST.cam,m=ST.mic,k=1;const fv=camS.aspect<.8?66:45;if(camS.fov!==fv){camS.fov=fv;camS.updateProjectionMatrix()}S.shake=Math.max(0,(S.shake||0)-dt);const sh=S.shake*.6;
   camS.position.set(m[0]+(c[0]-m[0])*k+rand(-sh,sh),m[1]+(c[1]-m[1])*k+rand(-sh,sh),m[2]+(c[2]-m[2])*k);camS.lookAt(m[0],m[1]+.9,m[2]+.6)}
-function showResult(){const lvA=myLv();$('exitBtn').classList.add('hide');sApplause(S.score<600?1:1.4);const H=S.home,pw=pecahCount(),c=S.club,prev=store.get('best_'+c.key,0),nb=!H&&S.score>prev;if(nb)store.set('best_'+c.key,S.score);
+function showResult(){if(SPW.on)spwStop();const lvA=myLv();$('exitBtn').classList.add('hide');sApplause(S.score<600?1:1.4);const H=S.home,pw=pecahCount(),c=S.club,prev=store.get('best_'+c.key,0),nb=!H&&S.score>prev;if(nb)store.set('best_'+c.key,S.score);
   if(!H){career+=S.score;store.set('career',career);updCareer()}
   $('rClub').textContent=c.name+' · '+dn(chosen);
   $('rTitle').textContent=S.score<600?'Tough room':S.score<1800?'Solid set':S.score<4000?'Pecah!':'Legendaris!';
@@ -1968,7 +1973,7 @@ function finish(kind){if(!RB||RB.phase==='result')return;RB.phase='result';
   $('rrStats').innerHTML=[[f(RB.scores.me),'Skor kamu'],[f(RB.scores.opp),RB.opp.n],[store.get('roastW',0),'Total menang'],[store.get('roastL',0),'Total kalah']].map(([a,b])=>`<div><b>${a}</b><span>${esc(String(b))}</span></div>`).join('');
   $('rrNote').textContent=RB.opp.cpu?'Lawan komputer nggak masuk leaderboard Roast Battle.':!ACC?'Login dulu biar menangmu masuk leaderboard Roast Battle.':kind==='draw'?'Seri nggak dihitung di leaderboard.':'Hasil ini masuk leaderboard Roast Battle kalau lawanmu juga login.';roastUI('rrCard');if(win)sApplause(1.6);setTimeout(()=>{try{$('rrAgain').focus({preventScroll:true})}catch(e){}},60)}
 $('rrAgain').onclick=()=>{if(!RB)return;mcSay('Siapa lagi yang berani?',2500);showLobby()};$('rrBack').onclick=()=>leaveStage();
-document.querySelectorAll('#rxBar button').forEach(b=>b.onclick=()=>{if(!RB||!RB.inSet||RB.order[RB.setIdx]==='me')return;const now=performance.now();if(now-RB.lastRx<2000)return;RB.lastRx=now;const i=+b.dataset.i;rxSprite(RX[i]);if(RB.net)RT.send(rbTopic(),'rx',{e:i});
+document.querySelectorAll('#rxBar button').forEach(b=>b.onclick=()=>{if(!RB){spReact(+b.dataset.i);return}if(!RB.inSet||RB.order[RB.setIdx]==='me')return;const now=performance.now();if(now-RB.lastRx<2000)return;RB.lastRx=now;const i=+b.dataset.i;rxSprite(RX[i]);if(RB.net)RT.send(rbTopic(),'rx',{e:i});
   b.classList.add('cd');setTimeout(()=>b.classList.remove('cd'),2000)});
 
 // timers that must keep running in background tabs (rAF pauses there)
@@ -2025,13 +2030,13 @@ function buildRoastRoom(){if(STG.roast)return;const g=new THREE.Group(),A=(m,x,y
    ========================================================= */
 const DID=(()=>{let d=store.get('did',null);if(!d||!/^[a-z0-9]{6,24}$/.test(d)){d=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,14);store.set('did',d)}return d})();
 const SOC={online:null,shown:new Set(),inv:null,out:null,chatLast:0,chat:[],tab:0,chatT:null,listT:null};
-const ST_TXT={kota:'di kota',panggung:'lagi open mic',roast:'di Roast Battle',battle:'lagi battle'};
+const ST_TXT={kota:'di kota',panggung:'lagi open mic',roast:'di Roast Battle',battle:'lagi battle',nonton:'lagi nonton'};
 const inCity=()=>mode==='city'||(mode==='menu'&&modalBack==='city');
-function socStatus(){if(RB)return RB.inSet?'battle':'roast';if(inCity())return 'kota';return 'panggung'}
+function socStatus(){if(SP)return 'nonton';if(RB)return RB.inSet?'battle':'roast';if(inCity())return 'kota';return 'panggung'}
 async function socPing(){if(!player||document.hidden)return;
   const st=socStatus(),pp=player.g.position;
   try{const d=await rpc('mdc_ping2',{p_cid:myRid,p_did:DID,p_token:tok()||null,p_name:'Tamu',p_comic:chosen,p_status:st,p_x:+pp.x.toFixed(2),p_z:+pp.z.toFixed(2),p_ry:+player.g.rotation.y.toFixed(2)});
-    ghSync(st==='kota'?d.near||[]:[]);chUnread(d.chat||[]);
+    ghSync(st==='kota'?d.near||[]:[]);chUnread(d.chat||[]);if(st==='panggung'||SPW.on)spwViewers(d.viewers||[]);
     SOC.online=d.online|0;$('olN').textContent=SOC.online;$('olChip').setAttribute('aria-label',`${SOC.online} pemain online. Buka daftar online dan chat`);
     if(inCity()&&!SOC.inv)for(const v of d.invites||[])if(!SOC.shown.has(v.id)){SOC.shown.add(v.id);invShow(v);break}}catch(e){}}
 setInterval(socPing,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)socPing()});
@@ -2049,11 +2054,11 @@ const olNm=(r)=>r.member?'@'+r.name:'Tamu';
 async function olLoad(){const L=$('olList');if(PREVIEW){L.innerHTML='<li class="empty">Daftar online cuma aktif di versi online.</li>';return}
   try{const rows=await rpc('mdc_online',{});$('olT0').textContent=`Online (${rows.length})`;
     L.innerHTML=rows.length?rows.map(r=>{const me=r.cid===myRid,can=!me&&r.status==='kota'&&ACC&&inCity()&&!SOC.out;
-      return `<li class="${me?'me':''}">${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>${esc(olNm(r))}${me?' (kamu)':''}</b><small>${esc(r.comic?dn(r.comic):'')} · ${ST_TXT[r.status]||''}</small></span>${can?`<button class="btn primary olInv" data-cid="${esc(r.cid)}" data-n="${esc(r.name)}" data-c="${esc(r.comic||'')}" aria-label="Ajak ${esc(olNm(r))} Roast Battle"><span aria-hidden="true">⚔️</span>Ajak</button>`:''}</li>`}).join('')
+      return `<li class="${me?'me':''}">${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>${esc(olNm(r))}${me?' (kamu)':''}</b><small>${esc(r.comic?dn(r.comic):'')} · ${ST_TXT[r.status]||''}</small></span>${(!me&&r.status==='panggung'&&inCity()&&!SP)?`<button class="btn ghost olInv" data-watch="${esc(r.cid)}" data-n="${esc(olNm(r))}" data-c="${esc(r.comic||'')}" aria-label="Tonton ${esc(olNm(r))}"><span aria-hidden="true">👀</span>Tonton</button>`:''}${can?`<button class="btn primary olInv" data-cid="${esc(r.cid)}" data-n="${esc(r.name)}" data-c="${esc(r.comic||'')}" aria-label="Ajak ${esc(olNm(r))} Roast Battle"><span aria-hidden="true">⚔️</span>Ajak</button>`:''}</li>`}).join('')
       :'<li class="empty">Lagi sepi. Ajak temanmu main!</li>';
     $('olNote').textContent=ACC?'Ajak pemain yang lagi di kota buat Roast Battle.':'Login dulu buat ngajak battle dan ikut chat.'}
   catch(e){L.innerHTML='<li class="empty">Gagal memuat. Coba lagi nanti.</li>'}}
-$('olList').addEventListener('click',async e=>{const b=e.target.closest('button[data-cid]');if(!b||SOC.out)return;b.disabled=true;
+$('olList').addEventListener('click',async e=>{const w=e.target.closest('button[data-watch]');if(w){olClose();spWatch(w.dataset.watch,w.dataset.n,w.dataset.c);return}const b=e.target.closest('button[data-cid]');if(!b||SOC.out)return;b.disabled=true;
   const ok=await socInvite(b.dataset.cid,b.dataset.n,b.dataset.c);if(ok)olClose();else b.disabled=false});
 async function socInvite(cid,n,c){if(SOC.out)return false;if(!ACC){toast('Login dulu buat ngajak battle.');return false}
   try{const r=await rpc('mdc_invite',{p_token:tok(),p_from_cid:myRid,p_to_cid:cid});
@@ -2148,6 +2153,86 @@ function chBadge(){const seen=store.get('chatSeen',0),me=ACC&&ACC.username,mu=ch
   b.textContent=n>9?'9+':String(n);b.classList.toggle('hide',!n);$('olChip').setAttribute('aria-label',`${SOC.online??''} pemain online${n?`, ${n} pesan baru`:''}. Buka daftar online dan chat`)}
 
 /* =========================================================
+   WATCH AN OPEN MIC
+   Viewer: picks "👀 Tonton" in the Online list. The server allows max 3 viewers
+   per set and max 3 sets watched at once. The performer's check-in (every 4 s on
+   stage) reports viewers; only then does the performer open a live channel and
+   stream position/trash/score. Reactions are just for fun (no score effect).
+   ========================================================= */
+let SP=null;                         // viewer state
+const SPW={on:false,viewers:[],t:0,info:0};   // performer state
+const spTopic=c=>'kk-watch-'+c;
+setInterval(()=>{if(player&&!document.hidden&&socStatus()==='panggung')socPing()},4000);
+
+/* ---------- performer ---------- */
+function spwViewers(list){if(RB)return;const n=list.length,was=SPW.viewers.length;
+  const fresh=list.filter(v=>!SPW.viewers.some(o=>o.cid===v.cid));SPW.viewers=list;
+  if(n&&!SPW.on&&(mode==='stage'||mode==='stageIntro')){SPW.on=true;RT.join(spTopic(myRid),spwMsg);SPW.t=0;SPW.info=0}
+  if(!n&&SPW.on)spwStop();
+  if(fresh.length&&mode==='stage')toast(`👀 ${fresh.map(v=>v.name).join(', ')} lagi nonton kamu!`);
+  spwHud()}
+function spwHud(){const h=$('rHud');if(RB)return;const n=SPW.viewers.length;if(n&&SPW.on){h.innerHTML=`👀 <b>${n}</b> nonton`;h.classList.remove('hide')}else if(!RB)h.classList.add('hide')}
+function spwMsg(ev,p){if(ev==='rx'&&mode==='stage'){const e=RX[p.e]||'👏';spFloat(e,null);}}
+function spwStop(){if(!SPW.on)return;RT.send(spTopic(myRid),'end',{s:S.score|0});const t=spTopic(myRid);setTimeout(()=>RT.leave(t),300);SPW.on=false;SPW.viewers=[];spwHud()}
+function spTick(dt){if(!SPW.on)return;const p=comicCh.g.position;SPW.t-=dt;SPW.info-=dt;
+  if(SPW.info<=0){SPW.info=2;RT.send(spTopic(myRid),'info',{club:S.club&&S.club.key,comic:chosen,name:ACC&&ACC.username?'@'+ACC.username:'Tamu'})}
+  if(SPW.t<=0){SPW.t=.2;const b=$('sbubble');RT.send(spTopic(myRid),'st',{x:+p.x.toFixed(2),z:+p.z.toFixed(2),r:+comicCh.g.rotation.y.toFixed(2),m:comicCh.mode,s:S.score,c:S.combo,l:S.lives,me:+S.meter.toFixed(2),b:b.textContent,pu:b.classList.contains('punch')?1:0,t:+S.t.toFixed(1)})}}
+function spLaunched(q){if(SPW.on)RT.send(spTopic(myRid),'tr',{s:[+q.s.x.toFixed(2),+q.s.y.toFixed(2),+q.s.z.toFixed(2)],e:[+q.e.x.toFixed(2),+q.e.z.toFixed(2)],d:+q.dur.toFixed(2),h:+q.h.toFixed(2),ty:Math.max(0,TRASH.indexOf(q.type))})}
+
+/* ---------- floating reaction emoji (both sides), from a random audience member toward the comic ---------- */
+const SPF=[];
+function spFloat(e){if(!rxTex[e])rxTex[e]=canvasTex(128,128,(c,w,h)=>{c.font='96px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(e,w/2,h/2+6)});
+  const a=pick(ST.aud);if(!a||!comicCh)return;const h=headPos(a),m=comicCh.g.position,s=new THREE.Sprite(new THREE.SpriteMaterial({map:rxTex[e],transparent:true,depthTest:false}));
+  s.scale.set(.8,.8,1);s.position.set(h.x,h.y+.6,h.z);s.renderOrder=7;stage.add(s);SPF.push({s,t:1.8,vx:(m.x-h.x)*.4,vy:(m.y+2.2-h.y)*.4,vz:(m.z-h.z)*.4});
+  try{e==='👏'?sApplause(.5):e==='😭'||e==='🤡'?sLaugh(4):sBoo()}catch(x){}}
+function spFrame(dt){for(const f of SPF){f.t-=dt;f.s.position.x+=f.vx*dt;f.s.position.y+=f.vy*dt;f.s.position.z+=f.vz*dt;f.s.material.opacity=Math.min(1,f.t);if(f.t<=0)stage.remove(f.s)}
+  for(let i=SPF.length-1;i>=0;i--)if(SPF[i].t<=0)SPF.splice(i,1)}
+
+/* ---------- viewer ---------- */
+async function spWatch(cid,name,comic){if(!inCity()||SP)return;
+  let r;try{r=await rpc('mdc_watch',{p_viewer:myRid,p_perf:cid})}catch(e){toast('Gagal. Coba lagi.');return}
+  if(!r.ok){toast({full:'Penontonnya udah penuh (maks. 3).',busy:'Lagi penuh, coba lagi nanti.',gone:'Dia udah selesai tampil.'}[r.reason]||'Gagal nonton.');return}
+  spBegin(cid,r.name||name,r.comic||comic)}
+function spBegin(cid,name,comic){if(mode==='menu')for(const m of MODALS)if(!$(m).classList.contains('hide'))closeModal(m);
+  const pp=player.g.position;SP={cid,name,comic,club:null,rs:null,started:false,t0:performance.now(),last:performance.now(),ret:[pp.x,pp.z]};
+  RT.join(spTopic(cid),spMsg);$('spWaitTxt').textContent=`Nunggu ${SP.name} mulai tampil…`;$('spWait').classList.remove('hide');
+  SP.keep=setInterval(spKeep,5000)}
+async function spKeep(){if(!SP)return;try{const r=await rpc('mdc_watch',{p_viewer:myRid,p_perf:SP.cid});if(!r.ok){if(SP.started)spEnd(null);else{toast(r.reason==='gone'?`${SP.name} udah selesai tampil.`:'Nggak bisa nonton sekarang.');spCancel()}}}catch(e){}
+  if(SP&&!SP.started&&performance.now()-SP.t0>30000){toast(`${SP.name} belum mulai. Coba lagi nanti.`);spCancel()}
+  if(SP&&SP.started&&performance.now()-SP.last>15000)spEnd(null)}
+function spCancel(){if(!SP)return;clearInterval(SP.keep);RT.leave(spTopic(SP.cid));rpc('mdc_watch_stop',{p_viewer:myRid,p_perf:SP.cid}).catch(()=>{});$('spWait').classList.add('hide');SP=null}
+$('spWaitX').onclick=spCancel;
+function spMsg(ev,p){if(!SP)return;SP.last=performance.now();
+  if(ev==='info'&&!SP.started&&p.club){const c=DOORS.find(d=>d.key===p.club);if(!c||!inCity())return;SP.started=true;SP.club=c;if(p.comic&&TPL[p.comic])SP.comic=p.comic;spStart()}
+  else if(ev==='st'){SP.rs=p}
+  else if(ev==='tr'){if(SP.started&&mode==='stage')remoteTrash(p)}
+  else if(ev==='end'){if(SP.started)spEnd(p.s|0);else spCancel()}}
+function spStart(){$('spWait').classList.add('hide');if(mode==='menu')for(const m of MODALS)if(!$(m).classList.contains('hide'))closeModal(m);
+  setMusic('openmic');cityHud(false);W.meta.markers.SPRET=[SP.ret[0],0,SP.ret[1]-2.2];curClub={m:'SPRET',lock:true};
+  fadeTo(()=>{setMats(DAY);S.club=SP.club;setupStage(SP.club);if(comicCh)stage.remove(comicCh.g);comicCh=makeChar(SP.comic,BAGS[SP.comic]?{noBag:true}:null,{track:false});stage.add(comicCh.g);ST.micG.visible=true;flipchart.visible=false;
+    resetStage();daniChair(SP.comic==='DaniAdotye');scene=stage;cam=camS;mode='stage';document.body.classList.add('onStage');
+    $('stageHud').classList.remove('hide');$('sbubble').classList.remove('hide');$('dashBtn').classList.add('hide');
+    const eb=$('exitBtn');eb.innerHTML='✕ Berhenti nonton';eb.setAttribute('aria-label','Berhenti nonton, kembali ke kota');eb.classList.remove('hide');
+    $('rHud').innerHTML=`👀 Nonton <b>${esc(SP.name)}</b> · ${esc(SP.club.name)}`;$('rHud').classList.remove('hide');$('rxBar').classList.remove('hide');
+    toast(`Kamu nonton ${SP.name} di ${SP.club.name}`)})}
+function spRemote(dt,p,top){const s=SP.rs;if(s){const k=1-Math.exp(-dt*10);p.x+=(s.x-p.x)*k;p.z+=(s.z-p.z)*k;let d=s.r-comicCh.g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));comicCh.g.rotation.y+=d*k;
+    if(s.s>S.score){sLaugh(10);for(let i=0;i<6;i++){const a=pick(ST.aud);if(!a)break;const hp=headPos(a);fxText((Math.random()*5)|0,hp.x,hp.y+.8,hp.z)}}
+    if(s.l<S.lives){sHit();S.shake=.35;fxText(5,p.x,p.y+2.6,p.z)}
+    S.score=s.s;S.combo=s.c;S.lives=s.l;S.meter=s.me;S.t=s.t;updHud();
+    const b=$('sbubble');if(b.textContent!==s.b)b.textContent=s.b;b.classList.toggle('punch',!!s.pu);comicCh.mode=s.m==='walk'?'walk':'talk';if(s.m==='walk')comicCh.wph=(comicCh.wph||0)+dt*6}
+  p.y=top;animChar(comicCh,dt,T);comicCh.setMouth(TALK[Math.floor(T*7)%TALK.length],Math.min(1,dt*18));
+  const md=Math.hypot(p.x-ST.mic[0],p.z-ST.mic[2]),inZ=md<ZONE;zoneRing.material.opacity=inZ?.95:.45;zoneFill.material.opacity=inZ?.22:.08;$('mfill').style.width=Math.min(100,S.meter*100)+'%';
+  const v=headPos(comicCh);v.y+=.6;v.project(camS);const b=$('sbubble');b.style.left=((v.x+1)/2*innerWidth)+'px';b.style.top=((1-v.y)/2*innerHeight)+'px'}
+function spEnd(score){if(!SP)return;const nm=SP.name;clearInterval(SP.keep);RT.leave(spTopic(SP.cid));rpc('mdc_watch_stop',{p_viewer:myRid,p_perf:SP.cid}).catch(()=>{});
+  $('rxBar').classList.add('hide');$('sbubble').classList.add('hide');$('exitBtn').classList.add('hide');mode='spDone';sApplause(1.2);
+  $('spEndTxt').textContent=score==null?`${nm} udah turun panggung.`:`Set ${nm} selesai! Skornya ${score.toLocaleString('id-ID')}.`;$('spEnd').classList.remove('hide');setTimeout(()=>{try{$('spEndOk').focus({preventScroll:true})}catch(e){}},60)}
+function spLeave(){if(!SP)return;clearInterval(SP.keep);RT.leave(spTopic(SP.cid));rpc('mdc_watch_stop',{p_viewer:myRid,p_perf:SP.cid}).catch(()=>{});
+  for(const f of SPF)stage.remove(f.s);SPF.length=0;$('spEnd').classList.add('hide');$('rxBar').classList.add('hide');$('rHud').classList.add('hide');SP=null;
+  const eb=$('exitBtn');eb.innerHTML='&#10005; Keluar panggung';eb.setAttribute('aria-label','Keluar panggung, kembali ke jalan');leaveStage()}
+$('spEndOk').onclick=spLeave;
+function spReact(i){if(!SP||!SP.started||mode!=='stage')return false;const now=performance.now();if(now-(SP.lastRx||0)<2000)return true;SP.lastRx=now;spFloat(RX[i]);RT.send(spTopic(SP.cid),'rx',{e:i});return true}
+
+/* =========================================================
    POSTER PARK (north side of the top road, west of Roast Battle)
    4 boards with 4:5 posters. Walking up to a board shows its poster large.
    Replace `img` with a real file (e.g. 'posters/show1.jpg') when the designs arrive.
@@ -2219,10 +2304,10 @@ function enterClub(c){setMusic('openmic');sDing();cityHud(false);curClub=c;fadeT
      :pecahDone?`✅ Kamu sudah <b>pecah</b> di sini (rekor ${f(b)}). Kejar <b>Legendaris!</b>`
      :`🎯 Target: <b>Pecah!</b> (${f(PECAH)}). Pecah di 3 club = panggung TIM terbuka.${b?` Rekor kamu di sini: ${f(b)}.`:''}`}$('stageCard').classList.remove('hide');mode='stageIntro';sApplause(1);setTimeout(()=>$('goBtn').focus(),50)})}
 function startSet(){document.body.classList.add('onStage');camYaw=0;$('toast').classList.add('low');$('dashBtn').textContent='Dodge';initAudio();$('stageCard').classList.add('hide');$('result').classList.add('hide');resetStage();$('stageHud').classList.remove('hide');$('sbubble').classList.remove('hide');$('dashBtn').classList.toggle('hide',!coarse);mode='stage';{const eb=$('exitBtn');eb.innerHTML=S.home?'🎤 Closing, Terima Kasih!':'&#10005; Keluar panggung';eb.setAttribute('aria-label',S.home?'Closing, akhiri set dan lihat skor':'Keluar panggung, kembali ke jalan');eb.classList.remove('hide')}toast(chosen==='Blindhuman'?'Kontrol terbalik! Kiri jadi kanan.':chosen==='DaniAdotye'?'Kursi roda macet. Nggak bisa ke mana-mana. Semoga beruntung!':chosen==='Restu'?'Mata kanan nggak lihat: ke kiri jadi pelan.':S.home?(chosen==='DaniAdotye'?'Di TIM nggak ada yang berani lempar 😅':'Kandang sendiri, nggak ada yang berani lempar 😅')+' · skor nggak masuk leaderboard':chosen==='BantingBete'?'Raja one-liner: tawa 2× cepat, skor ½ per joke':chosen==='Apes'?'Ada saweran! Tangkap uangnya 💵':chosen==='Ozi'?'Awas, ada heckler! Pilih jawaban dalam 3 detik.':"You're on!")}
-function leaveStage(){if(RB)roastCleanup();$('timCard').classList.add('hide');setMusic('city');document.body.classList.remove('onStage');$('exitBtn').classList.add('hide');$('toast').classList.remove('low');$('stageCard').classList.add('hide');$('result').classList.add('hide');$('stageHud').classList.add('hide');$('sbubble').classList.add('hide');$('dashBtn').classList.add('hide');
+function leaveStage(){if(RB)roastCleanup();if(SPW.on)spwStop();$('timCard').classList.add('hide');setMusic('city');document.body.classList.remove('onStage');$('exitBtn').classList.add('hide');$('toast').classList.remove('low');$('stageCard').classList.add('hide');$('result').classList.add('hide');$('stageHud').classList.add('hide');$('sbubble').classList.add('hide');$('dashBtn').classList.add('hide');
   fadeTo(()=>{clearStage();setMats(night?NITE:DAY);scene=city;cam=camC;const mk=W.meta.markers[curClub.m];curClub.lock=true;player.g.position.set(mk[0],0,mk[2]+2.2);player.g.rotation.y=0;Object.assign(pst,{vx:0,vz:0,vy:0,air:false});FOC.x=player.g.position.x;FOC.z=player.g.position.z;cityHud(true);mode='city';
     if(timPass){timPass=false;setTimeout(()=>{if(mode!=='city')return;$('timCard').classList.remove('hide');$('timOk').focus()},700)}})}
-$('exitBtn').onclick=()=>{if(RB){if(RB.inSet)roastQuit();return}if(S.home&&mode==='stage'){homeClose();return}if(mode==='stage'||mode==='stageOver'){toast('Set dibatalkan');leaveStage()}};
+$('exitBtn').onclick=()=>{if(SP){spLeave();return}if(RB){if(RB.inSet)roastQuit();return}if(S.home&&mode==='stage'){homeClose();return}if(mode==='stage'||mode==='stageOver'){toast('Set dibatalkan');leaveStage()}};
 function openSwap(){if(mode!=='city')return;mode='menu';Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$('swapCareer').textContent=career.toLocaleString();$('swapCard').classList.remove('hide');setTimeout(()=>$('swapNo').focus(),30)}
 function closeSwap(){$('swapCard').classList.add('hide');mode='city';$('menuBtn').focus()}
 // change comic in place: rebuild the player model, keep position; the city NPC of the new comic steps aside (hidden), the old one comes back
