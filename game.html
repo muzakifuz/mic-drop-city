@@ -273,11 +273,12 @@ canvas.grabbing{cursor:grabbing}
 .rvM{height:18px;background:#eee3d3;border-radius:9px;overflow:hidden}.rvM i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff3d7f);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
 #rHud{font-weight:700;justify-content:center;gap:6px;border-bottom:1px dashed rgba(35,20,43,.2);padding-bottom:3px;margin-bottom:3px}#rHud b{color:var(--pink)}#rHud.hide{display:none}
 #mcb{position:fixed;transform:translate(-50%,-100%);z-index:3;pointer-events:none;background:#23142b;color:#fff}#mcb:after{border-top-color:#23142b}
+#olBadge{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e53935;color:#fff;border:2px solid #fff;font:700 11px/16px Inter,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.35);animation:olBump .35s ease-out}#olBadge.hide{display:none}@keyframes olBump{0%{transform:scale(.4)}70%{transform:scale(1.15)}}
 #olChip{position:fixed;left:14px;bottom:14px;z-index:6;display:flex;align-items:center;gap:6px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:8px 12px}#olChip.hide{display:none}
 .olDot{width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.25);animation:olP 2s ease-in-out infinite}@keyframes olP{50%{box-shadow:0 0 0 6px rgba(46,204,113,.05)}}
 @media (pointer:fine){#olChip{bottom:62px}}
 @media (pointer:coarse){#olChip{left:8px;bottom:8px;font-size:13px;padding:6px 10px}}
-@media (prefers-reduced-motion:reduce){.olDot{animation:none}}
+@media (prefers-reduced-motion:reduce){.olDot,#olBadge{animation:none}}
 #olList li{grid-template-columns:40px minmax(0,1fr) auto!important}#olList .who b{white-space:normal;overflow-wrap:anywhere}
 #olList .btn.olInv{display:flex;flex-direction:row;align-items:center;gap:5px;padding:6px 10px;min-height:0;width:auto;min-width:0;flex:none;justify-self:end;font-size:.78em;line-height:1.1;margin:0;white-space:nowrap}#olList .olInv span{font-size:1.15em;line-height:1}
 #olCard .card{position:relative}@media (pointer:coarse){.lbTabs{border-width:2px;border-radius:11px;margin:2px 0 8px}.lbTabs button{padding:4px 6px;font-size:.9em}.lbTabs button+button{border-left-width:2px}}#olCard h2{padding-right:48px}
@@ -316,7 +317,7 @@ canvas.grabbing{cursor:grabbing}
 <div id="topL"><div id="cityChip" class="chip hide"><b>Kota Komika</b><span id="career">Career score 0</span></div><button id="lbBtn" class="chip hide" aria-label="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Leaderboard</span></button><button id="mute" class="chip hide">Sound: on</button><button id="nightBtn" class="chip hide"></button><button id="fsBtn" class="chip hide" aria-pressed="false"></button><button id="exitBtn" class="chip hide" aria-label="Keluar panggung, kembali ke jalan">&#10005; Keluar panggung</button></div>
 <div id="topR"><button id="lvBtn" class="chip hide" aria-label="Level"><span class="lvTop"><span aria-hidden="true">🏆</span><b id="lvNum">Lv 1</b></span><span id="lvName">Penonton</span><span class="lvBar"><i id="lvFill"></i></span></button><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="mSound" role="menuitem"></button><div id="mVolRow" role="group" aria-label="Volume"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><input id="mVol" type="range" min="0" max="100" step="5" aria-label="Volume"><b id="mVolN">100</b></div><button id="mNight" role="menuitem"></button><button id="swapBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Ganti komika</span></button><button id="resetBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Mulai dari nol</span></button><button id="quitBtn" role="menuitem" class="danger"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>Keluar game</span></button></div></div>
 <button type="button" class="aboutFoot hide" id="aboutFoot">About the author</button><div id="prompt" class="chip hide"></div>
-<button type="button" id="olChip" class="chip hide" aria-label="Pemain online. Buka daftar online dan chat"><i class="olDot" aria-hidden="true"></i><b id="olN">…</b> online · 💬 Chat</button>
+<button type="button" id="olChip" class="chip hide" aria-label="Pemain online. Buka daftar online dan chat"><i class="olDot" aria-hidden="true"></i><b id="olN">…</b> online · 💬 Chat<span id="olBadge" class="hide" aria-hidden="true"></span></button>
 <button type="button" id="ghBtn" class="btn primary hide"></button>
 <div id="invIn" class="hide" role="alertdialog" aria-labelledby="invInTxt"><p id="invInTxt"></p><div class="row"><button class="btn primary" id="invYes">Gas!</button><button class="btn ghost" id="invNo">Nanti</button></div></div>
 <div id="invOut" class="hide" role="status"><p id="invOutTxt"></p><span id="invOutTime"></span><button class="btn ghost sm" id="invOutCancel">Batal</button></div>
@@ -1395,7 +1396,7 @@ function spawnPeople(){
   // idlers: bus stops, skate park watchers, kopi deck
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.5,14.0,Math.PI],[-15,12.5,Math.PI],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
-  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode,dbg:{get c(){return comicCh},K,get ST(){return ST},sTop,setChosen:n=>{chosen=n},S,get PROG(){return PROG},store,get career(){return career},get mode(){return mode},get RB(){return RB},enterRoast:()=>enterRoast(),ghSync:l=>ghSync(l)}}}
+  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode,dbg:{get c(){return comicCh},K,get ST(){return ST},sTop,setChosen:n=>{chosen=n},S,get PROG(){return PROG},store,get career(){return career},get mode(){return mode},get RB(){return RB},enterRoast:()=>enterRoast(),ghSync:l=>ghSync(l),chUnread:l=>chUnread(l)}}}
 const _wk={x:0,z:0};
 function walkerFree(x,z,pl){_wk.x=x;_wk.z=z;if(collide(_wk,.28))return false;return !(pl&&Math.hypot(x-pl.x,z-pl.z)<.8)}
 function updMovers(dt){const pl=player&&player.g.position;for(const m of movers){const P=m.path,n=P.length;let a=P[m.i],b=m.pp?P[(m.i+1)%n]:P[(m.i+1)%n];
@@ -2023,7 +2024,7 @@ function socStatus(){if(RB)return RB.inSet?'battle':'roast';if(inCity())return '
 async function socPing(){if(!player||document.hidden)return;
   const st=socStatus(),pp=player.g.position;
   try{const d=await rpc('mdc_ping2',{p_cid:myRid,p_did:DID,p_token:tok()||null,p_name:'Tamu',p_comic:chosen,p_status:st,p_x:+pp.x.toFixed(2),p_z:+pp.z.toFixed(2),p_ry:+player.g.rotation.y.toFixed(2)});
-    ghSync(st==='kota'?d.near||[]:[]);
+    ghSync(st==='kota'?d.near||[]:[]);chUnread(d.chat||[]);
     SOC.online=d.online|0;$('olN').textContent=SOC.online;$('olChip').setAttribute('aria-label',`${SOC.online} pemain online. Buka daftar online dan chat`);
     if(inCity()&&!SOC.inv)for(const v of d.invites||[])if(!SOC.shown.has(v.id)){SOC.shown.add(v.id);invShow(v);break}}catch(e){}}
 setInterval(socPing,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)socPing()});
@@ -2083,7 +2084,7 @@ function chatGate(){const can=!!ACC&&!PREVIEW;$('chIn').disabled=!can;$('chSend'
 async function chatLoad(reset){if(PREVIEW){$('chList').innerHTML='<li class="empty">Chat cuma aktif di versi online.</li>';return}
   if(reset===true){SOC.chat=[];SOC.chatLast=0}
   try{const rows=await rpc('mdc_chat_list',{p_after:SOC.chatLast});if(!rows.length&&reset!==true)return;
-    for(const r of rows)if(r.id>SOC.chatLast){SOC.chat.push(r);SOC.chatLast=r.id}SOC.chat=SOC.chat.slice(-50);chatRender()}catch(e){}}
+    for(const r of rows)if(r.id>SOC.chatLast){SOC.chat.push(r);SOC.chatLast=r.id}SOC.chat=SOC.chat.slice(-50);chatRender();chSeen(SOC.chatLast)}catch(e){}}
 function chatRender(){const L=$('chList'),stick=L.scrollHeight-L.scrollTop-L.clientHeight<40,mu=chMuted(),me=ACC&&ACC.username;
   const rows=SOC.chat.filter(r=>!mu.includes(r.u));
   L.innerHTML=rows.length?rows.map(r=>{const t=new Date(r.t);return `<li class="${r.u===me?'me':''}">${AV[r.c]?`<img src="${AV[r.c]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<div><p class="chH"><b>@${esc(r.u)}</b><time>${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}</time>${r.u!==me?`<button type="button" class="chMute" data-u="${esc(r.u)}" aria-label="Sembunyikan pesan dari @${esc(r.u)}">Sembunyikan</button>`:''}</p><p class="chB">${esc(r.b)}</p></div></li>`}).join('')
@@ -2129,6 +2130,15 @@ function socGhosts(dt,p){let best=null,bd=2.4;
   const b=$('ghBtn');if(best&&mode==='city'&&!SOC.out){if(ghNear!==best){ghNear=best;b.innerHTML=`<span aria-hidden="true">⚔️</span> Ajak ${esc(best.member?'@'+best.name:'Tamu')} battle`}b.classList.remove('hide')}else{ghNear=null;b.classList.add('hide')}}
 $('ghBtn').onclick=async()=>{const g=ghNear;if(!g)return;$('ghBtn').disabled=true;await socInvite(g.cid,g.name,g.comic);$('ghBtn').disabled=false};
 function ghHide(){for(const g of GH.values())g.tag.style.display='none';$('ghBtn').classList.add('hide')}
+
+/* ---------- unread chat badge on the online chip ---------- */
+let chLastIds=[];
+function chSeen(id){if(id>store.get('chatSeen',0))store.set('chatSeen',id);chBadge()}
+function chUnread(list){chLastIds=list;if(store.get('chatSeen',null)==null){const mx=list.length?list[list.length-1][0]:0;store.set('chatSeen',mx)}
+  if(!$('olCard').classList.contains('hide')&&SOC.tab===1&&list.length)chSeen(list[list.length-1][0]);chBadge()}
+function chBadge(){const seen=store.get('chatSeen',0),me=ACC&&ACC.username,mu=chMuted();
+  const n=chLastIds.filter(([id,u])=>id>seen&&u!==me&&!mu.includes(u)).length,b=$('olBadge');
+  b.textContent=n>9?'9+':String(n);b.classList.toggle('hide',!n);$('olChip').setAttribute('aria-label',`${SOC.online??''} pemain online${n?`, ${n} pesan baru`:''}. Buka daftar online dan chat`)}
 
 
 /* =========================================================
