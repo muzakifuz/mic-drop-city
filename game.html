@@ -460,7 +460,6 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
       <div class="row"><button type="button" class="btn" id="pfCancel">Batal</button><button type="submit" class="btn primary" id="pfSave">Simpan</button></div>
     </form>
     <p id="pfNote" class="pfNote hide" role="status"></p>
-    <div class="pfRow"><div><span class="pfK">Karakter</span><b id="pfComic"></b></div></div>
   </div>
   <div id="hwP1" role="tabpanel" aria-labelledby="hwT1" class="hide">
   <ol class="rules">
@@ -2810,7 +2809,7 @@ function hwTab(t){for(const i of[0,1]){const b=$('hwT'+i);b.setAttribute('aria-s
 $('hwT0').onclick=()=>hwTab(0);$('hwT1').onclick=()=>{hwTab(1);store.set('seenHow',true)};
 const fmtD=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
 function pfFill(){$('howAv').src=AV[chosen]||'';$('howComic').textContent=dn(chosen);$('howWho').textContent=ACC?'@'+ACC.username+' main sebagai':'Kamu main sebagai';
-  $('pfComic').textContent=dn(chosen);$('pfUser').textContent=ACC?'@'+ACC.username:'Tamu';$('pfEdit').classList.toggle('hide',!ACC);$('pfGuest').classList.toggle('hide',!!ACC);
+  $('pfUser').textContent=ACC?'@'+ACC.username:'Tamu';$('pfEdit').classList.toggle('hide',!ACC);$('pfGuest').classList.toggle('hide',!!ACC);
   $('pfForm').classList.add('hide');$('pfNote').classList.add('hide')}
 function openHow(intro){pfFill();const first=intro&&!store.get('seenHow',false);hwTab(first?1:0);if(first)store.set('seenHow',true);openModal('howCard','howOk')}
 function pfMsg(t,bad){const n=$('pfNote');n.textContent=t;n.style.color=bad?'#c01f45':'';n.classList.remove('hide')}
