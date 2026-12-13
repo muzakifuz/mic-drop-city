@@ -867,7 +867,7 @@ function collide(p,r,fy=0){const i0=Math.floor((p.x-r)/CELL),i1=Math.floor((p.x+
         if(mn===l)p.x=c[0]-c[2]-r;else if(mn===rt)p.x=c[0]+c[2]+r;else if(mn===t)p.z=c[1]-c[3]-r;else p.z=c[1]+c[3]+r}}}}return hit}
 // + the poster park and Roast Battle lot on the north side of the top road
 let AREA='city';  // 'city' | 'jb' (Jambore StandupIndie, its own area like a venue)
-const inWorld=(x,z)=>AREA==='jb'?((x>=-142&&x<=25.8&&z>=-197&&z<=-99)||(x>=-119.9&&x<=-110.3&&z>=-99.5&&z<=-90)):((Math.abs(x)<=48.4&&Math.abs(z)<=48.4)||(x>=-118&&x<=-47.5&&Math.abs(z)<=44)||(x>=-16.9&&x<=10.6&&z>=-60.3&&z<=-46)
+const inWorld=(x,z)=>AREA==='jb'?((x>=-128.5&&x<=-44.6&&z>=-174&&z<=-126)||(x>=-119.2&&x<=-110.9&&z>=-130&&z<=-110)):((Math.abs(x)<=48.4&&Math.abs(z)<=48.4)||(x>=-118&&x<=-47.5&&Math.abs(z)<=44)||(x>=-16.9&&x<=10.6&&z>=-60.3&&z<=-46)
   ||(x>=-119.9&&x<=-110.3&&z>=-86&&z<=-43)||(x>=46&&x<=60.6&&z>=35.9&&z<=48.4));  // roads to the coming-soon venues, up to their barriers
 
 /* ---------- audio + trash (same as before) ---------- */
@@ -1334,7 +1334,7 @@ function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const M=J
 
 /* ---------- Jambore StandupIndie: its own area, entered like a venue (fade), built on first visit ---------- */
 const JB={D:null,g:null,npcs:[],hid:[],loading:null,busy:false};
-const JB_X0=-120.5,JB_X1=-109.5,JB_IN_Z=-62,JB_OUT_Z=-105,JB_SPAWN_Z=-111,JB_BACK_Z=-56;   // switch early enough that the camera never reaches either area's edge
+const JB_X0=-120.5,JB_X1=-109.5,JB_IN_Z=-62,JB_OUT_Z=-128,JB_SPAWN_Z=-134,JB_BACK_Z=-56;   // switch early enough that the camera never reaches either area's edge
 function jbFetch(){if(!JB.loading)JB.loading=loadArea('jambore.txt').then(J=>{J.mats=J.mats.map(m=>typeof m==='number'?W.city.mats[m]:m);J.meshes=J.meshes.map(m=>typeof m==='number'?W.city.meshes[m]:m);JB.D=J;return J}).catch(e=>{JB.loading=null;throw e});return JB.loading}
 function jbBuild(){if(JB.g)return;const D=JB.D,g=new THREE.Group();buildStatic(D,g,{});g.visible=false;g.userData.keep=true;city.add(g);JB.g=g;
   bakeHeights(D);for(const c of D.cols)addCol(c);MAPC=null;JB.npcs=jamboreNPCs();for(const c of JB.npcs)c.g.userData.keep=true}
