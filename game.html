@@ -1325,8 +1325,8 @@ function handMic(){const g=new THREE.Group(),h=new THREE.Mesh(new THREE.Cylinder
 function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const M=JB.D.markers,ks=p=>Object.keys(M).filter(k=>k.startsWith(p)),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
   const plan=[...ks('FNB_SELLER').map(k=>[k,'talk']),['TICKET_STAFF','idle'],...ks('FISH_').map(k=>[k,'sit',.42,.3]),
     ...mix(ks('FIRE_')).slice(0,4).map(k=>[k,'sit']),...mix(ks('FOODCOURT_')).slice(0,5).map(k=>[k,'sit']),
-    ...mix(ks('AUDIENCE_')).slice(0,6).map(k=>[k,pick(['cheer','clap','listen','cheer'])]),
-    ...mix(ks('CAMP')).slice(0,4).map(k=>[k,pick(['talk','look','idle'])]),['MINISTAGE_MIC','talk']];
+    ...mix(ks('AUD_SEAT_')).slice(0,4).map(k=>[k,'sit']),...mix(ks('AUDIENCE_')).slice(0,3).map(k=>[k,pick(['cheer','clap','listen'])]),
+    ...mix(ks('CAMP')).slice(0,3).map(k=>[k,pick(['talk','look','idle'])]),['MINISTAGE_MIC','talk']];
   const SOIL=-.05;
   for(const [k,md,seat,gy] of plan){const m=M[k];if(!m)continue;const c=makeNPC();
     if(md==='sit'){const g=gy!=null?gy:SOIL;place(c,m[0],m[2],m[3],g);c.mode='sit';c.seat=seat||Math.max(.3,m[1]-g)}
@@ -1334,7 +1334,7 @@ function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const M=J
 
 /* ---------- Jambore StandupIndie: its own area, entered like a venue (fade), built on first visit ---------- */
 const JB={D:null,g:null,npcs:[],hid:[],loading:null,busy:false};
-const JB_X0=-120.5,JB_X1=-109.5,JB_IN_Z=-79,JB_OUT_Z=-93;   // north road: city side ends at JB_IN_Z, Jambore road starts below JB_OUT_Z
+const JB_X0=-120.5,JB_X1=-109.5,JB_IN_Z=-62,JB_OUT_Z=-105,JB_SPAWN_Z=-111,JB_BACK_Z=-56;   // switch early enough that the camera never reaches either area's edge
 function jbFetch(){if(!JB.loading)JB.loading=loadArea('jambore.txt').then(J=>{J.mats=J.mats.map(m=>typeof m==='number'?W.city.mats[m]:m);J.meshes=J.meshes.map(m=>typeof m==='number'?W.city.meshes[m]:m);JB.D=J;return J}).catch(e=>{JB.loading=null;throw e});return JB.loading}
 function jbBuild(){if(JB.g)return;const D=JB.D,g=new THREE.Group();buildStatic(D,g,{});g.visible=false;g.userData.keep=true;city.add(g);JB.g=g;
   bakeHeights(D);for(const c of D.cols)addCol(c);MAPC=null;JB.npcs=jamboreNPCs();for(const c of JB.npcs)c.g.userData.keep=true}
@@ -1344,10 +1344,10 @@ function setArea(a){AREA=a;const inJ=a==='jb';
   else{for(const o of JB.hid)o.visible=true;JB.hid=[];if(JB.g)JB.g.visible=false;for(const c of JB.npcs)c.g.visible=false}}
 function jbJump(x,z,ry){const p=player.g.position;p.set(x,hAt(x,z),z);player.g.rotation.y=ry;pst.vx=pst.vz=pst.vy=0;pst.air=false;FOC.x=x;FOC.z=z}
 async function jbEnter(){JB.busy=true;mode='fade';$('fade').classList.add('on');
-  try{await Promise.all([jbFetch(),new Promise(r=>setTimeout(r,480))]);jbBuild();setArea('jb');const s=JB.D.markers.SPAWN;jbJump(s[0],s[2],s[3])}
-  catch(e){console.warn(e);jbJump(-115.075,-74,0);toast('Jambore belum kebuka, coba lagi ya')}
+  try{await Promise.all([jbFetch(),new Promise(r=>setTimeout(r,480))]);jbBuild();setArea('jb');const s=JB.D.markers.SPAWN;jbJump(s[0],JB_SPAWN_Z,s[3])}
+  catch(e){console.warn(e);jbJump(-115.075,JB_BACK_Z,0);toast('Jambore belum kebuka, coba lagi ya')}
   mode='city';$('fade').classList.remove('on');JB.busy=false}
-function jbExit(){JB.busy=true;fadeTo(()=>{setArea('city');jbJump(-115.075,-75,0);mode='city';JB.busy=false})}
+function jbExit(){JB.busy=true;fadeTo(()=>{setArea('city');jbJump(-115.075,JB_BACK_Z,0);mode='city';JB.busy=false})}
 function jbTick(p){if(JB.busy||mode!=='city')return;const onRoad=p.x>JB_X0&&p.x<JB_X1;
   if(AREA==='city'){if(!JB.loading&&p.z<-45&&p.x<-100)jbFetch().catch(()=>{});if(onRoad&&p.z<JB_IN_Z)jbEnter()}
   else if(onRoad&&p.z>JB_OUT_Z)jbExit()}
