@@ -201,6 +201,10 @@ body:has(#authCard:not(.hide)) #topL,body:has(#authCard:not(.hide)) #topR{displa
 #pickC{position:relative;width:min(560px,100%)}#pickC .kick{padding-right:48px}#pickName{margin:2px 0 4px}#pickBio{margin:0 0 10px;min-height:2.6em}#pickGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;max-height:min(40vh,340px);overflow-y:auto;overscroll-behavior:contain;padding:4px 6px 6px 2px;margin:0 0 8px;-webkit-overflow-scrolling:touch}.pickNote{font-size:13px;font-weight:700;opacity:.75;margin:0 0 10px}@media(max-height:500px){#pickBio{min-height:0;font-size:13px}#pickGrid{max-height:34vh;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}#pickGrid .ccard{font-size:10px}}
 #startNote{color:#fffaf3;opacity:.8;margin-top:16px}#startNote:empty{display:none}#startNote .link{color:var(--yel)}
 body.atStart #topL{z-index:12;left:auto;right:14px}
+#homeOl{position:fixed;top:14px;left:14px;z-index:12;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:9px 14px;white-space:nowrap}
+#homeOl.hide,body:not(.atStart) #homeOl{display:none}
+@media(max-width:600px){#homeOl{top:10px;left:10px;font-size:13px;padding:7px 11px}}
+@media (max-height:500px) and (orientation:landscape){body.atStart #topL{left:auto!important;right:8px!important}#homeOl{top:8px;left:8px;font-size:13px;padding:7px 11px;border-width:2px;box-shadow:3px 3px 0 var(--ink);border-radius:11px}}
 .howMe{display:flex;align-items:center;gap:14px;margin:0 0 14px}.howMe img{width:72px;height:72px;border-radius:16px;border:3px solid var(--ink);background:#ece4f4;object-fit:cover;box-shadow:3px 3px 0 var(--ink)}.howMe p{margin:0;font-weight:800;color:var(--pink)}.howMe h2{margin:0}
 .lb .empty{display:block;border-style:dashed;text-align:center;font-weight:800;padding:14px}
 #bubble b{font-family:Bungee,sans-serif;font-weight:400;color:var(--pink)}
@@ -335,6 +339,7 @@ canvas.grabbing{cursor:grabbing}
 <div id="topL"><div id="cityChip" class="chip hide"><b>Kota Komika</b><span id="career">Career score 0</span></div><button id="lbBtn" class="chip hide" aria-label="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Leaderboard</span></button><button id="mute" class="chip hide">Sound: on</button><button id="nightBtn" class="chip hide"></button><button id="fsBtn" class="chip hide" aria-pressed="false"></button><button id="exitBtn" class="chip hide" aria-label="Keluar panggung, kembali ke jalan">&#10005; Keluar panggung</button></div>
 <div id="topR"><button id="lvBtn" class="chip hide" aria-label="Level"><span class="lvTop"><span aria-hidden="true">🏆</span><b id="lvNum">Lv 1</b></span><span id="lvName">Penonton</span><span class="lvBar"><i id="lvFill"></i></span></button><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="mSound" role="menuitem"></button><div id="mVolRow" role="group" aria-label="Volume"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><input id="mVol" type="range" min="0" max="100" step="5" aria-label="Volume"><b id="mVolN">100</b></div><button id="mNight" role="menuitem"></button><button id="mPoster" role="menuitem" class="hide"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 15l3-3 2 2 3-3"/><circle cx="9.5" cy="8" r="1.3"/></svg><span>Poster</span></button><button id="swapBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Ganti komika</span></button><button id="resetBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Mulai dari nol</span></button><button id="quitBtn" role="menuitem" class="danger"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>Keluar game</span></button></div></div>
 <button type="button" class="aboutFoot hide" id="aboutFoot">About the author</button><div id="prompt" class="chip hide"></div>
+<div id="homeOl" class="chip hide" role="status"><i class="olDot" aria-hidden="true"></i><span><b id="homeOlN">0</b> online</span></div>
 <button type="button" id="olChip" class="chip hide" aria-label="Pemain online. Buka daftar online dan chat"><i class="olDot" aria-hidden="true"></i><b id="olN">…</b> online · 💬 Chat<span id="olBadge" class="hide" aria-hidden="true"></span></button>
 <figure id="posterView" class="hide" aria-live="polite"><button type="button" class="xClose" id="pvX" aria-label="Tutup poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="pvImg" alt=""><figcaption id="pvCap"></figcaption></figure>
 <button type="button" id="ghBtn" class="btn primary hide"></button>
@@ -2173,6 +2178,12 @@ function chBadge(){const seen=store.get('chatSeen',0),me=ACC&&ACC.username,mu=ch
   const n=chLastIds.filter(([id,u])=>id>seen&&u!==me&&!mu.includes(u)).length,b=$('olBadge');
   b.textContent=n>9?'9+':String(n);b.classList.toggle('hide',!n);$('olChip').setAttribute('aria-label',`${SOC.online??''} pemain online${n?`, ${n} pesan baru`:''}. Buka daftar online dan chat`)}
 
+/* homepage: how many people are online right now (refreshes every 20 s while on the start screen) */
+let HOME_OL=0;
+async function homeOl(){if(PREVIEW||!document.body.classList.contains('atStart')){clearInterval(HOME_OL);return}
+  try{const L=await rpc('mdc_online',{});$('homeOlN').textContent=Array.isArray(L)?L.length:0;$('homeOl').classList.remove('hide')}catch(e){}}
+function homeOlStart(){clearInterval(HOME_OL);setTimeout(homeOl,50);HOME_OL=setInterval(homeOl,20000)}
+
 /* =========================================================
    WATCH AN OPEN MIC
    Viewer: picks "👀 Tonton" in the Online list. The server allows max 3 viewers
@@ -2468,13 +2479,13 @@ async function accBoot(){
     catch(e){if(e.code==='NO_SESSION'){wipeLocal();showStart();openModal('goneCard','goneGo');return}
       if(e.code==='NET'&&store.get('profile',null)){ACC=store.get('profile');meLabel()}}}
   showStart();if(store.get('openLogin',false)){store.set('openLogin',false);if(!PREVIEW&&!ACC)openAuth('masuk')}}
-function showStart(){setMusic('opening');mode='menu';document.body.classList.add('atStart');$('startCard').classList.remove('hide');$('mute').classList.remove('hide');$('nightBtn').classList.remove('hide');
+function showStart(){homeOlStart();setMusic('opening');mode='menu';document.body.classList.add('atStart');$('startCard').classList.remove('hide');$('mute').classList.remove('hide');$('nightBtn').classList.remove('hide');
   if(!PREVIEW)$('startNote').innerHTML=ACC?`Masuk sebagai <b>@${esc(ACC.username)}</b> · <button type="button" class="link" id="startOut">Keluar</button>`:`Mau lihat-lihat dulu? <button type="button" class="link" id="startGuest">Jelajahi kota sebagai Guest</button>`;
   const o=$('startOut');if(o)o.onclick=()=>openOut();const gb=$('startGuest');if(gb)gb.onclick=()=>{initAudio();wantLandscape();GUEST=true;meLabel();enterGame()};setTimeout(()=>$('startGo').focus(),40)}
 $('startGo').onclick=()=>{initAudio();wantLandscape();if(!PREVIEW&&!ACC){openAuth('masuk');return}enterGame()};
 $('howOk').onclick=()=>closeModal('howCard');
 function accCityIntro(){$('howAv').src=AV[chosen]||'';$('howComic').textContent=dn(chosen);$('howWho').textContent=ACC?'@'+ACC.username+' main sebagai':'Kamu main sebagai';setTimeout(()=>{if(mode==='city')openModal('howCard','howOk')},650)}
-function enterGame(){$('startCard').classList.add('hide');document.body.classList.remove('atStart');
+function enterGame(){clearInterval(HOME_OL);$('startCard').classList.add('hide');document.body.classList.remove('atStart');
   if(accNewRun||store.get('swapComic',false)||!ACC||!ACC.comic||HIDDEN_COMICS.has(ACC.comic)||PREVIEW&&!store.get('picked',false)){openSelect();return}
   startCity()}
 function accPicked(){initAudio();chosen=NAMES[selIdx];store.set('chosen',chosen);store.set('picked',true);store.set('swapComic',false);$('select').classList.add('hide');
