@@ -460,7 +460,7 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
       <div class="row"><button type="button" class="btn" id="pfCancel">Batal</button><button type="submit" class="btn primary" id="pfSave">Simpan</button></div>
     </form>
     <p id="pfNote" class="pfNote hide" role="status"></p>
-    <div class="pfRow"><div><span class="pfK">Karakter</span><b id="pfComic"></b></div><button type="button" class="btn small" id="pfSwap">Ganti karakter</button></div>
+    <div class="pfRow"><div><span class="pfK">Karakter</span><b id="pfComic"></b></div></div>
   </div>
   <div id="hwP1" role="tabpanel" aria-labelledby="hwT1" class="hide">
   <ol class="rules">
@@ -2834,7 +2834,7 @@ $('pfForm').addEventListener('submit',async e=>{e.preventDefault();if($('pfSave'
     else if(c==='NO_SESSION')bad('Sesi kamu habis. Login ulang dulu ya.');
     else bad(c==='NET'?'Koneksi putus. Coba lagi ya.':'Gagal ganti username. Coba lagi ya.')}
   finally{$('pfSave').disabled=false;$('pfSave').textContent=old}});
-$('pfSwap').onclick=()=>{closeModal('howCard');setTimeout(()=>{if(mode==='city')openPick()},60)};
+
 $('pfReg').onclick=()=>{$('howCard').classList.add('hide');openAuth('daftar')};$('pfLogin').onclick=()=>{$('howCard').classList.add('hide');openAuth('masuk')};
 function accCityIntro(){pfFill();setTimeout(()=>{if(mode==='city')openHow(true)},650)}
 function enterGame(){clearInterval(HOME_OL);$('startCard').classList.add('hide');document.body.classList.remove('atStart');
