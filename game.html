@@ -236,6 +236,22 @@ canvas.grabbing{cursor:grabbing}
 @media(max-width:760px){#select{grid-template-columns:1fr;grid-template-rows:42vh minmax(0,1fr)}#selPanel{align-self:start;margin:0 10px 10px;padding:16px}#selGrid{gap:6px;grid-template-columns:repeat(5,minmax(0,1fr));max-height:30vh}.ccard{font-size:11px;border-width:2px;border-radius:11px;padding:3px 3px 4px}}
 #tags{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 .ntag{position:absolute;left:0;top:0;font:12px Bungee,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+#mCtl{}@media (pointer:coarse){#mCtl{display:none!important}}
+body:not(.pad) .padTxt{display:none}body.pad .kbTxt{display:none}
+.gl{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;padding:0 .3em;border-radius:999px;background:#2d2236;color:#fff;font:800 .8em/1 Nunito,sans-serif;vertical-align:middle;margin:0 .1em}
+.gl-x{color:#7fb4ff}.gl-o{color:#ff6b6b}.gl-sq{color:#ff8ae0}.gl-tr{color:#4fe0cf}body.xb .gl-x{color:#7ee07a}body.xb .gl-o{color:#ff6b6b}body.xb .gl-sq{color:#7fb4ff}body.xb .gl-tr{color:#ffd23f}
+.gl-l1,.gl-l2,.gl-r1,.gl-r2,.gl-sel,.gl-st{border-radius:6px;font-size:.66em;letter-spacing:.03em}
+body.pad button:focus,body.pad a:focus,body.pad input:focus{outline:4px solid #ffd23f!important;outline-offset:3px;box-shadow:0 0 0 7px #23142b}
+body.pad #hkA0::before{content:'□  ';color:#ff8ae0;font-weight:900}body.pad #hkA1::before{content:'△  ';color:#4fe0cf;font-weight:900}
+body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{content:'Y  ';color:#ffd23f}
+#ctlCard .card{position:relative;width:min(640px,94vw);max-height:94vh;overflow:auto}.ctlQ{margin:2px 0 6px;font-weight:700}
+.ctlSeg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ctlList{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:10px 0;align-items:center}.ctlList dt{font-weight:800;white-space:nowrap}.ctlList dd{margin:0}
+.ctlList kbd{display:inline-block;min-width:1.6em;padding:2px 7px;margin-right:3px;border:2px solid var(--ink);border-bottom-width:4px;border-radius:7px;background:#fff;font:800 .85em Nunito,sans-serif;text-align:center}
+.ctlDia svg{display:block;width:100%;height:auto}.ctlDia .cl{font:800 15px Nunito,sans-serif;fill:#23142b}.ctlDia .ck{font:16px Bungee,sans-serif;fill:#ff3d7f}.ctlDia .cs{font:800 11px Nunito,sans-serif;fill:#23142b}.ctlDia .cg{font:900 17px Nunito,sans-serif}
+.ctlStat{margin:8px 0 0;font-weight:700;opacity:.8}.ctlNote{margin:6px 0 4px;line-height:1.7}
+#padHold{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;background:#fffaf0;border:3px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);font-weight:800}
+#padHold i{width:30px;height:30px;border-radius:50%;background:conic-gradient(#ff3d7f calc(var(--p,0)*360deg),#eadfcd 0);border:3px solid var(--ink)}#padHold.hide{display:none}
 #mapBtn{position:fixed;right:212px;bottom:14px;z-index:6;width:58px;height:58px;padding:0;border:4px solid var(--ink);border-radius:16px;background:#ffd23f;color:var(--ink);box-shadow:5px 5px 0 var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
 #mapBtn svg{width:28px;height:28px}#mapBtn:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
 @media(max-width:600px){#mapBtn{right:152px;width:48px;height:48px}}
@@ -344,7 +360,7 @@ canvas.grabbing{cursor:grabbing}
   <h2>Putar HP kamu</h2><p>Kota Komika dimainkan dalam posisi miring (landscape).</p></div></div>
 
 <div id="topL"><div id="cityChip" class="chip hide"><b>Kota Komika</b><span id="career">Career score 0</span></div><button id="lbBtn" class="chip hide" aria-label="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Leaderboard</span></button><button id="mute" class="chip hide">Sound: on</button><button id="nightBtn" class="chip hide"></button><button id="fsBtn" class="chip hide" aria-pressed="false"></button><button id="exitBtn" class="chip hide" aria-label="Keluar panggung, kembali ke jalan">&#10005; Keluar panggung</button></div>
-<div id="topR"><button id="lvBtn" class="chip hide" aria-label="Level"><span class="lvTop"><span aria-hidden="true">🏆</span><b id="lvNum">Lv 1</b></span><span id="lvName">Penonton</span><span class="lvBar"><i id="lvFill"></i></span></button><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="mSound" role="menuitem"></button><div id="mVolRow" role="group" aria-label="Volume"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><input id="mVol" type="range" min="0" max="100" step="5" aria-label="Volume"><b id="mVolN">100</b></div><button id="mNight" role="menuitem"></button><button id="mPoster" role="menuitem" class="hide"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 15l3-3 2 2 3-3"/><circle cx="9.5" cy="8" r="1.3"/></svg><span>Poster</span></button><button id="swapBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Ganti komika</span></button><button id="resetBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Mulai dari nol</span></button><button id="quitBtn" role="menuitem" class="danger"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>Keluar game</span></button></div></div>
+<div id="topR"><button id="lvBtn" class="chip hide" aria-label="Level"><span class="lvTop"><span aria-hidden="true">🏆</span><b id="lvNum">Lv 1</b></span><span id="lvName">Penonton</span><span class="lvBar"><i id="lvFill"></i></span></button><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="mSound" role="menuitem"></button><div id="mVolRow" role="group" aria-label="Volume"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><input id="mVol" type="range" min="0" max="100" step="5" aria-label="Volume"><b id="mVolN">100</b></div><button id="mNight" role="menuitem"></button><button id="mPoster" role="menuitem" class="hide"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 15l3-3 2 2 3-3"/><circle cx="9.5" cy="8" r="1.3"/></svg><span>Poster</span></button><button id="mCtl" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4z"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/></svg><span>Kontrol</span></button><button id="swapBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Ganti komika</span></button><button id="resetBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Mulai dari nol</span></button><button id="quitBtn" role="menuitem" class="danger"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>Keluar game</span></button></div></div>
 <button type="button" class="aboutFoot hide" id="aboutFoot">About the author</button><div id="prompt" class="chip hide"></div>
 <div id="homeOl" class="chip hide" role="status"><i class="olDot" aria-hidden="true"></i><span><b id="homeOlN">0</b> online</span></div>
 <button type="button" id="olChip" class="chip hide" aria-label="Pemain online. Buka daftar online dan chat"><i class="olDot" aria-hidden="true"></i><b id="olN">…</b> online · 💬 Chat<span id="olBadge" class="hide" aria-hidden="true"></span></button>
@@ -354,7 +370,7 @@ canvas.grabbing{cursor:grabbing}
 <div id="spEnd" class="hide" role="dialog" aria-labelledby="spEndTxt"><p id="spEndTxt"></p><button class="btn primary" id="spEndOk">Kembali ke kota</button></div>
 <div id="invIn" class="hide" role="alertdialog" aria-labelledby="invInTxt"><p id="invInTxt"></p><div class="row"><button class="btn primary" id="invYes">Gas!</button><button class="btn ghost" id="invNo">Nanti</button></div></div>
 <div id="invOut" class="hide" role="status"><p id="invOutTxt"></p><span id="invOutTime"></span><button class="btn ghost sm" id="invOutCancel">Batal</button></div>
-<div id="hint" class="chip hide keyonly"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat</div>
+<div id="hint" class="chip hide keyonly"><span class="kbTxt"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat</span><span class="padTxt"><b class="gl" data-g="ls"></b> jalan · <b class="gl" data-g="sq"></b> lari · <b class="gl" data-g="x"></b> lompat · <b class="gl" data-g="sel"></b> peta</span></div>
 <div id="stageHud" class="chip hide">
   <div class="mrow hide" id="rHud"></div>
   <div class="mrow"><span class="disp">Laugh meter</span><span id="combo">x1</span></div>
@@ -544,6 +560,23 @@ canvas.grabbing{cursor:grabbing}
   <p class="note">Gambar otomatis dipotong ke 4:5. Poster lama langsung dihapus begitu diganti. Papan kosong tampil sebagai "SHOW".</p>
   <ul id="paList" class="paList"></ul>
   <div class="row"><button class="btn ghost" id="paClose">Tutup</button></div>
+</div></div>
+<div id="ctlCard" class="wrap hide"><div class="card" role="dialog" aria-modal="true" aria-labelledby="ctlTitle">
+  <button type="button" class="xClose" id="ctlX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="kick">Pengaturan</p><h2 id="ctlTitle">Kontrol</h2>
+  <p class="ctlQ">Mau main pakai apa?</p>
+  <div class="lbTabs ctlSeg" role="group" aria-label="Pilih kontrol"><button type="button" id="ctlKb" aria-pressed="true">Keyboard + Mouse</button><button type="button" id="ctlPad" aria-pressed="false">Joystick</button></div>
+  <div id="ctlPK"><dl class="ctlList">
+    <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / panah</dt><dd>Jalan</dd>
+    <dt><kbd>Shift</kbd></dt><dd>Lari</dd>
+    <dt><kbd>Space</kbd></dt><dd>Lompat (di kota) / Dodge (di panggung)</dd>
+    <dt><kbd>1</kbd> <kbd>2</kbd></dt><dd>Jawab heckle penonton</dd>
+    <dt><kbd>Enter</kbd></dt><dd>Pilih / lanjut</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Tutup popup / turun panggung</dd>
+    <dt>Mouse</dt><dd>Klik tombol, menu, peta, dan daftar online</dd></dl></div>
+  <div id="ctlPP" class="hide"><p id="ctlStat" class="ctlStat"></p><div id="ctlDia" class="ctlDia"></div>
+    <p class="ctlNote"><b>Di panggung:</b> <b class="gl" data-g="x"></b> dodge, <b class="gl" data-g="sq"></b> / <b class="gl" data-g="tr"></b> jawab heckle, tahan <b class="gl" data-g="o"></b> buat turun panggung.<br><b>Di popup:</b> D-pad atau stik buat pindah, <b class="gl" data-g="x"></b> pilih, <b class="gl" data-g="o"></b> kembali.</p></div>
+  <div class="row"><button type="button" class="btn primary" id="ctlOk">Sip</button></div>
 </div></div>
 <div id="wmCard" class="wrap hide"><div class="card" role="dialog" aria-modal="true" aria-labelledby="wmTitle">
   <button type="button" class="xClose" id="wmX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -996,6 +1029,17 @@ async function boot(){
    C.boxes=C.boxes.filter(r=>!at(r[5],r[7],-15.6,34.5));C.prims=C.prims.filter(r=>!(r[1]===0&&at(r[6],r[8],-15.6,34.45)));C.labels=C.labels.filter(l=>l[0]!=='COMEDY ↑');
    // (2) blue box right of Barak Komika's carpet (the club sign stands there now)
    C.boxes=C.boxes.filter(r=>!at(r[5],r[7],-20.4,-7.2));W.meta.cols=W.meta.cols.filter(c=>!at(c[0],c[1],-20.4,-7.2));
+   {const bin=(x,y,z)=>x>-12.5&&x<-11.1&&z>-8.25&&z<-7.9&&y<1.3;C.boxes=C.boxes.filter(r=>!bin(r[5],r[6],r[7]));C.labels=C.labels.filter(l=>!(/ORGANIK/.test(l[0])&&bin(l[6],l[7],l[8])));W.meta.cols=W.meta.cols.filter(c=>!at(c[0],c[1],-11.8,-8.2))}   // no bins next to the ATM
+   {const B1=(x,y,z)=>x>7.1&&x<8.5&&z>8.9&&z<9.3&&y<1.3;C.boxes=C.boxes.filter(r=>!B1(r[5],r[6],r[7]));C.labels=C.labels.filter(l=>!(/ORGANIK/.test(l[0])&&B1(l[6],l[7],l[8])));W.meta.cols=W.meta.cols.filter(c=>!at(c[0],c[1],7.8,9.2))}   // no bins at the roundabout corner
+   {// move a street bin pair (12 boxes + 2 labels + collider) to a new spot, turned by ang around Y
+    const q=new THREE.Quaternion(),t=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0);
+    const binMove=(ox,oz,nx,nz,ang,wide)=>{q.setFromAxisAngle(Y,ang);const c=Math.cos(ang),sn=Math.sin(ang),In=(x,y,z)=>y<1.3&&Math.abs(x-ox)<(wide?.7:.35)&&Math.abs(z-oz)<(wide?.35:.7);
+      const mv=(r,ix,iq)=>{const dx=r[ix]-ox,dz=r[ix+2]-oz;r[ix]=nx+dx*c+dz*sn;r[ix+2]=nz-dx*sn+dz*c;t.set(r[iq],r[iq+1],r[iq+2],r[iq+3]).premultiply(q);r[iq]=t.x;r[iq+1]=t.y;r[iq+2]=t.z;r[iq+3]=t.w};
+      for(const r of C.boxes)if(In(r[5],r[6],r[7]))mv(r,5,8);for(const l of C.labels)if(/ORGANIK/.test(l[0])&&In(l[6],l[7],l[8]))mv(l,6,9);
+      const k=W.meta.cols.findIndex(cc=>at(cc[0],cc[1],ox,oz));if(k>=0)W.meta.cols.splice(k,1);const tw=Math.abs(sn)>.5;W.meta.cols.push(wide!==tw?[nx,nz,.65,.23]:[nx,nz,.23,.65])};
+    binMove(-34,7,-25.5,8.4,-Math.PI/2,false);   // west halte: past the shelter's east end, facing the sidewalk
+    binMove(34,-7.8,34.25,-7.45,Math.PI/2,false);   // east halte (Terpingkal): turned to face the sidewalk
+    binMove(8,-30,12.2,-31,Math.PI/2,true)}       // by the kopi deck: next to the deck corner, facing it
    // (3) coffeehouse string-light poles: off the road, onto the sidewalk edge; middle umbrella set steps aside
    const PZ=38.1,NZ=36.8,rz=z=>z>37.95?z-(PZ-NZ):33.6+(z-33.6)*(NZ-33.6)/(PZ-33.6);
    for(const r of C.prims)if(r[1]===0&&at(r[8],0,PZ,0)&&[-30,-24,-18].some(x=>at(r[6],0,x,0)))r[8]=NZ;
@@ -1781,11 +1825,11 @@ function fxText(i,x,y,z){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:
 function headPos(c){return c.b.head.getWorldPosition(new THREE.Vector3())}
 function laugh(){S.meter=0;S.laughs++;const BB=pk==='BantingBete',pts=100*S.combo*(BB?.5:1);S.score+=pts;if(S.lives===3&&S.score>=PECAH)S.clean=true;S.best=Math.max(S.best,S.combo);S.combo=Math.min(S.combo+1,8);S.laughT=1.4;
   sLaugh(10+S.combo*2);for(let i=0;i<5+S.combo;i++){const a=pick(ST.aud);if(!a)break;const h=headPos(a);fxText((Math.random()*5)|0,h.x+rand(-.3,.3),h.y+.8,h.z)}
-  {const JK=curJK();if(JK){S.punch=JK[S.jk][1];S.punchT=1.9;S.jk=(S.jk+1)%JK.length}else S.line=(S.line+1)%LINES.length}
+  rumble(170,.35,.75);{const JK=curJK();if(JK){S.punch=JK[S.jk][1];S.punchT=1.9;S.jk=(S.jk+1)%JK.length}else S.line=(S.line+1)%LINES.length}
   if(S.laughs%5===0){const ab=BB?250:500;S.score+=ab;sApplause(1.4);toast(`Applause break! +${ab}`)}else toast(BB?`One-liner ½! +${pts}`:`Laugh! +${pts}`);updHud();
   if(pk==='Ozi'&&S.hkN<3&&S.laughs>=2&&S.hkGap<=0&&Math.random()<.6)setTimeout(()=>{if(mode==='stage'&&!S.hk)hkStart()},1900)}
 function hkStart(){const a=pick(ST.aud);if(!a)return;const h=HECKLES[S.hkOrder[S.hkN%S.hkOrder.length]];S.hkN++;S.hkGap=14;const good=Math.random()<.5?0:1;
-  S.hk={a,end:performance.now()+3000,h,good};sBoo();const opts=[0,1].map(i=>i===good?h[1]:h[2]);
+  S.hk={a,end:performance.now()+3000,h,good};sBoo();rumble(260,.85,.3);const opts=[0,1].map(i=>i===good?h[1]:h[2]);
   $('hkQ').textContent='“'+h[0]+'”';$('hkA0').textContent=opts[0];$('hkA1').textContent=opts[1];$('hkBar').style.width='100%';$('hkBox').classList.remove('hide');if(document.activeElement)document.activeElement.blur()}
 function hkAnswer(i){const k=S.hk;if(!k)return;S.hk=null;$('hkBox').classList.add('hide');const p=comicCh.g.position;
   if(i===k.good){S.score+=150;S.punch=k.h[1];S.punchT=2.2;sLaugh(20);sApplause(1.2);toast('Comeback mantap! +150');for(let j=0;j<8;j++){const a=pick(ST.aud);if(!a)break;const h=headPos(a);fxText((Math.random()*5)|0,h.x,h.y+.8,h.z)}}
@@ -2010,7 +2054,7 @@ function chalAnswer(ok){if(!RB||!RB.chal)return;const c=RB.chal;RB.chal=null;$('
 $('rChalYes').onclick=()=>chalAnswer(true);$('rChalNo').onclick=()=>chalAnswer(false);
 
 /* ---------- match ---------- */
-function startMatch(opp,mid,host){RB.opp=opp;RB.mid=mid;RB.host=host;RB.net=!opp.cpu;RB.wait=false;RB.chal=null;$('rChal').classList.add('hide');
+function startMatch(opp,mid,host){rumble(420,.7,.7);RB.opp=opp;RB.mid=mid;RB.host=host;RB.net=!opp.cpu;RB.wait=false;RB.chal=null;$('rChal').classList.add('hide');
   if(RB.net){RT.send(LOBBY,'here',{id:myRid,n:myRName(),c:chosen,w:false,b:true});RT.join(rbTopic(),matchMsg);RB.lastSeen=performance.now();RB.hiOk=false;RB.hiT=0}
   roastSideChar(TPL[opp.c]?opp.c:pick(cpuPool()));RB.sideCh.g.visible=true;
   mcSay(`Malam ini: ${myRName()} lawan ${opp.n}! Suit dulu!`,3000);startRps()}
@@ -2507,6 +2551,112 @@ function soonBuild(){for(const S of SOON){const g=new THREE.Group(),y=hAt(S.x,S.
 function soonAt(p){if(mode!=='city')return null;for(const S of SOON){const along=S.ry?Math.abs(p.z-S.z):Math.abs(p.x-S.x),dist=S.ry?S.x-p.x:p.z-S.z;
   if(along<S.w/2+.8&&dist>-.5&&dist<4.5)return S}return null}
 
+/* ---------- controller (gamepad) support: city, Jambore, open mic, menus ---------- */
+const GP={on:false,xbox:false,prev:[],navT:0,navDir:'',holdO:0,wasJoy:false,last:0,id:''};
+const GLY={ps:{x:'✕',o:'○',sq:'□',tr:'△',l1:'L1',l2:'L2',r1:'R1',r2:'R2',sel:'SHARE',st:'OPTIONS',ls:'L',rs:'R'},
+           xb:{x:'A',o:'B',sq:'X',tr:'Y',l1:'LB',l2:'LT',r1:'RB',r2:'RT',sel:'VIEW',st:'MENU',ls:'L',rs:'R'}};
+function padGet(){const ps=navigator.getGamepads?navigator.getGamepads():[];for(const p of ps)if(p&&p.connected)return p;return null}
+function padGlyphs(){const G=GLY[GP.xbox?'xb':'ps'];document.body.classList.toggle('xb',GP.xbox);
+  document.querySelectorAll('.gl[data-g]').forEach(e=>{const k=e.dataset.g;e.textContent=G[k]||k;e.className='gl gl-'+k})}
+function padMode(on,save){if(GP.on!==on){GP.on=on;document.body.classList.toggle('pad',on);if(!on&&GP.wasJoy){joy.x=joy.y=0;GP.wasJoy=false}}
+  if(save)store.set('ctl',on?'pad':'kb');padGlyphs();ctlSync()}
+function rumble(ms,s,w){if(!GP.on)return;const p=padGet(),a=p&&p.vibrationActuator;if(!a||!a.playEffect)return;try{a.playEffect('dual-rumble',{duration:ms,strongMagnitude:s,weakMagnitude:w}).catch(()=>{})}catch(e){}}
+const vis=e=>!!e&&!e.classList.contains('hide')&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+function padUI(){const sel=$('select');if(vis(sel))return sel;const md=$('menuDrop');if(vis(md))return md;
+  for(const id of['invIn','spEnd','spWait'])if(vis($(id)))return $(id);
+  const ws=[...document.querySelectorAll('.wrap')].filter(vis);return ws.length?ws[ws.length-1]:null}
+function padFocusables(c){return[...c.querySelectorAll('button,a[href],input,select,[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&e.getClientRects().length>0&&e.getAttribute('aria-hidden')!=='true'&&getComputedStyle(e).visibility!=='hidden')}
+function padNav(c,dx,dy){const L=padFocusables(c);if(!L.length)return;const a=document.activeElement;
+  if(a&&a.type==='range'&&L.includes(a)&&dx){a.value=Math.max(+a.min,Math.min(+a.max,+a.value+dx*(+a.step||1)));a.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(!a||!L.includes(a)){(c.querySelector('.btn.primary:not([disabled])')||L[0]).focus();return}
+  const r=a.getBoundingClientRect(),ax=r.left+r.width/2,ay=r.top+r.height/2;let best=null,bs=1e9;
+  for(const e of L){if(e===a)continue;const q=e.getBoundingClientRect(),ex=q.left+q.width/2-ax,ey=q.top+q.height/2-ay;
+    const along=dx?ex*dx:ey*dy,perp=dx?Math.abs(ey):Math.abs(ex);if(along<4)continue;const s=along+perp*2.2;if(s<bs){bs=s;best=e}}
+  if(best){best.focus();best.scrollIntoView&&best.scrollIntoView({block:'nearest'})}}
+function padBack(c){if(c.id==='menuDrop'){menuOpen(false);$('menuBtn').focus();return}
+  const x=c.querySelector('.xClose');if(x&&x.getClientRects().length){x.click();return}
+  if(typeof MODALS!=='undefined'&&MODALS.includes(c.id)&&c.id!=='startCard'){if(mode==='menu'&&typeof accEsc==='function'){const was=vis(c);accEsc();if(was&&vis(c))closeModal(c.id)}else closeModal(c.id);return}
+  dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',key:'Escape'}))}
+function padRing(p){let r=$('padHold');if(!r){r=document.createElement('div');r.id='padHold';r.innerHTML='<i></i><span>Tahan <b class="gl" data-g="o"></b> buat turun panggung</span>';document.body.appendChild(r);padGlyphs()}
+  r.classList.toggle('hide',p<=0);r.style.setProperty('--p',Math.min(1,p))}
+function gpPoll(t){requestAnimationFrame(gpPoll);const dt=Math.min(.1,(t-(GP.last||t))/1000);GP.last=t;const p=padGet();
+  if(!p){if(GP.wasJoy){joy.x=joy.y=0;GP.wasJoy=false}return}
+  const now=p.buttons.map(b=>b.pressed||b.value>.5),prev=GP.prev;GP.prev=now;const B=i=>!!now[i],D=i=>now[i]&&!prev[i];
+  const dz=v=>Math.abs(v)>.2?v:0;let mx=dz(p.axes[0]||0),my=dz(p.axes[1]||0);const ry=p.axes[3]||0;
+  if(B(12))my=-1;if(B(13))my=1;if(B(14))mx=-1;if(B(15))mx=1;
+  const any=now.some(Boolean)||mx||my||Math.abs(ry)>.5;
+  if(any&&!GP.on){GP.xbox=/xbox|xinput|045e/i.test(p.id);padMode(true,true)}
+  if(!GP.on)return;
+  const c=padUI();
+  if(c||mode==='menu'){if(GP.wasJoy){joy.x=joy.y=0;GP.wasJoy=false}padRing(0);GP.holdO=0;if(!c)return;
+    if(c.id==='select'){const d=mx>.5?'r':mx<-.5?'l':my>.5?'d':my<-.5?'u':'';GP.navT-=dt;
+      if(d&&(d!==GP.navDir||GP.navT<=0)){selMove(d==='r'||d==='d'?1:-1);GP.navT=d===GP.navDir?.16:.38}GP.navDir=d;
+      if(D(0)){const b=c.querySelector('.btn.primary')||c.querySelector('.btn');b&&b.click()}if(D(1))padBack(c);return}
+    const d=mx>.5?'r':mx<-.5?'l':my>.5?'d':my<-.5?'u':'';GP.navT-=dt;
+    if(d&&(d!==GP.navDir||GP.navT<=0)){padNav(c,d==='r'?1:d==='l'?-1:0,d==='d'?1:d==='u'?-1:0);GP.navT=d===GP.navDir?.14:.36}GP.navDir=d;
+    if(D(0)){const a=document.activeElement;if(a&&c.contains(a)&&a.tagName!=='INPUT')a.click();else padNav(c,0,0)}
+    if(D(1))padBack(c);if(D(5)&&c.id==='menuDrop'){menuOpen(false)}return}
+  if(mode!=='city'&&mode!=='stage'){padRing(0);return}
+  // walking / on stage
+  const run=B(2)||B(7);let sx=mx,sy=my;const m=Math.hypot(sx,sy);if(m>1){sx/=m;sy/=m}
+  if(m>.05){const l=Math.hypot(sx,sy),cap=run?1:Math.min(l,.9);sx*=cap/l;sy*=cap/l}
+  joy.x=sx;joy.y=sy;GP.wasJoy=true;
+  if(D(0))dashReq=true;
+  if(mode==='stage'){
+    if(typeof S!=='undefined'&&S.hk){if(D(2))hkAnswer(0);if(D(3))hkAnswer(1)}
+    if(B(1)&&vis($('exitBtn'))){GP.holdO+=dt;padRing(GP.holdO);if(GP.holdO>=1){GP.holdO=0;padRing(0);$('exitBtn').click()}}else{GP.holdO=0;padRing(0)}
+    return}
+  padRing(0);
+  const hud=id=>{const e=$(id);if(vis(e))e.click()};
+  if(D(4))hud('lvBtn');if(D(6))hud('lbBtn');if(D(3))hud('olChip');if(D(9))hud('meChip');if(D(8)||D(17))hud('mapBtn');
+  if(D(5)&&vis($('menuBtn'))){$('menuBtn').click()}
+  if(D(1)&&vis($('posterView'))){const x=$('pvX');x&&x.click()}
+  if(ry<-.6)miniBig=true;else if(ry>.6)miniBig=false}
+requestAnimationFrame(gpPoll);
+addEventListener('gamepadconnected',e=>{GP.xbox=/xbox|xinput|045e/i.test(e.gamepad.id);GP.id=e.gamepad.id;toast(GP.xbox?'Joystick Xbox tersambung 🎮':'Joystick tersambung 🎮');padMode(true,true)});
+addEventListener('gamepaddisconnected',()=>{if(!padGet()){toast('Joystick terputus');padMode(false,false)}});
+addEventListener('keydown',e=>{if(GP.on&&!e.repeat&&e.isTrusted)padMode(false,true)},true);
+addEventListener('mousedown',e=>{if(GP.on&&e.isTrusted)padMode(false,true)},true);
+
+/* controls popup (desktop) */
+function ctlSvg(){const G=GLY[GP.xbox?'xb':'ps'],ink='#23142b';
+  const lab=(x,y,t,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" class="cl">${t}</text>`;
+  const line=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${ink}" stroke-width="2" fill="none"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="#ff3d7f"/>`;
+  const face=(cx,cy,k,col)=>`<circle cx="${cx}" cy="${cy}" r="15" fill="#2d2236" stroke="${ink}" stroke-width="3"/><text x="${cx}" y="${cy+6}" text-anchor="middle" class="cg" fill="${col}">${G[k]}</text>`;
+  return `<svg viewBox="0 0 720 400" role="img" aria-label="Tata letak tombol joystick">
+  <path d="M250 150 Q240 118 268 112 L300 108 Q360 100 420 108 L452 112 Q480 118 470 150 Q520 160 540 230 Q560 320 520 340 Q485 352 455 300 L440 270 L280 270 L265 300 Q235 352 200 340 Q160 320 180 230 Q200 160 250 150Z" fill="#fff6e8" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="246" y="88" width="56" height="22" rx="10" fill="#e8dcc8" stroke="${ink}" stroke-width="3"/><rect x="418" y="88" width="56" height="22" rx="10" fill="#e8dcc8" stroke="${ink}" stroke-width="3"/>
+  <rect x="250" y="70" width="48" height="20" rx="9" fill="#d6c8b0" stroke="${ink}" stroke-width="3"/><rect x="422" y="70" width="48" height="20" rx="9" fill="#d6c8b0" stroke="${ink}" stroke-width="3"/>
+  <text x="274" y="104" text-anchor="middle" class="cs">${G.l1}</text><text x="446" y="104" text-anchor="middle" class="cs">${G.r1}</text>
+  <text x="274" y="85" text-anchor="middle" class="cs">${G.l2}</text><text x="446" y="85" text-anchor="middle" class="cs">${G.r2}</text>
+  <rect x="322" y="128" width="76" height="48" rx="8" fill="#efe4d2" stroke="${ink}" stroke-width="3"/>
+  <rect x="300" y="132" width="12" height="20" rx="5" fill="#d6c8b0" stroke="${ink}" stroke-width="2.5"/><rect x="408" y="132" width="12" height="20" rx="5" fill="#d6c8b0" stroke="${ink}" stroke-width="2.5"/>
+  <path d="M248 168h14v-14h14v14h14v14h-14v14h-14v-14h-14z" fill="#d6c8b0" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+  ${face(470,152,'tr','#3fd0c0')}${face(440,182,'sq','#ff7ad9')}${face(500,182,'o','#ff5a5a')}${face(470,212,'x','#6aa8ff')}
+  <circle cx="310" cy="232" r="24" fill="#d6c8b0" stroke="${ink}" stroke-width="3"/><circle cx="310" cy="232" r="13" fill="#efe4d2" stroke="${ink}" stroke-width="2.5"/>
+  <circle cx="410" cy="232" r="24" fill="#d6c8b0" stroke="${ink}" stroke-width="3"/><circle cx="410" cy="232" r="13" fill="#efe4d2" stroke="${ink}" stroke-width="2.5"/>
+  ${line(200,62,262,80)}${lab(196,67,`<tspan class="ck">${G.l2}</tspan> Leaderboard`,'end')}
+  ${line(200,104,256,100)}${lab(196,109,`<tspan class="ck">${G.l1}</tspan> Level kamu`,'end')}
+  ${line(200,176,250,175)}${lab(196,181,'<tspan class="ck">D-pad</tspan> Jalan','end')}
+  ${line(220,300,300,248)}${lab(216,305,`<tspan class="ck">${G.ls}</tspan> Jalan`,'end')}
+  ${line(520,62,458,80)}${lab(524,67,`<tspan class="ck">${G.r2}</tspan> Lari`)}
+  ${line(520,104,464,100)}${lab(524,109,`<tspan class="ck">${G.r1}</tspan> Menu`)}
+  ${line(560,144,486,150)}${lab(564,149,`<tspan class="ck">${G.tr}</tspan> Online &amp; chat`)}
+  ${line(560,182,516,182)}${lab(564,187,`<tspan class="ck">${G.o}</tspan> Kembali`)}
+  ${line(560,226,484,214)}${lab(564,231,`<tspan class="ck">${G.x}</tspan> Lompat / Dodge`)}
+  ${line(560,266,440,190)}${lab(564,271,`<tspan class="ck">${G.sq}</tspan> Lari`)}
+  ${line(500,318,420,250)}${lab(504,323,`<tspan class="ck">${G.rs}</tspan> Zoom peta mini`)}
+  ${line(250,30,306,132)}${lab(250,24,`<tspan class="ck">${G.sel}</tspan> Peta dunia`,'middle')}
+  ${line(470,30,414,132)}${lab(470,24,`<tspan class="ck">${G.st}</tspan> Main sebagai`,'middle')}
+  </svg>`}
+function ctlSync(){const c=$('ctlCard');if(!c)return;const pad=GP.on;$('ctlKb').setAttribute('aria-pressed',String(!pad));$('ctlPad').setAttribute('aria-pressed',String(pad));
+  $('ctlPK').classList.toggle('hide',pad);$('ctlPP').classList.toggle('hide',!pad);
+  if(pad){$('ctlDia').innerHTML=ctlSvg();const p=padGet();$('ctlStat').textContent=p?('Tersambung: '+p.id.replace(/\s*\(.*$/,'').slice(0,48)):'Belum ada joystick. Colokin pakai kabel USB atau sambungin lewat Bluetooth, lalu tekan tombol apa aja.'}}
+function openCtl(){menuOpen(false);openModal('ctlCard',GP.on?'ctlPad':'ctlKb');ctlSync()}
+$('mCtl').onclick=openCtl;$('ctlX').onclick=()=>closeModal('ctlCard');$('ctlOk').onclick=()=>closeModal('ctlCard');
+$('ctlKb').onclick=()=>padMode(false,true);$('ctlPad').onclick=()=>{GP.on=false;padMode(true,true)};
+if(store.get('ctl','kb')==='pad'&&!coarse){GP.on=false;padMode(true,false)}else padGlyphs();
+
 
 /* =========================================================
    FLOW
@@ -2606,14 +2756,14 @@ function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Guest':''
 
 
 /* ---------- modal stack ---------- */
-const MODALS=['paCard','pickCard','startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard','lvCard','shareCard','olCard','wmCard'];
+const MODALS=['paCard','pickCard','startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard','lvCard','shareCard','olCard','wmCard','ctlCard'];
 let modalBack='city';
 function openModal(id,focus){for(const m of MODALS)if(m!==id&&m!=='startCard')$(m).classList.add('hide');if(mode!=='menu')modalBack=mode;mode='menu';
   Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$(id).classList.remove('hide');setTimeout(()=>{const f=focus&&$(focus);f&&f.focus()},40)}
 function closeModal(id){$(id).classList.add('hide');if(!MODALS.some(m=>!$(m).classList.contains('hide')))mode=modalBack}
-function accEsc(){if(!$('pickCard').classList.contains('hide')){closeModal('pickCard');return}if(!$('resetCard').classList.contains('hide')){closeReset();return}if(!$('olCard').classList.contains('hide')){olClose();return}if(!$('paCard').classList.contains('hide')){paClose();return}for(const id of ['howCard','lbCard','lvCard','shareCard','outCard','swapCard','quitCard','aboutCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
+function accEsc(){if(!$('pickCard').classList.contains('hide')){closeModal('pickCard');return}if(!$('resetCard').classList.contains('hide')){closeReset();return}if(!$('olCard').classList.contains('hide')){olClose();return}if(!$('paCard').classList.contains('hide')){paClose();return}for(const id of ['howCard','lbCard','lvCard','shareCard','outCard','swapCard','quitCard','aboutCard','wmCard','ctlCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
   if(!$('authCard').classList.contains('hide')){$('authCard').classList.add('hide');showStart()}}
-for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard','quitCard','aboutCard','wmCard'].includes(id))closeModal(id)});
+for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard','quitCard','aboutCard','wmCard','ctlCard'].includes(id))closeModal(id)});
 
 /* ---------- start screen ---------- */
 async function accBoot(){
