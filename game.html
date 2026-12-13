@@ -866,7 +866,8 @@ function collide(p,r,fy=0){const i0=Math.floor((p.x-r)/CELL),i1=Math.floor((p.x+
       if(d2<r*r){hit=true;if(d2>1e-8){const d=Math.sqrt(d2);p.x=cx+dx/d*r;p.z=cz+dz/d*r}else{const l=p.x-(c[0]-c[2]),rt=c[0]+c[2]-p.x,t=p.z-(c[1]-c[3]),bt=c[1]+c[3]-p.z,mn=Math.min(l,rt,t,bt);
         if(mn===l)p.x=c[0]-c[2]-r;else if(mn===rt)p.x=c[0]+c[2]+r;else if(mn===t)p.z=c[1]-c[3]-r;else p.z=c[1]+c[3]+r}}}}return hit}
 // + the poster park and Roast Battle lot on the north side of the top road
-const inWorld=(x,z)=>(Math.abs(x)<=48.4&&Math.abs(z)<=48.4)||(x>=-118&&x<=-47.5&&Math.abs(z)<=44)||(x>=-16.9&&x<=10.6&&z>=-60.3&&z<=-46);
+const inWorld=(x,z)=>(Math.abs(x)<=48.4&&Math.abs(z)<=48.4)||(x>=-118&&x<=-47.5&&Math.abs(z)<=44)||(x>=-16.9&&x<=10.6&&z>=-60.3&&z<=-46)
+  ||(x>=-119.9&&x<=-110.3&&z>=-62.6&&z<=-43)||(x>=46&&x<=60.6&&z>=35.9&&z<=48.4);  // roads to the coming-soon venues, up to their barriers
 
 /* ---------- audio + trash (same as before) ---------- */
 /* ---------- audio (synthesised) ---------- */
@@ -1035,6 +1036,10 @@ async function boot(){
    // (5) white "TERKUNCI" board beside TIM's stairs (the club sign takes its place)
    C.boxes=C.boxes.filter(r=>!at(r[5],r[7],25.95,26.4));C.prims=C.prims.filter(r=>!(r[1]===0&&(at(r[6],r[8],25.35,26.35)||at(r[6],r[8],26.55,26.35))));
    C.labels=C.labels.filter(l=>!(Math.abs(l[6]-25.95)<.1&&Math.abs(l[8]-26.46)<.1));W.meta.cols=W.meta.cols.filter(c=>!(at(c[0],c[1],25.35,26.35)||at(c[0],c[1],26.55,26.35)))}
+   {// roads to the two coming-soon venues (Blender: 46_Venue_Roads); trees standing on them removed
+    const TR=[[51.53,47.378],[51.324,43.24],[52.177,39.01],[48.333,51.311],[56.181,51.7],[56.36,47.221],[56.835,41.742],[56.072,36.995],[56.076,33.363],[60.525,47.106],[61.189,42.23],[61.732,36.576],[65.406,49.288],[65.286,44.809],[65.596,38.764],[65.276,34.795],[49.673,47.069],[49.381,44.359],[49.67,42.052],[49.556,38.906],[49.586,36.836],[47.232,49.433],[-108.616,-52.43],[-112.446,-51.934],[-116.783,-51.905],[-121.841,-51.457],[-109.791,-57.192],[-114.828,-56.265],[-119.106,-56.307],[-112.054,-60.855],[-116.943,-60.58],[-111.881,-65.278],[-117.121,-66.052],[-121.796,-42.42],[-121.861,-46.783],[-121.452,-52.061],[-122.588,-56.174],[-122.175,-64.837],[-109.8,-49.5],[-112.4,-49.5],[-115.0,-49.5],[-117.6,-49.5]],onT=(x,z,t=.03)=>TR.some(q=>Math.abs(q[0]-x)<t&&Math.abs(q[1]-z)<t);
+    W.city.inst=W.city.inst.filter(r=>!onT(r[2],r[4]));W.meta.cols=W.meta.cols.filter(c=>!(c[2]<1.3&&onT(c[0],c[1],.6)));
+    W.city.boxes.push(...[[201,6.4,0.04,41.4,0.0,-115.5,0.02,-65.3,0.0,0.0,0.0,1.0],[69,0.25,0.16,42.0,0.01,-118.825,0.08,-65.0,0.0,0.0,0.0,1.0],[70,1.2,0.2,42.0,0.01,-119.55,0.1,-65.0,0.0,0.0,0.0,1.0],[69,0.25,0.16,41.4,0.01,-112.175,0.08,-65.3,0.0,0.0,0.0,1.0],[70,2.05,0.2,41.4,0.01,-111.025,0.1,-65.3,0.0,0.0,0.0,1.0],[201,40.85,0.04,9.65,0.0,67.425,0.02,42.175,0.0,0.0,0.0,1.0],[69,40.85,0.16,0.25,0.01,67.425,0.08,47.125,0.0,0.0,0.0,1.0],[70,40.85,0.2,1.4,0.01,67.425,0.1,47.95,0.0,0.0,0.0,1.0],[69,40.85,0.16,0.25,0.01,67.425,0.08,37.225,0.0,0.0,0.0,1.0],[70,40.85,0.2,1.4,0.01,67.425,0.1,36.4,0.0,0.0,0.0,1.0],[84,1.7,0.03,0.26,0.025,50.0,0.055,42.0,0.0,0.0,0.0,1.0],[84,1.7,0.03,0.26,0.025,54.0,0.055,42.0,0.0,0.0,0.0,1.0],[84,1.7,0.03,0.26,0.025,58.0,0.055,42.0,0.0,0.0,0.0,1.0],[84,1.7,0.03,0.26,0.025,62.0,0.055,42.0,0.0,0.0,0.0,1.0],[84,1.7,0.03,0.26,0.025,66.0,0.055,42.0,0.0,0.0,0.0,1.0],[84,1.7,0.03,0.26,0.025,70.0,0.055,42.0,0.0,0.0,0.0,1.0],[84,1.7,0.03,0.26,0.025,74.0,0.055,42.0,0.0,0.0,0.0,1.0],[84,1.7,0.03,0.26,0.025,78.0,0.055,42.0,0.0,0.0,0.0,1.0],[84,1.7,0.03,0.26,0.025,82.0,0.055,42.0,0.0,0.0,0.0,1.0],[84,1.7,0.03,0.26,0.025,86.0,0.055,42.0,0.0,0.0,0.0,1.0]])}
   {// Mamot Gunshop plot: clear the bushes there
    const inP=(x,z)=>x>-39.4&&x<-32.6&&z>-50.8&&z<-45.5;
    W.city.inst=W.city.inst.filter(r=>!(inP(r[2],r[4])&&r[3]<1));W.meta.cols=W.meta.cols.filter(c=>!(inP(c[0],c[1])&&c[2]<1.3))}
@@ -1042,7 +1047,7 @@ async function boot(){
    const gone=(x,z)=>LAMPS.some(([a,b])=>Math.hypot(x-a,z-b)<.4)||Math.hypot(x-FX,z-FZ)<2.7;
    W.city.prims=W.city.prims.filter(r=>!(r[7]>.3&&gone(r[6],r[8])));
    W.meta.cols=W.meta.cols.filter(c=>!gone(c[0],c[1]))}
-  bakeHeights();buildNightGlow();roastVenue();parkBuild();BIGCOLS=W.meta.cols.filter(c=>c[2]*c[3]>=5);
+  bakeHeights();buildNightGlow();roastVenue();parkBuild();soonBuild();BIGCOLS=W.meta.cols.filter(c=>c[2]*c[3]>=5);
   for(const r of W.city.boxes){const top=r[6]+r[2]/2;if(top<3.2||r[1]*r[3]<4||Math.abs(r[0])>1e9)continue;const yaw=2*Math.atan2(r[9],r[11]),cs=Math.abs(Math.cos(yaw)),sn=Math.abs(Math.sin(yaw));
     BIGCOLS.push([r[5],r[7],cs*r[1]/2+sn*r[3]/2,sn*r[1]/2+cs*r[3]/2])}const g=new THREE.Group();buildStatic(W.city,g,{fade:true});city.add(g);
   const far=mesh(new THREE.PlaneGeometry(900,900),M('#8ccf72'),false,true);far.rotation.x=-Math.PI/2;far.position.y=-.12;city.add(far);
@@ -1496,6 +1501,8 @@ function updCity(dt){const p=player.g.position;let s=0;
         lk?`Terkunci. Pecahin Barak Komika, Terpingkal & Mad for Punch dulu (${pc} dari 3).`:'Masuk lewat pintu buat tampil.'];
       const key='sign#'+sg.key+lines.join('|');
       if(bub.dataset.who!==key){bub.dataset.who=key;bub.classList.remove('wide','ronda');bub.textContent='';const nb=document.createElement('b');nb.textContent=sg.name;bub.append(nb);for(const l of lines)bub.append(document.createElement('br'),l);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide')}
+    else if(soonAt(p)){const sn=soonAt(p),v=new THREE.Vector3(sn.x,2.5,sn.z).project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
+      if(bub.dataset.who!=='soon#'+sn.name){bub.dataset.who='soon#'+sn.name;bub.classList.remove('wide','ronda');bub.textContent='';const nb=document.createElement('b');nb.textContent=sn.name;bub.append(nb,document.createElement('br'),'Coming Soon');bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide')}
     else if(RONDA&&Math.hypot(RONDA.g.position.x-p.x,RONDA.g.position.z-p.z)<2.8){const s=RONDA.g.position,v=new THREE.Vector3(s.x,s.y+1.75,s.z).project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
       if(bub.dataset.who!=='ronda'){bub.dataset.who='ronda';bub.textContent='';const nb=document.createElement('b');nb.textContent='Jadwal Ronda';const gr=document.createElement('div');gr.className='rgrid';for(const l of RONDA.sched){const d=document.createElement('div');d.className='rday';const h=document.createElement('h4');h.textContent=l.day;const p=document.createElement('p');p.innerHTML=l.names.map(esc).join('<br>');d.append(h,p);gr.append(d)}bub.append(nb,gr);bub.classList.add('wide','ronda');bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide');const bt=parseFloat(bub.style.top);if(bt-bub.offsetHeight<86)bub.style.top=(86+bub.offsetHeight)+'px'}
     else if(best){const q=best.g.getWorldPosition(new THREE.Vector3());q.y+=2.4*(best.g.scale.y||1)+(best.seat?0:0);const v=q.project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
@@ -1534,7 +1541,7 @@ $('mVol').addEventListener('input',e=>{const v=+e.target.value;setVol(v/100);$('
 $('mSound').onclick=()=>{setMute(!muted);menuLbl()};$('mNight').onclick=()=>{setNight(!night);menuLbl()};
 
 /* ---------- walkable heights ---------- */
-const HG={x0:-122,z0:-52,c:.25,w:696,h:416,a:null};
+const HG={x0:-122,z0:-66,c:.25,w:744,h:472,a:null};  // x -122..64, z -66..52 (incl. the two venue roads)
 function bakeHeights(){const A=HG.a=new Float32Array(HG.w*HG.h).fill(-99),c=HG.c,bb=new THREE.Box3(),v=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
   const cnt={};for(const r of W.city.inst)cnt[r[0]]=(cnt[r[0]]||0)+1;
   const tri=(P,Q,R)=>{const e1x=Q.x-P.x,e1y=Q.y-P.y,e1z=Q.z-P.z,e2x=R.x-P.x,e2y=R.y-P.y,e2z=R.z-P.z;const nx=e1y*e2z-e1z*e2y,ny=e1z*e2x-e1x*e2z,nz=e1x*e2y-e1y*e2x,L=Math.hypot(nx,ny,nz);
@@ -1550,7 +1557,7 @@ function groundAt(x,z,fy){let g=hAt(x,z);const L=GRID.get(Math.floor(x/CELL)+','
 function hAt(x,z){const i=Math.floor((x-HG.x0)/HG.c),j=Math.floor((z-HG.z0)/HG.c);if(i<0||j<0||i>=HG.w||j>=HG.h)return 0;const y=HG.a[j*HG.w+i];return y<-50?0:y}
 
 /* ---------- minimap ---------- */
-const MB={x0:-122,x1:52,z0:-52,z1:52},MS=4;let MAPC=null,miniBig=false;
+const MB={x0:-122,x1:64,z0:-66,z1:52},MS=4;let MAPC=null,miniBig=false;
 function bakeMap(){const c=document.createElement('canvas');c.width=(MB.x1-MB.x0)*MS;c.height=(MB.z1-MB.z0)*MS;const g=c.getContext('2d');
   g.fillStyle='#7cc46a';g.fillRect(0,0,c.width,c.height);const D=W.city;
   {const flat=[];for(const r of D.inst){const V=D.meshes[r[0]][0];let my=-1e9,sy=0;for(let i=1;i<V.length;i+=3){const y=V[i]*r[10]+r[3];my=Math.max(my,y);sy+=y}if(my<.6)flat.push([sy/(V.length/3),r])}
@@ -2361,6 +2368,27 @@ $('paList').addEventListener('click',async e=>{const btn=e.target.closest('butto
     try{paDone(i,await paCall({slot:i+1,clear:true}),`Papan ${i+1} dikosongkan.`)}
     catch(err){st.textContent='Gagal: '+(PA_ERR[err.message]||err.message);btn.disabled=false}finally{PA.busy=false}}});
 $('mPoster').addEventListener('click',paOpen);$('paClose').onclick=paClose;$('paX').onclick=paClose;
+
+/* ---------- COMING-SOON VENUES: barriers at the end of the two new roads ----------
+   north road (neighbourhood) -> Jambore StandupIndie, east road (city) -> StandupIndie Festival */
+const SOON=[{name:'Jambore StandupIndie',x:-115.075,z:-62.9,ry:0,w:10.4},{name:'StandupIndie Festival',x:60.9,z:42.175,ry:-Math.PI/2,w:13.2}];
+function soonTex(){const c=document.createElement('canvas');c.width=512;c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,512,64);g.fillStyle='#e23b3b';
+  for(let x=-64;x<512;x+=64){g.beginPath();g.moveTo(x,64);g.lineTo(x+32,64);g.lineTo(x+64,0);g.lineTo(x+32,0);g.closePath();g.fill()}const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;return t}
+function soonSign(name){const c=document.createElement('canvas');c.width=512;c.height=192;const g=c.getContext('2d');g.fillStyle='#ffd23f';g.fillRect(0,0,512,192);g.strokeStyle='#241a2e';g.lineWidth=10;g.strokeRect(5,5,502,182);
+  g.fillStyle='#241a2e';g.textAlign='center';g.font='bold 38px sans-serif';g.fillText(name,256,74);g.font='44px Bungee, sans-serif';g.fillStyle='#e23b3b';g.fillText('COMING SOON',256,146);
+  const t=new THREE.CanvasTexture(c);if('colorSpace' in t)t.colorSpace=THREE.SRGBColorSpace;return t}
+function soonBuild(){for(const S of SOON){const g=new THREE.Group(),y=hAt(S.x,S.z),stripe=soonTex(),post=M('#3a3340'),W=S.w;
+  stripe.repeat.set(Math.max(1,Math.round(W/1.2)),1);
+  const pm=M('#ffffff',{map:stripe});
+  for(const yy of[.95,.5]){const b=new THREE.Mesh(new THREE.BoxGeometry(W-.3,.26,.08),pm);b.position.y=yy;b.castShadow=true;g.add(b)}
+  for(const sx of[-1,0,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.14,1.25,.14),post);p.position.set(sx*(W/2-.25),.62,0);p.castShadow=true;g.add(p)}
+  const sp=new THREE.Mesh(new THREE.BoxGeometry(.1,.7,.1),post);sp.position.set(0,1.45,0);g.add(sp);
+  const sg=new THREE.Mesh(new THREE.BoxGeometry(2.4,.9,.06),[post,post,post,post,M('#ffffff',{map:soonSign(S.name)}),post]);sg.position.set(0,2.0,.05);sg.castShadow=true;g.add(sg);
+  g.position.set(S.x,y,S.z);g.rotation.y=S.ry;city.add(g);
+  // solid across the whole road incl. both sidewalks
+  addCol(S.ry?[S.x,S.z,.35,W/2+.6]:[S.x,S.z,W/2+.6,.35])}}
+function soonAt(p){if(mode!=='city')return null;for(const S of SOON){const along=S.ry?Math.abs(p.z-S.z):Math.abs(p.x-S.x),dist=S.ry?S.x-p.x:p.z-S.z;
+  if(along<S.w/2+.8&&dist>-.5&&dist<4.5)return S}return null}
 
 
 /* =========================================================
