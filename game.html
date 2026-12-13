@@ -1338,16 +1338,23 @@ const JB_X0=-120.5,JB_X1=-109.5,JB_IN_Z=-62,JB_OUT_Z=-128,JB_SPAWN_Z=-134,JB_BAC
 function jbFetch(){if(!JB.loading)JB.loading=loadArea('jambore.txt').then(J=>{J.mats=J.mats.map(m=>typeof m==='number'?W.city.mats[m]:m);J.meshes=J.meshes.map(m=>typeof m==='number'?W.city.meshes[m]:m);JB.D=J;return J}).catch(e=>{JB.loading=null;throw e});return JB.loading}
 function jbBuild(){if(JB.g)return;const D=JB.D,g=new THREE.Group();buildStatic(D,g,{});g.visible=false;g.userData.keep=true;city.add(g);JB.g=g;
   bakeHeights(D);for(const c of D.cols)addCol(c);MAPC=null;JB.npcs=jamboreNPCs();for(const c of JB.npcs)c.g.userData.keep=true;jbNight()}
-// night lights at Jambore: glows on lamps, bulbs and stage lights; a flickering campfire that lights the ground
+// night lights at Jambore (same look as the Pos Ronda fire): soft glows on lamps, a flickering campfire, a light on the big-stage mic
 function jbNight(){const D=JB.D,G=new THREE.Group(),poolG=new THREE.CircleGeometry(1,32);poolG.rotateX(-Math.PI/2);
-  const glow=(x,y,z,col,sz,op=.85)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(sz,sz,1);sp.position.set(x,y,z);G.add(sp);return sp};
-  const pool=(x,z,r,col,op)=>{const m=new THREE.Mesh(poolG,new THREE.MeshBasicMaterial({map:glowTex,color:col,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));m.scale.set(r,1,r);m.position.set(x,hAt(x,z)+.05,z);m.renderOrder=1;G.add(m);return m};
-  const lit=(mi,x,y,z)=>{const mt=D.mats[mi];if(!mt||!mt[3]||(mt[4]||1)<2.5||mt[0]==='#ff7a1a'||mt[0]==='#ffd23f')return;glow(x,y,z,mt[3],Math.min(1.5,.45+(mt[4]||1)*.18));if(y>1.6)pool(x,z,Math.min(3.2,1.2+y*.5),'#ffc870',.45)};
+  const warm=canvasTex(64,64,(c,w,h)=>{const gr=c.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,170,60,.85)');gr.addColorStop(1,'rgba(255,120,30,0)');c.fillStyle=gr;c.fillRect(0,0,w,h)});
+  const spr=(x,y,z,tex,col,sz,op)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:col,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(sz,sz,1);sp.position.set(x,y,z);G.add(sp);return sp};
+  const pool=(x,z,r,tex,col,op,y)=>{const m=new THREE.Mesh(poolG,new THREE.MeshBasicMaterial({map:tex,color:col,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
+    m.scale.set(r,1,r);m.position.set(x,(y!=null?y:hAt(x,z))+.04,z);m.renderOrder=1;G.add(m);return m};
+  // lamps, bulbs, stage lights: small soft glows (no big halos)
+  const lit=(mi,x,y,z)=>{const mt=D.mats[mi];if(!mt||!mt[3]||(mt[4]||1)<2.5||mt[0]==='#ff7a1a'||mt[0]==='#ffd23f')return;spr(x,y,z,glowTex,mt[3],.55,.5);if(y>1.6)pool(x,z,1.25,warm,'#ffffff',.32)};
   for(const r of D.prims)lit(r[0],r[6],r[7],r[8]);for(const r of D.inst)lit(r[1],r[2],r[3],r[4]);
-  const F=D.markers.FIRE_CENTER;if(F){JB.fire={sp:glow(F[0],F[1]+.5,F[2],'#ff9a3d',3.6,.95),core:glow(F[0],F[1]+.3,F[2],'#ffd23f',1.6,.9),pool:pool(F[0],F[2],6.5,'#ff8a3a',.62)}}
+  const F=D.markers.FIRE_CENTER;if(F){const gy=hAt(F[0],F[2]);JB.fire={sp:spr(F[0],gy+.8,F[2],warm,'#ffffff',1.9,.85),pool:pool(F[0],F[2],2.9,warm,'#ffffff',.7,gy)}}
+  const S=D.markers.BIGSTAGE_MIC;if(S){const sy=hAt(S[0],S[2]);JB.mic={pool:pool(S[0],S[2],2.4,warm,'#fff0d0',.75,sy),sp:spr(S[0],sy+1.5,S[2],warm,'#fff3dc',1.4,.55)}}
+  // lanterns inside the tent doors + a little light spilling out in front
+  for(const k in D.markers){if(!k.startsWith('TENTLIGHT_'))continue;const m=D.markers[k],fx=Math.sin(m[3]),fz=Math.cos(m[3]);
+    spr(m[0],m[1]+.12,m[2],warm,'#ffffff',.85,.75);pool(m[0]+fx*.9,m[2]+fz*.9,1.15,warm,'#ffffff',.5)}
   G.visible=night;JB.g.add(G);JB.night=G}
-function jbFlicker(){const f=JB.fire;if(!f||!night)return;const t=performance.now()/1000,k=Math.sin(t*9.1)*.5+Math.sin(t*23.7)*.3+Math.sin(t*4.3)*.2;
-  f.sp.scale.setScalar(3.6+k*.35);f.core.scale.setScalar(1.6+k*.2);f.pool.material.opacity=.58+k*.07}
+function jbFlicker(){const f=JB.fire;if(!f||!night)return;const t=performance.now()/1000,fk=.8+Math.sin(t*13)*.1+Math.sin(t*7)*.1;
+  f.sp.material.opacity=fk;f.pool.material.opacity=fk*.8;f.sp.scale.setScalar(1.9+Math.sin(t*9)*.08)}
 function setArea(a){AREA=a;const inJ=a==='jb';
   if(inJ){JB.hid=[];for(const o of city.children){if(o===player.g||o.isLight||o.userData.keep||!o.visible||o.type==='Object3D')continue;o.visible=false;JB.hid.push(o)}
     JB.g.visible=true;for(const c of JB.npcs)c.g.visible=true}
@@ -1358,7 +1365,30 @@ async function jbEnter(){JB.busy=true;mode='fade';$('fade').classList.add('on');
   catch(e){console.warn(e);jbJump(-115.075,JB_BACK_Z,0);toast('Jambore belum kebuka, coba lagi ya')}
   mode='city';$('fade').classList.remove('on');JB.busy=false}
 function jbExit(){JB.busy=true;fadeTo(()=>{setArea('city');jbJump(-115.075,JB_BACK_Z,0);mode='city';JB.busy=false})}
-function jbTick(p){if(JB.busy||mode!=='city')return;if(AREA==='jb')jbFlicker();const onRoad=p.x>JB_X0&&p.x<JB_X1;
+// pond: walk in up to the neck, deeper towards the middle; splash rings + droplets while moving
+function pondInit(){const P=JB.D.pond;if(!P||JB.pond)return;const q=P.poly;let cx=0,cz=0,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
+  for(const[x,z]of q){cx+=x;cz+=z;x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}cx/=q.length;cz/=q.length;
+  JB.pond={q,bb:[x0,x1,z0,z1],sy:hAt(cx,cz)}}
+function pondDepth(x,z){const P=JB.pond,b=P.bb;if(x<b[0]||x>b[1]||z<b[2]||z>b[3])return 0;const q=P.q;let c=false,d=1e9;
+  for(let i=0,j=q.length-1;i<q.length;j=i++){const[xi,zi]=q[i],[xj,zj]=q[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c;
+    const ex=xj-xi,ez=zj-zi,t=Math.max(0,Math.min(1,((x-xi)*ex+(z-zi)*ez)/(ex*ex+ez*ez||1)));d=Math.min(d,Math.hypot(x-xi-ex*t,z-zi-ez*t))}
+  return c?Math.min(1.3,d*.9):0}
+const SPL={g:null,r:[],d:[],t:0,lx:0,lz:0,was:false,last:0};
+function splashInit(){const g=new THREE.Group(),rg=new THREE.RingGeometry(.3,.42,24);rg.rotateX(-Math.PI/2);
+  for(let i=0;i<8;i++){const m=new THREE.Mesh(rg,new THREE.MeshBasicMaterial({color:'#e8f6ff',transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;g.add(m);SPL.r.push(m)}
+  const dg=new THREE.SphereGeometry(.05,5,4),dm=new THREE.MeshBasicMaterial({color:'#d6f0ff'});
+  for(let i=0;i<24;i++){const m=new THREE.Mesh(dg,dm);m.visible=false;m.userData={life:0,v:new THREE.Vector3()};g.add(m);SPL.d.push(m)}
+  JB.g.add(g);SPL.g=g}
+function splash(x,z,y,big){const r=SPL.r.find(m=>m.userData.life<=0)||SPL.r[0];r.position.set(x,y+.02,z);r.scale.setScalar(1);r.userData.life=1;r.visible=true;
+  for(let k=0,n=big?10:4;k<n;k++){const d=SPL.d.find(m=>m.userData.life<=0);if(!d)break;const a=Math.random()*6.283,sp=(big?1.6:.9)*(.5+Math.random());
+    d.position.set(x+Math.cos(a)*.25,y+.05,z+Math.sin(a)*.25);d.userData.v.set(Math.cos(a)*sp,(big?3.6:2.4)*(.6+Math.random()*.6),Math.sin(a)*sp);d.userData.life=1;d.visible=true}}
+function splashTick(p){const now=performance.now()/1000,dt=Math.min(.05,now-(SPL.last||now));SPL.last=now;if(!JB.pond)return;if(!SPL.g)splashInit();
+  const sy=JB.pond.sy,inW=!pst.air&&pondDepth(p.x,p.z)>.12,mv=Math.hypot(p.x-SPL.lx,p.z-SPL.lz);SPL.lx=p.x;SPL.lz=p.z;
+  if(inW&&!SPL.was)splash(p.x,p.z,sy,true);SPL.was=inW;
+  if(inW&&mv>.004){SPL.t-=dt;if(SPL.t<=0){SPL.t=.3;splash(p.x,p.z,sy,false)}}
+  for(const r of SPL.r){const u=r.userData;if(u.life<=0)continue;u.life-=dt/1.1;if(u.life<=0){r.visible=false;continue}r.scale.setScalar(1+(1-u.life)*3.2);r.material.opacity=u.life*.7}
+  for(const d of SPL.d){const u=d.userData;if(u.life<=0)continue;u.life-=dt/.7;u.v.y-=14*dt;d.position.addScaledVector(u.v,dt);if(u.life<=0||d.position.y<sy){u.life=0;d.visible=false}}}
+function jbTick(p){if(JB.busy||mode!=='city')return;if(AREA==='jb')jbFlicker();if(AREA==='jb'){pondInit();splashTick(p)}const onRoad=p.x>JB_X0&&p.x<JB_X1;
   if(AREA==='city'){if(!JB.loading&&p.z<-45&&p.x<-100)jbFetch().catch(()=>{});if(onRoad&&p.z<JB_IN_Z)jbEnter()}
   else if(onRoad&&p.z>JB_OUT_Z)jbExit()}
 function spawnPeople(){
@@ -1599,7 +1629,7 @@ function bakeHeights(D=W.city){const A=HG.a=HG.a||new Float32Array(HG.w*HG.h).fi
   eachPart(D,(geo,m,mi,g,meshIdx)=>{if(meshIdx!=null&&cnt[meshIdx]>=12)return;if(!geo.boundingBox)geo.computeBoundingBox();bb.copy(geo.boundingBox).applyMatrix4(m);if(bb.min.y>2.0)return;
     const pos=geo.attributes.position,idx=geo.index;const n=idx?idx.count:pos.count;
     for(let t=0;t<n;t+=3){for(let q=0;q<3;q++)v[q].fromBufferAttribute(pos,idx?idx.getX(t+q):t+q).applyMatrix4(m);tri(v[0],v[1],v[2])}})}
-function groundAt(x,z,fy){let g=hAt(x,z);const L=GRID.get(Math.floor(x/CELL)+','+Math.floor(z/CELL));
+function groundAt(x,z,fy){let g=hAt(x,z);if(AREA==='jb'&&JB.pond){const dp=pondDepth(x,z);if(dp>0)g=JB.pond.sy-dp}const L=GRID.get(Math.floor(x/CELL)+','+Math.floor(z/CELL));
   if(L)for(const c of L)if(c[4]<=fy+.12&&c[4]>g&&Math.abs(x-c[0])<=c[2]+.12&&Math.abs(z-c[1])<=c[3]+.12)g=c[4];return g}
 function hAt(x,z){const i=Math.floor((x-HG.x0)/HG.c),j=Math.floor((z-HG.z0)/HG.c);if(i<0||j<0||i>=HG.w||j>=HG.h)return 0;const y=HG.a[j*HG.w+i];return y<-50?0:y}
 
@@ -1918,7 +1948,8 @@ function lobbyMsg(ev,p){if(!RB)return;
     $('rChalTxt').innerHTML=`<b>${esc(RB.chal.n)}</b> (${esc(dn(RB.chal.c)||'')}) nantang kamu roasting!`;$('rChal').classList.remove('hide');sDing()}
   else if(ev==='acc'&&p.to===myRid&&RB.pend&&p.mid===RB.pend.mid){const o=RB.pend;RB.pend=null;startMatch({id:o.id,n:o.n,c:o.c},o.mid,true)}
   else if(ev==='dec'&&p.to===myRid&&RB.pend&&p.mid===RB.pend.mid){toast(`${RB.pend.n} belum mau. Coba yang lain.`);RB.pend=null;lobbyRender()}}
-function lobbyBeat(){if(!RB||RB.phase!=='lobby')return;RT.send(LOBBY,'here',{id:myRid,n:myRName(),c:chosen,w:RB.wait,b:false});
+function lobbyBeat(){if(!RB||RB.phase!=='lobby'||!ACC)return;   // guests stay out of the lobby list
+ RT.send(LOBBY,'here',{id:myRid,n:myRName(),c:chosen,w:RB.wait,b:false});
   const now=performance.now();let ch=false;for(const k in RB.peers)if(now-RB.peers[k].t>9000){delete RB.peers[k];ch=true}if(ch)lobbyRender();
   if(RB.pend&&now>RB.pend.until){toast(`${RB.pend.n} nggak jawab.`);RB.pend=null;lobbyRender()}
   if(RB.chal&&now>RB.chal.until)chalAnswer(false)}
@@ -1926,12 +1957,12 @@ function lobbyRender(){if(!RB)return;const L=Object.values(RB.peers).filter(p=>p
   $('rqList').innerHTML=L.length?L.map(p=>`<li><img src="${AV[p.c]||''}" alt=""><span><b>${esc(p.n)}</b><small>${esc(dn(p.c)||'')}</small></span><button class="btn primary" data-rid="${esc(p.id)}" ${RB.pend?'disabled':''}>${RB.pend&&RB.pend.id===p.id?'Nunggu…':'Tantang'}</button></li>`).join('')
     :'<li class="empty">Belum ada yang nunggu lawan. Tunggu di sini, atau lawan komputer dulu.</li>';
   $('rqNote').textContent='Masuk daftar tunggu supaya pemain lain bisa nantang kamu.'}
-$('rqList').addEventListener('click',e=>{const b=e.target.closest('button[data-rid]');if(!b||!RB||RB.pend)return;const p=RB.peers[b.dataset.rid];if(!p)return;
+$('rqList').addEventListener('click',e=>{const b=e.target.closest('button[data-rid]');if(!b||!RB||RB.pend)return;if(!ACC){toast('Battle sama pemain lain khusus akun terdaftar. Login dulu ya — lawan komputer tetap bisa.');return}const p=RB.peers[b.dataset.rid];if(!p)return;
   const mid=Math.random().toString(36).slice(2,10);RB.pend={id:p.id,n:p.n,c:p.c,mid,until:performance.now()+12000};RT.send(LOBBY,'chal',{to:p.id,from:myRid,n:myRName(),c:chosen,mid});lobbyRender();toast(`Nantang ${p.n}…`)});
 const RW_TIPS=['Tips: berdiri di lingkaran kuning biar laugh meter naik.','Yang menang suit boleh pilih tampil duluan atau belakangan.','Reaksi 👎😭😴🤡👏 bisa dipakai pas lawan lagi tampil.'];
 function showWait(){RB.wait=true;RB.waitT0=performance.now();lobbyBeat();roastUI('rwCard');$('rwTip').textContent=pick(RW_TIPS);rwTick();setTimeout(()=>{try{$('rwBack').focus({preventScroll:true})}catch(e){}},60)}
 function rwTick(){if(!RB||!RB.wait)return;const s=Math.floor((performance.now()-RB.waitT0)/1000);$('rwTime').textContent=`Udah nunggu ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s>0&&s%15===0)$('rwTip').textContent=pick(RW_TIPS)}
-$('rqWait').onclick=()=>{if(!RB||RB.phase!=='lobby')return;showWait()};
+$('rqWait').onclick=()=>{if(!RB||RB.phase!=='lobby')return;if(!ACC){toast('Battle sama pemain lain khusus akun terdaftar. Login dulu ya — lawan komputer tetap bisa.');return}showWait()};
 $('rwBack').onclick=()=>{if(!RB)return;RB.wait=false;lobbyBeat();roastUI('roastCard');lobbyRender();setTimeout(()=>{try{$('rqWait').focus({preventScroll:true})}catch(e){}},60)};
 $('rqCpu').onclick=()=>{if(!RB)return;const c=pick(cpuPool());RB.wait=false;lobbyBeat();startMatch({id:'cpu',n:dn(c),c,cpu:true},null,true)};
 $('rqBack').onclick=()=>leaveStage();
@@ -2133,10 +2164,10 @@ $('olCard').querySelector('.lbTabs').addEventListener('keydown',e=>{if(e.key==='
 const olNm=(r)=>r.member?'@'+r.name:'Tamu';
 async function olLoad(){const L=$('olList');if(PREVIEW){L.innerHTML='<li class="empty">Daftar online cuma aktif di versi online.</li>';return}
   try{const rows=await rpc('mdc_online',{});$('olT0').textContent=`Online (${rows.length})`;
-    L.innerHTML=rows.length?rows.map(r=>{const me=r.cid===myRid,can=!me&&r.status==='kota'&&ACC&&inCity()&&AREA==='city'&&!SOC.out;
-      return `<li class="${me?'me':''}">${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>${esc(olNm(r))}${me?' (kamu)':''}</b><small>${esc(r.comic?dn(r.comic):'')} · ${ST_TXT[r.status]||''}</small></span>${(!me&&r.status==='panggung'&&inCity()&&!SP)?`<button class="btn ghost olInv" data-watch="${esc(r.cid)}" data-n="${esc(olNm(r))}" data-c="${esc(r.comic||'')}" aria-label="Tonton ${esc(olNm(r))}"><span aria-hidden="true">👀</span>Tonton</button>`:''}${can?`<button class="btn primary olInv" data-cid="${esc(r.cid)}" data-n="${esc(r.name)}" data-c="${esc(r.comic||'')}" aria-label="Ajak ${esc(olNm(r))} Roast Battle"><span aria-hidden="true">⚔️</span>Ajak</button>`:''}</li>`}).join('')
+    L.innerHTML=rows.length?rows.map(r=>{const me=r.cid===myRid,can=!me&&r.member&&r.status==='kota'&&ACC&&inCity()&&AREA==='city'&&!SOC.out;
+      return `<li class="${me?'me':''}">${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>${esc(olNm(r))}${me?' (kamu)':''}</b><small>${esc(r.comic?dn(r.comic):'')} · ${ST_TXT[r.status]||''}</small></span>${(!me&&r.status==='panggung'&&inCity()&&!SP&&ACC)?`<button class="btn ghost olInv" data-watch="${esc(r.cid)}" data-n="${esc(olNm(r))}" data-c="${esc(r.comic||'')}" aria-label="Tonton ${esc(olNm(r))}"><span aria-hidden="true">👀</span>Tonton</button>`:''}${can?`<button class="btn primary olInv" data-cid="${esc(r.cid)}" data-n="${esc(r.name)}" data-c="${esc(r.comic||'')}" aria-label="Ajak ${esc(olNm(r))} Roast Battle"><span aria-hidden="true">⚔️</span>Ajak</button>`:''}</li>`}).join('')
       :'<li class="empty">Lagi sepi. Ajak temanmu main!</li>';
-    $('olNote').textContent=ACC?'Ajak pemain yang lagi di kota buat Roast Battle.':'Login dulu buat ngajak battle dan ikut chat.'}
+    $('olNote').textContent=ACC?'Ajak pemain yang lagi di kota buat Roast Battle.':'Login dulu buat battle, nonton pemain lain, dan ikut chat.'}
   catch(e){L.innerHTML='<li class="empty">Gagal memuat. Coba lagi nanti.</li>'}}
 $('olList').addEventListener('click',async e=>{const w=e.target.closest('button[data-watch]');if(w){olClose();spWatch(w.dataset.watch,w.dataset.n,w.dataset.c);return}const b=e.target.closest('button[data-cid]');if(!b||SOC.out)return;b.disabled=true;
   const ok=await socInvite(b.dataset.cid,b.dataset.n,b.dataset.c);if(ok)olClose();else b.disabled=false});
@@ -2219,7 +2250,7 @@ function socGhosts(dt,p){let best=null,bd=2.4;
     const v=new THREE.Vector3(q.x,q.y+2.25,q.z).project(camC),on=mode==='city'&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;
     g.tag.style.display=on?'':'none';if(on)g.tag.style.transform=`translate(${((v.x+1)/2*innerWidth).toFixed(1)}px,${((1-v.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;
     const pd=Math.hypot(p.x-q.x,p.z-q.z);if(pd<bd){bd=pd;best=g}}
-  const b=$('ghBtn');if(best&&mode==='city'&&AREA==='city'&&!SOC.out){if(ghNear!==best){ghNear=best;b.innerHTML=`<span aria-hidden="true">⚔️</span> Ajak ${esc(best.member?'@'+best.name:'Tamu')} battle`}b.classList.remove('hide')}else{ghNear=null;b.classList.add('hide')}}
+  const b=$('ghBtn');if(best&&best.member&&ACC&&mode==='city'&&AREA==='city'&&!SOC.out){if(ghNear!==best){ghNear=best;b.innerHTML=`<span aria-hidden="true">⚔️</span> Ajak ${esc(best.member?'@'+best.name:'Tamu')} battle`}b.classList.remove('hide')}else{ghNear=null;b.classList.add('hide')}}
 $('ghBtn').onclick=async()=>{const g=ghNear;if(!g)return;$('ghBtn').disabled=true;await socInvite(g.cid,g.name,g.comic);$('ghBtn').disabled=false};
 function ghHide(){for(const g of GH.values())g.tag.style.display='none';$('ghBtn').classList.add('hide')}
 
@@ -2275,9 +2306,9 @@ function spFrame(dt){for(const f of SPF){f.t-=dt;f.s.position.x+=f.vx*dt;f.s.pos
   for(let i=SPF.length-1;i>=0;i--)if(SPF[i].t<=0)SPF.splice(i,1)}
 
 /* ---------- viewer ---------- */
-async function spWatch(cid,name,comic){if(!inCity()||SP)return;
+async function spWatch(cid,name,comic){if(!inCity()||SP)return;if(!ACC){toast('Nonton pemain lain khusus akun terdaftar. Login dulu ya.');return}
   let r;try{r=await rpc('mdc_watch',{p_viewer:myRid,p_perf:cid})}catch(e){toast('Gagal. Coba lagi.');return}
-  if(!r.ok){toast({full:'Penontonnya udah penuh (maks. 3).',busy:'Lagi penuh, coba lagi nanti.',gone:'Dia udah selesai tampil.'}[r.reason]||'Gagal nonton.');return}
+  if(!r.ok){toast({login:'Nonton pemain lain khusus akun terdaftar. Login dulu ya.',full:'Penontonnya udah penuh (maks. 3).',busy:'Lagi penuh, coba lagi nanti.',gone:'Dia udah selesai tampil.'}[r.reason]||'Gagal nonton.');return}
   spBegin(cid,r.name||name,r.comic||comic)}
 function spBegin(cid,name,comic){if(mode==='menu')for(const m of MODALS)if(!$(m).classList.contains('hide'))closeModal(m);
   const pp=player.g.position;SP={cid,name,comic,club:null,rs:null,started:false,t0:performance.now(),last:performance.now(),ret:[pp.x,pp.z]};
