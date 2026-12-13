@@ -2595,6 +2595,8 @@ function gpPoll(t){requestAnimationFrame(gpPoll);const dt=Math.min(.1,(t-(GP.las
     const d=mx>.5?'r':mx<-.5?'l':my>.5?'d':my<-.5?'u':'';GP.navT-=dt;
     if(d&&(d!==GP.navDir||GP.navT<=0)){padNav(c,d==='r'?1:d==='l'?-1:0,d==='d'?1:d==='u'?-1:0);GP.navT=d===GP.navDir?.14:.36}GP.navDir=d;
     if(D(0)){const a=document.activeElement;if(a&&c.contains(a)&&a.tagName!=='INPUT')a.click();else padNav(c,0,0)}
+    if((D(4)||D(5))&&c.id!=='menuDrop'){const T=[...c.querySelectorAll('.lbTabs button')].filter(e=>e.getClientRects().length);if(T.length>1){
+      let k=T.findIndex(e=>e.getAttribute('aria-selected')==='true'||e.getAttribute('aria-pressed')==='true');if(k<0)k=0;const n=T[(k+(D(5)?1:-1)+T.length)%T.length];if(n.closest('.ctlSeg')){const pad=n.id==='ctlPad';T.forEach(e=>e.setAttribute('aria-pressed',String(e===n)));$('ctlPK').classList.toggle('hide',pad);$('ctlPP').classList.toggle('hide',!pad);if(pad)$('ctlDia').innerHTML=ctlSvg()}else n.click();n.focus()}}
     if(D(1))padBack(c);if(D(5)&&c.id==='menuDrop'){menuOpen(false)}return}
   if(mode!=='city'&&mode!=='stage'){padRing(0);return}
   // walking / on stage
