@@ -867,7 +867,8 @@ function collide(p,r,fy=0){const i0=Math.floor((p.x-r)/CELL),i1=Math.floor((p.x+
         if(mn===l)p.x=c[0]-c[2]-r;else if(mn===rt)p.x=c[0]+c[2]+r;else if(mn===t)p.z=c[1]-c[3]-r;else p.z=c[1]+c[3]+r}}}}return hit}
 // + the poster park and Roast Battle lot on the north side of the top road
 const inWorld=(x,z)=>(Math.abs(x)<=48.4&&Math.abs(z)<=48.4)||(x>=-118&&x<=-47.5&&Math.abs(z)<=44)||(x>=-16.9&&x<=10.6&&z>=-60.3&&z<=-46)
-  ||(x>=-119.9&&x<=-110.3&&z>=-62.6&&z<=-43)||(x>=46&&x<=60.6&&z>=35.9&&z<=48.4);  // roads to the coming-soon venues, up to their barriers
+  ||(x>=-119.9&&x<=-110.3&&z>=-99.5&&z<=-43)||(x>=46&&x<=60.6&&z>=35.9&&z<=48.4)
+  ||(x>=-142&&x<=25.8&&z>=-197&&z<=-99);   // Jambore StandupIndie grounds  // roads to the coming-soon venues, up to their barriers
 
 /* ---------- audio + trash (same as before) ---------- */
 /* ---------- audio (synthesised) ---------- */
@@ -942,12 +943,20 @@ const camC=new THREE.PerspectiveCamera(45,1,.1,400);
 const stage=new THREE.Scene();stage.background=new THREE.Color('#150c1d');
 const camS=new THREE.PerspectiveCamera(45,1,.1,200);
 const sel=new THREE.Scene();sel.background=new THREE.Color('#2a1e36');const camSel=new THREE.PerspectiveCamera(30,1,.1,50);
+async function loadArea(url){const res=await fetch(url);if(!res.ok)throw new Error(url+' '+res.status);const b64=(await res.text()).trim(),bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).text())}
+let JBD=null;  // Jambore StandupIndie area (Blender: MicDropCity_Jambore.blend), placed north of the neighbourhood road
+function mergeArea(J){const C=W.city;
+  const mm=J.mats.map(m=>typeof m==='number'?m:(C.mats.push(m),C.mats.length-1)),me=J.meshes.map(m=>typeof m==='number'?m:(C.meshes.push(m),C.meshes.length-1));
+  for(const r of J.boxes){r[0]=mm[r[0]];C.boxes.push(r)}for(const r of J.prims){r[0]=mm[r[0]];C.prims.push(r)}
+  for(const r of J.inst){r[0]=me[r[0]];r[1]=mm[r[1]];C.inst.push(r)}for(const r of J.labels){r[2]=mm[r[2]];C.labels.push(r)}
+  for(const c of J.cols)W.meta.cols.push(c)}
 async function loadWorld(){const res=await fetch('world.txt');if(!res.ok)throw new Error('world '+res.status);setProg('Memuat kota…');
   const b64=(await res.text()).trim(),bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);setProg('Membuka data kota…');
   const txt=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).text();return JSON.parse(txt)}
 async function boot(){
   try{await Promise.race([document.fonts.load('60px Bungee'),new Promise(r=>setTimeout(r,2500))])}catch(e){}
-  W=await loadWorld();setProg('Menyusun kota…');await new Promise(r=>setTimeout(r,30));
+  W=await loadWorld();try{JBD=await loadArea('jambore.txt')}catch(e){console.warn('jambore',e)}setProg('Menyusun kota…');await new Promise(r=>setTimeout(r,30));
   W.city.__id='city';W.stages.__id='st';
   {// game-only world fixes (sync to Blender later)
    const C=W.city,cols=W.meta.cols,at=(x,z,X,Z,t=.06)=>Math.abs(x-X)<t&&Math.abs(z-Z)<t;
@@ -1051,6 +1060,7 @@ async function boot(){
    const gone=(x,z)=>LAMPS.some(([a,b])=>Math.hypot(x-a,z-b)<.4)||Math.hypot(x-FX,z-FZ)<2.7;
    W.city.prims=W.city.prims.filter(r=>!(r[7]>.3&&gone(r[6],r[8])));
    W.meta.cols=W.meta.cols.filter(c=>!gone(c[0],c[1]))}
+  if(JBD)mergeArea(JBD);
   bakeHeights();buildNightGlow();roastVenue();parkBuild();soonBuild();BIGCOLS=W.meta.cols.filter(c=>c[2]*c[3]>=5);
   for(const r of W.city.boxes){const top=r[6]+r[2]/2;if(top<3.2||r[1]*r[3]<4||Math.abs(r[0])>1e9)continue;const yaw=2*Math.atan2(r[9],r[11]),cs=Math.abs(Math.cos(yaw)),sn=Math.abs(Math.sin(yaw));
     BIGCOLS.push([r[5],r[7],cs*r[1]/2+sn*r[3]/2,sn*r[1]/2+cs*r[3]/2])}const g=new THREE.Group();buildStatic(W.city,g,{fade:true});city.add(g);
@@ -1318,6 +1328,16 @@ function skateboard(){const g=new THREE.Group(),dk=new THREE.Mesh(new THREE.BoxG
   g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
 function cup(){const g=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(.045,.035,.1,10),M('#f6e6cc'));g.add(c);const k=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.01,10),M('#5a3622'));k.position.y=.05;g.add(k);return g}
 function handMic(){const g=new THREE.Group(),h=new THREE.Mesh(new THREE.CylinderGeometry(.022,.026,.2,10),M('#2b2433'));g.add(h);const s=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),M('#c9ccd3',{metalness:.4}));s.position.y=.13;g.add(s);return g}
+/* 30 people at Jambore StandupIndie, at the spots marked in Blender (marker +Y = facing) */
+function jamboreNPCs(){if(!JBD||!JBD.markers)return;const M=JBD.markers,ks=p=>Object.keys(M).filter(k=>k.startsWith(p)),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+  const plan=[...ks('FNB_SELLER').map(k=>[k,'talk']),['TICKET_STAFF','idle'],...ks('FISH_').map(k=>[k,'sit',.42,.3]),
+    ...mix(ks('FIRE_')).slice(0,4).map(k=>[k,'sit']),...mix(ks('FOODCOURT_')).slice(0,5).map(k=>[k,'sit']),
+    ...mix(ks('AUDIENCE_')).slice(0,6).map(k=>[k,pick(['cheer','clap','listen','cheer'])]),
+    ...mix(ks('CAMP')).slice(0,4).map(k=>[k,pick(['talk','look','idle'])]),['MINISTAGE_MIC','talk']];
+  const SOIL=-.05;
+  for(const [k,md,seat,gy] of plan){const m=M[k];if(!m)continue;const c=makeNPC();
+    if(md==='sit'){const g=gy!=null?gy:SOIL;place(c,m[0],m[2],m[3],g);c.mode='sit';c.seat=seat||Math.max(.3,m[1]-g)}
+    else{place(c,m[0],m[2],m[3],k==='MINISTAGE_MIC'?m[1]:undefined);c.mode=md;addStatic(c)}}}
 function spawnPeople(){
   const P=W.meta.poi;
   // 1 + 4: Pandju & Erbest chatting at the TIM door
@@ -1439,6 +1459,7 @@ function spawnPeople(){
   const loops=[];for(const sx of[-1,1])for(const sz of[-1,1]){const cx=sx*21.75,cz=sz*21.75,h=15.9;loops.push([[cx-h,cz-h],[cx+h,cz-h],[cx+h,cz+h],[cx-h,cz+h]])}
   for(let i=0;i<14;i++){const L=loops[i%4],rev=i%2;const path=rev?L.slice().reverse():L;const c=makeNPC();city.add(c.g);movers.push({ch:c,path,speed:rand(1.1,1.6),i:Math.floor(rand(0,4)),u:rand(0,1),loop:true,md:'walk'})}
   for(const z of[-34.1,-25.9,-4.1,4.1,25.9,34.1])for(let k=0;k<1;k++){const c=makeNPC();city.add(c.g);movers.push({ch:c,path:[[-108,z],[-52,z]],speed:rand(1,1.5),i:0,u:rand(0,1),pp:true,md:'walk'})}
+  jamboreNPCs();
   // idlers: bus stops, skate park watchers, kopi deck
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.5,14.0,Math.PI],[-15,12.5,Math.PI],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
@@ -1545,7 +1566,7 @@ $('mVol').addEventListener('input',e=>{const v=+e.target.value;setVol(v/100);$('
 $('mSound').onclick=()=>{setMute(!muted);menuLbl()};$('mNight').onclick=()=>{setNight(!night);menuLbl()};
 
 /* ---------- walkable heights ---------- */
-const HG={x0:-122,z0:-66,c:.25,w:744,h:472,a:null};  // x -122..64, z -66..52 (incl. the two venue roads)
+const HG={x0:-160,z0:-210,c:.25,w:896,h:1048,a:null};  // x -160..64, z -210..52 (city, venue roads, Jambore)
 function bakeHeights(){const A=HG.a=new Float32Array(HG.w*HG.h).fill(-99),c=HG.c,bb=new THREE.Box3(),v=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
   const cnt={};for(const r of W.city.inst)cnt[r[0]]=(cnt[r[0]]||0)+1;
   const tri=(P,Q,R)=>{const e1x=Q.x-P.x,e1y=Q.y-P.y,e1z=Q.z-P.z,e2x=R.x-P.x,e2y=R.y-P.y,e2z=R.z-P.z;const nx=e1y*e2z-e1z*e2y,ny=e1z*e2x-e1x*e2z,nz=e1x*e2y-e1y*e2x,L=Math.hypot(nx,ny,nz);
@@ -1561,7 +1582,7 @@ function groundAt(x,z,fy){let g=hAt(x,z);const L=GRID.get(Math.floor(x/CELL)+','
 function hAt(x,z){const i=Math.floor((x-HG.x0)/HG.c),j=Math.floor((z-HG.z0)/HG.c);if(i<0||j<0||i>=HG.w||j>=HG.h)return 0;const y=HG.a[j*HG.w+i];return y<-50?0:y}
 
 /* ---------- minimap ---------- */
-const MB={x0:-122,x1:64,z0:-66,z1:52},MS=4;let MAPC=null,miniBig=false;
+const MB={x0:-160,x1:64,z0:-210,z1:52},MS=4;let MAPC=null,miniBig=false;
 function bakeMap(){const c=document.createElement('canvas');c.width=(MB.x1-MB.x0)*MS;c.height=(MB.z1-MB.z0)*MS;const g=c.getContext('2d');
   g.fillStyle='#7cc46a';g.fillRect(0,0,c.width,c.height);const D=W.city;
   {const flat=[];for(const r of D.inst){const V=D.meshes[r[0]][0];let my=-1e9,sy=0;for(let i=1;i<V.length;i+=3){const y=V[i]*r[10]+r[3];my=Math.max(my,y);sy+=y}if(my<.6)flat.push([sy/(V.length/3),r])}
@@ -2375,7 +2396,7 @@ $('mPoster').addEventListener('click',paOpen);$('paClose').onclick=paClose;$('pa
 
 /* ---------- COMING-SOON VENUES: barriers at the end of the two new roads ----------
    north road (neighbourhood) -> Jambore StandupIndie, east road (city) -> StandupIndie Festival */
-const SOON=[{name:'Jambore StandupIndie',x:-115.075,z:-62.9,ry:0,w:10.4},{name:'StandupIndie Festival',x:60.9,z:42.175,ry:-Math.PI/2,w:13.2}];
+const SOON=[{name:'StandupIndie Festival',x:60.9,z:42.175,ry:-Math.PI/2,w:13.2}];
 function soonTex(){const c=document.createElement('canvas');c.width=512;c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,512,64);g.fillStyle='#e23b3b';
   for(let x=-64;x<512;x+=64){g.beginPath();g.moveTo(x,64);g.lineTo(x+32,64);g.lineTo(x+64,0);g.lineTo(x+32,0);g.closePath();g.fill()}const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;return t}
 function soonSign(name){const c=document.createElement('canvas');c.width=512;c.height=192;const g=c.getContext('2d');g.fillStyle='#ffd23f';g.fillRect(0,0,512,192);g.strokeStyle='#241a2e';g.lineWidth=10;g.strokeRect(5,5,502,182);
