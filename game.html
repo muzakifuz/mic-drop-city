@@ -1381,15 +1381,16 @@ function skateboard(){const g=new THREE.Group(),dk=new THREE.Mesh(new THREE.BoxG
 function cup(){const g=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(.045,.035,.1,10),M('#f6e6cc'));g.add(c);const k=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.01,10),M('#5a3622'));k.position.y=.05;g.add(k);return g}
 function handMic(){const g=new THREE.Group(),h=new THREE.Mesh(new THREE.CylinderGeometry(.022,.026,.2,10),M('#2b2433'));g.add(h);const s=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),M('#c9ccd3',{metalness:.4}));s.position.y=.13;g.add(s);return g}
 /* 30 people at Jambore StandupIndie, at the spots marked in Blender (marker +Y = facing) */
-function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const M=JB.D.markers,ks=p=>Object.keys(M).filter(k=>k.startsWith(p)),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const D0=JB.D,M=JB.D.markers,ks=p=>Object.keys(M).filter(k=>k.startsWith(p)),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+  const clear=k=>{const m=M[k];return D0.cols.every(c=>Math.max(Math.abs(m[0]-c[0])-c[2],Math.abs(m[2]-c[1])-c[3])>.5)};
   const plan=[...ks('FNB_SELLER').map(k=>[k,'talk']),['TICKET_STAFF','idle'],...ks('FISH_').map(k=>[k,'sit',.42,.3]),
-    ...mix(ks('FIRE_')).slice(0,4).map(k=>[k,'sit']),...mix(ks('FOODCOURT_')).slice(0,5).map(k=>[k,'sit']),
-    ...mix(ks('AUD_SEAT_')).slice(0,12).map(k=>[k,'sit']),...mix(ks('AUDIENCE_')).slice(0,3).map(k=>[k,pick(['cheer','clap','listen'])]),
-    ...mix(ks('CAMP')).slice(0,3).map(k=>[k,pick(['talk','look','idle'])]),['MINISTAGE_MIC','talk']];
+    ...mix(ks('FIRE_').filter(k=>k!=='FIRE_CENTER')).slice(0,4).map(k=>[k,'sit']),...mix(ks('FOODCOURT_')).slice(0,5).map(k=>[k,'sit']),
+    ...mix(ks('AUD_SEAT_')).slice(0,12).map(k=>[k,'sit']),...mix(ks('AUDIENCE_').filter(clear)).slice(0,3).map(k=>[k,pick(['look','clap','listen'])]),
+    ...mix(ks('CAMP').filter(clear)).slice(0,3).map(k=>[k,pick(['talk','look','idle'])]),['MINISTAGE_MIC','talk']];
   const SOIL=-.05;
   for(const [k,md,seat,gy] of plan){const m=M[k];if(!m)continue;const c=makeNPC();
     if(md==='sit'){const g=gy!=null?gy:SOIL;place(c,m[0],m[2],m[3],g);c.mode='sit';c.seat=seat||Math.max(.3,m[1]-g)}
-    else{place(c,m[0],m[2],m[3],k==='MINISTAGE_MIC'?m[1]:undefined);c.mode=md;addStatic(c)}out.push(c)}return out}
+    else{let ry=m[3];if(k==='MINISTAGE_MIC'&&M.FIRE_CENTER)ry=Math.atan2(M.FIRE_CENTER[0]-m[0],M.FIRE_CENTER[2]-m[2]);place(c,m[0],m[2],ry,k==='MINISTAGE_MIC'?m[1]:undefined);c.mode=md;addStatic(c)}out.push(c)}return out}
 
 /* ---------- Jambore StandupIndie: its own area, entered like a venue (fade), built on first visit ---------- */
 const JB={D:null,g:null,npcs:[],hid:[],loading:null,busy:false};
