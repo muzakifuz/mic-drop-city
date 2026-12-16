@@ -1479,7 +1479,7 @@ function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const D0=
 /* ---------- Jambore StandupIndie: its own area, entered like a venue (fade), built on first visit ---------- */
 const JB={D:null,g:null,npcs:[],hid:[],loading:null,busy:false};
 const JB_X0=-120.5,JB_X1=-109.5,JB_IN_Z=-62,JB_OUT_Z=-128,JB_SPAWN_Z=-134,JB_BACK_Z=-56;   // switch early enough that the camera never reaches either area's edge
-function jbFetch(){if(!JB.loading)JB.loading=loadArea('jambore.txt').then(J=>{mapReset('city');J.mats=J.mats.map(m=>typeof m==='number'?W.city.mats[m]:m);J.meshes=J.meshes.map(m=>typeof m==='number'?W.city.meshes[m]:m);JB.D=J;return J}).catch(e=>{JB.loading=null;throw e});return JB.loading}
+function jbFetch(){if(!JB.loading)JB.loading=loadArea('jambore.txt').then(J=>{J.__id='jb';mapReset('city');J.mats=J.mats.map(m=>typeof m==='number'?W.city.mats[m]:m);J.meshes=J.meshes.map(m=>typeof m==='number'?W.city.meshes[m]:m);JB.D=J;return J}).catch(e=>{JB.loading=null;throw e});return JB.loading}
 function jbBuild(){if(JB.g)return;const D=JB.D,g=new THREE.Group();buildStatic(D,g,{});g.visible=false;g.userData.keep=true;city.add(g);JB.g=g;
   {const k=GRIDK;gridUse('city');bakeHeights(D);gridUse(k)}for(const c of D.cols)addCol(c);mapReset('city');JB.npcs=jamboreNPCs();for(const c of JB.npcs)c.g.userData.keep=true;jbNight()}
 // night lights at Jambore (same look as the Pos Ronda fire): soft glows on lamps, a flickering campfire, a light on the big-stage mic
@@ -1818,7 +1818,7 @@ const MBB={city:{x0:MB.x0,x1:MB.x1,z0:MB.z0,z1:MB.z1,c:null},sf:{x0:SF_OX-86,x1:
 function gridUse(k){if(k===GRIDK)return;HGB[GRIDK].a=HG.a;Object.assign(HG,HGB[k]);GRIDK=k}
 function mapUse(k){if(k===MAPK)return;MBB[MAPK].c=MAPC;const b=MBB[k];MB.x0=b.x0;MB.x1=b.x1;MB.z0=b.z0;MB.z1=b.z1;MAPC=b.c;MAPK=k}
 function mapReset(k){if(MAPK===k)MAPC=null;else MBB[k].c=null}
-function sfFetch(){if(!SF.loading)SF.loading=loadArea('standupfest.txt').then(J=>{J.mats=J.mats.map(m=>typeof m==='number'?W.city.mats[m]:m);J.meshes=J.meshes.map(m=>typeof m==='number'?W.city.meshes[m]:m);SF.D=J;return J}).catch(e=>{SF.loading=null;throw e});return SF.loading}
+function sfFetch(){if(!SF.loading)SF.loading=loadArea('standupfest.txt').then(J=>{J.__id='sf';J.mats=J.mats.map(m=>typeof m==='number'?W.city.mats[m]:m);J.meshes=J.meshes.map(m=>typeof m==='number'?W.city.meshes[m]:m);SF.D=J;return J}).catch(e=>{SF.loading=null;throw e});return SF.loading}
 function sfBuild(){if(SF.g)return;const D=SF.D,g=new THREE.Group();for(const c of D.cols)if(c[4]>2.2&&c[4]<90&&c[2]*c[3]>=5)BIGCOLS.push(c.slice(0,4));buildStatic(D,g,{fade:true});g.visible=false;g.userData.keep=true;city.add(g);SF.g=g;
   {const k=GRIDK;gridUse('sf');bakeHeights(D);gridUse(k)}for(const c of D.cols)addCol(c);OCC=null;mapReset('sf');jbNight(SF)}
 async function sfEnter(){JB.busy=true;mode='fade';$('fade').classList.add('on');
