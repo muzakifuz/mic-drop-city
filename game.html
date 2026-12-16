@@ -357,6 +357,33 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 .atag{display:inline-block;margin-left:5px;padding:0 6px;border:1.5px solid var(--ink);border-radius:999px;background:#ffd23f;color:var(--ink);font:800 10px/1.5 Nunito,sans-serif;vertical-align:1px;white-space:nowrap}
 #pvCap.hide{display:none}
 #menuDrop button.hide{display:none!important}
+
+/* ---- gameplay HUD v2 ---- */
+#meChip{position:relative;display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;column-gap:9px;row-gap:3px;align-items:center;padding:5px 12px 6px 5px!important;min-height:0!important;height:auto!important}
+.meAvW{position:relative;grid-row:1/span 2;display:block}
+#meAv{width:42px!important;height:42px!important;border-radius:9px;border:2px solid var(--ink);display:block;background:#efe6ff;object-fit:cover}
+#meLv{position:absolute;right:-7px;bottom:-6px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#ffd23f;border:2px solid var(--ink);font:900 11px/16px Nunito,sans-serif;text-align:center;color:var(--ink)}
+#meChip .meTxt{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+#meName{font-family:Bungee,sans-serif;font-size:15px!important;white-space:nowrap}
+#meUser{font-weight:700;font-size:12px;opacity:.75;white-space:nowrap}
+.meBar{grid-column:2;display:block;height:6px;border-radius:999px;background:#eadfcd;border:1.5px solid var(--ink);overflow:hidden;min-width:90px}
+.meBar i{display:block;height:100%;width:0;background:#ff3d7f}
+#cityChip,#lvBtn{display:none!important}
+#menuDrop .mDivider{border:0;border-top:2px dashed rgba(35,20,43,.18);margin:3px 6px;width:auto}
+.lvMe{display:flex;align-items:center;gap:12px;padding:0 34px 12px 0;border-bottom:2px dashed rgba(35,20,43,.15);margin-bottom:10px}
+.lvMe img{width:58px;height:58px;border-radius:12px;border:3px solid var(--ink);background:#efe6ff;object-fit:cover}
+.lvMeT{flex:1;min-width:0;display:flex;flex-direction:column}.lvMeT b{font-family:Bungee,sans-serif;font-size:20px;line-height:1.1}.lvMeT small{font-weight:700;opacity:.7}
+.lvCareer{margin:0 0 10px;font-weight:700;font-size:.92em;opacity:.85}
+.volRow input{flex:1;min-width:0;accent-color:#ff3d7f;height:22px;cursor:pointer}.volRow{gap:12px}.volRow .pfK{margin:0}
+.setTabs{margin:4px 0 10px}#accCard .card,#ctlCard .card{position:relative}
+#accCard .pfForm label{margin-top:8px}
+#actBtn{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border:3px solid var(--ink);border-radius:999px;background:#fffaf0;box-shadow:4px 4px 0 var(--ink);font:800 15px Nunito,sans-serif;color:var(--ink);cursor:pointer}
+#actBtn.hide{display:none}#actBtn:active{transform:translate(calc(-50% + 2px),2px);box-shadow:2px 2px 0 var(--ink)}
+#actBtn .actK b{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:8px;background:#ffd23f;border:2px solid var(--ink);font:900 14px Nunito,sans-serif}
+#actBtn .actK b.gl{border-radius:999px;background:#2d2236;color:#ff6b6b}
+body:not(.pad) #actBtn .actK .padTxt{display:none!important}body.pad #actBtn .actK .kbTxt{display:none!important}
+@media (pointer:coarse){#actBtn{left:auto;transform:none;right:262px;bottom:30px;width:74px;height:74px;padding:0;justify-content:center;border-radius:50%;background:#ffd23f;font:900 11px Nunito,sans-serif;box-shadow:4px 4px 0 var(--ink)}#actBtn .actK{display:none}#actBtn:active{transform:translate(2px,2px)}}
+@media (pointer:coarse) and (max-height:500px) and (orientation:landscape){#actBtn{right:244px!important;bottom:20px!important;width:62px;height:62px;font-size:10px}#meAv{width:34px!important;height:34px!important}#meName{font-size:12px!important}#meUser{font-size:10px}.meBar{height:5px;min-width:70px}#meChip{padding:3px 9px 4px 3px!important}}
 </style>
 </head>
 <body class="atStart">
@@ -368,17 +395,18 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
   <h2>Putar HP kamu</h2><p>Kota Komika dimainkan dalam posisi miring (landscape).</p></div></div>
 
 <div id="topL"><div id="cityChip" class="chip hide"><b>Kota Komika</b><span id="career">Career score 0</span></div><button id="lbBtn" class="chip hide" aria-label="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Leaderboard</span></button><button id="mute" class="chip hide">Sound: on</button><button id="nightBtn" class="chip hide"></button><button id="fsBtn" class="chip hide" aria-pressed="false"></button><button id="exitBtn" class="chip hide" aria-label="Keluar panggung, kembali ke jalan">&#10005; Keluar panggung</button></div>
-<div id="topR"><button id="lvBtn" class="chip hide" aria-label="Level"><span class="lvTop"><span aria-hidden="true">🏆</span><b id="lvNum">Lv 1</b></span><span id="lvName">Penonton</span><span class="lvBar"><i id="lvFill"></i></span></button><button id="meChip" class="chip hide" aria-label="Cara main"><img id="meAv" alt=""><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="mSound" role="menuitem"></button><div id="mVolRow" role="group" aria-label="Volume"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><input id="mVol" type="range" min="0" max="100" step="5" aria-label="Volume"><b id="mVolN">100</b></div><button id="mNight" role="menuitem"></button><button id="mPoster" role="menuitem" class="hide"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 15l3-3 2 2 3-3"/><circle cx="9.5" cy="8" r="1.3"/></svg><span>Poster</span></button><button id="mCtl" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4z"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/></svg><span>Kontrol</span></button><button id="swapBtn" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Ganti komika</span></button><button id="quitBtn" role="menuitem" class="danger"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>Keluar game</span></button></div></div>
+<div id="topR"><button id="lvBtn" class="chip hide" aria-label="Level"><span class="lvTop"><span aria-hidden="true">🏆</span><b id="lvNum">Lv 1</b></span><span id="lvName">Penonton</span><span class="lvBar"><i id="lvFill"></i></span></button><button id="meChip" class="chip hide" aria-label="Level dan profil"><span class="meAvW"><img id="meAv" alt=""><b id="meLv">1</b></span><span class="meTxt"><b id="meName"></b><small id="meUser"></small></span><span class="meBar" aria-hidden="true"><i id="meFill"></i></span></button><button id="menuBtn" class="chip hide" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop"><span></span><span></span><span></span></button><div id="menuDrop" class="hide" role="menu"><button id="mHow" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.2" r=".6"/></svg><span>Cara Main</span></button><button id="mNight" role="menuitem"></button><button id="mAcc" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="mAccT">Akun</span></button><button id="mSet" role="menuitem"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Pengaturan Game</span></button><button id="quitBtn" role="menuitem" class="danger"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>Keluar game</span></button></div></div>
 <button type="button" class="aboutFoot hide" id="aboutFoot">About the author</button><div id="prompt" class="chip hide"></div>
 <div id="homeOl" class="chip hide" role="status"><i class="olDot" aria-hidden="true"></i><span><b id="homeOlN">0</b> online</span></div>
-<button type="button" id="olChip" class="chip hide" aria-label="Pemain online. Buka daftar online dan chat"><i class="olDot" aria-hidden="true"></i><b id="olN">…</b> online · 💬 Chat<span id="olBadge" class="hide" aria-hidden="true"></span></button>
+<button type="button" id="olChip" class="chip hide" aria-label="Pemain online. Buka daftar online dan chat"><i class="olDot" aria-hidden="true"></i><b id="olN">…</b> online · <span aria-hidden="true">💬</span><span id="olBadge" class="hide" aria-hidden="true"></span></button>
 <figure id="posterView" class="hide" aria-live="polite"><button type="button" class="xClose" id="pvX" aria-label="Tutup poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="pvImg" alt=""><figcaption id="pvCap"></figcaption></figure>
+<button type="button" id="actBtn" class="hide" aria-label="Interaksi"><span class="actK" aria-hidden="true"><b class="kbTxt">E</b><b class="gl padTxt" data-g="o"></b></span><span id="actT">Interaksi</span></button>
 <button type="button" id="ghBtn" class="btn primary hide"></button>
 <div id="spWait" class="hide" role="status"><p id="spWaitTxt"></p><button class="btn ghost sm" id="spWaitX">Batal</button></div>
 <div id="spEnd" class="hide" role="dialog" aria-labelledby="spEndTxt"><p id="spEndTxt"></p><button class="btn primary" id="spEndOk">Kembali ke kota</button></div>
 <div id="invIn" class="hide" role="alertdialog" aria-labelledby="invInTxt"><p id="invInTxt"></p><div class="row"><button class="btn primary" id="invYes">Gas!</button><button class="btn ghost" id="invNo">Nanti</button></div></div>
 <div id="invOut" class="hide" role="status"><p id="invOutTxt"></p><span id="invOutTime"></span><button class="btn ghost sm" id="invOutCancel">Batal</button></div>
-<div id="hint" class="chip hide keyonly"><span class="kbTxt"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat</span><span class="padTxt"><b class="gl" data-g="ls"></b> jalan · <b class="gl" data-g="sq"></b> lari · <b class="gl" data-g="x"></b> lompat · <b class="gl" data-g="sel"></b> peta</span></div>
+<div id="hint" class="chip hide keyonly"><span class="kbTxt"><kbd>WASD</kbd> jalan · <kbd>Shift</kbd> lari · <kbd>Space</kbd> lompat · <kbd>E</kbd> interaksi</span><span class="padTxt"><b class="gl" data-g="ls"></b> jalan · <b class="gl" data-g="sq"></b> lari · <b class="gl" data-g="x"></b> lompat · <b class="gl" data-g="o"></b> interaksi · <b class="gl" data-g="sel"></b> peta</span></div>
 <div id="stageHud" class="chip hide">
   <div class="mrow hide" id="rHud"></div>
   <div class="mrow"><span class="disp">Laugh meter</span><span id="combo">x1</span></div>
@@ -449,19 +477,7 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 
 <div id="howCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="howComic">
   <div class="howMe"><img id="howAv" alt=""><div><p id="howWho">Kamu main sebagai</p><h2 id="howComic"></h2></div></div>
-  <div class="lbTabs" role="tablist" aria-label="Profil dan cara main"><button type="button" role="tab" id="hwT0" aria-selected="true" aria-controls="hwP0">Profil</button><button type="button" role="tab" id="hwT1" aria-selected="false" aria-controls="hwP1" tabindex="-1">Cara Main</button></div>
-  <div id="hwP0" role="tabpanel" aria-labelledby="hwT0" class="pfPanel">
-    <div class="pfRow"><div><span class="pfK">Username</span><b id="pfUser"></b></div><button type="button" class="btn small" id="pfEdit">Ganti</button></div>
-    <div id="pfGuest" class="pfGuest hide"><p>Kamu main sebagai tamu. Daftar biar punya username dan skor kamu kesimpan.</p><div class="row"><button type="button" class="btn" id="pfLogin">Masuk</button><button type="button" class="btn primary" id="pfReg">Daftar</button></div></div>
-    <form id="pfForm" class="pfForm hide" novalidate>
-      <label for="pfNew" class="pfK">Username baru</label>
-      <div class="pfIn"><span aria-hidden="true">@</span><input id="pfNew" maxlength="15" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pfHint"></div>
-      <p class="pfHint" id="pfHint"></p>
-      <div class="row"><button type="button" class="btn" id="pfCancel">Batal</button><button type="submit" class="btn primary" id="pfSave">Simpan</button></div>
-    </form>
-    <p id="pfNote" class="pfNote hide" role="status"></p>
-  </div>
-  <div id="hwP1" role="tabpanel" aria-labelledby="hwT1" class="hide">
+  
   <ol class="rules">
     <li><span class="keyonly"><kbd>WASD</kbd> jalan, <kbd>Shift</kbd> lari, <kbd>Space</kbd> lompat.</span><span class="touch">Geser layar buat jalan, tombol bulat buat lompat.</span></li>
     <li>Cari papan <b>OPEN MIC</b> di depan comedy club, lalu masuk lewat pintunya.</li>
@@ -469,7 +485,6 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
     <li>1.800 poin dalam satu set = pecah. Pecahin Barak Komika, Terpingkal, dan Mad for Punch untuk buka TIM.</li>
     <li>Skor tersimpan otomatis tiap set selesai.</li>
   </ol>
-  </div>
   <div class="row"><button class="btn primary" id="howOk">Mulai main!</button></div>
 </div></div>
 
@@ -491,6 +506,8 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 
 <div id="lvCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="lvTitle">
   <button type="button" class="xClose" id="lvX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="lvMe"><img id="lvAv" alt=""><div class="lvMeT"><b id="lvCom"></b><small id="lvUser"></small></div><button type="button" class="btn small" id="swapBtn">Ganti komika</button></div>
+  <p class="lvCareer" id="lvCareer"></p>
   <p class="kick">Level kamu</p>
   <h2 id="lvTitle"></h2>
   <p class="lvNext" id="lvNext"></p>
@@ -585,20 +602,65 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 </div></div>
 <div id="ctlCard" class="wrap hide"><div class="card" role="dialog" aria-modal="true" aria-labelledby="ctlTitle">
   <button type="button" class="xClose" id="ctlX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <p class="kick">Pengaturan</p><h2 id="ctlTitle">Kontrol</h2>
+  <p class="kick">Kota Komika</p><h2 id="ctlTitle">Pengaturan Game</h2>
+  <div class="lbTabs setTabs" role="tablist" aria-label="Pengaturan"><button type="button" role="tab" id="stT0" aria-selected="true" aria-controls="stP0">Kontrol</button><button type="button" role="tab" id="stT1" aria-selected="false" aria-controls="stP1" tabindex="-1">Suara</button><button type="button" role="tab" id="stT2" aria-selected="false" aria-controls="stP2" tabindex="-1" class="hide">Poster</button></div>
+  <div id="stP0" role="tabpanel" aria-labelledby="stT0">
+  <div id="ctlDesk">
   <p class="ctlQ">Mau main pakai apa?</p>
   <div class="lbTabs ctlSeg" role="group" aria-label="Pilih kontrol"><button type="button" id="ctlKb" aria-pressed="true">Keyboard + Mouse</button><button type="button" id="ctlPad" aria-pressed="false">Joystick</button></div>
   <div id="ctlPK"><dl class="ctlList">
     <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / panah</dt><dd>Jalan</dd>
     <dt><kbd>Shift</kbd></dt><dd>Lari</dd>
     <dt><kbd>Space</kbd></dt><dd>Lompat (di kota) / Dodge (di panggung)</dd>
+    <dt><kbd>E</kbd></dt><dd>Interaksi: ngobrol dengan komika, lihat poster</dd>
     <dt><kbd>1</kbd> <kbd>2</kbd></dt><dd>Jawab heckle penonton</dd>
     <dt><kbd>Enter</kbd></dt><dd>Pilih / lanjut</dd>
     <dt><kbd>Esc</kbd></dt><dd>Tutup popup / turun panggung</dd>
     <dt>Mouse</dt><dd>Klik tombol, menu, peta, dan daftar online</dd></dl></div>
   <div id="ctlPP" class="hide"><p id="ctlStat" class="ctlStat"></p><div id="ctlDia" class="ctlDia"></div>
     <p class="ctlNote"><b>Di panggung:</b> <b class="gl" data-g="x"></b> dodge, <b class="gl" data-g="sq"></b> / <b class="gl" data-g="tr"></b> jawab heckle, tahan <b class="gl" data-g="o"></b> buat turun panggung.<br><b>Di popup:</b> D-pad atau stik buat pindah, <b class="gl" data-g="x"></b> pilih, <b class="gl" data-g="o"></b> kembali.</p></div>
+  </div>
+  <div id="ctlTouch" class="hide"><dl class="ctlList">
+    <dt>Joystick kiri bawah</dt><dd>Jalan. Dorong sampai ujung buat lari</dd>
+    <dt>Tombol Lompat</dt><dd>Lompat di kota, Dodge di panggung</dd>
+    <dt>Tombol Interaksi</dt><dd>Muncul kalau kamu dekat komika atau papan poster</dd>
+    <dt>Tombol peta</dt><dd>Lihat peta dunia dan jalan pintas</dd>
+    <dt>Masuk club</dt><dd>Jalan ke papan pintu club</dd></dl></div>
+  </div>
+  <div id="stP1" role="tabpanel" aria-labelledby="stT1" class="hide">
+    <div class="pfRow"><div><span class="pfK">Suara game</span><b id="sndState">Nyala</b></div><button type="button" class="btn small" id="mSound">Matikan</button></div>
+    <div class="pfRow volRow"><label for="mVol" class="pfK">Volume</label><input id="mVol" type="range" min="0" max="100" step="5"><b id="mVolN">100</b></div>
+  </div>
+  <div id="stP2" role="tabpanel" aria-labelledby="stT2" class="hide">
+    <p>Ganti gambar dan teks poster di papan taman. Cuma admin yang bisa lihat ini.</p>
+    <div class="row"><button type="button" class="btn primary" id="mPoster">Kelola poster</button></div>
+  </div>
   <div class="row"><button type="button" class="btn primary" id="ctlOk">Sip</button></div>
+</div></div>
+<div id="accCard" class="wrap hide"><div class="card" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+  <button type="button" class="xClose" id="accX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="kick">Profil</p><h2 id="accTitle">Akun</h2>
+  <div id="accGuest" class="pfGuest hide"><p>Kamu main sebagai tamu. Daftar biar punya username dan skor kamu kesimpan.</p><div class="row"><button type="button" class="btn" id="pfLogin">Masuk</button><button type="button" class="btn primary" id="pfReg">Daftar</button></div></div>
+  <div id="accMem">
+    <div class="pfRow"><div><span class="pfK">Username</span><b id="pfUser"></b></div><button type="button" class="btn small" id="pfEdit">Ganti</button></div>
+    <form id="pfForm" class="pfForm hide" novalidate>
+      <label for="pfNew" class="pfK">Username baru</label>
+      <div class="pfIn"><span aria-hidden="true">@</span><input id="pfNew" maxlength="15" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pfHint"></div>
+      <p class="pfHint" id="pfHint"></p>
+      <div class="row"><button type="button" class="btn" id="pfCancel">Batal</button><button type="submit" class="btn primary" id="pfSave">Simpan</button></div>
+    </form>
+    <p id="pfNote" class="pfNote hide" role="status"></p>
+    <div class="pfRow"><div><span class="pfK">Password</span><b>••••••••</b></div><button type="button" class="btn small" id="pwEdit">Ganti</button></div>
+    <form id="pwForm" class="pfForm hide" novalidate>
+      <label for="pwOld" class="pfK">Password sekarang</label><div class="pfIn"><input id="pwOld" type="password" autocomplete="current-password" maxlength="72"></div>
+      <label for="pwNew" class="pfK">Password baru</label><div class="pfIn"><input id="pwNew" type="password" autocomplete="new-password" maxlength="72" aria-describedby="pwHint"></div>
+      <label for="pwNew2" class="pfK">Ulangi password baru</label><div class="pfIn"><input id="pwNew2" type="password" autocomplete="new-password" maxlength="72"></div>
+      <p class="pfHint" id="pwHint">Minimal 8 karakter. Perangkat lain yang lagi login bakal keluar otomatis.</p>
+      <div class="row"><button type="button" class="btn" id="pwCancel">Batal</button><button type="submit" class="btn primary" id="pwSave">Simpan</button></div>
+    </form>
+    <p id="pwNote" class="pfNote hide" role="status"></p>
+  </div>
+  <div class="row"><button type="button" class="btn primary" id="accOk">Tutup</button></div>
 </div></div>
 <div id="wmCard" class="wrap hide"><div class="card" role="dialog" aria-modal="true" aria-labelledby="wmTitle">
   <button type="button" class="xClose" id="wmX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1651,7 +1713,7 @@ function updCity(dt){const p=player.g.position;let s=0;
     const tagHost=$('tags');for(const c of comics){if(!c.tag){c.tag=document.createElement('div');c.tag.className='ntag';c.tag.textContent=dn(c.name);tagHost.appendChild(c.tag)}
       const q=c.g.getWorldPosition(new THREE.Vector3());q.y+=2.25;const v=q.project(camC);const on=!c.hidden&&c!==best&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;
       c.tag.style.display=on?'':'none';if(on)c.tag.style.transform=`translate(${((v.x+1)/2*innerWidth).toFixed(1)}px,${((1-v.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-100%)`}
-    drawMini();
+    drawMini();actTick(p,best,bd);
     if(RONDA)RONDA.tick(T);
     let sg=null;for(const d of DOORS){if(!d.sign)continue;const s=d.sign.g.position;if(Math.hypot(s.x-p.x,s.z-p.z)<2.6){sg=d;break}}
     const bub=$('bubble');if(sg){const s=sg.sign.g.position,v=new THREE.Vector3(s.x,s.y+1.75,s.z).project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
@@ -1665,7 +1727,7 @@ function updCity(dt){const p=player.g.position;let s=0;
     else if(RONDA&&Math.hypot(RONDA.g.position.x-p.x,RONDA.g.position.z-p.z)<2.8){const s=RONDA.g.position,v=new THREE.Vector3(s.x,s.y+1.75,s.z).project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
       if(bub.dataset.who!=='ronda'){bub.dataset.who='ronda';bub.textContent='';const nb=document.createElement('b');nb.textContent='Jadwal Ronda';const gr=document.createElement('div');gr.className='rgrid';for(const l of RONDA.sched){const d=document.createElement('div');d.className='rday';const h=document.createElement('h4');h.textContent=l.day;const p=document.createElement('p');p.innerHTML=l.names.map(esc).join('<br>');d.append(h,p);gr.append(d)}bub.append(nb,gr);bub.classList.add('wide','ronda');bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide');const bt=parseFloat(bub.style.top);if(bt-bub.offsetHeight<86)bub.style.top=(86+bub.offsetHeight)+'px'}
     else if(best){const q=best.g.getWorldPosition(new THREE.Vector3());q.y+=2.4*(best.g.scale.y||1)+(best.seat?0:0);const v=q.project(camC);bub.style.left=((v.x+1)/2*innerWidth)+'px';bub.style.top=((1-v.y)/2*innerHeight)+'px';
-      const L=LINES_C[best.name]||DUMMY,li=(Math.floor(Date.now()/60000)+Math.max(0,NAMES.indexOf(best.name)))%L.length,key=best.name+'#'+li;
+      const L=LINES_C[best.name]||DUMMY,li=(Math.floor(Date.now()/60000)+Math.max(0,NAMES.indexOf(best.name))+(best.tk|0))%L.length,key=best.name+'#'+li;
       if(bub.dataset.who!==key){bub.dataset.who=key;bdgTalk(best.name);bub.classList.remove('wide','ronda');bub.textContent='';const nb=document.createElement('b');nb.textContent=dn(best.name);bub.append(nb,document.createElement('br'),L[li]);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}bub.classList.remove('hide')}else{bub.classList.add('hide');bub.dataset.who=''}}
 
   sun.position.set(p.x+16,34,p.z+12);sun.target.position.set(p.x,0,p.z)}
@@ -1694,7 +1756,7 @@ $('nightBtn').onclick=()=>setNight(!night);
 const MI=d=>'<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
 const MI_SPK='<path d="M4 9v6h4l5 4V5L8 9z"/>',MI_ON=MI(MI_SPK+'<path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/>'),MI_OFF=MI(MI_SPK+'<path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>'),
  MI_SUN=MI('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),MI_MOON=MI('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>');
-function menuLbl(){$('mSound').innerHTML=(muted?MI_OFF:MI_ON)+`<span>${muted?'Suara: mati':'Suara: nyala'}</span>`;$('mNight').innerHTML=(night?MI_MOON:MI_SUN)+`<span>${night?'Mode: malam':'Mode: siang'}</span>`;
+function menuLbl(){$('mNight').innerHTML=(night?MI_MOON:MI_SUN)+`<span>${night?'Mode: malam':'Mode: siang'}</span>`;$('sndState').textContent=muted?'Mati':'Nyala';$('mSound').textContent=muted?'Nyalakan':'Matikan';
  const v=Math.round(VOL*100);$('mVol').value=v;$('mVolN').textContent=v}
 $('mVol').addEventListener('input',e=>{const v=+e.target.value;setVol(v/100);$('mVolN').textContent=v;if(muted&&v>0){setMute(false);menuLbl()}});
 $('mSound').onclick=()=>{setMute(!muted);menuLbl()};$('mNight').onclick=()=>{setNight(!night);menuLbl()};
@@ -2618,7 +2680,7 @@ function gpPoll(t){requestAnimationFrame(gpPoll);const dt=Math.min(.1,(t-(GP.las
     const d=mx>.5?'r':mx<-.5?'l':my>.5?'d':my<-.5?'u':'';GP.navT-=dt;
     if(d&&(d!==GP.navDir||GP.navT<=0)){padNav(c,d==='r'?1:d==='l'?-1:0,d==='d'?1:d==='u'?-1:0);GP.navT=d===GP.navDir?.14:.36}GP.navDir=d;
     if(D(0)){const a=document.activeElement;if(a&&c.contains(a)&&a.tagName!=='INPUT')a.click();else padNav(c,0,0)}
-    if((D(4)||D(5))&&c.id!=='menuDrop'){const T=[...c.querySelectorAll('.lbTabs button')].filter(e=>e.getClientRects().length);if(T.length>1){
+    if((D(4)||D(5))&&c.id!=='menuDrop'){const T=[...((c.querySelector('.lbTabs')||c).querySelectorAll(':scope > button'))].filter(e=>e.getClientRects().length);if(T.length>1){
       let k=T.findIndex(e=>e.getAttribute('aria-selected')==='true'||e.getAttribute('aria-pressed')==='true');if(k<0)k=0;const n=T[(k+(D(5)?1:-1)+T.length)%T.length];if(n.closest('.ctlSeg')){const pad=n.id==='ctlPad';T.forEach(e=>e.setAttribute('aria-pressed',String(e===n)));$('ctlPK').classList.toggle('hide',pad);$('ctlPP').classList.toggle('hide',!pad);if(pad)$('ctlDia').innerHTML=ctlSvg()}else n.click();n.focus()}}
     if(D(1))padBack(c);if(D(5)&&c.id==='menuDrop'){menuOpen(false)}return}
   if(mode!=='city'&&mode!=='stage'){padRing(0);return}
@@ -2633,9 +2695,9 @@ function gpPoll(t){requestAnimationFrame(gpPoll);const dt=Math.min(.1,(t-(GP.las
     return}
   padRing(0);
   const hud=id=>{const e=$(id);if(vis(e))e.click()};
-  if(D(4))hud('lvBtn');if(D(6))hud('lbBtn');if(D(3))hud('olChip');if(D(9))hud('meChip');if(D(8)||D(17))hud('mapBtn');
+  if(D(4))hud('meChip');if(D(6))hud('lbBtn');if(D(3))hud('olChip');if(D(9))hud('meChip');if(D(8)||D(17))hud('mapBtn');
   if(D(5)&&vis($('menuBtn'))){$('menuBtn').click()}
-  if(D(1)&&vis($('posterView'))){const x=$('pvX');x&&x.click()}
+  if(D(1)){if(vis($('actBtn')))$('actBtn').click();else if(vis($('posterView'))){const x=$('pvX');x&&x.click()}}
   if(ry<-.6)miniBig=true;else if(ry>.6)miniBig=false}
 requestAnimationFrame(gpPoll);
 addEventListener('gamepadconnected',e=>{GP.xbox=/xbox|xinput|045e/i.test(e.gamepad.id);GP.id=e.gamepad.id;toast(GP.xbox?'Joystick Xbox tersambung 🎮':'Joystick tersambung 🎮');padMode(true,true)});
@@ -2667,7 +2729,7 @@ function ctlSvg(){const G=GLY[GP.xbox?'xb':'ps'],ink='#23142b';
   ${line(520,62,458,80)}${lab(524,67,`<tspan class="ck">${G.r2}</tspan> Lari`)}
   ${line(520,104,464,100)}${lab(524,109,`<tspan class="ck">${G.r1}</tspan> Menu`)}
   ${line(560,144,486,150)}${lab(564,149,`<tspan class="ck">${G.tr}</tspan> Online &amp; chat`)}
-  ${line(560,182,516,182)}${lab(564,187,`<tspan class="ck">${G.o}</tspan> Kembali`)}
+  ${line(560,182,516,182)}${lab(564,187,`<tspan class="ck">${G.o}</tspan> Kembali / Interaksi`)}
   ${line(560,226,484,214)}${lab(564,231,`<tspan class="ck">${G.x}</tspan> Lompat / Dodge`)}
   ${line(560,266,440,190)}${lab(564,271,`<tspan class="ck">${G.sq}</tspan> Lari`)}
   ${line(500,318,420,250)}${lab(504,323,`<tspan class="ck">${G.rs}</tspan> Zoom peta mini`)}
@@ -2677,8 +2739,11 @@ function ctlSvg(){const G=GLY[GP.xbox?'xb':'ps'],ink='#23142b';
 function ctlSync(){const c=$('ctlCard');if(!c)return;const pad=GP.on;$('ctlKb').setAttribute('aria-pressed',String(!pad));$('ctlPad').setAttribute('aria-pressed',String(pad));
   $('ctlPK').classList.toggle('hide',pad);$('ctlPP').classList.toggle('hide',!pad);
   if(pad){$('ctlDia').innerHTML=ctlSvg();const p=padGet();$('ctlStat').textContent=p?('Tersambung: '+p.id.replace(/\s*\(.*$/,'').slice(0,48)):'Belum ada joystick. Colokin pakai kabel USB atau sambungin lewat Bluetooth, lalu tekan tombol apa aja.'}}
-function openCtl(){menuOpen(false);openModal('ctlCard',GP.on?'ctlPad':'ctlKb');ctlSync()}
-$('mCtl').onclick=openCtl;$('ctlX').onclick=()=>closeModal('ctlCard');$('ctlOk').onclick=()=>closeModal('ctlCard');
+function stTab(t){for(const i of[0,1,2]){const b=$('stT'+i);b.setAttribute('aria-selected',String(i===t));b.tabIndex=i===t?0:-1;$('stP'+i).classList.toggle('hide',i!==t)}}
+$('stT0').onclick=()=>stTab(0);$('stT1').onclick=()=>{stTab(1);menuLbl()};$('stT2').onclick=()=>stTab(2);
+$('mPoster').addEventListener('click',()=>closeModal('ctlCard'),true);
+function openCtl(){menuOpen(false);const touch=coarse&&!GP.on;$('ctlDesk').classList.toggle('hide',touch);$('ctlTouch').classList.toggle('hide',!touch);stTab(0);menuLbl();openModal('ctlCard','stT0');if(!touch)ctlSync()}
+$('mSet').onclick=openCtl;$('ctlX').onclick=()=>closeModal('ctlCard');$('ctlOk').onclick=()=>closeModal('ctlCard');
 $('ctlKb').onclick=()=>padMode(false,true);$('ctlPad').onclick=()=>{GP.on=false;padMode(true,true)};
 if(store.get('ctl','kb')==='pad'&&!coarse){GP.on=false;padMode(true,false)}else padGlyphs();
 
@@ -2687,10 +2752,22 @@ if(store.get('ctl','kb')==='pad'&&!coarse){GP.on=false;padMode(true,false)}else 
    FLOW
    ========================================================= */
 let scene=sel,cam=camSel;
-function cityHud(on){$('dashBtn').textContent=on?'Lompat':'Dodge';['cityChip','lvBtn','meChip','lbBtn','menuBtn','hint','minimap','mapBtn','tags','aboutFoot','olChip'].forEach(i=>$(i).classList.toggle('hide',!on));if(on)socStart();if(!on){$('invIn').classList.add('hide');SOC.inv=null;ghHide();$('posterView').classList.add('hide');PARK.near=-1}$('nightBtn').classList.add('hide');menuOpen(false);$('mute').classList.toggle('hide',on);menuLbl();$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
+// interaction button: shows only when something nearby can be used
+let ACT=null;
+function actTick(p,best,bd){let a=null;
+  if(typeof PARK!=='undefined'&&PARK.near>=0&&$('posterView').classList.contains('hide'))a={k:'poster',t:'Lihat poster'};
+  else if(best&&bd<2.6)a={k:'comic',c:best,t:'Ngobrol'};
+  const b=$('actBtn'),key=a?a.k+(a.c?a.c.name:''):'';
+  if(key!==(ACT?ACT.key:'')){ACT=a?Object.assign(a,{key}):null;if(a){$('actT').textContent=a.t;b.setAttribute('aria-label',a.k==='comic'?'Ngobrol sama '+dn(a.c.name):a.t)}b.classList.toggle('hide',!a)}else if(a)ACT=Object.assign(a,{key})}
+function doAct(){if(mode!=='city'||!ACT)return;
+  if(ACT.k==='comic'){const c=ACT.c;c.tk=(c.tk|0)+1;$('bubble').dataset.who='';sDing()}
+  else if(ACT.k==='poster'){PARK.closed=-1;PARK.near=-2}}
+$('actBtn').addEventListener('click',doAct);
+addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat&&mode==='city'&&!(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))&&!$('actBtn').classList.contains('hide')){e.preventDefault();doAct()}});
+function cityHud(on){if(!on){$('actBtn').classList.add('hide');ACT=null}$('dashBtn').textContent=on?'Lompat':'Dodge';['meChip','lbBtn','menuBtn','hint','minimap','mapBtn','tags','aboutFoot','olChip'].forEach(i=>$(i).classList.toggle('hide',!on));if(on)socStart();if(!on){$('invIn').classList.add('hide');SOC.inv=null;ghHide();$('posterView').classList.add('hide');PARK.near=-1}$('nightBtn').classList.add('hide');menuOpen(false);$('mute').classList.toggle('hide',on);menuLbl();$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
 function fadeTo(fn){mode='fade';$('fade').classList.add('on');setTimeout(()=>{fn();$('fade').classList.remove('on')},480)}
 let started=false;
-function syncMe(){const c=$('cityChip').getBoundingClientRect().height;if(!c)return;const me=$('meChip');me.style.height=c+'px';const a=Math.round(c-16);$('meAv').style.width=$('meAv').style.height=a+'px';$('meName').style.fontSize=Math.round(c*.29)+'px'}
+function syncMe(){return;const c=0;const me=$('meChip');me.style.height=c+'px';const a=Math.round(c-16);$('meAv').style.width=$('meAv').style.height=a+'px';$('meName').style.fontSize=Math.round(c*.29)+'px'}
 addEventListener('resize',()=>requestAnimationFrame(syncMe));try{document.fonts.ready.then(()=>requestAnimationFrame(syncMe))}catch(e){}
 function startCity(){document.body.classList.add('playing');setMusic('city');$('meAv').src=AV[chosen]||'';$('meName').textContent=dn(chosen);if(!started){spawnPeople();started=true;checkAll(true);lvRefresh()}scene=city;cam=camC;const p=player.g.position;FOC.x=p.x;FOC.z=p.z;cityHud(true);requestAnimationFrame(syncMe);mode='city';accCityIntro();toast(`Kamu main sebagai ${dn(chosen)}`)}
 let curClub=null;
@@ -2720,10 +2797,12 @@ function swapPlayer(n){if(!player||n===chosen)return;const o=player,p=o.g.positi
 function openReset(){if(mode!=='city')return;mode='menu';Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$('resetCareer').textContent=career.toLocaleString();$('resetCard').classList.remove('hide');setTimeout(()=>$('resetNo').focus(),30)}
 function closeReset(){$('resetCard').classList.add('hide');mode='city';$('menuBtn').focus()}
 function menuOpen(o){$('menuDrop').classList.toggle('hide',!o);$('menuBtn').setAttribute('aria-expanded',String(!!o))}
-$('menuBtn').onclick=e=>{e.stopPropagation();const o=$('menuDrop').classList.contains('hide');menuOpen(o);if(o)setTimeout(()=>$('swapBtn').focus(),20)};
+$('menuBtn').onclick=e=>{e.stopPropagation();const o=$('menuDrop').classList.contains('hide');menuOpen(o);if(o)setTimeout(()=>$('mHow').focus(),20)};
 document.addEventListener('pointerdown',e=>{if(!$('menuDrop').classList.contains('hide')&&!e.target.closest('#menuDrop,#menuBtn'))menuOpen(false)});
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('menuDrop').classList.contains('hide')){menuOpen(false);$('menuBtn').focus()}});
-for(const id of['mPoster','swapBtn','quitBtn'])$(id).addEventListener('click',()=>menuOpen(false),true);
+for(const id of['mHow','mAcc','mSet','quitBtn'])$(id).addEventListener('click',()=>menuOpen(false),true);
+$('mHow').onclick=()=>{if(mode==='city')openHow()};$('mAcc').onclick=()=>{if(mode==='city')openAcc()};
+$('swapBtn').addEventListener('click',()=>{if(mode==='menu'&&!$('lvCard').classList.contains('hide')){closeModal('lvCard')}},true);
 $('swapBtn').onclick=openSwap;$('swapNo').onclick=closeSwap;
 $('swapCard').addEventListener('click',e=>{if(e.target.id==='swapCard')closeSwap()});
 $('resetNo').onclick=closeReset;$('resetCard').addEventListener('click',e=>{if(e.target.id==='resetCard')closeReset()});
@@ -2737,7 +2816,7 @@ const PORTRAIT=matchMedia('(orientation:portrait) and (pointer:coarse)');
 const FSHOST=(()=>{try{return window.parent!==window&&window.parent.__kkWrap?window.parent:null}catch(e){return null}})(),FSDOC=FSHOST?FSHOST.document:document,FSEL=FSHOST?FSHOST.document.getElementById('g'):document.documentElement;
 const FS_OK=!!(FSEL.requestFullscreen||FSEL.webkitRequestFullscreen),STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone||(matchMedia('(display-mode: fullscreen)').matches&&!(FSDOC.fullscreenElement||FSDOC.webkitFullscreenElement));
 const isFs=()=>!!(FSDOC.fullscreenElement||FSDOC.webkitFullscreenElement);
-function fsLabel(){const on=isFs();$('fsBtn').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(on?'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>':'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')+'</svg><span>'+(on?'Keluar':'Penuh')+'</span>';$('fsBtn').setAttribute('aria-pressed',String(on));$('fsBtn').setAttribute('aria-label',on?'Keluar layar penuh':'Layar penuh')}
+function fsLabel(){const on=isFs();$('fsBtn').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(on?'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>':'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')+'</svg><span>'+(on?'Kecilkan':'Penuh')+'</span>';$('fsBtn').setAttribute('aria-pressed',String(on));$('fsBtn').setAttribute('aria-label',on?'Keluar layar penuh':'Layar penuh')}
 function fsToggle(){if(!FS_OK){$('fsTip').classList.remove('hide');setTimeout(()=>$('fsTipOk').focus(),30);return}
   if(isFs()){(FSDOC.exitFullscreen||FSDOC.webkitExitFullscreen).call(FSDOC)}else wantLandscape()}
 if(coarse&&!STANDALONE){$('fsBtn').classList.remove('hide');fsLabel();$('fsBtn').onclick=fsToggle;$('fsTipOk').onclick=()=>$('fsTip').classList.add('hide');
@@ -2777,18 +2856,18 @@ const tok=()=>store.get('token',null);
 function hydrate(p){ACC=p;career=p.career|0;store.set('career',career);for(const d of DOORS)store.set('best_'+d.key,(p.best&&p.best[d.key])|0);
   if(p.comic&&COMICS[p.comic]&&!HIDDEN_COMICS.has(p.comic)){chosen=p.comic;store.set('chosen',chosen);selIdx=Math.max(0,NAMES.indexOf(chosen))}updCareer();meLabel()}
 function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('career',0);for(const d of DOORS)store.set('best_'+d.key,0);career=0;ACC=null;updCareer();meLabel()}
-function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Guest':'';$('mPoster').classList.toggle('hide',!(ACC&&ACC.admin))}
+function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Tamu':'';const ad=!!(ACC&&ACC.admin);$('stT2').classList.toggle('hide',!ad);if(!ad&&typeof stTab==='function'&&!$('stP2').classList.contains('hide'))stTab(0);$('mAccT').textContent=ACC?'Akun':'Masuk / Daftar'}
 
 
 /* ---------- modal stack ---------- */
-const MODALS=['paCard','pickCard','startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard','lvCard','shareCard','olCard','wmCard','ctlCard'];
+const MODALS=['paCard','pickCard','startCard','howCard','authCard','lbCard','outCard','goneCard','swapCard','resetCard','quitCard','aboutCard','guestCard','lvCard','shareCard','olCard','wmCard','ctlCard','accCard'];
 let modalBack='city';
 function openModal(id,focus){for(const m of MODALS)if(m!==id&&m!=='startCard')$(m).classList.add('hide');if(mode!=='menu')modalBack=mode;mode='menu';
   Object.assign(pst,{vx:0,vz:0});for(const k in K)K[k]=false;$(id).classList.remove('hide');setTimeout(()=>{const f=focus&&$(focus);f&&f.focus()},40)}
 function closeModal(id){$(id).classList.add('hide');if(!MODALS.some(m=>!$(m).classList.contains('hide')))mode=modalBack}
-function accEsc(){if(!$('pickCard').classList.contains('hide')){closeModal('pickCard');return}if(!$('resetCard').classList.contains('hide')){closeReset();return}if(!$('olCard').classList.contains('hide')){olClose();return}if(!$('paCard').classList.contains('hide')){paClose();return}for(const id of ['howCard','lbCard','lvCard','shareCard','outCard','swapCard','quitCard','aboutCard','wmCard','ctlCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
+function accEsc(){if(!$('pickCard').classList.contains('hide')){closeModal('pickCard');return}if(!$('resetCard').classList.contains('hide')){closeReset();return}if(!$('olCard').classList.contains('hide')){olClose();return}if(!$('paCard').classList.contains('hide')){paClose();return}for(const id of ['howCard','lbCard','lvCard','shareCard','outCard','swapCard','quitCard','aboutCard','wmCard','ctlCard','accCard'])if(!$(id).classList.contains('hide')){closeModal(id);return}
   if(!$('authCard').classList.contains('hide')){$('authCard').classList.add('hide');showStart()}}
-for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard','quitCard','aboutCard','wmCard','ctlCard'].includes(id))closeModal(id)});
+for(const id of MODALS)$(id).addEventListener('click',e=>{if(e.target.id===id&&['howCard','lbCard','outCard','swapCard','quitCard','aboutCard','wmCard','ctlCard','accCard'].includes(id))closeModal(id)});
 
 /* ---------- start screen ---------- */
 async function accBoot(){
@@ -2805,13 +2884,23 @@ function showStart(){homeOlStart();setMusic('opening');mode='menu';document.body
 $('startGo').onclick=()=>{initAudio();wantLandscape();if(!PREVIEW&&!ACC){openAuth('masuk');return}enterGame()};
 $('howOk').onclick=()=>closeModal('howCard');
 /* profile / how-to popup */
-function hwTab(t){for(const i of[0,1]){const b=$('hwT'+i);b.setAttribute('aria-selected',String(i===t));b.tabIndex=i===t?0:-1;$('hwP'+i).classList.toggle('hide',i!==t)}}
-$('hwT0').onclick=()=>hwTab(0);$('hwT1').onclick=()=>{hwTab(1);store.set('seenHow',true)};
+
 const fmtD=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
 function pfFill(){$('howAv').src=AV[chosen]||'';$('howComic').textContent=dn(chosen);$('howWho').textContent=ACC?'@'+ACC.username+' main sebagai':'Kamu main sebagai';
-  $('pfUser').textContent=ACC?'@'+ACC.username:'Tamu';$('pfEdit').classList.toggle('hide',!ACC);$('pfGuest').classList.toggle('hide',!!ACC);
+  $('pfUser').textContent=ACC?'@'+ACC.username:'Tamu';$('accMem').classList.toggle('hide',!ACC);$('accGuest').classList.toggle('hide',!!ACC);$('pwForm').classList.add('hide');$('pwNote').classList.add('hide');
   $('pfForm').classList.add('hide');$('pfNote').classList.add('hide')}
-function openHow(intro){pfFill();const first=intro&&!store.get('seenHow',false);hwTab(first?1:0);if(first)store.set('seenHow',true);openModal('howCard','howOk')}
+function openHow(){pfFill();openModal('howCard','howOk')}
+function openAcc(){pfFill();openModal('accCard',ACC?'pfEdit':'pfReg')}
+$('accX').onclick=()=>closeModal('accCard');$('accOk').onclick=()=>closeModal('accCard');
+$('pwEdit').onclick=()=>{$('pwNote').classList.add('hide');const f=$('pwForm');f.classList.remove('hide','bad');$('pwHint').textContent='Minimal 8 karakter. Perangkat lain yang lagi login bakal keluar otomatis.';for(const i of['pwOld','pwNew','pwNew2'])$(i).value='';$('pwOld').focus()};
+$('pwCancel').onclick=()=>{$('pwForm').classList.add('hide');$('pwEdit').focus()};
+$('pwForm').addEventListener('submit',async e=>{e.preventDefault();if($('pwSave').disabled||!ACC)return;const f=$('pwForm'),o=$('pwOld').value,n=$('pwNew').value,n2=$('pwNew2').value;
+  const bad=(t,el)=>{f.classList.add('bad');$('pwHint').textContent=t;(el||$('pwNew')).focus()};
+  if(!o)return bad('Isi password kamu sekarang dulu.',$('pwOld'));if(n.length<8)return bad('Password baru minimal 8 karakter.');if(n!==n2)return bad('Password baru dan ulangannya belum sama.',$('pwNew2'));if(n===o)return bad('Password baru harus beda dari yang sekarang.');
+  $('pwSave').disabled=true;const old=$('pwSave').textContent;$('pwSave').textContent='Sebentar…';
+  try{await rpc('mdc_change_password',{p_token:store.get('token',null),p_old:o,p_new:n});f.classList.add('hide');const m=$('pwNote');m.textContent='✓ Password kamu sudah diganti.';m.style.color='';m.classList.remove('hide');$('pwEdit').focus()}
+  catch(err){const c=err.code;if(c==='WRONG_PASSWORD')bad('Password sekarang salah.',$('pwOld'));else if(c==='LOCKED')bad('Terlalu banyak salah. Coba lagi 5 menit lagi.',$('pwOld'));else if(c==='BAD_PASSWORD')bad('Password baru harus 8–72 karakter.');else if(c==='NO_SESSION')bad('Sesi kamu habis. Login ulang dulu ya.');else bad(c==='NET'?'Koneksi putus. Coba lagi ya.':'Gagal ganti password. Coba lagi ya.')}
+  finally{$('pwSave').disabled=false;$('pwSave').textContent=old;for(const i of['pwOld','pwNew','pwNew2'])$(i).value=''}});
 function pfMsg(t,bad){const n=$('pfNote');n.textContent=t;n.style.color=bad?'#c01f45':'';n.classList.remove('hide')}
 $('pfEdit').onclick=()=>{if(!ACC)return;const w=ACC.rename_at&&new Date(ACC.rename_at);
   if(w&&w>new Date()){pfMsg('Username bisa diganti lagi mulai '+fmtD(w)+'.',true);return}
@@ -2834,8 +2923,8 @@ $('pfForm').addEventListener('submit',async e=>{e.preventDefault();if($('pfSave'
     else bad(c==='NET'?'Koneksi putus. Coba lagi ya.':'Gagal ganti username. Coba lagi ya.')}
   finally{$('pfSave').disabled=false;$('pfSave').textContent=old}});
 
-$('pfReg').onclick=()=>{$('howCard').classList.add('hide');openAuth('daftar')};$('pfLogin').onclick=()=>{$('howCard').classList.add('hide');openAuth('masuk')};
-function accCityIntro(){pfFill();setTimeout(()=>{if(mode==='city')openHow(true)},650)}
+$('pfReg').onclick=()=>{$('accCard').classList.add('hide');openAuth('daftar')};$('pfLogin').onclick=()=>{$('accCard').classList.add('hide');openAuth('masuk')};
+function accCityIntro(){pfFill();setTimeout(()=>{if(mode==='city')openHow()},650)}
 function enterGame(){clearInterval(HOME_OL);$('startCard').classList.add('hide');document.body.classList.remove('atStart');
   if(accNewRun||store.get('swapComic',false)||!ACC||!ACC.comic||HIDDEN_COMICS.has(ACC.comic)||PREVIEW&&!store.get('picked',false)){openSelect();return}
   startCity()}
@@ -2919,7 +3008,7 @@ $('lbBtn').onclick=openLb;$('startLb').onclick=openLb;$('lbClose').onclick=()=>c
 
 /* ---------- keluar akun ---------- */
 function openOut(){if(PREVIEW||!ACC)return;$('outUser').textContent='@'+ACC.username;openModal('outCard','outNo')}
-$('meChip').onclick=()=>{if(mode==='city')openHow(false)};$('outNo').onclick=()=>closeModal('outCard');
+$('meChip').onclick=()=>{if(mode==='city')openLv()};$('outNo').onclick=()=>closeModal('outCard');
 $('outYes').onclick=async()=>{$('outYes').disabled=true;try{await flushPending(false);await rpc('mdc_logout',{p_token:tok()})}catch(e){}wipeLocal();store.set('profile',null);store.set('picked',false);store.set('openLogin',true);location.reload()};
 
 /* ---------- ganti komika ---------- */
@@ -3061,11 +3150,12 @@ function bdgCity(dt,p){bdgCT+=dt;if(bdgCT<.5)return;bdgCT=0;
   if(!hasB('yasril')){if(!yasCh)yasCh=comics.find(c=>c.name==='Yasril');if(yasCh&&!yasCh.hidden){const q=yasCh.g.getWorldPosition(new THREE.Vector3());if(Math.hypot(q.x-p.x,q.z-p.z)<2.2)award('yasril')}}}
 // top-bar button + panel
 function lvRefresh(){const i=myLv(),nx=LEVELS[i+1],cur=LEVELS[i][0];
-  $('lvNum').textContent='Lv '+(i+1);$('lvName').textContent=LEVELS[i][1];
-  const f=nx?Math.max(0,Math.min(1,(career-cur)/(nx[0]-cur))):1;$('lvFill').style.width=(f*100).toFixed(1)+'%';
-  $('lvBtn').setAttribute('aria-label','Level '+(i+1)+', '+LEVELS[i][1]+'. Lihat level dan badge');
+  const f=nx?Math.max(0,Math.min(1,(career-cur)/(nx[0]-cur))):1;$('meLv').textContent=i+1;$('meFill').style.width=(f*100).toFixed(1)+'%';
+  $('meChip').setAttribute('aria-label',dn(chosen)+', level '+(i+1)+' '+LEVELS[i][1]+'. Buka level, badge, dan ganti komika');
   if(!$('lvCard').classList.contains('hide'))lvFill()}
 function lvFill(){const i=myLv(),nx=LEVELS[i+1],cur=LEVELS[i][0],f=n=>n.toLocaleString('id-ID');
+  $('lvAv').src=AV[chosen]||'';$('lvCom').textContent=dn(chosen);$('lvUser').textContent=ACC?'@'+ACC.username:'Tamu';
+  $('lvCareer').textContent='Career score '+f(career)+' · '+(timOpen()?'TIM sudah terbuka':'Menuju TIM: '+pecahCount()+' dari 3 club pecah');
   $('lvTitle').textContent=lvLabel(i);
   const gate=i===LEVELS.length-2&&career>=LEVELS[LEVELS.length-1][0]&&!hasB('timlegend');
   $('lvNext').innerHTML=!nx?'Kamu sudah di puncak. Legenda!':gate?`Skor kamu sudah cukup buat <b>Legenda</b>. Tinggal raih badge <b>Legenda TIM</b> (skor 4.000+ di TIM).`
@@ -3075,7 +3165,7 @@ function lvFill(){const i=myLv(),nx=LEVELS[i+1],cur=LEVELS[i][0],f=n=>n.toLocale
   $('bdgCount').textContent=PROG.badges.length+' dari '+BADGE_N;
   $('bdgList').innerHTML=BADGES.map(([g,L])=>`<h3>${esc(g)} <small>${L.filter(b=>hasB(b[0])).length}/${L.length}</small></h3><div class="bdgGrid">${L.map(b=>{const on=hasB(b[0]);return `<div class="bdg ${on?'on':'off'}" title="${esc(b[3])}"><span class="bi">${on?b[1]:'🔒'}</span><b>${esc(b[2])}</b><small>${esc(b[3])}</small></div>`}).join('')}</div>`).join('')}
 function openLv(){openModal('lvCard','lvClose');lvFill();const c=$('lvCard').querySelector('.card');c.scrollTop=0;setTimeout(()=>{c.scrollTop=0},80)}
-$('lvBtn').onclick=openLv;$('lvClose').onclick=()=>closeModal('lvCard');$('lvX').onclick=()=>closeModal('lvCard');
+$('lvClose').onclick=()=>closeModal('lvCard');$('lvX').onclick=()=>closeModal('lvCard');
 // account hooks: merge server progress on login, clear on logout
 {const h0=hydrate;hydrate=function(p){h0(p);if(p&&p.prog){progMerge(p.prog)}checkAll(true);progSync();lvRefresh()};
  const w0=wipeLocal;wipeLocal=function(){w0();PROG=progNorm(null);progSave();lvRefresh()}}
