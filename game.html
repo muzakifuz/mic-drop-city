@@ -1490,7 +1490,14 @@ function jbNight(A=JB){const D=A.D,G=new THREE.Group(),poolG=new THREE.CircleGeo
     m.scale.set(r,1,r);m.position.set(x,(y!=null?y:hAt(x,z))+.04,z);m.renderOrder=1;G.add(m);return m};
   // lamps, bulbs, stage lights: small soft glows (no big halos)
   const lit=(mi,x,y,z)=>{const mt=D.mats[mi];if(!mt||!mt[3]||(mt[4]||1)<2.5||mt[0]==='#ff7a1a'||mt[0]==='#ffd23f')return;if(mt[0]==='#ffefc8'){spr(x,y,z,glowTex,'#ffe2a8',1.05,.8);pool(x,z,2.1,warm,'#fff1d6',.5);return}spr(x,y,z,glowTex,mt[3],.55,.5);if(y>1.6)pool(x,z,1.25,warm,'#ffffff',.32)};
-  for(const r of D.prims)lit(r[0],r[6],r[7],r[8]);for(const r of D.inst)lit(r[1],r[2],r[3],r[4]);
+  const lit0=lit;const lit2=(mi,x,y,z)=>{const mt=D.mats[mi];if(A===SF&&mt&&mt[0]==='#fff2c2'&&y>3){spr(x,y-.15,z,glowTex,'#ffe7b0',1.4,.9);pool(x,z,3.6,warm,'#fff1d6',.55);return}lit0(mi,x,y,z)};
+  for(const r of D.prims)lit2(r[0],r[6],r[7],r[8]);for(const r of D.inst)lit2(r[1],r[2],r[3],r[4]);for(const r of D.boxes)lit2(r[0],r[5],r[6],r[7]);
+  if(A===SF){const mk=D.markers,dr=mk.SF_HALL_DOOR;   // festival entrance: warm light from the doors, under the canopy, at the gate, sign and halte
+    if(dr){const y=dr[1];pool(dr[0],dr[2]+1.6,6.5,warm,'#ffe2b0',.75,y);for(const dx of[-3.7,0,3.7])spr(dr[0]+dx,y+2,dr[2]+.4,warm,'#ffd9a0',3.2,.75);
+      for(const dx of[-5,-2.5,0,2.5,5])spr(dr[0]+dx,y+3.3,dr[2]+2.8,glowTex,'#fff0c8',.9,.85)}
+    pool(SF_OX,19.2,4.6,warm,'#ffe9c4',.6);spr(SF_OX,4.6,19.4,warm,'#ff9ac0',2.6,.45);
+    const es=mk.SF_ENTRY_SIGN;if(es){pool(es[0],es[2],2.4,warm,'#cfe0ff',.45,es[1]);spr(es[0],es[1]+2.1,es[2],warm,'#ffe9c4',2.2,.5)}
+    const h=mk.SF_HALTE;if(h){pool(h[0],h[2],3,warm,'#fff3d6',.55,h[1]);spr(h[0],h[1]+2.5,h[2],glowTex,'#fff6dc',1.4,.8)}}
   const F=D.markers.FIRE_CENTER;if(F){const gy=hAt(F[0],F[2]);A.fire={sp:spr(F[0],gy+.8,F[2],warm,'#ffffff',1.9,.85),pool:pool(F[0],F[2],2.9,warm,'#ffffff',.7,gy)}}
   const S=D.markers.BIGSTAGE_MIC;if(S){const sy=hAt(S[0],S[2]);A.mic={pool:pool(S[0],S[2],2.4,warm,'#fff0d0',.75,sy),sp:spr(S[0],sy+1.5,S[2],warm,'#fff3dc',1.4,.55)}}
   // lanterns inside the tent doors + a little light spilling out in front
@@ -1820,7 +1827,7 @@ function mapUse(k){if(k===MAPK)return;MBB[MAPK].c=MAPC;const b=MBB[k];MB.x0=b.x0
 function mapReset(k){if(MAPK===k)MAPC=null;else MBB[k].c=null}
 function sfFetch(){if(!SF.loading)SF.loading=loadArea('standupfest.txt').then(J=>{J.__id='sf';J.mats=J.mats.map(m=>typeof m==='number'?W.city.mats[m]:m);J.meshes=J.meshes.map(m=>typeof m==='number'?W.city.meshes[m]:m);SF.D=J;return J}).catch(e=>{SF.loading=null;throw e});return SF.loading}
 function sfBuild(){if(SF.g)return;const D=SF.D,g=new THREE.Group();for(const c of D.cols)if(c[4]>2.2&&c[4]<90&&c[2]*c[3]>=5)BIGCOLS.push(c.slice(0,4));buildStatic(D,g,{fade:true});g.visible=false;g.userData.keep=true;city.add(g);SF.g=g;
-  {const k=GRIDK;gridUse('sf');bakeHeights(D);gridUse(k)}for(const c of D.cols)addCol(c);OCC=null;mapReset('sf');jbNight(SF)}
+  {const k=GRIDK;gridUse('sf');bakeHeights(D);jbNight(SF);gridUse(k)}for(const c of D.cols)addCol(c);OCC=null;mapReset('sf')}
 async function sfEnter(){JB.busy=true;mode='fade';$('fade').classList.add('on');
   try{await Promise.all([sfFetch(),new Promise(r=>setTimeout(r,480))]);sfBuild();setArea('sf');jbJump(SF_SPAWN_X,SF_ROAD_Z,Math.PI/2)}
   catch(e){console.warn(e);if(AREA!=='city')setArea('city');jbJump(SF_BACK_X,SF_BACK_Z,-Math.PI/2);toast('StandupIndie Festival belum kebuka, coba lagi ya')}
