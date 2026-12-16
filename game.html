@@ -372,10 +372,10 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 #menuDrop .mDivider{border:0;border-top:2px dashed rgba(35,20,43,.18);margin:3px 6px;width:auto}
 .lvMe{display:flex;align-items:center;gap:12px;padding:0 34px 12px 0;border-bottom:2px dashed rgba(35,20,43,.15);margin-bottom:10px}
 .lvMe img{width:58px;height:58px;border-radius:12px;border:3px solid var(--ink);background:#efe6ff;object-fit:cover}
-.lvMeT{flex:1;min-width:0;display:flex;flex-direction:column}.lvMeT b{font-family:Bungee,sans-serif;font-size:20px;line-height:1.1}.lvMeT small{font-weight:700;opacity:.7}
+.lvMeT{flex:0 1 auto;min-width:0;display:flex;flex-direction:column}.lvMeT b{font-family:Bungee,sans-serif;font-size:20px;line-height:1.1}.lvMeT small{font-weight:700;opacity:.7}
 .lvCareer{margin:0 0 10px;font-weight:700;font-size:.92em;opacity:.85}
 .volRow input{flex:1;min-width:0;accent-color:#ff3d7f;height:22px;cursor:pointer}.volRow{gap:12px}.volRow .pfK{margin:0}
-.setTabs{margin:4px 0 10px}#accCard .card,#ctlCard .card{position:relative}
+.setTabs{margin:4px 0 10px;display:flex!important;grid-template-columns:none!important}.setTabs>button{flex:1 1 0;min-width:0}.setTabs>button.hide{display:none!important}#accCard.editing #accOk{display:none}#hint{display:none!important}@media (pointer:fine){#olChip{bottom:14px!important}}#accCard .card,#ctlCard .card{position:relative}
 #accCard .pfForm label{margin-top:8px}
 #actBtn{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border:3px solid var(--ink);border-radius:999px;background:#fffaf0;box-shadow:4px 4px 0 var(--ink);font:800 15px Nunito,sans-serif;color:var(--ink);cursor:pointer}
 #actBtn.hide{display:none}#actBtn:active{transform:translate(calc(-50% + 2px),2px);box-shadow:2px 2px 0 var(--ink)}
@@ -2887,38 +2887,39 @@ $('howOk').onclick=()=>closeModal('howCard');
 
 const fmtD=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
 function pfFill(){$('howAv').src=AV[chosen]||'';$('howComic').textContent=dn(chosen);$('howWho').textContent=ACC?'@'+ACC.username+' main sebagai':'Kamu main sebagai';
-  $('pfUser').textContent=ACC?'@'+ACC.username:'Tamu';$('accMem').classList.toggle('hide',!ACC);$('accGuest').classList.toggle('hide',!!ACC);$('pwForm').classList.add('hide');$('pwNote').classList.add('hide');
+  $('pfUser').textContent=ACC?'@'+ACC.username:'Tamu';$('accMem').classList.toggle('hide',!ACC);$('accGuest').classList.toggle('hide',!!ACC);$('pwForm').classList.add('hide');$('pwNote').classList.add('hide');$('accCard').classList.remove('editing');
   $('pfForm').classList.add('hide');$('pfNote').classList.add('hide')}
 function openHow(){pfFill();openModal('howCard','howOk')}
 function openAcc(){pfFill();openModal('accCard',ACC?'pfEdit':'pfReg')}
 $('accX').onclick=()=>closeModal('accCard');$('accOk').onclick=()=>closeModal('accCard');
-$('pwEdit').onclick=()=>{$('pwNote').classList.add('hide');const f=$('pwForm');f.classList.remove('hide','bad');$('pwHint').textContent='Minimal 8 karakter. Perangkat lain yang lagi login bakal keluar otomatis.';for(const i of['pwOld','pwNew','pwNew2'])$(i).value='';$('pwOld').focus()};
-$('pwCancel').onclick=()=>{$('pwForm').classList.add('hide');$('pwEdit').focus()};
+$('pwEdit').onclick=()=>{$('pwNote').classList.add('hide');const f=$('pwForm');f.classList.remove('hide','bad');$('pwHint').textContent='Minimal 8 karakter. Perangkat lain yang lagi login bakal keluar otomatis.';for(const i of['pwOld','pwNew','pwNew2'])$(i).value='';$('pfForm').classList.add('hide');accEd();$('pwOld').focus()};
+$('pwCancel').onclick=()=>{$('pwForm').classList.add('hide');accEd();$('pwEdit').focus()};
 $('pwForm').addEventListener('submit',async e=>{e.preventDefault();if($('pwSave').disabled||!ACC)return;const f=$('pwForm'),o=$('pwOld').value,n=$('pwNew').value,n2=$('pwNew2').value;
   const bad=(t,el)=>{f.classList.add('bad');$('pwHint').textContent=t;(el||$('pwNew')).focus()};
   if(!o)return bad('Isi password kamu sekarang dulu.',$('pwOld'));if(n.length<8)return bad('Password baru minimal 8 karakter.');if(n!==n2)return bad('Password baru dan ulangannya belum sama.',$('pwNew2'));if(n===o)return bad('Password baru harus beda dari yang sekarang.');
   $('pwSave').disabled=true;const old=$('pwSave').textContent;$('pwSave').textContent='Sebentar…';
-  try{await rpc('mdc_change_password',{p_token:store.get('token',null),p_old:o,p_new:n});f.classList.add('hide');const m=$('pwNote');m.textContent='✓ Password kamu sudah diganti.';m.style.color='';m.classList.remove('hide');$('pwEdit').focus()}
+  try{await rpc('mdc_change_password',{p_token:store.get('token',null),p_old:o,p_new:n});f.classList.add('hide');accEd();const m=$('pwNote');m.textContent='✓ Password kamu sudah diganti.';m.style.color='';m.classList.remove('hide');$('pwEdit').focus()}
   catch(err){const c=err.code;if(c==='WRONG_PASSWORD')bad('Password sekarang salah.',$('pwOld'));else if(c==='LOCKED')bad('Terlalu banyak salah. Coba lagi 5 menit lagi.',$('pwOld'));else if(c==='BAD_PASSWORD')bad('Password baru harus 8–72 karakter.');else if(c==='NO_SESSION')bad('Sesi kamu habis. Login ulang dulu ya.');else bad(c==='NET'?'Koneksi putus. Coba lagi ya.':'Gagal ganti password. Coba lagi ya.')}
   finally{$('pwSave').disabled=false;$('pwSave').textContent=old;for(const i of['pwOld','pwNew','pwNew2'])$(i).value=''}});
 function pfMsg(t,bad){const n=$('pfNote');n.textContent=t;n.style.color=bad?'#c01f45':'';n.classList.remove('hide')}
 $('pfEdit').onclick=()=>{if(!ACC)return;const w=ACC.rename_at&&new Date(ACC.rename_at);
   if(w&&w>new Date()){pfMsg('Username bisa diganti lagi mulai '+fmtD(w)+'.',true);return}
-  $('pfNote').classList.add('hide');$('pfForm').classList.remove('hide','bad');$('pfHint').textContent='3–15 huruf, angka, atau _. Habis diganti, login pakai username baru. Bisa diganti lagi 30 hari kemudian.';
+  $('pfNote').classList.add('hide');$('pfForm').classList.remove('hide','bad');$('pwForm').classList.add('hide');accEd();$('pfHint').textContent='3–15 huruf, angka, atau _. Habis diganti, login pakai username baru. Bisa diganti lagi 30 hari kemudian.';
   $('pfNew').value=ACC.username;$('pfNew').focus();$('pfNew').select()};
-$('pfCancel').onclick=()=>{$('pfForm').classList.add('hide');$('pfEdit').focus()};
+$('pfCancel').onclick=()=>{$('pfForm').classList.add('hide');accEd();$('pfEdit').focus()};
+function accEd(){$('accCard').classList.toggle('editing',!$('pfForm').classList.contains('hide')||!$('pwForm').classList.contains('hide'))}
 $('pfForm').addEventListener('submit',async e=>{e.preventDefault();if($('pfSave').disabled||!ACC)return;const u=$('pfNew').value.trim(),f=$('pfForm');
   const bad=t=>{f.classList.add('bad');$('pfHint').textContent=t;$('pfNew').focus()};
   if(u===ACC.username)return bad('Itu username kamu sekarang. Ketik yang baru.');
   if(!/^[A-Za-z0-9_]{3,15}$/.test(u))return bad('Pakai 3–15 huruf, angka, atau _. Tanpa spasi.');
   $('pfSave').disabled=true;const old=$('pfSave').textContent;$('pfSave').textContent='Sebentar…';
   try{const p=await rpc('mdc_rename',{p_token:store.get('token',null),p_username:u});ACC=p;store.set('profile',p);meLabel();pfFill();
-    pfMsg('✓ Username kamu sekarang @'+p.username+'. Login berikutnya pakai username ini ya.');$('pfEdit').focus()}
+    accEd();pfMsg('✓ Username kamu sekarang @'+p.username+'. Login berikutnya pakai username ini ya.');$('pfEdit').focus()}
   catch(err){const c=err.code;
     if(c==='USERNAME_TAKEN')bad(`Username sudah dipakai. Coba ${u.slice(0,14)}2?`);
     else if(c==='RUDE_USERNAME')bad('Username ini nggak bisa dipakai. Pilih yang lain ya.');
     else if(c==='BAD_USERNAME')bad('Pakai 3–15 huruf, angka, atau _. Tanpa spasi.');
-    else if(c==='RENAME_WAIT'){f.classList.add('hide');pfMsg('Kamu baru ganti username. Tunggu 30 hari dulu ya.',true)}
+    else if(c==='RENAME_WAIT'){f.classList.add('hide');accEd();pfMsg('Kamu baru ganti username. Tunggu 30 hari dulu ya.',true)}
     else if(c==='NO_SESSION')bad('Sesi kamu habis. Login ulang dulu ya.');
     else bad(c==='NET'?'Koneksi putus. Coba lagi ya.':'Gagal ganti username. Coba lagi ya.')}
   finally{$('pfSave').disabled=false;$('pfSave').textContent=old}});
