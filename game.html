@@ -1519,12 +1519,15 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   const rest=shuf([...Object.keys(JBC),'Yasril'].filter(k=>fixed[k]===undefined&&!out.some(c=>c.name===k)));
   const seats=shuf(Object.keys(M).filter(k=>k.startsWith('AUD_SEAT_')&&+k.slice(9)>25)).map(k=>M[k]);
   const tents=shuf(Object.keys(M).filter(k=>/^CAMP_/.test(k)).map(k=>M[k]).filter(m=>clear(m)&&far(m[0],m[2],1.2)));
+  const open=[[-83,-149.5,'talk'],[-81.6,-150.4,'talk'],[-77.5,-145.5,'look']],gate=[[-112.6,-141.2],[-117.6,-141.2]];   // open ground between food court, audience and tents + just inside the gate
   const park=[[-124,-161.2],[-112,-152.8],[-106,-161.2],[-115.1,-157],[-106,-152.8],[-121,-157.3],[-124,-152.8],[-109.2,-157]];
-  let n=0;const nA=Math.round(rest.length*.38),nT=Math.round(rest.length*.33);
-  for(const k of rest){let done=null;
-    if(n<nA&&seats.length){const m=seats.shift();done=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}
-    else if(n<nA+nT&&tents.length){const m=tents.find(m=>far(m[0],m[2],1.6));if(m){tents.splice(tents.indexOf(m),1);done=put(k,m[0],m[2],m[3],MODES[Math.floor(rnd()*MODES.length)])}}
-    else{const q=park.find(q=>far(q[0],q[1],1.6));if(q){park.splice(park.indexOf(q),1);const ry=rnd()*Math.PI*2;done=put(k,q[0],q[1],ry,['talk','look','idle'][Math.floor(rnd()*3)])}}
+  const grp=['seat','seat','seat','tent','tent','tent','open','open','open','gate','gate'];let n=0;
+  for(const k of rest){let done=null;const g=grp[n]||'park';
+    if(g==='seat'&&seats.length){const m=seats.shift();done=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}
+    else if(g==='tent'&&tents.length){const m=tents.find(m=>far(m[0],m[2],1.6));if(m){tents.splice(tents.indexOf(m),1);done=put(k,m[0],m[2],m[3],MODES[Math.floor(rnd()*MODES.length)])}}
+    else if(g==='open'&&open.length){const q=open.shift();done=put(k,q[0],q[1],q[2]==='talk'?face(q[0],q[1],q[0]>-82.5?-83:-81.6,q[0]>-82.5?-149.5:-150.4):rnd()*Math.PI*2,q[2])}
+    else if(g==='gate'&&gate.length){const q=gate.shift();done=put(k,q[0],q[1],face(q[0],q[1],-115.1,-134),'idle')}
+    else{const q=park.find(q=>far(q[0],q[1],1.6));if(q){park.splice(park.indexOf(q),1);done=put(k,q[0],q[1],rnd()*Math.PI*2,['talk','look','idle'][Math.floor(rnd()*3)])}}
     n++;if(done)continue;
     // nothing left in that group: open ground inside the festival, clear of tents, stages and the pond
     const pt={x:0,z:0};let x=0,z=0,ok=false;
