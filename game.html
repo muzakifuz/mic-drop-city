@@ -1479,7 +1479,7 @@ function handMic(){const g=new THREE.Group(),h=new THREE.Mesh(new THREE.Cylinder
 function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const D0=JB.D,M=JB.D.markers,ks=p=>Object.keys(M).filter(k=>k.startsWith(p)),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
   const clear=k=>{const m=M[k];return D0.cols.every(c=>Math.max(Math.abs(m[0]-c[0])-c[2],Math.abs(m[2]-c[1])-c[3])>.5)};
   const plan=[...ks('FNB_SELLER').filter(k=>k!=='FNB_SELLER_2').map(k=>[k,'talk']),...ks('FISH_').filter(k=>k!=='FISH_1').map(k=>[k,'sit',.42,.3]),
-    ...mix(ks('FIRE_').filter(k=>!['FIRE_CENTER','FIRE_1','FIRE_4'].includes(k))).slice(0,4).map(k=>[k,'sit']),...mix(ks('FOODCOURT_').filter(k=>!['FOODCOURT_2','FOODCOURT_3','FOODCOURT_8'].includes(k))).slice(0,5).map(k=>[k,'sit']),
+    ...mix(ks('FIRE_').filter(k=>!['FIRE_CENTER','FIRE_1','FIRE_4'].includes(k))).slice(0,4).map(k=>[k,'sit']),...mix(ks('FOODCOURT_').filter(k=>!['FOODCOURT_1','FOODCOURT_2','FOODCOURT_3','FOODCOURT_7','FOODCOURT_8'].includes(k))).slice(0,5).map(k=>[k,'sit']),
     ...mix(ks('AUD_SEAT_').filter(k=>+k.slice(9)<=24)).slice(0,12).map(k=>[k,'sit']),...mix(ks('AUDIENCE_').filter(clear)).slice(0,3).map(k=>[k,pick(['look','clap','listen'])]),
     ...mix(ks('CAMP').filter(clear).filter(k=>!['CAMP_X2','CAMP_X3','CAMP_X6','CAMP_7'].includes(k))).slice(0,3).map(k=>[k,pick(['talk','look','idle'])])];
   const SOIL=-.05;
@@ -1507,7 +1507,7 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   {const x=-91.3,z=-146.3;fixed.LevoSanuse=put('LevoSanuse',x,z,face(x,z,-99.6,-158.5),'idle')}   // near the tree between the blue tent and the ticket booth
   {const m=M.CAMP_X1;if(m)fixed.FahroPurnomu=put('FahroPurnomu',m[0],m[2],m[3],'talk')}   // by a tent
   {const S=M.FNB_SELLER_3;if(S){const x=S[0],z=S[2]+2.3;fixed.Musdalifo=put('Musdalifo',x,z,face(x,z,S[0],S[2]),'talk')}}   // in front of the food stalls
-  for(const[k,f]of[['NenengWulondore','AUD_SEAT_30'],['Sapor','AUD_SEAT_25']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // audience seats
+  for(const[k,f]of[['NenengWulondore','FOODCOURT_1'],['Sapor','AUD_SEAT_25']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // Noneng at the food court table by the Sate stall, Sapor on an audience seat
   {const x=-125,z=-152.6;fixed.Yasril=put('Yasril',x,z,face(x,z,-127.1,-152.5),'look')}   // next to the black car, left end of the parking
   {const x=-110.8,z=-146.1;fixed.Gilcak=put('Gilcak',x,z,Math.PI,'moto',{seat:.8,noCol:true})}   // on a parked motorbike, next to Yosrel
   {const a=[-124,-135.6],b=[-122.9,-136.7];fixed.KangRepay=put('KangRepay',a[0],a[1],face(a[0],a[1],b[0],b[1]),'talk');fixed.Dwek=put('Dwek',b[0],b[1],face(b[0],b[1],a[0],a[1]),'talk')}   // chatting under the tree left of the gate road
