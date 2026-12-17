@@ -1487,7 +1487,7 @@ function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const D0=
     if(md==='sit'){const g=gy!=null?gy:SOIL;place(c,m[0],m[2],m[3],g);c.mode='sit';c.seat=seat||Math.max(.3,m[1]-g)}
     else{let ry=m[3];if(k==='MINISTAGE_MIC'&&M.FIRE_CENTER)ry=Math.atan2(M.FIRE_CENTER[0]-m[0],M.FIRE_CENTER[2]-m[2]);place(c,m[0],m[2],ry,k==='MINISTAGE_MIC'?m[1]:undefined);c.mode=md;addStatic(c)}out.push(c)}return out}
 
-// Jambore comics: Duno + Firza fish at the pond, Praz sells food (Aje buys), Fajar + Dewangga by the campfire, Alwi by the stage, the rest on audience seats / by the tents / in the parking lot (seeded)
+// Jambore comics: Duno + Firza fish at the pond, Praz sells food (Aje buys), Fajar + Dewangga by the campfire, Alwi by the stage, Dodot in the woods by the pond, the rest on audience seats / by the tents / in the parking lot (seeded)
 function fishGear(x,y,z){const g=new THREE.Group(),wd=M('#7a5634',{roughness:.9}),rod=M('#3a2c28',{roughness:.6});
   const st=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.42,10),wd);st.position.set(x,y+.21,z);g.add(st);
   const L=3.4,a=Math.PI/2-.55,r=new THREE.Mesh(new THREE.CylinderGeometry(.01,.03,L,6),rod);r.rotation.z=-a;r.position.set(x+.25+Math.sin(a)*L/2,y+.75+Math.cos(a)*L/2,z);g.add(r);
@@ -1497,15 +1497,17 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   let sd=20261217;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};const MODES=['idle','look','talk','idle','listen'];
   const taken=JB.npcs.map(c=>[c.g.position.x,c.g.position.z]);for(const k of['BIGSTAGE_MIC','MINISTAGE_MIC','FIRE_CENTER','SPAWN'])if(M[k])taken.push([M[k][0],M[k][2]]);
   const put=(k,x,z,ry,md,ex)=>{if(!(k in COMICS))return null;const c=comic(k,x,z,ry,md,ex);if(!c)return null;c.jb=true;c.ph+=rnd()*6;if(k===chosen)comicHide(c,true);taken.push([x,z]);out.push(c);return c};
-  const fixed={},SOIL=-.05;
+  const fixed={},SOIL=-.05,far=(x,z,r)=>taken.every(([a,b])=>Math.hypot(x-a,z-b)>r);
   {const S=M.FISH_1;if(S)fixed.DunoPradono=put('DunoPradono',S[0],S[2],S[3],'sit',{y:.3,seat:.42})}   // Duno fishes from the jetty (stool + rod are in the blend)
   {const P=JB.pond&&JB.pond.bb;if(P){const x=P[0]-.75,z=(P[2]+P[3])/2+.3,y=hAt(x,z);fixed.FirzoValozo=put('FirzoValozo',x,z,Math.PI/2,'sit',{y,seat:.42});JB.g.add(fishGear(x,y,z))}}   // Firza: other side of the pond
   {const S=M.FNB_SELLER_2;if(S){fixed.PrazTegoh=put('PrazTegoh',S[0],S[2],S[3],'talk');const x=S[0]+.6,z=S[2]+2.3;fixed.AjeBetawe=put('AjeBetawe',x,z,face(x,z,S[0],S[2]),'talk')}}   // Praz sells, Aje buys
   for(const[k,f]of[['FajorMukte','FIRE_1'],['Dewongga','FIRE_2']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // by the campfire
   {const x=-63.05,z=-169.6;fixed.AlweShihob=put('AlweShihob',x,z,face(x,z,-57.6,-165),'idle')}   // by the big stage's front pillar: just finished building it
+  {const P=JB.pond&&JB.pond.bb;if(P){const pt={x:0,z:0},cx=(P[0]+P[1])/2,cz=(P[2]+P[3])/2;   // Dodot: slow living in the woods by the pond, violin in hand
+    for(const[x,z]of[[cx,P[2]-1.8],[cx-3,P[2]-1.9],[cx+3,P[2]-1.9],[cx-1.5,P[2]-2.8],[P[0]-1.6,P[2]-.8]]){pt.x=x;pt.z=z;if(collide(pt,.6)||!far(x,z,1.5))continue;fixed.DoditMulyanto=put('DoditMulyanto',x,z,face(x,z,cx,cz),'idle');break}}}
   for(const k of['UmomDamkor','CeceUpot','RendraDana'])fixed[k]=null;   // Umem + Rendra at Standupfest, Upit rides round the city
   // the rest: some on the audience seats, some by the tents, some in the parking lot (seeded)
-  const clear=m=>JB.D.cols.every(c=>Math.max(Math.abs(m[0]-c[0])-c[2],Math.abs(m[2]-c[1])-c[3])>.5),far=(x,z,r)=>taken.every(([a,b])=>Math.hypot(x-a,z-b)>r);
+  const clear=m=>JB.D.cols.every(c=>Math.max(Math.abs(m[0]-c[0])-c[2],Math.abs(m[2]-c[1])-c[3])>.5);
   const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const rest=shuf([...Object.keys(JBC),'Yasril'].filter(k=>fixed[k]===undefined&&!out.some(c=>c.name===k)));
   const seats=shuf(Object.keys(M).filter(k=>k.startsWith('AUD_SEAT_')&&+k.slice(9)>24)).map(k=>M[k]);
@@ -1689,7 +1691,7 @@ function spawnPeople(){
     N('Reynaldo',-32.4,28.6,(x,z)=>face(x,z,-34.6,28.6),'idle');                                      // motorbike parking beside Mad for Punch
     F('Rizko',-64.2,-3.55,0,'idle');
     F('GozmanSage',-107.4,22.7,face(-107.4,22.7,-106.4,27),'talk');                                 // at the door of his corner house (north-west, by the crosswalk)
-    F('DoditMulyanto',-57.6,-46.2,face(-57.6,-46.2,-57,-40),'idle');                                // slow living at the woods edge, past Salviandu's driveway (neighbourhood south-east corner)
+    FIX.DoditMulyanto=1;                                                                             // lives in the Jambore woods by the pond (jamboreComics)
     {const ax=4.4,az=47.45,c=F('AlemanAko',ax,az,face(ax,az,ax+1,az-.25),'talk');                     // grass verge south of the ring road below TIM, chatting with two locals
      for(const[x,z,md]of[[ax+1.15,az-.35,'listen'],[ax+.75,az+.45,'talk']]){const n=makeNPC();place(n,x,z,face(x,z,ax+.5,az));n.mode=md;addStatic(n,.35)}}                                                                 // in front of his house
     F('Igeg',-111.1,-36.3,face(-111.1,-36.3,-106,-32),'look');     // corner sidewalk by the porch house                                         // by the red scooter beside a house
