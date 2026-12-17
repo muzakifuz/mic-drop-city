@@ -1504,6 +1504,11 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   {const m=M.TICKET_STAFF;if(m)fixed.AjeBetawe=put('AjeBetawe',m[0],m[2],m[3],'idle')}   // Aje works the ticket booth
   for(const[k,f]of[['FajorMukte','FIRE_1'],['Dewongga','FIRE_2']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // by the campfire
   for(const[k,f]of[['NuroZhafiro','FOODCOURT_8'],['DickoDefie','FOODCOURT_3'],['RafloArrasyed','FOODCOURT_2']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // food court, each at their own table
+  {const x=-92.2,z=-160.2;fixed.LevoSanuse=put('LevoSanuse',x,z,face(x,z,-93.5,-161.5),'idle')}   // by the trash bins
+  {const m=M.CAMP_X1;if(m)fixed.FahroPurnomu=put('FahroPurnomu',m[0],m[2],m[3],'talk')}   // by a tent
+  {const S=M.FNB_SELLER_3;if(S){const x=S[0],z=S[2]+2.3;fixed.Musdalifo=put('Musdalifo',x,z,face(x,z,S[0],S[2]),'talk')}}   // in front of the food stalls
+  {const m=M.AUD_SEAT_25;if(m)fixed.NenengWulondore=put('NenengWulondore',m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // audience seat
+  {const x=-112.2,z=-148.3;fixed.Yasril=put('Yasril',x,z,face(x,z,-110.8,-146.3),'look')}   // next to the motorbikes
   {const x=-63.05,z=-169.6;fixed.AlweShihob=put('AlweShihob',x,z,face(x,z,-57.6,-165),'idle')}   // by the big stage's front pillar: just finished building it
   {const P=JB.pond&&JB.pond.bb;if(P){const pt={x:0,z:0},cx=(P[0]+P[1])/2,cz=(P[2]+P[3])/2;   // Dodot: slow living in the woods by the pond, violin in hand
     for(const[x,z]of[[cx,P[2]-1.8],[cx-3,P[2]-1.9],[cx+3,P[2]-1.9],[cx-1.5,P[2]-2.8],[P[0]-1.6,P[2]-.8]]){pt.x=x;pt.z=z;if(collide(pt,.6)||!far(x,z,1.5))continue;fixed.DoditMulyanto=put('DoditMulyanto',x,z,face(x,z,cx,cz),'idle');break}}}
@@ -1512,7 +1517,7 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   const clear=m=>JB.D.cols.every(c=>Math.max(Math.abs(m[0]-c[0])-c[2],Math.abs(m[2]-c[1])-c[3])>.5);
   const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const rest=shuf([...Object.keys(JBC),'Yasril'].filter(k=>fixed[k]===undefined&&!out.some(c=>c.name===k)));
-  const seats=shuf(Object.keys(M).filter(k=>k.startsWith('AUD_SEAT_')&&+k.slice(9)>24)).map(k=>M[k]);
+  const seats=shuf(Object.keys(M).filter(k=>k.startsWith('AUD_SEAT_')&&+k.slice(9)>25)).map(k=>M[k]);
   const tents=shuf(Object.keys(M).filter(k=>/^CAMP_/.test(k)).map(k=>M[k]).filter(m=>clear(m)&&far(m[0],m[2],1.2)));
   const park=[[-124,-161.2],[-112,-152.8],[-106,-161.2],[-115.1,-157],[-106,-152.8],[-121,-157.3],[-124,-152.8],[-109.2,-157]];
   let n=0;const nA=Math.round(rest.length*.38),nT=Math.round(rest.length*.33);
