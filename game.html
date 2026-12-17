@@ -1479,9 +1479,9 @@ function handMic(){const g=new THREE.Group(),h=new THREE.Mesh(new THREE.Cylinder
 function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const D0=JB.D,M=JB.D.markers,ks=p=>Object.keys(M).filter(k=>k.startsWith(p)),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
   const clear=k=>{const m=M[k];return D0.cols.every(c=>Math.max(Math.abs(m[0]-c[0])-c[2],Math.abs(m[2]-c[1])-c[3])>.5)};
   const plan=[...ks('FNB_SELLER').filter(k=>k!=='FNB_SELLER_2').map(k=>[k,'talk']),...ks('FISH_').filter(k=>k!=='FISH_1').map(k=>[k,'sit',.42,.3]),
-    ...mix(ks('FIRE_').filter(k=>!['FIRE_CENTER','FIRE_1','FIRE_2'].includes(k))).slice(0,4).map(k=>[k,'sit']),...mix(ks('FOODCOURT_').filter(k=>!['FOODCOURT_2','FOODCOURT_3','FOODCOURT_8'].includes(k))).slice(0,5).map(k=>[k,'sit']),
+    ...mix(ks('FIRE_').filter(k=>!['FIRE_CENTER','FIRE_1','FIRE_4'].includes(k))).slice(0,4).map(k=>[k,'sit']),...mix(ks('FOODCOURT_').filter(k=>!['FOODCOURT_2','FOODCOURT_3','FOODCOURT_8'].includes(k))).slice(0,5).map(k=>[k,'sit']),
     ...mix(ks('AUD_SEAT_').filter(k=>+k.slice(9)<=24)).slice(0,12).map(k=>[k,'sit']),...mix(ks('AUDIENCE_').filter(clear)).slice(0,3).map(k=>[k,pick(['look','clap','listen'])]),
-    ...mix(ks('CAMP').filter(clear)).slice(0,3).map(k=>[k,pick(['talk','look','idle'])]),['MINISTAGE_MIC','talk']];
+    ...mix(ks('CAMP').filter(clear)).slice(0,3).map(k=>[k,pick(['talk','look','idle'])])];
   const SOIL=-.05;
   for(const [k,md,seat,gy] of plan){const m=M[k];if(!m)continue;const c=makeNPC();
     if(md==='sit'){const g=gy!=null?gy:SOIL;place(c,m[0],m[2],m[3],g);c.mode='sit';c.seat=seat||Math.max(.3,m[1]-g)}
@@ -1500,15 +1500,21 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   const fixed={},SOIL=-.05,far=(x,z,r)=>taken.every(([a,b])=>Math.hypot(x-a,z-b)>r);
   {const S=M.FISH_1;if(S)fixed.DunoPradono=put('DunoPradono',S[0],S[2],S[3],'sit',{y:.3,seat:.42})}   // Duno fishes from the jetty (stool + rod are in the blend)
   {const P=JB.pond&&JB.pond.bb;if(P){const x=P[0]-.75,z=(P[2]+P[3])/2+.3,y=hAt(x,z);fixed.FirzoValozo=put('FirzoValozo',x,z,Math.PI/2,'sit',{y,seat:.42});JB.g.add(fishGear(x,y,z))}}   // Firza: other side of the pond
-  {const S=M.FNB_SELLER_2;if(S)fixed.PrazTegoh=put('PrazTegoh',S[0],S[2],S[3],'talk')}   // Praz sells food
-  {const m=M.TICKET_STAFF;if(m)fixed.AjeBetawe=put('AjeBetawe',m[0],m[2],m[3],'idle')}   // Aje works the ticket booth
-  for(const[k,f]of[['FajorMukte','FIRE_1'],['Dewongga','FIRE_2']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // by the campfire
+  {const S=M.FNB_SELLER_2;if(S)fixed.PrazTegoh=put('PrazTegoh',S[0],S[2]+1.9,0,'talk')}   // Praz sells food, standing in front of his stall so he can be seen
+  {const m=M.TICKET_STAFF;if(m)fixed.AjeBetawe=put('AjeBetawe',m[0],m[2]+2.6,0,'idle')}   // Aje in front of the ticket booth
+  for(const[k,f]of[['FajorMukte','FIRE_1'],['Dewongga','FIRE_4']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // by the campfire
   for(const[k,f]of[['NuroZhafiro','FOODCOURT_8'],['DickoDefie','FOODCOURT_3'],['RafloArrasyed','FOODCOURT_2']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // food court, each at their own table
   {const x=-92.2,z=-160.2;fixed.LevoSanuse=put('LevoSanuse',x,z,face(x,z,-93.5,-161.5),'idle')}   // by the trash bins
   {const m=M.CAMP_X1;if(m)fixed.FahroPurnomu=put('FahroPurnomu',m[0],m[2],m[3],'talk')}   // by a tent
   {const S=M.FNB_SELLER_3;if(S){const x=S[0],z=S[2]+2.3;fixed.Musdalifo=put('Musdalifo',x,z,face(x,z,S[0],S[2]),'talk')}}   // in front of the food stalls
   {const m=M.AUD_SEAT_25;if(m)fixed.NenengWulondore=put('NenengWulondore',m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // audience seat
   {const x=-112.2,z=-148.3;fixed.Yasril=put('Yasril',x,z,face(x,z,-110.8,-146.3),'look')}   // next to the motorbikes
+  {const x=-110.8,z=-146.1;fixed.Gilcak=put('Gilcak',x,z,Math.PI,'moto',{seat:.8,noCol:true})}   // on a parked motorbike, next to Yosrel
+  for(const[k,x]of[['KangRepay',-112.6],['Dwek',-117.6]]){const z=-136.2;fixed[k]=put(k,x,z,face(x,z,x,-131),'idle')}   // in front of the gate
+  {const m=M.MINISTAGE_MIC,F=M.FIRE_CENTER;if(m)fixed.DutaTrioji=put('DutaTrioji',m[0],m[2],F?face(m[0],m[2],F[0],F[2]):m[3],'talk',{y:m[1]})}   // Duta presents on the small stage by the campfire
+  {const a=[-78.1,-145.2],b=[-76.9,-145.9];fixed.YudoKeleng=put('YudoKeleng',a[0],a[1],face(a[0],a[1],b[0],b[1]),'talk');fixed.HeroHoreh=put('HeroHoreh',b[0],b[1],face(b[0],b[1],a[0],a[1]),'talk')}   // Yudo chatting with Heri (open ground between tents and food court)
+  {const nn=M.AUD_SEAT_25,used=[];for(const k of['RaysMarasabese','DanyBelor','JuyPurwotu']){const sk=Object.keys(M).filter(q=>q.startsWith('AUD_SEAT_')&&+q.slice(9)>25).find(q=>{const m=M[q];return(!nn||Math.hypot(m[0]-nn[0],m[2]-nn[2])>3.5)&&used.every(u=>Math.hypot(m[0]-u[0],m[2]-u[2])>2.2)&&far(m[0],m[2],.8)});
+    if(!sk)continue;const m=M[sk];used.push(m);fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}}   // audience seats, away from Neneng
   {const x=-63.05,z=-169.6;fixed.AlweShihob=put('AlweShihob',x,z,face(x,z,-57.6,-165),'idle')}   // by the big stage's front pillar: just finished building it
   {const P=JB.pond&&JB.pond.bb;if(P){const pt={x:0,z:0},cx=(P[0]+P[1])/2,cz=(P[2]+P[3])/2;   // Dodot: slow living in the woods by the pond, violin in hand
     for(const[x,z]of[[cx,P[2]-1.8],[cx-3,P[2]-1.9],[cx+3,P[2]-1.9],[cx-1.5,P[2]-2.8],[P[0]-1.6,P[2]-.8]]){pt.x=x;pt.z=z;if(collide(pt,.6)||!far(x,z,1.5))continue;fixed.DoditMulyanto=put('DoditMulyanto',x,z,face(x,z,cx,cz),'idle');break}}}
@@ -1519,11 +1525,11 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   const rest=shuf([...Object.keys(JBC),'Yasril'].filter(k=>fixed[k]===undefined&&!out.some(c=>c.name===k)));
   const seats=shuf(Object.keys(M).filter(k=>k.startsWith('AUD_SEAT_')&&+k.slice(9)>25)).map(k=>M[k]);
   const tents=shuf(Object.keys(M).filter(k=>/^CAMP_/.test(k)).map(k=>M[k]).filter(m=>clear(m)&&far(m[0],m[2],1.2)));
-  const open=[[-83,-149.5,'talk'],[-81.6,-150.4,'talk'],[-77.5,-145.5,'look']],gate=[[-112.6,-141.2],[-117.6,-141.2]];   // open ground between food court, audience and tents + just inside the gate
+  const open=[[-83,-149.5,'talk'],[-81.6,-150.4,'talk'],[-73.6,-150.8,'look']],gate=[[-112.6,-141.2],[-117.6,-141.2]];   // open ground between food court, audience and tents + just inside the gate
   const park=[[-124,-161.2],[-112,-152.8],[-106,-161.2],[-115.1,-157],[-106,-152.8],[-121,-157.3],[-124,-152.8],[-109.2,-157]];
   const grp=['seat','seat','seat','tent','tent','tent','open','open','open','gate','gate'];let n=0;
   for(const k of rest){let done=null;const g=grp[n]||'park';
-    if(g==='seat'&&seats.length){const m=seats.shift();done=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}
+    if(g==='seat'&&seats.some(m=>far(m[0],m[2],.8))){const m=seats.find(m=>far(m[0],m[2],.8));seats.splice(seats.indexOf(m),1);done=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}
     else if(g==='tent'&&tents.length){const m=tents.find(m=>far(m[0],m[2],1.6));if(m){tents.splice(tents.indexOf(m),1);done=put(k,m[0],m[2],m[3],MODES[Math.floor(rnd()*MODES.length)])}}
     else if(g==='open'&&open.length){const q=open.shift();done=put(k,q[0],q[1],q[2]==='talk'?face(q[0],q[1],q[0]>-82.5?-83:-81.6,q[0]>-82.5?-149.5:-150.4):rnd()*Math.PI*2,q[2])}
     else if(g==='gate'&&gate.length){const q=gate.shift();done=put(k,q[0],q[1],face(q[0],q[1],-115.1,-134),'idle')}
