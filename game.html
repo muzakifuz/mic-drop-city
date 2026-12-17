@@ -1508,9 +1508,9 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   {const m=M.CAMP_X1;if(m)fixed.FahroPurnomu=put('FahroPurnomu',m[0],m[2],m[3],'talk')}   // by a tent
   {const S=M.FNB_SELLER_3;if(S){const x=S[0],z=S[2]+2.3;fixed.Musdalifo=put('Musdalifo',x,z,face(x,z,S[0],S[2]),'talk')}}   // in front of the food stalls
   {const m=M.AUD_SEAT_25;if(m)fixed.NenengWulondore=put('NenengWulondore',m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // audience seat
-  {const x=-112.2,z=-148.3;fixed.Yasril=put('Yasril',x,z,face(x,z,-110.8,-146.3),'look')}   // next to the motorbikes
+  {const x=-125,z=-152.6;fixed.Yasril=put('Yasril',x,z,face(x,z,-127.1,-152.5),'look')}   // next to the black car, left end of the parking
   {const x=-110.8,z=-146.1;fixed.Gilcak=put('Gilcak',x,z,Math.PI,'moto',{seat:.8,noCol:true})}   // on a parked motorbike, next to Yosrel
-  for(const[k,x]of[['KangRepay',-112.6],['Dwek',-117.6]]){const z=-136.2;fixed[k]=put(k,x,z,face(x,z,x,-131),'idle')}   // in front of the gate
+  {const a=[-124,-135.6],b=[-122.9,-136.7];fixed.KangRepay=put('KangRepay',a[0],a[1],face(a[0],a[1],b[0],b[1]),'talk');fixed.Dwek=put('Dwek',b[0],b[1],face(b[0],b[1],a[0],a[1]),'talk')}   // chatting under the tree left of the gate road
   {const m=M.MINISTAGE_MIC,F=M.FIRE_CENTER;if(m)fixed.DutaTrioji=put('DutaTrioji',m[0],m[2],F?face(m[0],m[2],F[0],F[2]):m[3],'talk',{y:m[1]})}   // Duta presents on the small stage by the campfire
   {const a=[-78.1,-145.2],b=[-76.9,-145.9];fixed.YudoKeleng=put('YudoKeleng',a[0],a[1],face(a[0],a[1],b[0],b[1]),'talk');fixed.HeroHoreh=put('HeroHoreh',b[0],b[1],face(b[0],b[1],a[0],a[1]),'talk')}   // Yudo chatting with Heri (open ground between tents and food court)
   {const nn=M.AUD_SEAT_25,used=[];for(const k of['RaysMarasabese','DanyBelor','JuyPurwotu']){const sk=Object.keys(M).filter(q=>q.startsWith('AUD_SEAT_')&&+q.slice(9)>25).find(q=>{const m=M[q];return(!nn||Math.hypot(m[0]-nn[0],m[2]-nn[2])>3.5)&&used.every(u=>Math.hypot(m[0]-u[0],m[2]-u[2])>2.2)&&far(m[0],m[2],.8)});
@@ -1526,7 +1526,7 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   const seats=shuf(Object.keys(M).filter(k=>k.startsWith('AUD_SEAT_')&&+k.slice(9)>25)).map(k=>M[k]);
   const tents=shuf(Object.keys(M).filter(k=>/^CAMP_/.test(k)).map(k=>M[k]).filter(m=>clear(m)&&far(m[0],m[2],1.2)));
   const open=[[-83,-149.5,'talk'],[-81.6,-150.4,'talk'],[-73.6,-150.8,'look']],gate=[[-112.6,-141.2],[-117.6,-141.2]];   // open ground between food court, audience and tents + just inside the gate
-  const park=[[-124,-161.2],[-112,-152.8],[-106,-161.2],[-115.1,-157],[-106,-152.8],[-121,-157.3],[-124,-152.8],[-109.2,-157]];
+  const park=[[-124,-161.2],[-112,-152.8],[-106,-161.2],[-115.1,-157],[-106,-152.8],[-121,-157.3],[-109.2,-157]];
   const grp=['seat','seat','seat','tent','tent','tent','open','open','open','gate','gate'];let n=0;
   for(const k of rest){let done=null;const g=grp[n]||'park';
     if(g==='seat'&&seats.some(m=>far(m[0],m[2],.8))){const m=seats.find(m=>far(m[0],m[2],.8));seats.splice(seats.indexOf(m),1);done=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}
