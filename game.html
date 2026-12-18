@@ -364,6 +364,7 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 #meAv{width:42px!important;height:42px!important;border-radius:9px;border:2px solid var(--ink);display:block;background:#efe6ff;object-fit:cover}
 #meLv{position:absolute;right:-7px;bottom:-6px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#ffd23f;border:2px solid var(--ink);font:900 11px/16px Nunito,sans-serif;text-align:center;color:var(--ink)}
 #meChip.hide{display:none!important}   /* the grid !important above beat .hide, so the chip showed on stage */
+@media (pointer:fine) and (min-width:900px){body.onStage #meChip.hide{display:grid!important}}   /* desktop: the profile stays top right on stage (nothing to overlap there) */
 #meChip .meTxt{display:flex;flex-direction:column;line-height:1.1;min-width:0}
 #meName{font-family:Bungee,sans-serif;font-size:15px!important;white-space:nowrap}
 #meUser{font-weight:700;font-size:12px;opacity:.75;white-space:nowrap}
