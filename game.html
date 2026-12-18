@@ -1928,14 +1928,14 @@ function sfTick(p){if(JB.busy||mode!=='city')return;
   else if(AREA==='sf'&&p.x<SF_OUT_X)sfExit()}
 function drawWorld(){drawWorld0()}
 function drawWorld0(){const cv=$('wmC');if(!MAPC)bakeMap();const g=cv.getContext('2d'),W_=cv.width,H_=cv.height,cx=(MB.x0+MB.x1)/2,cz=(MB.z0+MB.z1)/2;
-  const ca=Math.cos(camYaw),sa=Math.sin(camYaw),bw=(MB.x1-MB.x0)*Math.abs(ca)+(MB.z1-MB.z0)*Math.abs(sa),bh=(MB.x1-MB.x0)*Math.abs(sa)+(MB.z1-MB.z0)*Math.abs(ca),k=Math.min(W_/bw,H_/bh)*.98;
-  g.fillStyle='#4f8f45';g.fillRect(0,0,W_,H_);g.save();g.translate(W_/2,H_/2);g.rotate(camYaw);g.drawImage(MAPC,(MB.x0-cx)*k,(MB.z0-cz)*k,(MB.x1-MB.x0)*k,(MB.z1-MB.z0)*k);g.restore();
+  const ca=1,sa=0,bw=(MB.x1-MB.x0)*Math.abs(ca)+(MB.z1-MB.z0)*Math.abs(sa),bh=(MB.x1-MB.x0)*Math.abs(sa)+(MB.z1-MB.z0)*Math.abs(ca),k=Math.min(W_/bw,H_/bh)*.98;
+  g.fillStyle='#4f8f45';g.fillRect(0,0,W_,H_);g.save();g.translate(W_/2,H_/2);g.drawImage(MAPC,(MB.x0-cx)*k,(MB.z0-cz)*k,(MB.x1-MB.x0)*k,(MB.z1-MB.z0)*k);g.restore();
   const P=(x,z)=>{const dx=x-cx,dz=z-cz;return[(dx*ca-dz*sa)*k+W_/2,(dx*sa+dz*ca)*k+H_/2]};
   g.textAlign='center';g.textBaseline='middle';
   for(const w of EXITS[MAPK]||[]){const[a,b]=P(w.x,w.z);
     g.fillStyle=w.col;g.strokeStyle='#23142b';g.lineWidth=3;g.beginPath();g.arc(a,b,10,0,7);g.fill();g.stroke();
     g.font=`15px Bungee, ${FONT}`;const t=w.name,tw=g.measureText(t).width+14,lx=Math.min(W_-tw/2-3,Math.max(tw/2+3,a)),ly=b-36<3?b+14:b-36;g.fillStyle='rgba(255,250,240,.94)';g.fillRect(lx-tw/2,ly,tw,22);g.strokeRect(lx-tw/2,ly,tw,22);g.fillStyle='#23142b';g.fillText(t,lx,ly+11.5)}
-  const p=player.g.position,[a,b]=P(p.x,p.z);g.save();g.translate(a,b);g.rotate(-player.g.rotation.y+Math.PI+camYaw);g.fillStyle='#fff';g.strokeStyle='#23142b';g.lineWidth=2.5;
+  const p=player.g.position,[a,b]=P(p.x,p.z);g.save();g.translate(a,b);g.rotate(-player.g.rotation.y+Math.PI);g.fillStyle='#fff';g.strokeStyle='#23142b';g.lineWidth=2.5;
   g.beginPath();g.moveTo(0,-11);g.lineTo(8,8);g.lineTo(0,4);g.lineTo(-8,8);g.closePath();g.fill();g.stroke();g.restore();
   $('wmHere').textContent=AREA==='jb'?'Kamu lagi di Jambore':AREA==='sf'?'Kamu lagi di StandupIndie Festival':'Kamu lagi di Kota';
   $('wmCity').disabled=false;$('wmJb').disabled=false}
