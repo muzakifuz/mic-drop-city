@@ -1012,7 +1012,7 @@ function collide(p,r,fy=0){const i0=Math.floor((p.x-r)/CELL),i1=Math.floor((p.x+
         if(mn===l)p.x=c[0]-c[2]-r;else if(mn===rt)p.x=c[0]+c[2]+r;else if(mn===t)p.z=c[1]-c[3]-r;else p.z=c[1]+c[3]+r}}}}return hit}
 // + the poster park and Roast Battle lot on the north side of the top road
 let AREA='city';  // 'city' | 'jb' (Jambore StandupIndie) | 'sf' (StandupIndie Festival): each its own area, entered like a venue
-const inWorld=(x,z)=>AREA==='sf'?(x>=238&&x<=362&&z>=-37.5&&z<=31.3):AREA==='jb'?((x>=-128.5&&x<=-44.6&&z>=-174&&z<=-126)||(x>=-119.2&&x<=-110.9&&z>=-130&&z<=-110)):((Math.abs(x)<=48.4&&Math.abs(z)<=48.4)||(x>=-118&&x<=-47.5&&Math.abs(z)<=44)||(x>=-16.9&&x<=10.6&&z>=-60.3&&z<=-46)
+const inWorld=(x,z)=>AREA==='sf'?(x>=238&&x<=386&&z>=-37.5&&z<=31.3):AREA==='jb'?((x>=-128.5&&x<=-44.6&&z>=-174&&z<=-126)||(x>=-119.2&&x<=-110.9&&z>=-130&&z<=-110)):((Math.abs(x)<=48.4&&Math.abs(z)<=48.4)||(x>=-118&&x<=-47.5&&Math.abs(z)<=44)||(x>=-16.9&&x<=10.6&&z>=-60.3&&z<=-46)
   ||(x>=-119.9&&x<=-110.3&&z>=-86&&z<=-43)||(x>=46&&x<=60.6&&z>=35.9&&z<=48.4));  // roads to the coming-soon venues, up to their barriers
 
 /* ---------- audio + trash (same as before) ---------- */
@@ -1888,8 +1888,8 @@ $('minimap').addEventListener('click',()=>{miniBig=!miniBig});
 const SF={D:null,g:null,loading:null,night:null};
 const SF_OX=300,SF_IN_X=56,SF_OUT_X=240,SF_SPAWN_X=248,SF_ROAD_Z=24.75,SF_BACK_X=52,SF_BACK_Z=42.175;
 let GRIDK='city',MAPK='city';
-const HGB={city:{x0:HG.x0,z0:HG.z0,w:HG.w,h:HG.h,a:null},sf:{x0:SF_OX-86,z0:-56,w:688,h:472,a:null}};
-const MBB={city:{x0:MB.x0,x1:MB.x1,z0:MB.z0,z1:MB.z1,c:null},sf:{x0:SF_OX-86,x1:SF_OX+86,z0:-56,z1:62,c:null}};
+const HGB={city:{x0:HG.x0,z0:HG.z0,w:HG.w,h:HG.h,a:null},sf:{x0:SF_OX-86,z0:-56,w:808,h:472,a:null}};
+const MBB={city:{x0:MB.x0,x1:MB.x1,z0:MB.z0,z1:MB.z1,c:null},sf:{x0:SF_OX-86,x1:SF_OX+116,z0:-56,z1:62,c:null}};
 function gridUse(k){if(k===GRIDK)return;HGB[GRIDK].a=HG.a;Object.assign(HG,HGB[k]);GRIDK=k}
 function mapUse(k){if(k===MAPK)return;MBB[MAPK].c=MAPC;const b=MBB[k];MB.x0=b.x0;MB.x1=b.x1;MB.z0=b.z0;MB.z1=b.z1;MAPC=b.c;MAPK=k}
 function mapReset(k){if(MAPK===k)MAPC=null;else MBB[k].c=null}
