@@ -888,6 +888,7 @@ function charGeo(name,rc){const key=name+JSON.stringify(rc||{});if(TCACHE[key])r
       g.setAttribute('color',new THREE.BufferAttribute(a,3));(b[p.cls]=b[p.cls]||[]).push(g)}
     out[bone]={};for(const cls in b)out[bone][cls]=THREE.BufferGeometryUtils.mergeBufferGeometries(b[cls],false)}
   return TCACHE[key]=out}
+ROLE.BorosBokor={skin:'#c98c62',top:'#1d1a20',bot:'#4a4a52',hair:'#141216',drop:['#2e3a5a']};   // plain chubby visitor from Boros's model (tattoos dropped)
 ROLE.Restu={skin:'#e0a57a',skd:'#c08d68',top:'#e8a0b4',topd:'#b47c8c',bot:'#3a3640',botd:'#2d2a31',hair:'#2a2020'};   // so a long-haired woman visitor can be made from Reste's model
 function recolor(name,hex,rc,bone){const r=ROLE[name];if(!r)return hex;
   if(r.drop&&r.drop.some(d=>near(d,hex)))return null;
@@ -1914,6 +1915,10 @@ function mapUse(k){if(k===MAPK)return;MBB[MAPK].c=MAPC;const b=MBB[k];MB.x0=b.x0
 function mapReset(k){if(MAPK===k)MAPC=null;else MBB[k].c=null}
 function sfFetch(){if(!SF.loading)SF.loading=loadArea('standupfest.txt').then(J=>{J.__id='sf';J.mats=J.mats.map(m=>typeof m==='number'?W.city.mats[m]:m);J.meshes=J.meshes.map(m=>typeof m==='number'?W.city.meshes[m]:m);SF.D=J;return J}).catch(e=>{SF.loading=null;throw e});return SF.loading}
 // Damkar truck parked on the east road outside the Standupfest fence (Umem's)
+// thin black glasses on a character's head (eyes ~.21 above the head bone, face at +z .21)
+function addGlasses(ch){const m=M('#1d1a20'),h=ch.b.head,B=(w,hh,d,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),m);o.position.set(x,y,z);h.add(o)};
+  for(const s of[-1,1]){const x=s*.098;B(.15,.022,.02,x,.262,.222);B(.15,.022,.02,x,.152,.222);B(.022,.13,.02,x-.065,.207,.222);B(.022,.13,.02,x+.065,.207,.222);B(.03,.02,.2,s*.212,.24,.12)}
+  B(.07,.02,.02,0,.24,.222)}
 function fireTruck(){const g=new THREE.Group(),red=M('#d6333f',{roughness:.5}),dk=M('#26232a'),wh=M('#f4f2ee'),gl=M('#2b3440',{roughness:.2}),ch=M('#b8bcc4',{metalness:.5,roughness:.3});
   const B=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
   B(2.3,1.9,4.4,red,0,1.45,-.9);B(2.3,1.6,1.9,red,0,1.3,2.15);B(2.2,.7,.06,gl,0,1.75,3.1);for(const s of[-1,1])B(.06,.6,1.1,gl,s*1.16,1.75,2.25);
@@ -1973,7 +1978,7 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   {const[x,z]=P(-28,7.3),[a,b]=P(-28,6.5),c=makeNPC({tpl:'Restu',rc:{skin:'#f6dcc6',hair:'#2a1f1c',top:'#f4f2ee',bot:'#4f6f9e'}});c.g.scale.x=c.g.scale.z=.9;place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=FC;out.push(c)}
   at('TretonMuslem',-33.7,18,'talk',-30,18);
   at('PopunKerok',49.6,28.3,'look',49.6,24);
-  {const d=(SF.D.markers||{}).SF_HALL_DOOR;if(d){const dx=d[0]-SF_OX,dy=-d[2];at('Awwey',dx-2.6,dy-1.8,'talk',dx-1.5,dy-2.4)}}{const d=(SF.D.markers||{}).SF_HALL_DOOR,dx=d?d[0]-SF_OX:0,dy=d?-d[2]:1,[x,z]=P(dx-1.5,dy-2.4),[a,b]=P(dx-2.6,dy-1.8),c=makeNPC();place(c,x,z,face(x,z,a,b),G);c.mode='talk';addStatic(c);out.push(c)}
+  {const d=(SF.D.markers||{}).SF_HALL_DOOR;if(d){const dx=d[0]-SF_OX,dy=-d[2];at('Awwey',dx-2.6,dy-1.8,'talk',dx-1.5,dy-2.4)}}{const d=(SF.D.markers||{}).SF_HALL_DOOR,dx=d?d[0]-SF_OX:0,dy=d?-d[2]:1,[x,z]=P(dx-1.5,dy-2.4),[a,b]=P(dx-2.6,dy-1.8),c=makeNPC({tpl:'BorosBokor',rc:{top:'#1d1a20',bot:'#3a3640',hair:'#141216',skin:'#c98c62'}});c.g.scale.x=c.g.scale.z=1.14;addGlasses(c);place(c,x,z,face(x,z,a,b),G);c.mode='talk';addStatic(c);out.push(c)}
   // Oko by the stage steps; Gita on the far (east) side of the park seats
   at('OkoRenggo',32.6,-17.0,'look',31.2,-12);at('GitoBhebito',-17.85,-12,'sit',-14,-12,{seat:TRIB});
   // visitors hanging around the right (east) side of the hall
