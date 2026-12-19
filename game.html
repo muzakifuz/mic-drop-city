@@ -886,6 +886,7 @@ function charGeo(name,rc){const key=name+JSON.stringify(rc||{});if(TCACHE[key])r
       g.setAttribute('color',new THREE.BufferAttribute(a,3));(b[p.cls]=b[p.cls]||[]).push(g)}
     out[bone]={};for(const cls in b)out[bone][cls]=THREE.BufferGeometryUtils.mergeBufferGeometries(b[cls],false)}
   return TCACHE[key]=out}
+ROLE.Restu={skin:'#e0a57a',skd:'#c08d68',top:'#e8a0b4',topd:'#b47c8c',bot:'#3a3640',botd:'#2d2a31',hair:'#2a2020'};   // so a long-haired woman visitor can be made from Reste's model
 function recolor(name,hex,rc,bone){const r=ROLE[name];if(!r)return hex;
   if(r.drop&&r.drop.some(d=>near(d,hex)))return null;
   if(rc.noProps&&bone&&bone.startsWith('hand')&&!near(hex,r.skin))return null;
@@ -911,7 +912,7 @@ function makeChar(name,rc,opt={}){
 const NPC_TPL=['Base','Base','Abo','Adjip','Bedur','Erbest','Gilbag','Himzi','Iceman','Ligweny','Ozi','Pandju','Rakit'];
 const PAL={top:['#e8475f','#3d7ad6','#ffc93c','#3fb6a8','#8a5ae0','#f4f2ee','#26232a','#e0a92e','#6e7b47','#d98fa0','#ff8a3d','#1f6f9e'],bot:['#3a3640','#4f6f9e','#7d7a80','#b9a27a','#2f2c36','#6b6a5c','#22304a'],
   hair:['#1a1618','#3a2620','#241d1c','#6b4a32','#2a2228'],skin:['#e3a97e','#d49a70','#c98c62','#a8714a','#f2cfb3','#8a5a3c','#e8b48a'],hat:['#e0a92e','#3d7ad6','#e8475f','#4a5a3a'],hijab:['#d98fa0','#3d7ad6','#26232a','#e0a92e','#6e7b47','#f4f2ee']};
-function makeNPC(opt={}){const n=opt.tpl||pick(NPC_TPL);const rc={top:pick(PAL.top),bot:pick(PAL.bot),hair:pick(PAL.hair),skin:pick(PAL.skin),hat:pick(PAL.hat),hijab:pick(PAL.hijab),noProps:true};
+function makeNPC(opt={}){const n=opt.tpl||pick(NPC_TPL);const rc={top:pick(PAL.top),bot:pick(PAL.bot),hair:pick(PAL.hair),skin:pick(PAL.skin),hat:pick(PAL.hat),hijab:pick(PAL.hijab),noProps:true,...(opt.rc||{})};
   const ch=makeChar(n,rc,opt);ch.npc=true;return ch}
 const TALK='AEAUOOAAIEAOEI';
 // characters whose pose is built into the model: keep those bones still
@@ -1936,7 +1937,7 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
     {p:[-22,-8.85],m:'sit',to:[-22,-4],seat:.8},{p:[-25,-15.15],m:'sit',to:[-25,-18],seat:.8},
     {p:[28.85,15],m:'sit',to:[25,15],seat:.8},{p:[28.85,19.5],m:'sit',to:[25,19.5],seat:.8},
     // food court + behind the hall
-    {p:[-30.5,9],m:'talk',to:[-33.2,9]},{p:[-30.5,15],m:'talk',to:[-33.2,15]},{p:[-26,20],m:'listen',to:[-28,18.5]},
+    {p:[-30.5,15],m:'talk',to:[-33.2,15]},{p:[-26,20],m:'listen',to:[-28,18.5]},
     {p:[0,25],m:'talk',to:[1.2,25.6]},{p:[1.2,25.6],m:'talk',to:[0,25]},
     // the parking lot
     {p:[61.2,-14.5],m:'look',to:[61.2,-10]},{p:[55.5,4],m:'talk',to:[56.5,4.8]},{p:[56.5,4.8],m:'talk',to:[55.5,4]},{p:[64.7,12],m:'idle',to:[60,12]},
@@ -1945,11 +1946,11 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   const at=(k,bx,by,md,tbx,tby,o={})=>{const[x,z]=P(bx,by),[a,b]=P(tbx,tby),ry=face(x,z,a,b);
     if(md==='sit'){const c=comic(k,x,z,ry,'sit',{y:G,seat:o.seat,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
     else{put(k,x,z,ry,md);const c=out[out.length-1];if(o.y!=null&&c&&c.name===k)c.g.position.y=o.y}};
-  const walk=(k,pts,sp=1.15,md)=>{if(!(k in COMICS))return;const path=pts.map(([x,y])=>P(x,y)),[x,z]=path[0],c=comic(k,x,z,0,'walk',{noCol:true});if(!c)return;c.sf=true;if(k===chosen)comicHide(c,true);out.push(c);movers.push({ch:c,path,speed:sp,i:0,u:0,pp:true,md:md||'walk'})};
-  const FIX=new Set(['UmomDamkor','RigonRakelno','Rispu','CokoPardodo','AdrionoQolbe','DavedNurbo','RidwonRemen','GePamungkos','AchuMuhadkle','BenoDeon','SolehSolehun','BorosBokor','Jegol','TretonMuslem','OkoRenggo','EbolKobro','GitoBhebito','RendraDana','PriskoBaruSega','RenHermono']);
+  const walk=(k,pts,sp=1.15,md,loop)=>{if(!(k in COMICS))return;const path=pts.map(([x,y])=>P(x,y)),[x,z]=path[0],c=comic(k,x,z,0,'walk',{noCol:true});if(!c)return;c.sf=true;if(k===chosen)comicHide(c,true);out.push(c);movers.push({ch:c,path,speed:sp,i:0,u:0,pp:!loop,loop:!!loop,md:md||'walk'})};
+  const FIX=new Set(['UmomDamkor','RigonRakelno','Rispu','CokoPardodo','AdrionoQolbe','DavedNurbo','RidwonRemen','GePamungkos','AchuMuhadkle','BenoDeon','SolehSolehun','BorosBokor','Jegol','TretonMuslem','OkoRenggo','EbolKobro','GitoBhebito','PopunKerok','Awwey','RendraDana','PriskoBaruSega','RenHermono']);
   // stage: Rigon on the mic, Rispu waiting at the back of the stage
   {const m=(SF.D.markers||{}).SF_STAGE_MIC;if(m){put('RigonRakelno',m[0],m[2],m[3],'talk');const c=out[out.length-1];if(c&&c.name==='RigonRakelno')c.g.position.y=m[1]}}
-  at('Rispu',33.4,-13.2,'look',28,-9.7,{y:DECK});
+  at('Rispu',30.8,-8.3,'talk',26,-8.6,{y:DECK});
   // east side of the hall: Coko + Adriono chatting, Prisko nearby
   at('CokoPardodo',26.4,9.0,'talk',27.5,9.6);at('AdrionoQolbe',27.5,9.6,'talk',26.4,9.0);at('PriskoBaruSega',25.9,4.6,'look',30,4.6);
   // gate: Ren in front of the ticket box (left of the gate)
@@ -1963,13 +1964,15 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   // park (cement tribune, SW garden): Achu and Beno side by side
   at('AchuMuhadkle',-28.3,-8.85,'sit',-28.3,-4,{seat:TRIB});at('BenoDeon',-27.1,-8.85,'sit',-27.1,-4,{seat:TRIB});
   // walkers: Boros between the parking lot and the hall, Jegol round the yard
-  walk('BorosBokor',[[60.5,-15.2],[47.6,-19.3],[39.2,-19.3],[4.5,-19.6],[2.2,-16],[0,-13],[0,-4.2]]);
+  walk('BorosBokor',[[55.5,-15.2],[73.9,-15.2],[73.9,21.6],[55.5,21.6]],1.1,'walk',true);   // a loop round the parking aisles
   // Ebol dances his way along the street in front of the gate
   walk('EbolKobro',[[-22,-22.6],[22,-22.6]],.8,'dance');
   // Jegol + Ge (with a friend) + Soleh at the food court tables; Treton behind a stall counter like the seller
   at('Jegol',-27.2,18.5,'sit',-28,18.5,{seat:FC});
-  {const[x,z]=P(-28,7.3),[a,b]=P(-28,6.5),c=makeNPC({tpl:'Ligweny'});place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=FC;out.push(c)}
+  {const[x,z]=P(-28,7.3),[a,b]=P(-28,6.5),c=makeNPC({tpl:'Restu',rc:{skin:'#f6dcc6',hair:'#2a1f1c',top:'#f4f2ee',bot:'#4f6f9e'}});c.g.scale.x=c.g.scale.z=.9;place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=FC;out.push(c)}
   at('TretonMuslem',-33.7,18,'talk',-30,18);
+  at('PopunKerok',87.2,2.5,'look',95,2.5);
+  at('Awwey',-30.3,8.7,'talk',-29.2,9.3);{const[x,z]=P(-29.2,9.3),[a,b]=P(-30.3,8.7),c=makeNPC();place(c,x,z,face(x,z,a,b),G);c.mode='talk';addStatic(c);out.push(c)}
   // Oko by the stage steps; Gita on the far (east) side of the park seats
   at('OkoRenggo',32.6,-17.0,'look',31.2,-12);at('GitoBhebito',-17.85,-12,'sit',-14,-12,{seat:TRIB});
   // visitors hanging around the right (east) side of the hall
