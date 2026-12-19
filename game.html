@@ -1069,9 +1069,9 @@ window.__aud=()=>({cur:musCur&&musCur.k,loaded:Object.keys(SND).filter(k=>SND[k]
 
 function setVol(v){VOL=Math.min(1,Math.max(0,v));store.set('vol',VOL);if(master&&!muted)master.gain.setTargetAtTime(MAXV*VOL,AC.currentTime,.03)}
 
-/* ---------- comic voices (ElevenLabs): each comic keeps one of three voices, women get the women's set ---------- */
+/* ---------- comic voices (ElevenLabs): a random one of the three clips each time, women get the women's set ---------- */
 const FEM_COMICS=new Set(['Ligweny','Mayong','Megan','Nurjinni','Restu','AlmoSilve','Musdalifo','NenengWulondore','NuroZhafiro','CeceUpot','GitoBhebito','PriskoBaruSega']);
-function sVoice(name){let h=0;for(const ch of String(name))h=(h*31+ch.charCodeAt(0))>>>0;const k=(FEM_COMICS.has(name)?'vf':'vm')+(1+h%3);if(!playSnd(k,1.1))sDing()}
+let lastVoice='';function sVoice(name){const set=FEM_COMICS.has(name)?'vf':'vm';let k;do k=set+(1+Math.floor(Math.random()*3));while(k===lastVoice);lastVoice=k;if(!playSnd(k,.7))sDing()}   // random clip each time (never the same twice in a row)
 
 const TRASH=[
  {name:'paper cup',make(){const g=new THREE.Group();g.add(mesh(new THREE.CylinderGeometry(.17,.12,.38,12),M('#fbf6ee')));const s=mesh(new THREE.CylinderGeometry(.176,.155,.12,12),M('#ff3d7f'));s.position.y=.06;g.add(s);const st=mesh(new THREE.CylinderGeometry(.02,.02,.32,5),M('#ffd23f'));st.position.set(.05,.3,0);st.rotation.z=.3;g.add(st);return g}},
