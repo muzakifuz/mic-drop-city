@@ -204,7 +204,7 @@ body.atStart #topL{z-index:12;left:auto;right:14px}
 #homeOl{position:fixed;top:14px;left:14px;z-index:12;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:9px 14px;white-space:nowrap}
 #homeOl.hide,body:not(.atStart) #homeOl{display:none}
 .wrap{z-index:20!important}   /* popups (login etc.) always sit above the online counters */
-#mSound{display:inline-flex;align-items:center;gap:6px}
+#mSound{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:auto;min-width:0;max-width:none;white-space:nowrap;overflow:visible}#mSound span{white-space:nowrap;flex:none}#mSound{width:max-content!important}#mSound .mi{flex:none;width:18px!important;height:18px!important;display:block}
 @media(max-width:600px){#homeOl{top:10px;left:10px;font-size:13px;padding:7px 11px}}
 @media (max-height:500px) and (orientation:landscape){body.atStart #topL{left:auto!important;right:8px!important}#homeOl{top:8px;left:8px;font-size:13px;padding:7px 11px;border-width:2px;box-shadow:3px 3px 0 var(--ink);border-radius:11px}}
 .pfPanel{margin:4px 0 6px}.pfRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:2px dashed rgba(35,20,43,.15)}.pfRow:last-child{border-bottom:0}
