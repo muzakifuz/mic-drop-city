@@ -2008,7 +2008,7 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   at('Jegol',-27.2,18.5,'sit',-28,18.5,{seat:FC});
   {const[x,z]=P(-28,7.3),[a,b]=P(-28,6.5),c=makeNPC({tpl:'Restu',rc:{twoEyes:true,skin:'#f6dcc6',hair:'#2a1f1c',top:'#f4f2ee',bot:'#4f6f9e'}});c.g.scale.x=c.g.scale.z=.9;place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=FC;out.push(c)}
   at('TretonMuslem',-33.7,18,'talk',-30,18);
-  at('PopunKerok',49.6,28.3,'look',49.6,24);
+  at('IrvonKerto',49.6,28.3,'look',49.6,24);
   {const d=(SF.D.markers||{}).SF_HALL_DOOR;if(d){const dx=d[0]-SF_OX,dy=-d[2];at('Awwey',dx-2.6,dy-1.8,'talk',dx-1.5,dy-2.4)}}{const d=(SF.D.markers||{}).SF_HALL_DOOR,dx=d?d[0]-SF_OX:0,dy=d?-d[2]:1,[x,z]=P(dx-1.5,dy-2.4),[a,b]=P(dx-2.6,dy-1.8),c=makeNPC({tpl:'BorosBokor',rc:{top:'#1d1a20',bot:'#3a3640',hair:'#141216',skin:'#c98c62'}});c.g.scale.x=c.g.scale.z=1.14;addGlasses(c);place(c,x,z,face(x,z,a,b),G);c.mode='talk';addStatic(c);out.push(c)}
   // Oko by the stage steps; Gita on the far (east) side of the park seats
   at('OkoRenggo',32.6,-17.0,'look',31.2,-12);at('GitoBhebito',-17.85,-12,'sit',-14,-12,{seat:TRIB});
@@ -2023,7 +2023,7 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   const SX=33.2,SY=-9.7,used=[[22.4,-14.2],[27.6,-12.6],[22.8,-6.4],[27.4,-5.0]],free=(x,y,r)=>used.every(([a,b])=>Math.hypot(x-a,y-b)>r);
   const scatter=(n,x0,x1,y0,y1,r)=>{const o=[];for(let t=0;t<n*40&&o.length<n;t++){const x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0);if(free(x,y,r)){used.push([x,y]);o.push([x,y])}}return o};
   const faceStage=(x,y)=>{const[a,b]=P(x,y),[c,d]=P(SX+(rnd()-.5)*4,SY+(rnd()-.5)*5);return[a,b,face(a,b,c,d)]};
-  for(const[k,[bx,by]]of[['Frimowan',[22.4,-14.2]],['IrvonKerto',[27.6,-12.6]],['Lolux',[22.8,-6.4]],['BantengImun',[27.4,-5.0]]]){const[x,z,ry]=faceStage(bx,by),c=comic(k,x,z,ry,'floor',{y:G,seat:G,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
+  for(const[k,[bx,by]]of[['Frimowan',[22.4,-14.2]],['PopunKerok',[27.6,-12.6]],['Lolux',[22.8,-6.4]],['BantengImun',[27.4,-5.0]]]){const[x,z,ry]=faceStage(bx,by),c=comic(k,x,z,ry,'floor',{y:G,seat:G,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
   const floorPts=scatter(16,21.5,28.6,-15.4,-4.2,1.1),standPts=scatter(9,16.2,21.2,-15.8,-3.6,1.0),yardPts=scatter(6,8.5,15.5,-15.5,-3.5,1.4);
   floorPts.forEach(([bx,by],i)=>{const[x,z,ry]=faceStage(bx,by);
     if(i<0&&keys.length){const k=keys.shift(),c=comic(k,x,z,ry,'floor',{y:G,seat:G,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
