@@ -1748,10 +1748,10 @@ function spawnPeople(){
   // idlers: bus stops, skate park watchers, kopi deck
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.5,14.0,Math.PI],[-15,12.5,Math.PI],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
-  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__sk={enterClub,laugh,leaveStage,enterRoast,startMatch,rpsPick,pickOrder,roastCleanup,setNight,DOORS,S,get RB(){return RB},get mode(){return mode},get pk(){return pk},setChosen:n=>{chosen=n}};window.__mdc={player,comics,movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode,dbg:{get c(){return comicCh},K,get ST(){return ST},sTop,setChosen:n=>{chosen=n},S,get PROG(){return PROG},store,get career(){return career},get mode(){return mode},get RB(){return RB},enterRoast:()=>enterRoast(),ghSync:l=>ghSync(l),chUnread:l=>chUnread(l),spwViewers:l=>spwViewers(l),spBegin:(c,n,k)=>spBegin(c,n,k),get myRid(){return myRid},get SP(){return SP},get SPW(){return SPW},get SPF(){return SPF},}}}
+  player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__sk={enterClub,laugh,leaveStage,enterRoast,startMatch,rpsPick,pickOrder,roastCleanup,setNight,DOORS,S,get RB(){return RB},get mode(){return mode},get pk(){return pk},setChosen:n=>{chosen=n}};window.__mdc={player,comics,movers,sfm:()=>SF.movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode,dbg:{get c(){return comicCh},K,get ST(){return ST},sTop,setChosen:n=>{chosen=n},S,get PROG(){return PROG},store,get career(){return career},get mode(){return mode},get RB(){return RB},enterRoast:()=>enterRoast(),ghSync:l=>ghSync(l),chUnread:l=>chUnread(l),spwViewers:l=>spwViewers(l),spBegin:(c,n,k)=>spBegin(c,n,k),get myRid(){return myRid},get SP(){return SP},get SPW(){return SPW},get SPF(){return SPF},}}}
 const _wk={x:0,z:0};
 function walkerFree(x,z,pl){_wk.x=x;_wk.z=z;if(collide(_wk,.28))return false;return !(pl&&Math.hypot(x-pl.x,z-pl.z)<.8)}
-function updMovers(dt){const pl=player&&player.g.position;for(const m of movers){const P=m.path,n=P.length;let a=P[m.i],b=m.pp?P[(m.i+1)%n]:P[(m.i+1)%n];
+function updMovers(dt,list=movers){const pl=player&&player.g.position;for(const m of list){const P=m.path,n=P.length;let a=P[m.i],b=m.pp?P[(m.i+1)%n]:P[(m.i+1)%n];
   if(m.pp&&m.back){a=P[(m.i+1)%n];b=P[m.i]}
   const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
   if(m.ch&&m.md==='walk'){// look ahead; sidestep or wait when a wall or the player is in the way
@@ -1777,7 +1777,7 @@ function updCity(dt){const p=player.g.position;let s=0;
     if(pst.air){p.y+=pst.vy*dt-12*dt*dt;pst.vy-=24*dt;if(p.y<=ty&&pst.vy<=0){p.y=ty;pst.vy=0;pst.air=false;sPlop()}}
     else if(ty<p.y-.25){pst.air=true;pst.vy=0}else p.y+=(ty-p.y)*Math.min(1,dt*(ty>p.y?22:14));
     if(pst.air)player.mode='jump'}else player.mode='idle';
-  if(AREA==='city')updMovers(dt);bdgCity(dt,p);kkUpdate(dt,p);jbTick(p);sfTick(p);
+  if(AREA==='city')updMovers(dt);else if(AREA==='sf'&&SF.movers)updMovers(dt,SF.movers);bdgCity(dt,p);kkUpdate(dt,p);jbTick(p);sfTick(p);
   const k=camC.aspect<.8?1.45:1,f=1-Math.exp(-dt*4.5);camYaw=CAM_YAW;
   FOC.x+=(p.x-FOC.x)*f;FOC.z+=(p.z-FOC.z)*f;const D=12.5*k;
   camC.position.set(FOC.x+Math.sin(camYaw)*D,14*k,FOC.z+Math.cos(camYaw)*D);camC.lookAt(FOC.x,1,FOC.z);
@@ -1915,7 +1915,7 @@ function sfFetch(){if(!SF.loading)SF.loading=loadArea('standupfest.txt').then(J=
 function fireTruck(){const g=new THREE.Group(),red=M('#d6333f',{roughness:.5}),dk=M('#26232a'),wh=M('#f4f2ee'),gl=M('#2b3440',{roughness:.2}),ch=M('#b8bcc4',{metalness:.5,roughness:.3});
   const B=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
   B(2.3,1.9,4.4,red,0,1.45,-.9);B(2.3,1.6,1.9,red,0,1.3,2.15);B(2.2,.7,.06,gl,0,1.75,3.1);for(const s of[-1,1])B(.06,.6,1.1,gl,s*1.16,1.75,2.25);
-  B(2.32,.16,6.4,wh,0,1.05,.1);B(2.32,.12,6.4,M('#e8e6a0'),0,.78,.1);B(2.4,.3,.25,ch,0,.55,3.15);B(2.4,.3,.2,dk,0,.55,-3.15);
+  B(2.34,.16,6.48,wh,0,1.05,.08);B(2.34,.12,6.48,M('#e8e6a0'),0,.78,.08);B(2.4,.3,.25,ch,0,.55,3.15);B(2.4,.3,.2,dk,0,.55,-3.15);
   for(const s of[-1,1])B(.08,.08,4.6,ch,s*.75,2.5,-.6);for(let k=0;k<9;k++)B(1.5,.06,.06,ch,0,2.5,-2.7+k*.52);
   for(const[s,c]of[[-1,'#d6333f'],[1,'#3d7ad6']])B(.5,.16,.3,M(c,{emissive:c,emissiveIntensity:.8}),s*.4,2.18,2.2);
   for(const s of[-1,1])B(.3,.2,.05,M('#fff6c8',{emissive:'#fff6c8',emissiveIntensity:.6}),s*.8,.95,3.18);
@@ -1935,7 +1935,6 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
     {p:[12,-4.5],m:'idle',to:[0,-12]},{p:[-15,-4],m:'listen',to:[-12,-8]},{p:[5,-7.5],m:'talk',to:[6.2,-8.3]},{p:[6.2,-8.3],m:'talk',to:[5,-7.5]},
     // the cement tribune seats around the gardens (outer step, facing out)
     {p:[-22,-8.85],m:'sit',to:[-22,-4],seat:.8},{p:[-25,-15.15],m:'sit',to:[-25,-18],seat:.8},
-    {p:[28.85,15],m:'sit',to:[25,15],seat:.8},{p:[28.85,19.5],m:'sit',to:[25,19.5],seat:.8},
     // food court + behind the hall
     {p:[-30.5,15],m:'talk',to:[-33.2,15]},{p:[-26,20],m:'listen',to:[-28,18.5]},
     {p:[0,25],m:'talk',to:[1.2,25.6]},{p:[1.2,25.6],m:'talk',to:[0,25]},
@@ -1946,13 +1945,13 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   const at=(k,bx,by,md,tbx,tby,o={})=>{const[x,z]=P(bx,by),[a,b]=P(tbx,tby),ry=face(x,z,a,b);
     if(md==='sit'){const c=comic(k,x,z,ry,'sit',{y:G,seat:o.seat,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
     else{put(k,x,z,ry,md);const c=out[out.length-1];if(o.y!=null&&c&&c.name===k)c.g.position.y=o.y}};
-  const walk=(k,pts,sp=1.15,md,loop)=>{if(!(k in COMICS))return;const path=pts.map(([x,y])=>P(x,y)),[x,z]=path[0],c=comic(k,x,z,0,'walk',{noCol:true});if(!c)return;c.sf=true;if(k===chosen)comicHide(c,true);out.push(c);movers.push({ch:c,path,speed:sp,i:0,u:0,pp:!loop,loop:!!loop,md:md||'walk'})};
-  const FIX=new Set(['UmomDamkor','RigonRakelno','Rispu','CokoPardodo','AdrionoQolbe','DavedNurbo','RidwonRemen','GePamungkos','AchuMuhadkle','BenoDeon','SolehSolehun','BorosBokor','Jegol','TretonMuslem','OkoRenggo','EbolKobro','GitoBhebito','PopunKerok','Awwey','RendraDana','PriskoBaruSega','RenHermono']);
+  const walk=(k,pts,sp=1.15,md,loop)=>{if(!(k in COMICS))return;const path=pts.map(([x,y])=>P(x,y)),[x,z]=path[0],c=comic(k,x,z,0,'walk',{noCol:true});if(!c)return;c.sf=true;if(k===chosen)comicHide(c,true);out.push(c);(SF.movers=SF.movers||[]).push({ch:c,path,speed:sp,i:0,u:0,pp:!loop,loop:!!loop,md:md||'walk'})};
+  const FIX=new Set(['UmomDamkor','RigonRakelno','Rispu','CokoPardodo','AdrionoQolbe','DavedNurbo','RidwonRemen','GePamungkos','AchuMuhadkle','BenoDeon','SolehSolehun','BorosBokor','Jegol','TretonMuslem','OkoRenggo','EbolKobro','GitoBhebito','PopunKerok','Awwey','Frimowan','IrvonKerto','Lolux','BantengImun','RendraDana','PriskoBaruSega','RenHermono']);
   // stage: Rigon on the mic, Rispu waiting at the back of the stage
   {const m=(SF.D.markers||{}).SF_STAGE_MIC;if(m){put('RigonRakelno',m[0],m[2],m[3],'talk');const c=out[out.length-1];if(c&&c.name==='RigonRakelno')c.g.position.y=m[1]}}
   at('Rispu',30.8,-8.3,'talk',26,-8.6,{y:DECK});
   // east side of the hall: Coko + Adriono chatting, Prisko nearby
-  at('CokoPardodo',26.4,9.0,'talk',27.5,9.6);at('AdrionoQolbe',27.5,9.6,'talk',26.4,9.0);at('PriskoBaruSega',25.9,4.6,'look',30,4.6);
+  at('CokoPardodo',28.85,14.3,'sit',25,14.3,{seat:TRIB});at('AdrionoQolbe',28.85,15.5,'sit',25,15.5,{seat:TRIB});at('PriskoBaruSega',25.9,4.6,'look',30,4.6);
   // gate: Ren in front of the ticket box (left of the gate)
   at('RenHermono',-7.75,-20.15,'talk',-7.75,-18.7);
   // halte: Daved in front, facing the street
@@ -1966,29 +1965,30 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   // walkers: Boros between the parking lot and the hall, Jegol round the yard
   walk('BorosBokor',[[55.5,-15.2],[73.9,-15.2],[73.9,21.6],[55.5,21.6]],1.1,'walk',true);   // a loop round the parking aisles
   // Ebol dances his way along the street in front of the gate
-  walk('EbolKobro',[[-22,-22.6],[22,-22.6]],.8,'dance');
+  walk('EbolKobro',[[-22,-22.6],[22,-22.6]],1.0,'dance');
   // Jegol + Ge (with a friend) + Soleh at the food court tables; Treton behind a stall counter like the seller
   at('Jegol',-27.2,18.5,'sit',-28,18.5,{seat:FC});
   {const[x,z]=P(-28,7.3),[a,b]=P(-28,6.5),c=makeNPC({tpl:'Restu',rc:{skin:'#f6dcc6',hair:'#2a1f1c',top:'#f4f2ee',bot:'#4f6f9e'}});c.g.scale.x=c.g.scale.z=.9;place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=FC;out.push(c)}
   at('TretonMuslem',-33.7,18,'talk',-30,18);
-  at('PopunKerok',87.2,2.5,'look',95,2.5);
-  at('Awwey',-30.3,8.7,'talk',-29.2,9.3);{const[x,z]=P(-29.2,9.3),[a,b]=P(-30.3,8.7),c=makeNPC();place(c,x,z,face(x,z,a,b),G);c.mode='talk';addStatic(c);out.push(c)}
+  at('PopunKerok',49.6,28.3,'look',49.6,24);
+  {const d=(SF.D.markers||{}).SF_HALL_DOOR;if(d){const dx=d[0]-SF_OX,dy=-d[2];at('Awwey',dx-2.6,dy-1.8,'talk',dx-1.5,dy-2.4)}}{const d=(SF.D.markers||{}).SF_HALL_DOOR,dx=d?d[0]-SF_OX:0,dy=d?-d[2]:1,[x,z]=P(dx-1.5,dy-2.4),[a,b]=P(dx-2.6,dy-1.8),c=makeNPC();place(c,x,z,face(x,z,a,b),G);c.mode='talk';addStatic(c);out.push(c)}
   // Oko by the stage steps; Gita on the far (east) side of the park seats
   at('OkoRenggo',32.6,-17.0,'look',31.2,-12);at('GitoBhebito',-17.85,-12,'sit',-14,-12,{seat:TRIB});
   // visitors hanging around the right (east) side of the hall
-  for(const[bx,by,md,tb]of[[26.2,15.2,'talk',[27.3,15.8]],[27.3,15.8,'talk',[26.2,15.2]],[25.4,19.5,'look',[30,19.5]],[30.6,7.8,'idle',[26,8]],[31.6,4.8,'talk',[32.4,5.6]],[32.4,5.6,'talk',[31.6,4.8]]]){
+  for(const[bx,by,md,tb]of[[25.6,11.2,'talk',[26.7,11.8]],[26.7,11.8,'talk',[25.6,11.2]],[25.4,19.5,'look',[30,19.5]],[30.6,7.8,'idle',[26,8]],[31.6,4.8,'talk',[32.4,5.6]],[32.4,5.6,'talk',[31.6,4.8]]]){
     const[x,z]=P(bx,by),[a,b]=P(...tb),c=makeNPC();place(c,x,z,face(x,z,a,b),G);c.mode=md;addStatic(c);out.push(c)}
-  {const[x,z]=P(28.85,17.2),[a,b]=P(25,17.2),c=makeNPC();place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=TRIB;out.push(c)}
+  {const[x,z]=P(28.85,19.4),[a,b]=P(25,19.4),c=makeNPC();place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=TRIB;out.push(c)}
   const keys=Object.keys(SFC).filter(k=>!FIX.has(k)).map(k=>[rnd(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
   // outdoor stage: one comic on the mic, some comics sitting on the ground in front, visitors sit or stand round them (all facing the stage)
   const M=SF.D.markers||{};
   // crowd scattered at random (seeded): sitting + standing on the grey floor, more watching from the open yard and by the halte
-  const SX=33.2,SY=-9.7,used=[],free=(x,y,r)=>used.every(([a,b])=>Math.hypot(x-a,y-b)>r);
+  const SX=33.2,SY=-9.7,used=[[22.4,-14.2],[27.6,-12.6],[22.8,-6.4],[27.4,-5.0]],free=(x,y,r)=>used.every(([a,b])=>Math.hypot(x-a,y-b)>r);
   const scatter=(n,x0,x1,y0,y1,r)=>{const o=[];for(let t=0;t<n*40&&o.length<n;t++){const x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0);if(free(x,y,r)){used.push([x,y]);o.push([x,y])}}return o};
   const faceStage=(x,y)=>{const[a,b]=P(x,y),[c,d]=P(SX+(rnd()-.5)*4,SY+(rnd()-.5)*5);return[a,b,face(a,b,c,d)]};
+  for(const[k,[bx,by]]of[['Frimowan',[22.4,-14.2]],['IrvonKerto',[27.6,-12.6]],['Lolux',[22.8,-6.4]],['BantengImun',[27.4,-5.0]]]){const[x,z,ry]=faceStage(bx,by),c=comic(k,x,z,ry,'floor',{y:G,seat:G,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
   const floorPts=scatter(16,21.5,28.6,-15.4,-4.2,1.1),standPts=scatter(9,16.2,21.2,-15.8,-3.6,1.0),yardPts=scatter(6,8.5,15.5,-15.5,-3.5,1.4);
   floorPts.forEach(([bx,by],i)=>{const[x,z,ry]=faceStage(bx,by);
-    if(i<5&&keys.length){const k=keys.shift(),c=comic(k,x,z,ry,'floor',{y:G,seat:G,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
+    if(i<0&&keys.length){const k=keys.shift(),c=comic(k,x,z,ry,'floor',{y:G,seat:G,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
     else{const c=makeNPC();place(c,x,z,ry,G);c.mode='floor';c.seat=G;out.push(c)}});
   for(const[bx,by]of[...standPts,...yardPts]){const[x,z,ry]=faceStage(bx,by),c=makeNPC();place(c,x,z,ry,G);c.mode=['look','clap','listen','cheer','listen'][Math.floor(rnd()*5)];addStatic(c);out.push(c)}
   for(const bx of[16.8,18.3,23.4]){const[x,z]=P(bx+(rnd()-.5)*.6,-19.6),c=makeNPC();place(c,x,z,face(x,z,x,z+5));c.mode=['idle','look'][Math.floor(rnd()*2)];addStatic(c);out.push(c)}   // waiting for the bus
