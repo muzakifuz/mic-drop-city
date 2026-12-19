@@ -265,7 +265,7 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 #mapBtn svg{width:28px;height:28px}#mapBtn:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
 @media(max-width:600px){#mapBtn{right:152px;width:48px;height:48px}}
 #wmCard .card{position:relative;width:min(560px,94vw);max-height:94vh;overflow:auto}#wmC{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;background:#4f8f45}
-#wmHere{margin:6px 0 10px;font-weight:700;opacity:.8}.wmBtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}.wmBtns .btn{width:100%;margin:0;justify-content:center}
+#wmHere{margin:6px 0 10px;font-weight:700;opacity:.8}.wmBtns{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:12px}.wmBtns .btn{width:100%;margin:0;justify-content:center}
 .wmBtns .soon{opacity:.6}.wmBtns small{display:block;font-size:.75em;opacity:.8}
 @media (orientation:landscape) and (max-height:560px){#wmCard .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;width:min(760px,96vw);align-items:start}#wmC{grid-column:1;grid-row:1/span 4;width:auto;height:82vh}#wmCard .card>*:not(#wmC):not(.xClose){grid-column:2}.wmBtns{grid-template-columns:1fr}}
 #minimap{position:fixed;right:14px;bottom:14px;z-index:6;padding:0;border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);cursor:pointer;background:#4f8f45}
@@ -945,6 +945,7 @@ function animChar0(ch,dt,T){
   else if(m==='clap'){const c=Math.abs(Math.sin(t*7));A('L',-.75,-.35*c,-1.1);A('R',-.75,.35*c,-1.1);b.head.rotation.x=Math.sin(t*2)*.08;ch.setMouth('E',dt*6)}
   else if(m==='sing'){const s=Math.sin(t*1.6);A('R',-.85,.4,-1.75);A('L',-.2,-1.0-s*.25,-.35);b.head.rotation.x=-.25+Math.sin(t*3)*.08;b.spine.rotation.z=s*.07;ch.setMouth(Math.sin(t*5)>0?'O':'A',dt*10)}
   else if(m==='speech'){A('R',-2.4+Math.sin(t*2.2)*.3,.25,-.45+Math.sin(t*2.2)*.3);A('L',-.45+Math.sin(t*3)*.3,0,-.75+Math.sin(t*3+.6)*.35);b.head.rotation.y=Math.sin(t*.7)*.6;b.spine.rotation.y=Math.sin(t*.7)*.2;talk(8)}
+  else if(m==='floor'){Lg('L',-1.42,.12);Lg('R',-1.42,.12);ch.g.position.y=ch.seat-ch.hip0+.12;A('L',-.55,0,-.45);A('R',-.55,0,-.45);const L=Math.max(0,Math.sin(t*.6+ch.ph)*1.5-.9);b.spine.rotation.x=-L*.12;b.head.rotation.y=Math.sin(t*.4)*.2;ch.setMouth(L>.15?'A':'rest',dt*10)}   // sitting on the ground, now and then laughing
   else if(m==='sit'){sit(ch.seat);A('L',-.25,0,-.6);A('R',-.25,0,-.6);b.head.rotation.y=Math.sin(t*.5)*.3;ch.setMouth('rest',dt*8)}
   else if(m==='sitTalk'){sit(ch.seat);A('R',-.55+Math.sin(t*2.6)*.25,0,-.8+Math.sin(t*2.6+.7)*.35);A('L',-.3,0,-.7);b.head.rotation.y=Math.sin(t*.6)*.3;talk(6)}
   else if(m==='sip'){sit(ch.seat);const k=Math.max(0,Math.sin(t*.8))**3;A('R',-.45-k*.55,k*.3,-.7-k*1.25);A('L',-.35,0,-.75);b.head.rotation.x=-k*.2;ch.setMouth(k>.6?'U':'rest',dt*8)}
@@ -1913,8 +1914,8 @@ function fireTruck(){const g=new THREE.Group(),red=M('#d6333f',{roughness:.5}),d
   for(const z of[-2.2,-1.1,2.1])for(const s of[-1,1]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.36,16),dk);w.rotation.z=Math.PI/2;w.position.set(s*1.05,.48,z);w.castShadow=true;g.add(w)}
   return g}
 function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;const c=comic(k,x,z,ry,md);if(!c)return;c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)};
-  const tx=341.4,tz=6,T=fireTruck();T.position.set(tx,hAt(tx,tz),tz);T.rotation.y=Math.PI;SF.g.add(T);addCol([tx,tz,1.25,3.3]);   // east side, outside the fence
-  put('UmomDamkor',338.2,9.6,face(338.2,9.6,341.4,6),'look');
+  const tx=SF_OX-42,tz=-7.5,T=fireTruck();T.position.set(tx,hAt(tx,tz),tz);T.rotation.y=Math.PI;SF.g.add(T);addCol([tx,tz,1.25,3.3]);   // west side street, beside the yard
+  put('UmomDamkor',SF_OX-38.3,-4,face(SF_OX-38.3,-4,tx,tz),'look');
   // everyone else: a seeded shuffle over hand-picked spots (Blender coords [x,y] -> game x=SF_OX+x, z=-y)
   let sd=20261219;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
   const P=(x,y)=>[SF_OX+x,-y],G=.33;   // yard paving height
@@ -1923,11 +1924,8 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
     {p:[-9.5,-10.5],m:'talk',to:[-8.3,-11.3]},{p:[-8.3,-11.3],m:'talk',to:[-9.5,-10.5]},{p:[6.5,-12],m:'look',to:[6.5,1]},
     {p:[12,-4.5],m:'idle',to:[0,-12]},{p:[-15,-4],m:'listen',to:[-12,-8]},{p:[5,-7.5],m:'talk',to:[6.2,-8.3]},{p:[6.2,-8.3],m:'talk',to:[5,-7.5]},
     // the cement tribune seats around the gardens (outer step, facing out)
-    {p:[-28,-8.85],m:'sit',to:[-28,-4],seat:.47},{p:[-22,-8.85],m:'sit',to:[-22,-4],seat:.47},{p:[-25,-15.15],m:'sit',to:[-25,-18],seat:.47},
-    {p:[18,-8.85],m:'sit',to:[18,-4],seat:.47},{p:[25,-8.85],m:'sit',to:[25,-4],seat:.47},{p:[29.15,-12],m:'sit',to:[33,-12],seat:.47},
-    {p:[28.85,15],m:'sit',to:[25,15],seat:.47},{p:[28.85,19.5],m:'sit',to:[25,19.5],seat:.47},
-    // benches round the tree planter
-    {p:[30.6,-.6],m:'sit',to:[30.6,-4],seat:.5},{p:[28.4,1.6],m:'sit',to:[25,1.6],seat:.5},{p:[30.6,3.8],m:'sit',to:[30.6,7],seat:.5},
+    {p:[-28,-8.85],m:'sit',to:[-28,-4],seat:.8},{p:[-22,-8.85],m:'sit',to:[-22,-4],seat:.8},{p:[-25,-15.15],m:'sit',to:[-25,-18],seat:.8},
+    {p:[28.85,15],m:'sit',to:[25,15],seat:.8},{p:[28.85,19.5],m:'sit',to:[25,19.5],seat:.8},
     // food court + behind the hall
     {p:[-30.5,9],m:'talk',to:[-33.2,9]},{p:[-30.5,15],m:'talk',to:[-33.2,15]},{p:[-26,20],m:'listen',to:[-28,18.5]},
     {p:[0,25],m:'talk',to:[1.2,25.6]},{p:[1.2,25.6],m:'talk',to:[0,25]},
@@ -1936,7 +1934,14 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
     // the parking lot
     {p:[61.2,-14.5],m:'look',to:[61.2,-10]},{p:[55.5,4],m:'talk',to:[56.5,4.8]},{p:[56.5,4.8],m:'talk',to:[55.5,4]},{p:[64.7,12],m:'idle',to:[60,12]},
     {p:[73.9,-3],m:'look',to:[70,-3]},{p:[84.1,10],m:'idle',to:[80,10]},{p:[50.5,12],m:'look',to:[48,12]}];
-  const keys=Object.keys(SFC).filter(k=>k!=='UmomDamkor');
+  const keys=Object.keys(SFC).filter(k=>k!=='UmomDamkor').map(k=>[rnd(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+  // outdoor stage: one comic on the mic, some comics sitting on the ground in front, visitors sit or stand round them (all facing the stage)
+  const M=SF.D.markers||{},seats=Object.keys(M).filter(k=>k.startsWith('SF_AUD_SEAT_')).map(k=>M[k]).map(v=>[rnd(),v]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+  const stands=Object.keys(M).filter(k=>k.startsWith('SF_AUD_STAND_')).map(k=>M[k]);
+  if(M.SF_STAGE_MIC){const m=M.SF_STAGE_MIC,k=keys.shift();put(k,m[0],m[2],m[3],'talk');const c=out[out.length-1];if(c&&c.name===k){c.g.position.y=m[1]}}
+  for(const m of seats.splice(0,8)){const k=keys.shift();if(!k)break;const c=comic(k,m[0],m[2],m[3],'floor',{y:G,seat:m[1],noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
+  for(const m of seats){const c=makeNPC();place(c,m[0],m[2],m[3],G);c.mode='floor';c.seat=m[1];out.push(c)}
+  for(const m of stands){const c=makeNPC();place(c,m[0],m[2],m[3],G);c.mode=['look','clap','listen'][Math.floor(rnd()*3)];addStatic(c);out.push(c)}
   const order=SPOTS.map((s,i)=>[rnd(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
   keys.forEach((k,i)=>{const S=SPOTS[order[i%order.length]],[x,z]=P(...S.p),[tx,tz]=P(...S.to),ry=face(x,z,tx,tz);
     if(S.m==='sit'){const c=comic(k,x,z,ry,'sit',{y:G,seat:S.seat,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
