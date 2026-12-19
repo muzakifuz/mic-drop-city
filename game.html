@@ -1936,12 +1936,18 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
     {p:[73.9,-3],m:'look',to:[70,-3]},{p:[84.1,10],m:'idle',to:[80,10]},{p:[50.5,12],m:'look',to:[48,12]}];
   const keys=Object.keys(SFC).filter(k=>k!=='UmomDamkor').map(k=>[rnd(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
   // outdoor stage: one comic on the mic, some comics sitting on the ground in front, visitors sit or stand round them (all facing the stage)
-  const M=SF.D.markers||{},seats=Object.keys(M).filter(k=>k.startsWith('SF_AUD_SEAT_')).map(k=>M[k]).map(v=>[rnd(),v]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
-  const stands=Object.keys(M).filter(k=>k.startsWith('SF_AUD_STAND_')).map(k=>M[k]);
+  const M=SF.D.markers||{};
   if(M.SF_STAGE_MIC){const m=M.SF_STAGE_MIC,k=keys.shift();put(k,m[0],m[2],m[3],'talk');const c=out[out.length-1];if(c&&c.name===k){c.g.position.y=m[1]}}
-  for(const m of seats.splice(0,8)){const k=keys.shift();if(!k)break;const c=comic(k,m[0],m[2],m[3],'floor',{y:G,seat:m[1],noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
-  for(const m of seats){const c=makeNPC();place(c,m[0],m[2],m[3],G);c.mode='floor';c.seat=m[1];out.push(c)}
-  for(const m of stands){const c=makeNPC();place(c,m[0],m[2],m[3],G);c.mode=['look','clap','listen'][Math.floor(rnd()*3)];addStatic(c);out.push(c)}
+  // crowd scattered at random (seeded): sitting + standing on the grey floor, more watching from the open yard and by the halte
+  const SX=33.2,SY=-9.7,used=[],free=(x,y,r)=>used.every(([a,b])=>Math.hypot(x-a,y-b)>r);
+  const scatter=(n,x0,x1,y0,y1,r)=>{const o=[];for(let t=0;t<n*40&&o.length<n;t++){const x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0);if(free(x,y,r)){used.push([x,y]);o.push([x,y])}}return o};
+  const faceStage=(x,y)=>{const[a,b]=P(x,y),[c,d]=P(SX+(rnd()-.5)*4,SY+(rnd()-.5)*5);return[a,b,face(a,b,c,d)]};
+  const floorPts=scatter(22,21.5,28.6,-15.4,-4.2,.95),standPts=scatter(10,16.2,21.2,-15.8,-3.6,1.0),yardPts=scatter(6,8.5,15.5,-15.5,-3.5,1.4);
+  floorPts.forEach(([bx,by],i)=>{const[x,z,ry]=faceStage(bx,by);
+    if(i<8&&keys.length){const k=keys.shift(),c=comic(k,x,z,ry,'floor',{y:G,seat:G,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
+    else{const c=makeNPC();place(c,x,z,ry,G);c.mode='floor';c.seat=G;out.push(c)}});
+  for(const[bx,by]of[...standPts,...yardPts]){const[x,z,ry]=faceStage(bx,by),c=makeNPC();place(c,x,z,ry,G);c.mode=['look','clap','listen','cheer','listen'][Math.floor(rnd()*5)];addStatic(c);out.push(c)}
+  for(const bx of[17.2,19.6,23.4]){const[x,z]=P(bx+(rnd()-.5)*.6,-19.6),c=makeNPC();place(c,x,z,face(x,z,x,z+5));c.mode=['idle','look'][Math.floor(rnd()*2)];addStatic(c);out.push(c)}   // waiting for the bus
   const order=SPOTS.map((s,i)=>[rnd(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
   keys.forEach((k,i)=>{const S=SPOTS[order[i%order.length]],[x,z]=P(...S.p),[tx,tz]=P(...S.to),ry=face(x,z,tx,tz);
     if(S.m==='sit'){const c=comic(k,x,z,ry,'sit',{y:G,seat:S.seat,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
