@@ -1539,8 +1539,7 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   {const x=-91.3,z=-146.3;fixed.LevoSanuse=put('LevoSanuse',x,z,face(x,z,-99.6,-158.5),'idle')}   // near the tree between the blue tent and the ticket booth
   {const m=M.CAMP_X1;if(m)fixed.FahroPurnomu=put('FahroPurnomu',m[0],m[2],m[3],'talk')}   // by a tent
   {const S=M.FNB_SELLER_3;if(S){const x=S[0],z=S[2]+2.3;fixed.Musdalifo=put('Musdalifo',x,z,face(x,z,S[0],S[2]),'talk')}}   // in front of the food stalls
-  for(const[k,f]of[['NenengWulondore','FOODCOURT_1']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // Noneng at the food court table by the Sate stall
-  {const m=M.BIGSTAGE_MIC;if(m){const x=m[0]-Math.sin(m[3])*.45,z=m[2]-Math.cos(m[3])*.45;const A=Object.keys(M).filter(k=>k.startsWith('AUD_SEAT_')).map(k=>M[k]),ax=A.reduce((s,v)=>s+v[0],0)/(A.length||1),az=A.reduce((s,v)=>s+v[2],0)/(A.length||1);fixed.Sapor=put('Sapor',x,z,A.length?face(x,z,ax,az):m[3],'talk',{y:m[1]})}}   // Sapor performs on the big stage, just behind the mic, facing the audience seats
+  for(const[k,f]of[['NenengWulondore','FOODCOURT_1'],['Sapor','AUD_SEAT_25']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // Noneng at the food court table by the Sate stall, Sapor on an audience seat
   {const x=-125,z=-152.6;fixed.Yasril=put('Yasril',x,z,face(x,z,-127.1,-152.5),'look')}   // next to the black car, left end of the parking
   {const x=-110.8,z=-146.1;fixed.Gilcak=put('Gilcak',x,z,Math.PI,'moto',{seat:.8,noCol:true})}   // on a parked motorbike, next to Yosrel
   {const a=[-124,-135.6],b=[-122.9,-136.7];fixed.KangRepay=put('KangRepay',a[0],a[1],face(a[0],a[1],b[0],b[1]),'talk');fixed.Dwek=put('Dwek',b[0],b[1],face(b[0],b[1],a[0],a[1]),'talk')}   // chatting under the tree left of the gate road
