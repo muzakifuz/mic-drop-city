@@ -1987,7 +1987,7 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   // walkers: Boros between the parking lot and the hall, Jegol round the yard
   walk('BorosBokor',[[55.5,-15.2],[73.9,-15.2],[73.9,21.6],[55.5,21.6]],1.1,'walk',true);   // a loop round the parking aisles
   // Ebol dances a loop: food court, front yard, past the stage crowd, to the small park on the east
-  walk('EbolKobro',[[-30.5,3.5],[-25.5,-4.5],[-13,-9.2],[9,-9.2],[14.6,-6],[19,-4.4],[24.8,-3.6],[25.8,3],[26.6,11.6]],1.0,'dance');   // food court -> front yard -> past the audience -> small park on the east, and back
+  walk('EbolKobro',[[-25.4,22.5],[-25.3,-3.6],[-22.3,-5.2],[-12.5,-4.8],[-8.2,-7.1],[11.4,-7.1],[13.2,-1.6],[15,-.2],[26,-.3],[27.5,3.5],[27.5,13],[27.4,20.5],[27.7,22.7],[29.5,23.1],[33.5,23.1],[35.3,20.5],[35.3,14],[33,10.5],[28.6,8.2]],1.0,'dance');   // Muzakki's route: down the food court, across the front yard, past the audience, round the east garden, and back
   // Jegol + Ge (with a friend) + Soleh at the food court tables; Treton behind a stall counter like the seller
   at('Jegol',-27.2,18.5,'sit',-28,18.5,{seat:FC});
   {const[x,z]=P(-28,7.3),[a,b]=P(-28,6.5),c=makeNPC({tpl:'Restu',rc:{twoEyes:true,skin:'#f6dcc6',hair:'#2a1f1c',top:'#f4f2ee',bot:'#4f6f9e'}});c.g.scale.x=c.g.scale.z=.9;place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=FC;out.push(c)}
