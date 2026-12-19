@@ -1095,7 +1095,7 @@ function setVol(v){VOL=Math.min(1,Math.max(0,v));store.set('vol',VOL);if(master&
 
 /* ---------- comic voices (ElevenLabs): a random one of the three clips each time, women get the women's set ---------- */
 const FEM_COMICS=new Set(['Ligweny','Mayong','Megan','Nurjinni','Restu','AlmoSilve','Musdalifo','NenengWulondore','NuroZhafiro','CeceUpot','GitoBhebito','PriskoBaruSega']);
-let lastVoice='';function sVoice(name){const set=FEM_COMICS.has(name)?'vf':'vm';let k;do k=set+(1+Math.floor(Math.random()*3));while(k===lastVoice);lastVoice=k;if(!playSnd(k,MUS_VOL.city/1.4))sDing()}   // clips are normalised to the music's loudness; this gain matches the city music level (sfx bus is x1.4)   // random clip each time (never the same twice in a row)
+let lastVoice='';function sVoice(name){const set=FEM_COMICS.has(name)?'vf':'vm';let k;do k=set+(1+Math.floor(Math.random()*3));while(k===lastVoice);lastVoice=k;if(!playSnd(k,MUS_VOL.city/1.4*.75))sDing()}   // clips are normalised to the music's loudness; this gain matches the city music level (sfx bus is x1.4)   // random clip each time (never the same twice in a row)
 
 const TRASH=[
  {name:'paper cup',make(){const g=new THREE.Group();g.add(mesh(new THREE.CylinderGeometry(.17,.12,.38,12),M('#fbf6ee')));const s=mesh(new THREE.CylinderGeometry(.176,.155,.12,12),M('#ff3d7f'));s.position.y=.06;g.add(s);const st=mesh(new THREE.CylinderGeometry(.02,.02,.32,5),M('#ffd23f'));st.position.set(.05,.3,0);st.rotation.z=.3;g.add(st);return g}},
@@ -2003,7 +2003,7 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   // walkers: Boros between the parking lot and the hall, Jegol round the yard
   walk('BorosBokor',[[55.5,-15.2],[73.9,-15.2],[73.9,21.6],[55.5,21.6]],1.1,'walk',true);   // a loop round the parking aisles
   // Ebol dances a loop: food court, front yard, past the stage crowd, to the small park on the east
-  walk('EbolKobro',[[-25.4,22.5],[-25.3,-3.6],[-22.3,-5.2],[-12.5,-4.8],[-8.2,-7.1],[11.4,-7.1],[13.2,-1.6],[15,-.2],[26,-.3],[27.5,3.5],[27.5,13],[27.4,20.5],[27.7,22.7],[29.5,23.1],[33.5,23.1],[35.3,20.5],[35.3,14],[33,10.5],[28.6,8.2]],1.0,'dance');   // Muzakki's route: down the food court, across the front yard, past the audience, round the east garden, and back
+  walk('EbolKobro',[[-16,-6],[-12,-10],[-6,-11.5],[0,-11.5],[6,-10.5],[10.8,-10],[13.5,-9.6]],1.0,'dance');   // Muzakki's route: across the front yard, between the gate and the hall, back and forth
   // Jegol + Ge (with a friend) + Soleh at the food court tables; Treton behind a stall counter like the seller
   at('Jegol',-27.2,18.5,'sit',-28,18.5,{seat:FC});
   {const[x,z]=P(-28,7.3),[a,b]=P(-28,6.5),c=makeNPC({tpl:'Restu',rc:{twoEyes:true,skin:'#f6dcc6',hair:'#2a1f1c',top:'#f4f2ee',bot:'#4f6f9e'}});c.g.scale.x=c.g.scale.z=.9;place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=FC;out.push(c)}
@@ -2092,7 +2092,7 @@ function buildStages(){const D0=W.stages,MICP={};// mic stands become their own 
   let wallZ=1e9;for(const r of W.stages.boxes){if(r[12]!==si||r[1]*r[2]<20||r[3]>.5||Math.abs(r[9])>.1||Math.abs(r[5]-info.ox)>3)continue;if(r[7]>mic[2]+4)wallZ=Math.min(wallZ,r[7]-r[3]/2)}
   if(cam[2]>wallZ-.6){const nz=wallZ-.6;cam[1]+=(cam[2]-nz)*.35;cam[2]=nz}
   cam[1]+=2.4; // higher, more top-down view so the stage area is easier to read
-  const seats=info.seats.map(s=>({x:s[0],z:s[2],top:s[1]+((info.key!=='tim'&&Math.abs(s[1]-.45)<.01)?.06:.45)})).filter(s=>s.z>mic[2]+1.5).sort((a,b)=>Math.hypot(a.x-mic[0],a.z-mic[2])-Math.hypot(b.x-mic[0],b.z-mic[2])).slice(0,info.key==='tim'?120:info.key==='standupfest'||info.key==='jambore'?70:26);
+  const seats=info.seats.map(s=>({x:s[0],z:s[2],top:s[1]+((info.key!=='tim'&&Math.abs(s[1]-.45)<.01)?.06:.45)})).filter(s=>s.z>mic[2]+1.5).sort((a,b)=>Math.hypot(a.x-mic[0],a.z-mic[2])-Math.hypot(b.x-mic[0],b.z-mic[2])).slice(0,info.key==='tim'?120:info.key==='standupfest'?999:info.key==='jambore'?70:26);   // Standupfest: full house
   STG[info.key]={g,info,spc,mic,cam,seats,aud:[],micG}})}
 const zoneFill=new THREE.Mesh(new THREE.CircleGeometry(1.45,40),new THREE.MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.12,depthWrite:false}));zoneFill.rotation.x=-Math.PI/2;stage.add(zoneFill);
 const zoneRing=new THREE.Mesh(new THREE.RingGeometry(1.37,1.51,48),new THREE.MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.85,depthWrite:false}));zoneRing.rotation.x=-Math.PI/2;stage.add(zoneRing);
