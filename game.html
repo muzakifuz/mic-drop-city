@@ -1318,10 +1318,11 @@ const DOORS=[{key:'barak',name:'Barak Komika',m:'DOOR_barak_komika',tag:'Barak b
   {key:'jambore',name:'Jambore StandupIndie',area:'jb',fest:'heckle',tag:'Balas Heckle · jawab penonton dengan cepat',laugh:2.4,rate:1.0,flight:1.45,neon:'#f2b632'}];
 // where a door's entry pad sits ([x,y,z] in world coords) and where the player stands after leaving the stage
 function dm(d){if(d.key==='standupfest')return[300,.23,2.6];
-  if(d.key==='jambore'){const v=jbStageDir();if(!v)return[1e6,0,1e6];return[v.m[0]+v.x*JB_PAD_D-v.z*1.1,v.m[1],v.m[2]+v.z*JB_PAD_D+v.x*1.1]}
+  if(d.key==='jambore'){const v=jbStageDir();if(!v)return[1e6,0,1e6];return[v.m[0]-v.x*JB_PAD_D-v.z*JB_PAD_S,v.m[1],v.m[2]-v.z*JB_PAD_D+v.x*JB_PAD_S]}
   return W.meta.markers[d.m]}
-const JB_PAD_D=1.3,HEADLINER=5;   // festival stages: only for Headliner level (LEVELS[5]) and up
-// direction from the big stage's mic toward the middle of the audience seats (the pad sits in front of the stage on that side)
+const JB_PAD_D=1.2,JB_PAD_S=-.4,HEADLINER=5;   // pad sits just behind the mic, between it and the back of the stage
+   // festival stages: only for Headliner level (LEVELS[5]) and up
+// direction from the big stage's mic toward the middle of the audience seats (the pad sits on the other side of the mic, toward the back)
 function jbStageDir(){const M_=JB.D&&JB.D.markers;if(!M_||!M_.BIGSTAGE_MIC)return null;if(JB.sdir)return JB.sdir;const m=M_.BIGSTAGE_MIC,A=Object.keys(M_).filter(k=>k.startsWith('AUD_SEAT_')).map(k=>M_[k]);
   let x=Math.sin(m[3]),z=Math.cos(m[3]);if(A.length){const ax=A.reduce((s,v)=>s+v[0],0)/A.length-m[0],az=A.reduce((s,v)=>s+v[2],0)/A.length-m[2],l=Math.hypot(ax,az)||1;x=ax/l;z=az/l}return JB.sdir={m,x,z}}
 function doorOut(d){if(d.key==='standupfest')return[300,4.6];if(d.key==='jambore'){const q=dm(d),v=jbStageDir();return[q[0]-v.z*1.4,q[2]+v.x*1.4]}const mk=dm(d);return[mk[0],mk[2]+2.2]}
