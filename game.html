@@ -945,6 +945,10 @@ function animChar0(ch,dt,T){
   else if(m==='clap'){const c=Math.abs(Math.sin(t*7));A('L',-.75,-.35*c,-1.1);A('R',-.75,.35*c,-1.1);b.head.rotation.x=Math.sin(t*2)*.08;ch.setMouth('E',dt*6)}
   else if(m==='sing'){const s=Math.sin(t*1.6);A('R',-.85,.4,-1.75);A('L',-.2,-1.0-s*.25,-.35);b.head.rotation.x=-.25+Math.sin(t*3)*.08;b.spine.rotation.z=s*.07;ch.setMouth(Math.sin(t*5)>0?'O':'A',dt*10)}
   else if(m==='speech'){A('R',-2.4+Math.sin(t*2.2)*.3,.25,-.45+Math.sin(t*2.2)*.3);A('L',-.45+Math.sin(t*3)*.3,0,-.75+Math.sin(t*3+.6)*.35);b.head.rotation.y=Math.sin(t*.7)*.6;b.spine.rotation.y=Math.sin(t*.7)*.2;talk(8)}
+  else if(m==='dance'){const ph=ch.wph||0,s=Math.sin(ph)*.45,w=Math.sin(t*6);   // walking while dancing: bouncy steps, arms up waving, hips swinging
+    Lg('L',s,.1+Math.max(0,Math.sin(ph+1.1))*.8);Lg('R',-s,.1+Math.max(0,Math.sin(ph+1.1+Math.PI))*.8);
+    A('L',-2.4+w*.5,-.35,-.6+w*.3);A('R',-2.4-w*.5,.35,-.6-w*.3);b.spine.rotation.z=Math.sin(t*4)*.12;b.spine.rotation.y=Math.sin(t*3)*.2;b.head.rotation.z=Math.sin(t*4+1)*.15;
+    b.hips.position.y=ch.hip0+Math.abs(Math.sin(t*6))*.07;ch.setMouth(Math.sin(t*3)>0?'O':'A',dt*10)}
   else if(m==='floor'){Lg('L',-1.42,.12);Lg('R',-1.42,.12);ch.g.position.y=ch.seat-ch.hip0+.12;A('L',-.55,0,-.45);A('R',-.55,0,-.45);const L=Math.max(0,Math.sin(t*.6+ch.ph)*1.5-.9);b.spine.rotation.x=-L*.12;b.head.rotation.y=Math.sin(t*.4)*.2;ch.setMouth(L>.15?'A':'rest',dt*10)}   // sitting on the ground, now and then laughing
   else if(m==='sit'){sit(ch.seat);A('L',-.25,0,-.6);A('R',-.25,0,-.6);b.head.rotation.y=Math.sin(t*.5)*.3;ch.setMouth('rest',dt*8)}
   else if(m==='sitTalk'){sit(ch.seat);A('R',-.55+Math.sin(t*2.6)*.25,0,-.8+Math.sin(t*2.6+.7)*.35);A('L',-.3,0,-.7);b.head.rotation.y=Math.sin(t*.6)*.3;talk(6)}
@@ -1941,8 +1945,8 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   const at=(k,bx,by,md,tbx,tby,o={})=>{const[x,z]=P(bx,by),[a,b]=P(tbx,tby),ry=face(x,z,a,b);
     if(md==='sit'){const c=comic(k,x,z,ry,'sit',{y:G,seat:o.seat,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
     else{put(k,x,z,ry,md);const c=out[out.length-1];if(o.y!=null&&c&&c.name===k)c.g.position.y=o.y}};
-  const walk=(k,pts,sp=1.15)=>{if(!(k in COMICS))return;const path=pts.map(([x,y])=>P(x,y)),[x,z]=path[0],c=comic(k,x,z,0,'walk',{noCol:true});if(!c)return;c.sf=true;if(k===chosen)comicHide(c,true);out.push(c);movers.push({ch:c,path,speed:sp,i:0,u:0,pp:true,md:'walk'})};
-  const FIX=new Set(['UmomDamkor','RigonRakelno','Rispu','CokoPardodo','AdrionoQolbe','DavedNurbo','RidwonRemen','GePamungkos','AchuMuhadkle','BenoDeon','SolehSolehun','BorosBokor','Jegol','RendraDana','PriskoBaruSega','RenHermono']);
+  const walk=(k,pts,sp=1.15,md)=>{if(!(k in COMICS))return;const path=pts.map(([x,y])=>P(x,y)),[x,z]=path[0],c=comic(k,x,z,0,'walk',{noCol:true});if(!c)return;c.sf=true;if(k===chosen)comicHide(c,true);out.push(c);movers.push({ch:c,path,speed:sp,i:0,u:0,pp:true,md:md||'walk'})};
+  const FIX=new Set(['UmomDamkor','RigonRakelno','Rispu','CokoPardodo','AdrionoQolbe','DavedNurbo','RidwonRemen','GePamungkos','AchuMuhadkle','BenoDeon','SolehSolehun','BorosBokor','Jegol','TretonMuslem','OkoRenggo','EbolKobro','GitoBhebito','RendraDana','PriskoBaruSega','RenHermono']);
   // stage: Rigon on the mic, Rispu waiting at the back of the stage
   {const m=(SF.D.markers||{}).SF_STAGE_MIC;if(m){put('RigonRakelno',m[0],m[2],m[3],'talk');const c=out[out.length-1];if(c&&c.name==='RigonRakelno')c.g.position.y=m[1]}}
   at('Rispu',33.4,-13.2,'look',28,-9.7,{y:DECK});
@@ -1960,7 +1964,18 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   at('AchuMuhadkle',-28.3,-8.85,'sit',-28.3,-4,{seat:TRIB});at('BenoDeon',-27.1,-8.85,'sit',-27.1,-4,{seat:TRIB});
   // walkers: Boros between the parking lot and the hall, Jegol round the yard
   walk('BorosBokor',[[60.5,-15.2],[47.6,-19.3],[39.2,-19.3],[4.5,-19.6],[2.2,-16],[0,-13],[0,-4.2]]);
-  walk('Jegol',[[-10.5,-14.2],[10.5,-14.2],[12.2,-4.6],[-10.8,-4.0],[-10.5,-14.2]],1.0);
+  // Ebol dances his way along the street in front of the gate
+  walk('EbolKobro',[[-22,-22.6],[22,-22.6]],.8,'dance');
+  // Jegol + Ge (with a friend) + Soleh at the food court tables; Treton behind a stall counter like the seller
+  at('Jegol',-27.2,18.5,'sit',-28,18.5,{seat:FC});
+  {const[x,z]=P(-28,7.3),[a,b]=P(-28,6.5),c=makeNPC({tpl:'Ligweny'});place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=FC;out.push(c)}
+  at('TretonMuslem',-33.7,18,'talk',-30,18);
+  // Oko by the stage steps; Gita on the far (east) side of the park seats
+  at('OkoRenggo',32.6,-17.0,'look',31.2,-12);at('GitoBhebito',-17.85,-12,'sit',-14,-12,{seat:TRIB});
+  // visitors hanging around the right (east) side of the hall
+  for(const[bx,by,md,tb]of[[26.2,15.2,'talk',[27.3,15.8]],[27.3,15.8,'talk',[26.2,15.2]],[25.4,19.5,'look',[30,19.5]],[30.6,7.8,'idle',[26,8]],[31.6,4.8,'talk',[32.4,5.6]],[32.4,5.6,'talk',[31.6,4.8]]]){
+    const[x,z]=P(bx,by),[a,b]=P(...tb),c=makeNPC();place(c,x,z,face(x,z,a,b),G);c.mode=md;addStatic(c);out.push(c)}
+  {const[x,z]=P(28.85,17.2),[a,b]=P(25,17.2),c=makeNPC();place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=TRIB;out.push(c)}
   const keys=Object.keys(SFC).filter(k=>!FIX.has(k)).map(k=>[rnd(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
   // outdoor stage: one comic on the mic, some comics sitting on the ground in front, visitors sit or stand round them (all facing the stage)
   const M=SF.D.markers||{};
@@ -1968,7 +1983,7 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   const SX=33.2,SY=-9.7,used=[],free=(x,y,r)=>used.every(([a,b])=>Math.hypot(x-a,y-b)>r);
   const scatter=(n,x0,x1,y0,y1,r)=>{const o=[];for(let t=0;t<n*40&&o.length<n;t++){const x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0);if(free(x,y,r)){used.push([x,y]);o.push([x,y])}}return o};
   const faceStage=(x,y)=>{const[a,b]=P(x,y),[c,d]=P(SX+(rnd()-.5)*4,SY+(rnd()-.5)*5);return[a,b,face(a,b,c,d)]};
-  const floorPts=scatter(22,21.5,28.6,-15.4,-4.2,.95),standPts=scatter(10,16.2,21.2,-15.8,-3.6,1.0),yardPts=scatter(6,8.5,15.5,-15.5,-3.5,1.4);
+  const floorPts=scatter(16,21.5,28.6,-15.4,-4.2,1.1),standPts=scatter(9,16.2,21.2,-15.8,-3.6,1.0),yardPts=scatter(6,8.5,15.5,-15.5,-3.5,1.4);
   floorPts.forEach(([bx,by],i)=>{const[x,z,ry]=faceStage(bx,by);
     if(i<5&&keys.length){const k=keys.shift(),c=comic(k,x,z,ry,'floor',{y:G,seat:G,noCol:true});if(c){c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)}}
     else{const c=makeNPC();place(c,x,z,ry,G);c.mode='floor';c.seat=G;out.push(c)}});
