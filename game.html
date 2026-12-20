@@ -407,7 +407,7 @@ body.basket #stick,body.basket #dashBtn,body.basket #actBtn,body.basket #meChip,
 #bkMeter::before{content:'';position:absolute;inset:0;border-radius:12px;background:repeating-linear-gradient(to top,transparent 0 9px,rgba(21,12,29,.12) 9px 10px);pointer-events:none}
 #bkNeedle{position:absolute;left:-10px;right:-10px;height:6px;margin-bottom:-3px;background:var(--ink);border-radius:4px;box-shadow:0 0 0 2px #fffaf0;pointer-events:none}
 #bkMeter span{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,100%);font:900 11px Nunito,sans-serif;color:var(--ink);background:#fffaf0;border:2px solid var(--ink);border-radius:8px;padding:1px 6px;white-space:nowrap;margin-top:4px}
-#bkHud{--bkS:min(240px,44vh)}#bkMeter{margin-bottom:18px}
+#bkHud{--bkS:min(240px,44vh)}#bkBtn{display:none;position:fixed;right:22px;bottom:26px;z-index:7;width:96px;height:96px;border-radius:50%;border:4px solid var(--ink);background:var(--yel);color:var(--ink);font:400 17px Bungee,sans-serif;box-shadow:4px 4px 0 var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}#bkBtn.aim{background:var(--pink);color:#fff}#bkBtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}@media (pointer:coarse){#bkBtn{display:block}}#bkMeter{margin-bottom:18px}
 #bkAim{position:fixed;left:18px;bottom:calc(40px + var(--bkS)/2 - 23px);z-index:6;width:var(--bkS);height:46px;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);background:linear-gradient(to right,#e8475f 0 18%,#ffd23f 18% 36%,#5bd16a 36% 64%,#ffd23f 64% 82%,#e8475f 82% 100%);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;padding:0}
 #bkAim::before{content:'';position:absolute;inset:0;border-radius:10px;background:repeating-linear-gradient(to right,transparent 0 9px,rgba(21,12,29,.12) 9px 10px);pointer-events:none}
 #bkAimNeedle{position:absolute;top:-10px;bottom:-10px;width:6px;margin-left:-3px;background:var(--ink);border-radius:4px;box-shadow:0 0 0 2px #fffaf0;pointer-events:none}
@@ -791,7 +791,7 @@ body.basket #stick,body.basket #dashBtn,body.basket #actBtn,body.basket #meChip,
   <div class="shareBtns resBtns"><button class="btn primary" id="encoreBtn">Coba lagi</button><button class="btn ghost" id="backBtn2">Kembali ke jalan</button><button type="button" class="btn ghost iconBtn" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Bagikan</button></div>
 </div></div>
 
-<div id="bkHud" class="hide"><div id="bkTime" aria-hidden="true"><i id="bkTimeFill"></i></div><div id="bkScore" role="status" aria-live="polite"></div><button type="button" id="bkMeter" aria-label="Power tembakan (tap pas jarum di hijau)"><i id="bkNeedle"></i><span>Power</span></button><button type="button" id="bkAim" aria-label="Arah tembakan (tap pas jarum di hijau)"><i id="bkAimNeedle"></i><span>Arah</span></button><div id="bkSet"></div><div id="bkPop" aria-live="polite"></div></div>
+<div id="bkHud" class="hide"><div id="bkTime" aria-hidden="true"><i id="bkTimeFill"></i></div><div id="bkScore" role="status" aria-live="polite"></div><button type="button" id="bkMeter" aria-label="Power tembakan (tap pas jarum di hijau)"><i id="bkNeedle"></i><span>Power</span></button><button type="button" id="bkAim" aria-label="Arah tembakan (tap pas jarum di hijau)"><i id="bkAimNeedle"></i><span>Arah</span></button><div id="bkSet"></div><button type="button" id="bkBtn" aria-label="Kunci power">Power</button><div id="bkPop" aria-live="polite"></div></div>
 <div id="bkRes" class="wrap hide"><div class="card" role="dialog" aria-labelledby="bkRTitle"><p class="kick">🏀 Basket bareng Arif Brate</p><h2 id="bkRTitle"></h2><div class="bkStats" id="bkRStats"></div><p id="bkRBest"></p><p class="note" id="bkRSave" aria-live="polite"></p><div class="resBtns"><button class="btn primary" id="bkAgain">Main lagi</button><button class="btn ghost" id="bkRank">Lihat peringkat</button><button class="btn ghost" id="bkBack">Kembali ke kota</button></div></div></div>
 <div id="stick" class="hide"><div id="knob"></div></div>
 <button id="dashBtn" class="btn hide">Dodge</button>
@@ -3614,7 +3614,7 @@ function bkPop(txt,cls){const e=$('bkPop');e.textContent=txt;e.className=cls||''
 function bkZone(v){const d=Math.abs(v-.5)*2,g=Math.max(.1,.2-BK.streak*.008);return d<g?0:d<g+.28?1:2}
 // speed changes every set (3 shots) and keeps getting faster
 function bkSetSpeed(){const n=BK.set-1;BK.sp=Math.min(3.4,(1.15+n*.22)*(.88+Math.random()*.24));$('bkSet').textContent='Set '+BK.set}
-function bkPhaseUi(){const a=BK.phase==='pow';$('bkMeter').classList.toggle('on',a);$('bkMeter').classList.toggle('off',!a);$('bkAim').classList.toggle('on',!a);$('bkAim').classList.toggle('off',a)}
+function bkPhaseUi(){const a=BK.phase==='pow',bb=$('bkBtn');bb.textContent=a?'Power':'Lempar';bb.classList.toggle('aim',!a);bb.setAttribute('aria-label',a?'Kunci power':'Lempar bola');$('bkMeter').classList.toggle('on',a);$('bkMeter').classList.toggle('off',!a);$('bkAim').classList.toggle('on',!a);$('bkAim').classList.toggle('off',a)}
 function bkShoot(){if(!BK.on||BK.over||mode!=='basket'||BK.st!=='hold')return;
   if(BK.phase==='pow'){BK.pw=BK.ph;BK.phase='aim';BK.ax=Math.random()<.5?0:1;BK.adir=BK.ax?-1:1;sPlop();bkPhaseUi();return}
   const zp=bkZone(BK.pw),za=bkZone(BK.ax),z=zp===2||za===2||(zp===1&&za===1)?2:zp+za;BK.phase='pow';bkPhaseUi();BK.res=z;BK.shots++;BK.st='fly';BK.k=0;player.mode='bkShoot';sWhoosh();
@@ -3683,7 +3683,7 @@ $('bkRank').onclick=()=>{bkEnd();setTimeout(()=>{lvTab=2;openLv()},650)};
 {const ex=$('exitBtn').onclick;$('exitBtn').onclick=e=>{if(BK.on){if(mode==='basket'||mode==='basketOver')bkEnd();return}ex&&ex(e)}}
 // shoot: tap/click anywhere on the 3D view or the meter, Space / Enter / E
 R.domElement.addEventListener('pointerdown',()=>{if(BK.on)bkShoot()});
-$('bkMeter').addEventListener('pointerdown',e=>{e.preventDefault();bkShoot()});$('bkAim').addEventListener('pointerdown',e=>{e.preventDefault();bkShoot()});
+$('bkMeter').addEventListener('pointerdown',e=>{e.preventDefault();bkShoot()});$('bkAim').addEventListener('pointerdown',e=>{e.preventDefault();bkShoot()});$('bkBtn').addEventListener('pointerdown',e=>{e.preventDefault();bkShoot()});
 addEventListener('keydown',e=>{if(!BK.on||e.repeat)return;if(e.target&&/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName)&&e.code!=='Space')return;
   if(e.code==='Space'||e.code==='Enter'||e.code==='KeyE'||e.code==='NumpadEnter'){e.preventDefault();if(mode==='basket')bkShoot()}
   if(e.code==='Escape'&&mode==='basket')bkEnd()});
