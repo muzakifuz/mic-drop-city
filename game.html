@@ -958,6 +958,7 @@ function animChar0(ch,dt,T){
     if(m==='carry'){A('R',-2.75,.25,-.4);A('L',-2.5,-.3,-.4)}
     if(m==='report'){A('R',-.75,.35,-1.45);A('L',-.55,-.1,-1.0);talk();b.head.rotation.y=Math.sin(t*.9)*.35}
     else if(m==='walkTalk')talk();else if(m!=='report')ch.setMouth('rest',dt*8)}
+  else if(m==='parkir'){const w=Math.sin(t*3.2),q=Math.sin(t*.6);A('R',-2.45,.3+w*.35,-.35);A('L',-1.15,-.3,-.15);b.head.rotation.y=q*.4;b.spine.rotation.y=q*.12;ch.setMouth(Math.sin(t*1.7)>.5?'U':'rest',dt*10)}   // tukang parkir: right hand waves cars in, left points, whistles
   else if(m==='idle'){b.spine.rotation.z=Math.sin(t*.8)*.03;b.head.rotation.y=Math.sin(t*.45)*.35;A('L',Math.sin(t*1.1)*.05,0,-.12);A('R',-Math.sin(t*1.1)*.05,0,-.12);ch.setMouth('rest',dt*8)}
   else if(m==='look'){b.head.rotation.y=Math.sin(t*.35)*.9;b.spine.rotation.y=Math.sin(t*.35)*.2;if(Math.sin(t*.27)>.92){A('L',-2.9,0,-.35);A('R',-2.9,0,-.35)}else{A('L',0,0,-.12);A('R',0,0,-.12)}ch.setMouth('rest',dt*8)}
   else if(m==='talk'||m==='story'){A('R',-.5+Math.sin(t*3.1)*.35,Math.sin(t*2.3)*.25,-.7+Math.sin(t*3.1+.8)*.45);A('L',-.3+Math.sin(t*2.6+1)*.3,0,-.55+Math.sin(t*2.6+1.6)*.3);b.head.rotation.x=Math.sin(t*4)*.06;b.head.rotation.y=Math.sin(t*.6)*.4;b.spine.rotation.y=Math.sin(t*.6)*.12;talk()}
@@ -1525,6 +1526,9 @@ function skateboard(){const g=new THREE.Group(),dk=new THREE.Mesh(new THREE.BoxG
 function cup(){const g=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(.045,.035,.1,10),M('#f6e6cc'));g.add(c);const k=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.01,10),M('#5a3622'));k.position.y=.05;g.add(k);return g}
 function handMic(){const g=new THREE.Group(),h=new THREE.Mesh(new THREE.CylinderGeometry(.022,.026,.2,10),M('#2b2433'));g.add(h);const s=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),M('#c9ccd3',{metalness:.4}));s.position.y=.13;g.add(s);return g}
 /* 30 people at Jambore StandupIndie, at the spots marked in Blender (marker +Y = facing) */
+// generic visitors in a parking lot: {x,z,m, to:[x,z] to face | ry, s scale, seat, rc, tpl}
+const VEST={top:'#ff7a1a',hat:'#ff7a1a'};
+function lotNPCs(L,out){for(const n of L){const c=makeNPC({tpl:n.tpl,rc:n.rc});if(n.s)c.g.scale.setScalar(n.s);place(c,n.x,n.z,n.to?face(n.x,n.z,n.to[0],n.to[1]):(n.ry||0));c.mode=n.m;if(n.seat!=null)c.seat=n.seat;if(n.m!=='moto')addStatic(c,.3*(n.s||1));out.push(c)}return out}
 function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const D0=JB.D,M=JB.D.markers,ks=p=>Object.keys(M).filter(k=>k.startsWith(p)),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
   const clear=k=>{const m=M[k];return D0.cols.every(c=>Math.max(Math.abs(m[0]-c[0])-c[2],Math.abs(m[2]-c[1])-c[3])>.5)};
   const plan=[...ks('FNB_SELLER').filter(k=>k!=='FNB_SELLER_2').map(k=>[k,'talk']),...ks('FISH_').filter(k=>k!=='FISH_1').map(k=>[k,'sit',.42,.3]),
@@ -1534,7 +1538,13 @@ function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const D0=
   const SOIL=-.05;
   for(const [k,md,seat,gy] of plan){const m=M[k];if(!m)continue;const c=makeNPC();
     if(md==='sit'){const g=gy!=null?gy:SOIL;place(c,m[0],m[2],m[3],g);c.mode='sit';c.seat=seat||Math.max(.3,m[1]-g)}
-    else{let ry=m[3];if(k==='MINISTAGE_MIC'&&M.FIRE_CENTER)ry=Math.atan2(M.FIRE_CENTER[0]-m[0],M.FIRE_CENTER[2]-m[2]);place(c,m[0],m[2],ry,k==='MINISTAGE_MIC'?m[1]:undefined);c.mode=md;addStatic(c)}out.push(c)}return out}
+    else{let ry=m[3];if(k==='MINISTAGE_MIC'&&M.FIRE_CENTER)ry=Math.atan2(M.FIRE_CENTER[0]-m[0],M.FIRE_CENTER[2]-m[2]);place(c,m[0],m[2],ry,k==='MINISTAGE_MIC'?m[1]:undefined);c.mode=md;addStatic(c)}out.push(c)}
+  // parking lot: tukang parkir at the lane in, someone on a parked motorbike with a friend, people by the cars
+  lotNPCs([{x:-117.6,z:-148.6,m:'parkir',to:[-115,-143],rc:VEST},
+    {x:-125.5,z:-146.3,m:'moto',ry:Math.PI,seat:.8},{x:-124.4,z:-144.9,m:'talk',to:[-125.5,-146.3]},
+    {x:-124.6,z:-156.4,m:'talk',to:[-123.7,-157.3]},{x:-123.7,z:-157.3,m:'talk',to:[-124.6,-156.4]},
+    {x:-104.4,z:-155.4,m:'look',to:[-104.4,-150]}],out);
+  return out}
 
 // Jambore comics: Duno + Firza fish at the pond, Praz sells food, Aje in the ticket booth, Fajar + Dewangga by the campfire, Nuro/Dicko/Raflo at food court tables, Alwi by the stage, Dodot in the woods by the pond, the rest on audience seats / by the tents / in the parking lot (seeded)
 function fishGear(x,y,z){const g=new THREE.Group(),wd=M('#7a5634',{roughness:.9}),rod=M('#3a2c28',{roughness:.6});
@@ -2018,6 +2028,12 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   for(const[bx,by,md,tb]of[[25.6,11.2,'talk',[26.7,11.8]],[26.7,11.8,'talk',[25.6,11.2]],[25.4,19.5,'look',[30,19.5]],[30.6,7.8,'idle',[26,8]],[31.6,4.8,'talk',[32.4,5.6]],[32.4,5.6,'talk',[31.6,4.8]]]){
     const[x,z]=P(bx,by),[a,b]=P(...tb),c=makeNPC();place(c,x,z,face(x,z,a,b),G);c.mode=md;addStatic(c);out.push(c)}
   {const[x,z]=P(28.85,19.4),[a,b]=P(25,19.4),c=makeNPC();place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=TRIB;out.push(c)}
+  // parking lot visitors: tukang parkir at MASUK and KELUAR, a pair by a car, someone on a parked motorbike with a friend, a mum + kid, one walking the aisle
+  lotNPCs([{x:348.0,z:13.2,m:'parkir',to:[346,17],rc:VEST},{x:356.8,z:-21.3,m:'parkir',to:[353,-24],rc:VEST},
+    {x:353.0,z:10.0,m:'talk',to:[353.9,10.7]},{x:353.9,z:10.7,m:'talk',to:[353.0,10.0]},
+    {x:348.35,z:-17.15,m:'moto',ry:-Math.PI/2,seat:.9},{x:350.1,z:-17.15,m:'talk',to:[348.35,-17.15]},
+    {x:370.9,z:-17.4,m:'talk',to:[371.6,-16.5]},{x:371.6,z:-16.5,m:'look',to:[370.9,-17.4],s:.6}],out);
+  {const c=makeNPC();place(c,376.3,-18);(SF.movers=SF.movers||[]).push({ch:c,path:[[376.3,-18],[376.3,12]],speed:1.0,i:0,u:0,pp:true,loop:false,md:'walk'});out.push(c)}
   const keys=Object.keys(SFC).filter(k=>!FIX.has(k)).map(k=>[rnd(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
   // outdoor stage: one comic on the mic, some comics sitting on the ground in front, visitors sit or stand round them (all facing the stage)
   const M=SF.D.markers||{};
