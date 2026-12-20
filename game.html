@@ -1843,10 +1843,10 @@ function spawnPeople(){
     {prop(clinicSign(),-106.4,0,-7.55);prop(crossPole(),-104.0,0,-6.3);F('Mayong',-106.9,-6.75,0,'talk')}   // Klinik (the old corner house on the middle street, west end); Mayong at its door
     N('DaniAdotye',-74.6,23.2,(x,z)=>face(x,z,-70,20),'talk');                                        // Taman Bermain RT 05
     {const c=N('ArifBrate',-26.0,-27.5,2.135,'dribble',{noCol:true});if(c){c.ball=basketball();c.g.add(c.ball);const ry=c.g.rotation.y,ax=c.g.position.x+Math.sin(ry)*1.8,az=c.g.position.z+Math.cos(ry)*1.8;}}  // basketball court
-    // book stall on the right side of the TIM plaza: Ulwin reading, Sanprak chatting, a few people browsing
+    // book stall on the right side of the TIM plaza: Ulwin reading, a few people browsing (Sanprak moved to Standupfest, by the hall's front-east corner)
     {const sx=27.6,sz=28.2;prop(bookShelf(),sx,hAt(sx,sz),sz,0);addCol([sx,sz,1.15,.26]);
      {const u=F('Ulwin',26.7,29.25,face(26.7,29.25,26.9,28.2),'read');if(u)u.g.add(bookProp())}
-     F('Sanprak',28.75,29.45,face(28.75,29.45,27.4,29.0),'talk');
+     FIX.Sanprak=1;
      for(const[x,z,md]of[[27.75,29.0,'browse'],[25.95,28.95,'browse'],[29.15,28.75,'read']]){const c=makeNPC();place(c,x,z,face(x,z,x+(sx-x)*.3,sz));c.mode=md;if(md==='read')c.g.add(bookProp());addStatic(c,.35)}}
     N('ErwenWoy',-8.4,33.9,(x,z)=>face(x,z,-11.2,33.9),'talk');                                       // beside Adjes's car
     N('Hababi',-65.9,9.8,(x,z)=>face(x,z,-64.6,11.4),'talk');                                         // Pos Ronda with Wahoy
@@ -2102,8 +2102,9 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   // stage: Rigon on the mic, Rispu waiting at the back of the stage
   // stage: Rigon and Rispu side by side in the middle, the mic stand between them
   at('RigonRakelno',31.0,-10.55,'talk',26,-10.3,{y:DECK});at('Rispu',31.0,-8.85,'talk',26,-9.1,{y:DECK});
-  // east side of the hall: Coko + Adriono chatting, Prisko nearby
-  at('CokoPardodo',28.85,14.3,'sit',25,14.3,{seat:TRIB});at('AdrionoQolbe',28.85,15.5,'sit',25,15.5,{seat:TRIB});at('PriskoBaruSega',25.9,4.6,'look',30,4.6);
+  // east side of the hall: Coko + Adriono chatting; Sanprak (from the city) by the hall's front-east corner; Prisko by a car in the parking lot
+  at('CokoPardodo',28.85,14.3,'sit',25,14.3,{seat:TRIB});at('AdrionoQolbe',28.85,15.5,'sit',25,15.5,{seat:TRIB});at('Sanprak',25.15,2.8,'look',30,1.0);
+  at('PriskoBaruSega',50.4,8.0,'look',54,8.0);
   // gate: Ren in front of the ticket box (left of the gate)
   at('RenHermono',-7.75,-20.15,'talk',-7.75,-18.7);
   // halte: Daved in front, facing the street
@@ -2122,7 +2123,7 @@ function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;co
   at('Jegol',-27.2,18.5,'sit',-28,18.5,{seat:FC});
   {const[x,z]=P(-28,7.3),[a,b]=P(-28,6.5),c=makeNPC({tpl:'Restu',rc:{twoEyes:true,skin:'#f6dcc6',hair:'#2a1f1c',top:'#f4f2ee',bot:'#4f6f9e'}});c.g.scale.x=c.g.scale.z=.9;place(c,x,z,face(x,z,a,b),G);c.mode='sit';c.seat=FC;out.push(c)}
   at('TretonMuslem',-33.7,18,'talk',-30,18);
-  at('IrvonKerto',49.6,28.3,'look',49.6,24);
+  at('IrvonKerto',68.1,11.0,'look',68.1,9.2);   // beside a parked car (east row of the middle island)
   {const d=(SF.D.markers||{}).SF_HALL_DOOR;if(d){const dx=d[0]-SF_OX,dy=-d[2];at('Awwey',dx-2.6,dy-1.8,'talk',dx-1.5,dy-2.4)}}{const d=(SF.D.markers||{}).SF_HALL_DOOR,dx=d?d[0]-SF_OX:0,dy=d?-d[2]:1,[x,z]=P(dx-1.5,dy-2.4),[a,b]=P(dx-2.6,dy-1.8),c=makeNPC({tpl:'BorosBokor',rc:{top:'#1d1a20',bot:'#3a3640',hair:'#141216',skin:'#c98c62'}});c.g.scale.x=c.g.scale.z=1.14;addGlasses(c);place(c,x,z,face(x,z,a,b),G);c.mode='talk';addStatic(c);out.push(c)}
   // Oko by the stage steps; Gita on the far (east) side of the park seats
   at('OkoRenggo',32.6,-17.0,'look',31.2,-12);at('GitoBhebito',-17.85,-12,'sit',-14,-12,{seat:TRIB});
