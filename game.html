@@ -124,7 +124,7 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 @media(max-width:600px){#cityChip{max-width:calc(100vw - 262px);overflow:hidden}}
 @media(max-width:600px){#cityChip{max-width:calc(100vw - 292px)}#lbBtn span{display:none}#lbBtn{min-width:44px!important}}
 @media(max-width:600px){#meAv{width:32px!important;height:32px!important}#cityChip span{display:none!important}#cityChip{max-width:none}}
-#lvCard .card{position:relative}#lvCard .kick,#lvCard h2#lvTitle{padding-right:48px}
+#lvCard .card{position:relative}
 
 #shareCard .card{position:relative;width:min(460px,100%)}#shareCard .kick,#shareTitle{padding-right:48px}
 #shareImg{display:block;width:100%;max-height:min(62vh,640px);object-fit:contain;border:3px solid var(--ink);border-radius:16px;background:#2a1636;margin:6px 0 4px}
@@ -377,10 +377,13 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 .meBar i{display:block;height:100%;width:0;background:#ff3d7f}
 #cityChip,#lvBtn{display:none!important}
 #menuDrop .mDivider{border:0;border-top:2px dashed rgba(35,20,43,.18);margin:3px 6px;width:auto}
-.lvMe{display:flex;align-items:center;gap:12px;padding:0 34px 12px 0;border-bottom:2px dashed rgba(35,20,43,.15);margin-bottom:10px}
+.lvMe{display:flex;align-items:center;gap:12px;padding:0 48px 0 0;margin-bottom:12px}
 .lvMe img{width:58px;height:58px;border-radius:12px;border:3px solid var(--ink);background:#efe6ff;object-fit:cover}
 .lvMeT{flex:0 1 auto;min-width:0;display:flex;flex-direction:column}.lvMeT b{font-family:Bungee,sans-serif;font-size:20px;line-height:1.1}.lvMeT small{font-weight:700;opacity:.7}
 .lvCareer{margin:0 0 10px;font-weight:700;font-size:.92em;opacity:.85}
+.lvHead{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:6px}.lvHeadL{min-width:0}.lvHead h2{margin:0}.lvHead .lvCareer{margin:0 0 4px;text-align:right}
+@media(min-width:601px) and (min-height:501px){#bdgList h3{font-size:16px;margin:12px 0 7px}.bdgGrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.bdg{gap:10px;padding:7px 10px 7px 7px}.bdg .bi{font-size:26px;width:32px}.bdg b{font-size:15px}.bdg small{font-size:12.5px;margin-top:2px}}
+@media (pointer:coarse) and (max-height:500px){#lvCard .card{padding:12px 16px}.lvMe{gap:8px;margin-bottom:8px}.lvMe img{width:34px;height:34px;border-radius:8px;border-width:2px}.lvMeT b{font-size:15px}.lvMeT small{font-size:11px}#lvCard #swapBtn{padding:4px 10px;font-size:12px}#lvCard .lvTabs{margin-bottom:6px}#lvCard .lvTabs button{padding:5px 8px}.lvHead h2{font-size:20px}#lvCard .kick{margin:0}#lvCard .row{margin-top:6px}#lvCard .row .btn{padding:6px 16px}}
 .volRow input{flex:1;min-width:0;accent-color:#ff3d7f;height:22px;cursor:pointer}.volRow{gap:12px}.volRow .pfK{margin:0}
 .setTabs{margin:4px 0 10px;display:flex!important;grid-template-columns:none!important}.setTabs>button{flex:1 1 0;min-width:0}.setTabs>button.hide{display:none!important}#accCard.editing #accOk{display:none}#hint{display:none!important}@media (pointer:fine){#olChip{bottom:14px!important}}#accCard .card,#ctlCard .card{position:relative}
 #accCard .pfForm label{margin-top:8px}
@@ -562,11 +565,10 @@ body.basket #stick,body.basket #dashBtn,body.basket #actBtn,body.basket #meChip,
 <div id="lvCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="lvTitle">
   <button type="button" class="xClose" id="lvX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="lvMe"><img id="lvAv" alt=""><div class="lvMeT"><b id="lvCom"></b><small id="lvUser"></small></div><button type="button" class="btn small" id="swapBtn">Ganti komika</button></div>
-  <p class="lvCareer" id="lvCareer"></p>
   <div class="lbTabs setTabs lvTabs" role="tablist" aria-label="Profil"><button type="button" role="tab" id="lvT0" aria-selected="true" aria-controls="lvP0">Level</button><button type="button" role="tab" id="lvT1" aria-selected="false" aria-controls="lvP1" tabindex="-1">Badge <small id="bdgCount"></small></button><button type="button" role="tab" id="lvT2" aria-selected="false" aria-controls="lvP2" tabindex="-1">Mini Game</button></div>
   <div id="lvP0" role="tabpanel" aria-labelledby="lvT0">
-  <p class="kick">Level kamu</p>
-  <h2 id="lvTitle"></h2>
+  <div class="lvHead"><div class="lvHeadL"><p class="kick">Level kamu</p>
+  <h2 id="lvTitle"></h2></div><p class="lvCareer" id="lvCareer"></p></div>
   <p class="lvNext" id="lvNext"></p>
   <div class="lvProgBar"><i id="lvProg"></i></div>
   <ol class="lvLad" id="lvLad"></ol>
