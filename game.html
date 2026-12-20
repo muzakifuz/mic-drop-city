@@ -830,6 +830,7 @@ body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,rand=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
 const store={get(k,d){try{const v=localStorage.getItem('mdc2_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mdc2_'+k,JSON.stringify(v))}catch(e){}}};
+if(store.get('mg_reset',0)<1){for(const k of['best_mg_basket','best_mg_drag','best_mg_skate','best_drag_t1','best_drag_t2','best_drag_t3'])try{localStorage.removeItem('mdc2_'+k)}catch(e){}store.set('mg_reset',1)}   // Dec 20: all mini game scores cleared (online board wiped too)
 const FONT='Bungee, Impact, sans-serif';
 const PECAH=1800,TIM_CLUBS=['barak','terpingkal','madforpunch'];const pecahCount=()=>TIM_CLUBS.filter(k=>store.get('best_'+k,0)>=PECAH).length;const timOpen=()=>pecahCount()>=TIM_CLUBS.length;
 const R=new THREE.WebGLRenderer({antialias:true});
