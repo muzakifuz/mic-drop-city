@@ -435,7 +435,7 @@ body.drag #stick,body.drag #dashBtn,body.drag #actBtn,body.drag #meChip,body.dra
 #drGas.on,#drPad button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 body.coarse #drPad{display:flex}body.coarse #drGas{display:block}
 .drSm{display:none;position:fixed;z-index:7;width:70px;height:70px;border-radius:50%;border:4px solid var(--ink);background:var(--card);color:var(--ink);font:400 12px Bungee,sans-serif;box-shadow:4px 4px 0 var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;padding:0}
-.drSm.on{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}#drBrk{right:170px;bottom:40px;background:#ff8a8a}#drWh{right:168px;bottom:132px}#drNo{right:62px;bottom:178px}
+.drSm.on{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}#drBrk{right:170px;bottom:40px;background:#ff8a8a}#drWh{left:120px;bottom:134px}#drNo{left:120px;bottom:44px}
 body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
 #drHud.over #drPad,#drHud.over #drGas{display:none!important}
 @media (max-width:900px){#drBar{width:calc(100vw - 330px);transform:translateX(calc(-50% + 110px))}#drInfo{top:auto;bottom:12px}}
@@ -3777,7 +3777,7 @@ function drBuild(n){const D=DR.D[n],R=D.race;
   for(const r of DR.R){const d=document.createElement('i');d.className='dot'+(r.me?' me':'');if(AV[r.k])d.style.backgroundImage=`url("${AV[r.k]}")`;else d.style.background=DR_COL[DR.R.indexOf(r)];d.title=dn(r.k);$('drBar').appendChild(d);r.dot=d}
   $('drRes').classList.add('hide');$('drHud').classList.remove('hide','over');$('drCount').textContent='';
   const eb=$('exitBtn');eb.innerHTML='&#10005; Keluar';eb.setAttribute('aria-label','Keluar dari drag race, kembali ke Jambore');eb.classList.remove('hide');$('mute').classList.remove('hide');
-  drEngine(true);toast(coarse?'GAS ngebut, REM ngerem, WHEELIE & NOSE buat atraksi. ▲▼ pindah jalur!':'D gas · A rem · W wheelie · S nose wheelie · ↑↓ pindah jalur');drUpd(0)}
+  drEngine(true);toast(coarse?'GAS ngebut, REM ngerem, WHEELIE & NOSE buat atraksi. ▲▼ pindah jalur!':'D gas · A rem · W/S pindah jalur · E wheelie · Q nose wheelie');drUpd(0)}
 function drClear(){for(const r of DR.R){if(r.me){r.ch.g.parent&&r.ch.g.parent.remove(r.ch.g)}else{r.ch.g.parent&&r.ch.g.parent.remove(r.ch.g)}}DR.R=[];DR.me=null;
   if(DR.g){city.remove(DR.g);DR.g.traverse(o=>{if(o.geometry&&!o.geometry.userData.shared)o.geometry.dispose()});DR.g=null}}
 function drEnd(){if(!DR.on)return;DR.on=false;drEngine(false);setMusic('city');document.body.classList.remove('drag');['drHud','drRes','drPick','exitBtn'].forEach(i=>$(i).classList.add('hide'));
@@ -3786,7 +3786,7 @@ function drEnd(){if(!DR.on)return;DR.on=false;drEngine(false);setMusic('city');d
 // engine hum: a sawtooth through a low-pass, pitch follows the player's speed
 function drEngine(on){try{if(!on){if(DR.osc){const t=AC.currentTime;DR.osc.g.gain.setTargetAtTime(0,t,.08);const o=DR.osc;setTimeout(()=>{try{o.o.stop()}catch(e){}},400);DR.osc=null}return}
   if(DR.osc||!AC||muted)return;const o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=55;f.type='lowpass';f.frequency.value=520;g.gain.value=0;o.connect(f);f.connect(g);g.connect(sfxBus);o.start();DR.osc={o,f,g}}catch(e){DR.osc=null}}
-function drKeys(){const k={gas:DR.tc.gas||K.KeyD||K.ArrowRight||K.Space,brake:DR.tc.brake||K.KeyA||K.ArrowLeft,wh:DR.tc.wh||K.KeyW,no:DR.tc.no||K.KeyS};
+function drKeys(){const k={gas:DR.tc.gas||K.KeyD||K.ArrowRight||K.Space,brake:DR.tc.brake||K.KeyA||K.ArrowLeft,wh:DR.tc.wh||K.KeyE,no:DR.tc.no||K.KeyQ};
   if(navigator.getGamepads)for(const p of navigator.getGamepads()){if(!p||!p.buttons)continue;const b=n=>p.buttons[n]&&(p.buttons[n].pressed||p.buttons[n].value>.3);if(b(0)||b(7))k.gas=true;if(b(2)||b(6))k.brake=true;if(b(3))k.wh=true;if(b(1))k.no=true}
   return k}
 const drIn=()=>drKeys().gas;
@@ -3893,7 +3893,7 @@ $('drSwap').onclick=()=>{if(!DR.on)return;$('drRes').classList.add('hide');$('dr
 $('drBack').onclick=()=>drEnd();
 $('drRank').onclick=()=>{drEnd();setTimeout(()=>{lvTab=2;openLv()},650)};
 {const ex=$('exitBtn').onclick;$('exitBtn').onclick=e=>{if(DR.on){drEnd();return}ex&&ex(e)}}
-addEventListener('keydown',e=>{if(!DR.on||mode!=='drag'||e.repeat)return;if(e.code==='ArrowUp'){e.preventDefault();DR.me&&drLane(DR.me,1)}if(e.code==='ArrowDown'){e.preventDefault();DR.me&&drLane(DR.me,-1)}if(e.code==='Escape')drEnd()});
+addEventListener('keydown',e=>{if(!DR.on||mode!=='drag'||e.repeat)return;if(e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();DR.me&&drLane(DR.me,1)}if(e.code==='ArrowDown'||e.code==='KeyS'){e.preventDefault();DR.me&&drLane(DR.me,-1)}if(e.code==='Escape')drEnd()});
 {for(const[id,k]of[['drGas','gas'],['drBrk','brake'],['drWh','wh'],['drNo','no']]){const b=$(id),on=v=>e=>{e.preventDefault();DR.tc[k]=v;b.classList.toggle('on',v)};b.addEventListener('pointerdown',on(true));for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,on(false))}
  $('drUp').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drag'&&DR.me)drLane(DR.me,1)});$('drDown').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drag'&&DR.me)drLane(DR.me,-1)});
  let was=[false,false];setInterval(()=>{if(!DR.on||mode!=='drag'||!navigator.getGamepads)return;let u=false,d=false;for(const g of navigator.getGamepads()){if(!g)continue;if(g.buttons[12]&&g.buttons[12].pressed)u=true;if(g.buttons[13]&&g.buttons[13].pressed)d=true}if(u&&!was[0])drLane(DR.me,1);if(d&&!was[1])drLane(DR.me,-1);was=[u,d]},30)}
