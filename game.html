@@ -1893,7 +1893,7 @@ function updCity(dt){if(BK.on){bkUpd(dt);return}const p=player.g.position;let s=
   const cam=camC.position;for(const ch of ALL){if(ch===selChar)continue;const gp=ch.g.getWorldPosition(_p);const far=Math.abs(gp.x-p.x)+Math.abs(gp.z-p.z)>70;if(!far||ch===player)animChar(ch,dt,T)}
   // doors
   let near_=null,nd=1e9;
-  for(const d of DOORS){if(!inDoorArea(d))continue;if(d.area&&!d.pad){d.pad=makePad(d);city.add(d.pad)}if(d.area){const q=dm(d);d.pad.position.set(q[0],(d.key==='jambore'?q[1]:groundAt(q[0],q[2]))+.035,q[2])}
+  for(const d of DOORS){if(!inDoorArea(d))continue;if(d.area&&!d.pad){d.pad=makePad(d);city.add(d.pad)}if(d.area){const q=dm(d);d.pad.position.set(q[0],(d.key==='jambore'?q[1]:groundAt(q[0],q[2]))+.035,q[2]);if(d.key==='jambore'){const v=jbStageDir();if(v){d.pad.rotation.order='YXZ';d.pad.rotation.y=v.m[3]+Math.PI}}}
     const mk=dm(d);const dd=Math.hypot(p.x-mk[0],p.z-mk[2]);if(dd<nd){nd=dd;near_=d}
     if(mode==='city'&&dd<1.4&&!d.lock){if(d.fest&&myLv()<HEADLINER){d.lock=true;skillPop('🎟️',`${d.name} khusus komika level Headliner.`,`Kumpulkan ${LEVELS[HEADLINER][0].toLocaleString('id-ID')} poin karier (sekarang ${career.toLocaleString('id-ID')})`);sDing()}else if(d.locked&&!timOpen()){d.lock=true;toast(`TIM terkunci — pecahin dulu 3 club lain (${pecahCount()} dari 3)`);sDing()}else if(GUEST){d.lock=true;guestGate(d)}else enterClub(d)}if(dd>2.8)d.lock=false}
   roastDoor(p);socGhosts(dt,p);parkNear(p);
