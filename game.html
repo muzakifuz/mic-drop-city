@@ -1299,7 +1299,7 @@ async function boot(){
   for(const r of W.city.boxes){const top=r[6]+r[2]/2;if(top<3.2||r[1]*r[3]<4||Math.abs(r[0])>1e9)continue;const yaw=2*Math.atan2(r[9],r[11]),cs=Math.abs(Math.cos(yaw)),sn=Math.abs(Math.sin(yaw));
     BIGCOLS.push([r[5],r[7],cs*r[1]/2+sn*r[3]/2,sn*r[1]/2+cs*r[3]/2])}const g=new THREE.Group();buildStatic(W.city,g,{fade:true});city.add(g);
   const far=mesh(new THREE.PlaneGeometry(900,900),M('#8ccf72'),false,true);far.rotation.x=-Math.PI/2;far.position.y=-.12;far.userData.keep=true;city.add(far);
-  for(const c of W.meta.cols)addCol(c.slice(0,4));
+  for(const c of W.meta.cols)addCol(c.slice(0,5));
   {// thin fences / railings / panels that had no collider
     const inCol=(x,z)=>{const L=GRID.get(Math.floor(x/CELL)+','+Math.floor(z/CELL));return L&&L.some(c=>Math.abs(x-c[0])<=c[2]&&Math.abs(z-c[1])<=c[3])};
     for(const r of W.city.boxes){const bot=r[6]-r[2]/2,top=r[6]+r[2]/2,thin=Math.min(r[1],r[3]),len=Math.max(r[1],r[3]);
