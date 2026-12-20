@@ -3780,8 +3780,8 @@ function drBuild(n){const D=DR.D[n],R=D.race;
   drEngine(true);toast(coarse?'GAS ngebut, REM ngerem, WHEELIE & NOSE buat atraksi. ▲▼ pindah jalur!':'D gas · A rem · W/S pindah jalur · E wheelie · Q nose wheelie');drUpd(0)}
 function drClear(){for(const r of DR.R){if(r.me){r.ch.g.parent&&r.ch.g.parent.remove(r.ch.g)}else{r.ch.g.parent&&r.ch.g.parent.remove(r.ch.g)}}DR.R=[];DR.me=null;
   if(DR.g){city.remove(DR.g);DR.g.traverse(o=>{if(o.geometry&&!o.geometry.userData.shared)o.geometry.dispose()});DR.g=null}}
-function drEnd(){if(!DR.on)return;DR.on=false;drEngine(false);setMusic('city');document.body.classList.remove('drag');['drHud','drRes','drPick','exitBtn'].forEach(i=>$(i).classList.add('hide'));
-  fadeTo(()=>{drClear();const s=DR.save;(s&&s.par||city).add(player.g);player.seat=0;if(s){player.g.position.set(s.x,s.y,s.z);player.g.rotation.set(0,s.ry,0)}player.mode='idle';dashReq=false;
+function drEnd(){if(!DR.on||DR.ending)return;DR.ending=true;drEngine(false);setMusic('city');document.body.classList.remove('drag');['drHud','drRes','drPick','exitBtn'].forEach(i=>$(i).classList.add('hide'));
+  fadeTo(()=>{DR.on=false;DR.ending=false;DR.race=null;drClear();const s=DR.save;(s&&s.par||city).add(player.g);player.seat=0;if(s){player.g.position.set(s.x,s.y,s.z);player.g.rotation.set(0,s.ry,0);FOC.x=s.x;FOC.z=s.z}player.mode='idle';dashReq=false;
     camC.fov=45;camC.updateProjectionMatrix();cityHud(true);mode='city'})}
 // engine hum: a sawtooth through a low-pass, pitch follows the player's speed
 function drEngine(on){try{if(!on){if(DR.osc){const t=AC.currentTime;DR.osc.g.gain.setTargetAtTime(0,t,.08);const o=DR.osc;setTimeout(()=>{try{o.o.stop()}catch(e){}},400);DR.osc=null}return}
@@ -3844,8 +3844,9 @@ function drUpd(dt){const R=DR.race;if(!R)return;
     if(fz>0){const q=1.8-r.fall;r.ch.g.position.set(0,r.ch.g.position.y+Math.max(0,Math.sin(Math.min(q,.6)/.6*Math.PI))*.6,-.16+Math.min(q,.6)*2);r.ch.g.rotation.x=Math.min(q,.6)*2.6}
     else if(r.ch.g.rotation.x){r.ch.g.position.z=-.16;r.ch.g.rotation.x=0}}
   // a rider whose front wheel hits the back wheel of the bike in front of them falls off
-  for(const a of DR.R)for(const o of DR.R){if(a===o||a.fall>0||o.fall>0||a.inv>0||a.fin)continue;const dx=o.x-a.x;
-    if(dx>.4&&dx<1.55&&Math.abs(a.z-o.z)<.9&&Math.abs(a.y-o.y)<.9&&a.v>o.v+.3){drFall(a,'Nabrak ban belakang! 💥');o.v*=.9;if(o.me)drPop('Ditabrak dari belakang!')}}
+  // two bikes overlapping on the same spot: the one behind (even by a little) falls off
+  if(DR.st==='go'||DR.st==='fin')for(const a of DR.R)for(const o of DR.R){if(a===o||a.fall>0||o.fall>0||a.inv>0||a.fin||o.fin)continue;const dx=o.x-a.x;
+    if(dx>=0&&dx<1.6&&Math.abs(a.z-o.z)<.9&&Math.abs(a.y-o.y)<.9){if(dx===0&&DR.R.indexOf(a)<DR.R.indexOf(o))continue;drFall(a,dx>.9?'Nabrak ban belakang! 💥':'Senggolan, jatuh! 💥');o.v*=.95;if(o.me)drPop('Ditabrak dari belakang!')}}
   // HUD
   const me=DR.me,pos=1+DR.R.filter(r=>r!==me&&(r.fin?(!me.fin||r.fin<me.fin):(!me.fin&&r.x>me.x))).length;DR.pos=pos;
   for(const r of DR.R)r.dot.style.left=(Math.max(0,Math.min(1,r.x/R.len))*100).toFixed(2)+'%';
@@ -3860,13 +3861,14 @@ function drUpd(dt){const R=DR.race;if(!R)return;
   camC.position.set(O[0]+DR.camX,O[1]+5.4*far+cy,O[2]+16*far);camC.lookAt(O[0]+DR.camX,O[1]+1.2+cy,O[2]-4.4);camC.updateMatrixWorld();
   sun.position.set(O[0]+me.x+16,34,O[2]+12);sun.target.position.set(O[0]+me.x,0,O[2]-4);sun.target.updateMatrixWorld();
   FADE.uC.value.copy(camC.position);FADE.uP.value.set(O[0]+me.x,me.y+1.1,O[2]+me.z);FADE.uSee.value=0;FADE.uOn.value=0}
+const drBusy=(r,l)=>DR.R.some(o=>o!==r&&o.fall<=0&&(Math.abs(o.z-DR.race.lanes[l])<1||o.lane===l)&&o.x>r.x-3&&o.x<r.x+4);
 function drAI(r,R){const ahead=r.x+Math.max(10,r.v*1.3),lane=r.lane+1;
   {const busy=l=>DR.R.some(o=>o!==r&&Math.abs(o.z-R.lanes[l])<1&&o.x>r.x-3&&o.x<r.x+6),fr=DR.R.find(o=>o!==r&&o.fall<=0&&Math.abs(o.z-R.lanes[r.lane])<1&&o.x>r.x&&o.x<r.x+6&&o.v<r.v);
    if(fr){const c=[r.lane-1,r.lane+1].filter(l=>l>=0&&l<4&&!busy(l));if(c.length)r.lane=pick(c);else r.v=Math.min(r.v,fr.v)}}
   for(const o of R.obs){if(o[1]<r.x||o[1]>ahead)continue;const id=o[1]+'|'+o[0];if(r.seen.has(id))continue;r.seen.add(id);
     const bad=o[0]==='MUD'||o[0]==='WATER'||o[0]==='CONE',good=o[0]==='BOOST';
-    if(bad&&o[3].includes(lane)&&Math.random()<r.skill+(o[0]==='CONE'?.1:0)){const c=[0,1,2,3].filter(l=>!o[3].includes(l+1)).sort((a,b)=>Math.abs(a-r.lane)-Math.abs(b-r.lane));if(c.length)r.lane=c[0]}
-    else if(good&&!o[3].includes(lane)&&Math.random()<r.skill*.6){const c=o[3].map(l=>l-1).sort((a,b)=>Math.abs(a-r.lane)-Math.abs(b-r.lane));r.lane=c[0]}}}
+    if(bad&&o[3].includes(lane)&&Math.random()<r.skill+(o[0]==='CONE'?.1:0)){const c=[0,1,2,3].filter(l=>!o[3].includes(l+1)&&!drBusy(r,l)).sort((a,b)=>Math.abs(a-r.lane)-Math.abs(b-r.lane));if(c.length)r.lane=c[0]}
+    else if(good&&!o[3].includes(lane)&&Math.random()<r.skill*.6){const c=o[3].map(l=>l-1).filter(l=>!drBusy(r,l));if(c.length)r.lane=c.sort((a,b)=>Math.abs(a-r.lane)-Math.abs(b-r.lane))[0]}else if(0){const c=o[3].map(l=>l-1).sort((a,b)=>Math.abs(a-r.lane)-Math.abs(b-r.lane));r.lane=c[0]}}}
 function drFinish(){if(DR.st!=='go')return;DR.st='fin';const me=DR.me,R=DR.race,t=me.fin,dnf=t>=DR_MAXT;
   setTimeout(()=>{if(!DR.on||DR.st!=='fin')return;DR.st='done';mode='dragOver';drEngine(false);
     const pos=dnf?4:DR.pos,par=R.len/12.2+3,sc=dnf?1:Math.max(1,Math.min(2000,Math.round(1000+(par-t)*40)+[300,150,50,0][pos-1]));
