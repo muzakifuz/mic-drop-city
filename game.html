@@ -1539,11 +1539,6 @@ function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const D0=
   for(const [k,md,seat,gy] of plan){const m=M[k];if(!m)continue;const c=makeNPC();
     if(md==='sit'){const g=gy!=null?gy:SOIL;place(c,m[0],m[2],m[3],g);c.mode='sit';c.seat=seat||Math.max(.3,m[1]-g)}
     else{let ry=m[3];if(k==='MINISTAGE_MIC'&&M.FIRE_CENTER)ry=Math.atan2(M.FIRE_CENTER[0]-m[0],M.FIRE_CENTER[2]-m[2]);place(c,m[0],m[2],ry,k==='MINISTAGE_MIC'?m[1]:undefined);c.mode=md;addStatic(c)}out.push(c)}
-  // parking lot: tukang parkir at the lane in, someone on a parked motorbike with a friend, people by the cars
-  lotNPCs([{x:-117.6,z:-148.6,m:'parkir',to:[-115,-143],rc:VEST},
-    {x:-125.5,z:-146.3,m:'moto',ry:Math.PI,seat:.8},{x:-124.4,z:-144.9,m:'talk',to:[-125.5,-146.3]},
-    {x:-124.6,z:-156.4,m:'talk',to:[-123.7,-157.3]},{x:-123.7,z:-157.3,m:'talk',to:[-124.6,-156.4]},
-    {x:-104.4,z:-155.4,m:'look',to:[-104.4,-150]}],out);
   return out}
 
 // Jambore comics: Duno + Firza fish at the pond, Praz sells food, Aje in the ticket booth, Fajar + Dewangga by the campfire, Nuro/Dicko/Raflo at food court tables, Alwi by the stage, Dodot in the woods by the pond, the rest on audience seats / by the tents / in the parking lot (seeded)
