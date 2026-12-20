@@ -434,10 +434,11 @@ body.skate #dashBtn,body.skate #actBtn,body.skate #meChip,body.skate #menuBtn,bo
 #skPop.show{animation:bkPop 1s ease-out forwards}#skPop.ok{color:#ffd23f}#skPop.no{color:#ff8a8a}#skPop.cb{color:#ff9f3a}
 #skKeys{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;font:800 13px Nunito,sans-serif;color:var(--ink);background:rgba(255,250,240,.85);border:2px solid var(--ink);border-radius:10px;padding:3px 10px;pointer-events:none;white-space:nowrap}
 body.coarse #skKeys{display:none}
-#skOllie,#skTrik{display:none;position:fixed;z-index:7;border-radius:50%;border:4px solid var(--ink);color:var(--ink);font:400 18px Bungee,sans-serif;box-shadow:4px 4px 0 var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;padding:0}
-#skOllie{right:40px;bottom:48px;width:110px;height:110px;background:var(--yel)}#skTrik{right:170px;bottom:40px;width:80px;height:80px;background:#ff8a8a;font-size:15px}
-#skOllie:active,#skTrik:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-body.coarse #skOllie,body.coarse #skTrik{display:block}#skHud.over #skOllie,#skHud.over #skTrik,#skHud.over #skKeys{display:none!important}
+#skPad{display:none;position:fixed;right:24px;bottom:24px;width:236px;height:236px;z-index:7}
+#skPad button{position:absolute;width:78px;height:78px;border-radius:50%;border:4px solid var(--ink);color:var(--ink);font:400 13px Bungee,sans-serif;box-shadow:4px 4px 0 var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;padding:0}
+#skI{left:79px;top:0;background:#7fd6c8}#skJ{left:0;top:79px;background:#ff8a8a}#skL{right:0;top:79px;background:#c9a3ff}#skK{left:79px;bottom:0;background:var(--yel)}
+#skPad button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+body.coarse #skPad{display:block}#skHud.over #skPad,#skHud.over #skKeys{display:none!important}
 #skRes .card{width:min(480px,100%);text-align:center}#skRes .resBtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#skRStats{grid-template-columns:repeat(3,1fr)}
 body.drag #stick,body.drag #dashBtn,body.drag #actBtn,body.drag #meChip,body.drag #menuBtn,body.drag #lvBtn,body.drag #minimap,body.drag #mapBtn,body.drag #olChip,body.drag #tags,body.drag #bubble,body.drag #prompt{display:none!important}
 #drBar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 260px));height:12px;background:rgba(21,12,29,.3);border:3px solid var(--ink);border-radius:10px;z-index:6;pointer-events:none}
@@ -836,7 +837,7 @@ body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
 
 <div id="bkHud" class="hide"><div id="bkTime" aria-hidden="true"><i id="bkTimeFill"></i></div><div id="bkScore" role="status" aria-live="polite"></div><button type="button" id="bkMeter" aria-label="Power tembakan (tap pas jarum di hijau)"><i id="bkNeedle"></i><span>Power</span></button><button type="button" id="bkAim" aria-label="Arah tembakan (tap pas jarum di hijau)"><i id="bkAimNeedle"></i><span>Arah</span></button><div id="bkSet"></div><button type="button" id="bkBtn" aria-label="Kunci power">Power</button><div id="bkPop" aria-live="polite"></div></div>
 <div id="bkRes" class="wrap hide"><div class="card" role="dialog" aria-labelledby="bkRTitle"><p class="kick">🏀 Basket bareng Arif Brate</p><h2 id="bkRTitle"></h2><div class="bkStats" id="bkRStats"></div><p id="bkRBest"></p><p class="note" id="bkRSave" aria-live="polite"></p><div class="resBtns"><button class="btn primary" id="bkAgain">Main lagi</button><button class="btn ghost" id="bkRank">Lihat peringkat</button><button class="btn ghost" id="bkBack">Kembali ke kota</button></div></div></div>
-<div id="skHud" class="hide"><div id="skTime" aria-hidden="true"><i id="skTimeFill"></i></div><div id="skScore" role="status" aria-live="polite"></div><div id="skCombo" class="hide" aria-live="polite"></div><div id="skPop" aria-live="polite"></div><div id="skKeys">W dorong · S rem · A/D belok &amp; muter · Spasi ollie · E trik</div><button type="button" id="skTrik" aria-label="Trik (pas di udara)">TRIK</button><button type="button" id="skOllie" aria-label="Ollie, lompat">OLLIE</button></div>
+<div id="skHud" class="hide"><div id="skTime" aria-hidden="true"><i id="skTimeFill"></i></div><div id="skScore" role="status" aria-live="polite"></div><div id="skCombo" class="hide" aria-live="polite"></div><div id="skPop" aria-live="polite"></div><div id="skKeys">WASD jalan &amp; belok · di udara: A/D muter, W/S salto · K/Spasi lompat · J flip · L shove-it · I grind</div><div id="skPad"><button type="button" id="skI" aria-label="Grind (tahan dekat rail)">GRIND</button><button type="button" id="skJ" aria-label="Flip trik">FLIP</button><button type="button" id="skL" aria-label="Shove-it trik">SHOVE</button><button type="button" id="skK" aria-label="Lompat (ollie)">LOMPAT</button></div></div>
 <div id="skRes" class="wrap hide"><div class="card" role="dialog" aria-labelledby="skRTitle"><p class="kick">🛹 Skateboard · Skatepark Kota</p><h2 id="skRTitle"></h2><div class="bkStats" id="skRStats"></div><p id="skRBest"></p><p class="note" id="skRSave" aria-live="polite"></p><div class="resBtns"><button class="btn primary" id="skAgain">Main lagi</button><button class="btn ghost" id="skRank">Lihat peringkat</button><button class="btn ghost" id="skBack">Kembali ke kota</button></div></div></div>
 <div id="drHud" class="hide"><div id="drBar" aria-hidden="true"><i id="drFlag"></i></div><div id="drInfo" role="status" aria-live="polite"></div><div id="drCount" aria-live="assertive"></div><div id="drPop" aria-live="polite"></div><div id="drPad"><button type="button" id="drUp" aria-label="Pindah jalur ke atas">&#9650;</button><button type="button" id="drDown" aria-label="Pindah jalur ke bawah">&#9660;</button></div><button type="button" id="drGas" aria-label="Gas (tahan)">GAS</button><button type="button" id="drBrk" class="drSm" aria-label="Rem (tahan)">REM</button><button type="button" id="drWh" class="drSm" aria-label="Wheelie (tahan)">WHEELIE</button><button type="button" id="drNo" class="drSm" aria-label="Nose wheelie (tahan)">NOSE</button></div>
 <div id="drPick" class="wrap hide"><div class="card" role="dialog" aria-labelledby="drPTitle"><p class="kick">🏍️ Drag Race bareng Berry Williem</p><h2 id="drPTitle">Pilih sirkuit</h2><p class="note">"Gas, bro! Pilih jalurnya, gue tunggu di garis start."</p><div id="drTracks"></div><p class="note" id="drPNote" aria-live="polite"></p><div class="resBtns"><button class="btn ghost" id="drPBack">Nanti aja</button></div></div></div>
@@ -1089,6 +1090,8 @@ function animChar0(ch,dt,T){
   else if(m==='moto'){sit(ch.seat);Lg('L',-1.3,1.15);Lg('R',-1.3,1.15);b['leg.L'].rotation.z=.18;b['leg.R'].rotation.z=-.18;b.spine.rotation.x=.18;b.head.rotation.x=-.18;A('L',-1.25,.18,-.35);A('R',-1.25,-.18,-.35);ch.setMouth('rest',dt*8)}
   else if(m==='skate'){const w=Math.sin(t*1.3),q=Math.sin(t*2.6);b['leg.L'].rotation.set(-.18,0,.2);b['leg.R'].rotation.set(-.18,0,-.2);b['shin.L'].rotation.x=.42;b['shin.R'].rotation.x=.42;
     b.hips.position.y=ch.hip0-.07+q*.012;b.hips.rotation.z=w*.06;b.spine.rotation.y=-.35+w*.08;b.head.rotation.y=-1.0;A('L',.1,1.05+w*.18,-.25);A('R',.1,-1.05+w*.18,-.25);ch.setMouth('rest',dt*8)}
+  else if(m==='skateF'){const c=ch.crouch||0,w=Math.sin(t*1.3);Lg('L',-.3-c*.55,.5+c*1.0);Lg('R',-.3-c*.55,.5+c*1.0);b['leg.L'].rotation.z=.14;b['leg.R'].rotation.z=-.14;   // facing forward on the board, knees bend with ch.crouch
+    b.hips.position.y=ch.hip0-.06-c*.2;b.spine.rotation.x=.1+c*.3;b.head.rotation.x=-c*.2;A('L',.2,.95+w*.12,-.3);A('R',.2,-.95-w*.12,-.3);ch.setMouth('rest',dt*8)}
   else if(m==='bike'){sit(ch.seat);const p=ch.pedal||0;Lg('L',-1.15+Math.sin(p)*.42,1.35-Math.sin(p)*.55);Lg('R',-1.15-Math.sin(p)*.42,1.35+Math.sin(p)*.55);A('L',-1.0,0,-.35);A('R',-1.0,0,-.35);ch.setMouth('rest',dt*8)}
   else if(m==='kid'){sit(ch.seat);A('L',-.6+Math.sin(t*3)*.2,0,-.6);A('R',-.6+Math.sin(t*3)*.2,0,-.6);b.head.rotation.y=Math.sin(t*1.2)*.5;ch.setMouth(Math.sin(t*1.3)>.6?'A':'rest',dt*8)}
   else if(m==='read'){A('L',-.95,-.12,-1.05);A('R',-.95,.12,-1.05);b.head.rotation.x=.38;b.head.rotation.y=Math.sin(t*.4)*.12;const f=Math.sin(t*.5)>.95;if(f)A('R',-1.1,.3,-1.3);ch.setMouth('rest',dt*8)}
@@ -3924,12 +3927,12 @@ addEventListener('keydown',e=>{if(!DR.on||mode!=='drag'||e.repeat)return;if(e.co
  let was=[false,false];setInterval(()=>{if(!DR.on||mode!=='drag'||!navigator.getGamepads)return;let u=false,d=false;for(const g of navigator.getGamepads()){if(!g)continue;if(g.buttons[12]&&g.buttons[12].pressed)u=true;if(g.buttons[13]&&g.buttons[13].pressed)d=true}if(u&&!was[0])drLane(DR.me,1);if(d&&!was[1])drLane(DR.me,-1);was=[u,d]},30)}
 /* ---------- mini game: skateboard at the forest skatepark (north of the top road) ---------- */
 const SK_GAME='skate',SK_DUR=60,SK_MAX=50000,SKP={spot:[-36.7,-53.4],spawn:[-34.4,-56.8],x0:-66.5,x1:-23.5,z0:-81.5,z1:-50.6};
-const SK={on:false,tc:{},G:null};
+const SK={on:false,tc:{},G:null},SK_PV=.7;   // SK_PV: height of the flip pivot (rider's middle)
 // grindable edges, from the Blender markers SKP_GRIND_* (game coords): [x0,y0,z0,x1,y1,z1,isRail]
 const SK_RAILS=[[-55,.62,-59.5,-49.5,.62,-59.5,1],[-48,.84,-70.7,-42,.84,-70.7,0],[-48,.84,-67.3,-42,.84,-67.3,0],[-47.6,1.2,-69,-42.4,1.2,-69,1],
   [-45,2.25,-53.9,-45,1.05,-56.9,1],[-42.5,1.85,-54.1,-42.5,.65,-56.5,0],[-47.5,1.85,-54.1,-47.5,.65,-56.5,0],
   [-39,.65,-62.35,-33,.65,-62.35,0],[-39,.65,-61.65,-33,.65,-61.65,0],[-62.75,.42,-57.5,-58.25,.42,-57.5,0]];
-const SK_TR=[['Kickflip',100,.42,'f'],['Heelflip',110,.42,'h'],['Pop Shove-it',90,.38,'s'],['Varial Flip',150,.5,'v'],['Impossible',170,.48,'i'],['Hardflip',160,.5,'d']];
+const SK_TJ=[['Kickflip',100,.42,'f'],['Heelflip',110,.42,'h'],['Varial Flip',150,.5,'v'],['Hardflip',160,.5,'d']],SK_TL=[['Pop Shove-it',90,.38,'s'],['Impossible',170,.48,'i'],['360 Shove-it',140,.5,'S']];
 const skIn=(x,z)=>x>SKP.x0&&x<SKP.x1&&z>SKP.z0&&z<SKP.z1;
 const angD=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // the board to pick up (with the pulsing orange pad, like the Roast Battle door) + skaters riding the park
@@ -3946,17 +3949,20 @@ function skCityInit(){const[x,z]=SKP.spot,y=hAt(x,z);
 function skNear(p){if(SK.pad){const k=1+Math.sin(T*3)*.06;SK.pad.scale.set(k,k,1)}return !SK.on&&AREA==='city'&&Math.hypot(p.x-SKP.spot[0],p.z-SKP.spot[1])<1.7}
 function skStart(){if(SK.on||mode!=='city')return;cityHud(false);sDing();setMusic('openmic');
   fadeTo(()=>{SK.on=true;mode='skate';document.body.classList.add('skate');const p=player.g.position;SK.save={x:p.x,y:p.y,z:p.z,ry:player.g.rotation.y,par:player.g.parent||city};
-    const G=new THREE.Group(),b=skateboard();G.rotation.order='YXZ';G.add(b);city.add(G);SK.G=G;SK.b=b;player.g.parent&&player.g.parent.remove(player.g);G.add(player.g);
-    player.g.position.set(0,.13,0);player.g.rotation.set(0,Math.PI/2,0);if(SK.spotB)SK.spotB.visible=false;
+    const G=new THREE.Group(),R=new THREE.Group(),b=skateboard();G.rotation.order='YXZ';R.position.y=SK_PV;G.add(R);R.add(b);city.add(G);SK.G=G;SK.R=R;SK.b=b;player.g.parent&&player.g.parent.remove(player.g);R.add(player.g);
+    player.g.position.set(0,.13-SK_PV,0);player.g.rotation.set(0,0,0);if(SK.spotB)SK.spotB.visible=false;skHideNPC(true);
     skReset();$('skHud').classList.remove('hide');$('skRes').classList.add('hide');const eb=$('exitBtn');eb.innerHTML='&#10005; Keluar';eb.setAttribute('aria-label','Keluar dari mini game skateboard, kembali ke kota');eb.classList.remove('hide');$('mute').classList.remove('hide');
-    toast(coarse?'Stik: belok + dorong. OLLIE buat lompat, TRIK pas di udara!':'W dorong · S rem · A/D belok · Spasi ollie · E trik di udara')})}
-function skReset(){const[x,z]=SKP.spawn;Object.assign(SK,{x,z,y:hAt(x,z),hd:Math.PI,face:0,v:0,vy:0,vx:0,vz:0,yg:0,air:false,vert:false,airT:0,spin:0,tr:null,trT:0,trI:Math.floor(Math.random()*SK_TR.length),grind:null,bail:0,
+    toast(coarse?'Stik: jalan & belok (di udara: muter & salto). LOMPAT, FLIP, SHOVE, GRIND!':'WASD jalan · K/Spasi lompat · J flip · L shove-it · I grind')})}
+function skReset(){const[x,z]=SKP.spawn;Object.assign(SK,{x,z,y:hAt(x,z),hd:Math.PI,face:0,flp:0,gBuf:0,landT:0,jI:0,lI:0,v:0,vy:0,vx:0,vz:0,yg:0,air:false,vert:false,airT:0,spin:0,tr:null,trT:0,grind:null,bail:0,
     t:0,score:0,cmb:[],cmbPts:0,cmbT:0,bestC:0,bestCN:'',tricks:0,st:'go',camHd:Math.PI,cx:x,cy:hAt(x,z)+3,cz:z+6,pitch:0,popT:0});
-  if(SK.b){SK.b.rotation.set(0,0,0);SK.b.position.set(0,0,0)}player.mode='skate';player.g.rotation.set(0,Math.PI/2,0);player.g.position.set(0,.13,0);$('skHud').classList.remove('over');skHudUpd()}
+  if(SK.b){SK.b.rotation.set(0,0,0);SK.b.position.set(0,-SK_PV,0)}if(SK.R)SK.R.rotation.set(0,0,0);player.mode='skateF';player.crouch=0;player.g.rotation.set(0,0,0);player.g.position.set(0,.13-SK_PV,0);$('skHud').classList.remove('over');skHudUpd()}
 function skEnd(){if(!SK.on||SK.ending)return;SK.ending=true;setMusic('city');document.body.classList.remove('skate');['skHud','skRes','exitBtn'].forEach(i=>$(i).classList.add('hide'));
-  fadeTo(()=>{SK.on=false;SK.ending=false;const s=SK.save;if(SK.G){SK.G.remove(player.g);city.remove(SK.G);SK.G=null}(s&&s.par||city).add(player.g);player.seat=0;
+  fadeTo(()=>{SK.on=false;SK.ending=false;const s=SK.save;skHideNPC(false);if(SK.G){player.g.parent&&player.g.parent.remove(player.g);city.remove(SK.G);SK.G=SK.R=null}(s&&s.par||city).add(player.g);player.seat=0;
     if(s){player.g.position.set(s.x,s.y,s.z);player.g.rotation.set(0,s.ry,0);FOC.x=s.x;FOC.z=s.z}player.mode='idle';pst.vx=pst.vz=pst.vy=0;pst.air=false;dashReq=false;if(SK.spotB)SK.spotB.visible=true;
     camC.fov=45;camC.updateProjectionMatrix();cityHud(true);mode='city'})}
+// while skating the park is yours: every NPC, comic and moving rider is hidden, and comes back afterwards
+function skHideNPC(h){if(h){SK.hid=[];for(const ch of ALL)if(ch!==player&&ch.g.visible){ch.g.visible=false;SK.hid.push(ch.g)}for(const mv of movers){const o=mv.obj;if(o&&o.visible){o.visible=false;SK.hid.push(o)}}}
+  else{for(const o of SK.hid||[])o.visible=true;SK.hid=[]}}
 function skPop(t,cls){const e=$('skPop');e.textContent=t;e.className=cls||'';void e.offsetWidth;e.classList.add('show')}
 const skMult=()=>Math.max(1,Math.min(8,SK.cmb.filter(n=>n!=='Ollie').length));
 function skHudUpd(){$('skScore').innerHTML=`<small>Skor</small><b>${SK.score.toLocaleString('id-ID')}</b>`;$('skTimeFill').style.transform=`scaleX(${Math.max(0,1-SK.t/SK_DUR)})`;
@@ -3965,34 +3971,39 @@ function skAdd(n,pts){SK.cmb.push(n);SK.cmbPts+=pts;SK.cmbT=1.1;if(n!=='Ollie')S
 function skBank(){if(!SK.cmb.length)return;const m=skMult(),got=SK.cmbPts*m;SK.score=Math.min(SK_MAX,SK.score+got);
   if(got>SK.bestC){SK.bestC=got;SK.bestCN=SK.cmb.filter(n=>n!=='Ollie').slice(0,3).join(' + ')||'Ollie'}
   if(SK.cmb.some(n=>n!=='Ollie')){skPop('+'+got.toLocaleString('id-ID')+(m>1?` (×${m})`:''),m>=3?'cb':'ok');sDing()}SK.cmb=[];SK.cmbPts=0;skHudUpd()}
-function skBail(why){const S=SK;S.bail=1.4;S.cmb=[];S.cmbPts=0;S.tr=null;S.spin=0;S.air=false;S.vert=false;S.grind=null;S.v*=.25;S.vy=0;skPop(why||'Jatuh! 💥','no');sHit();if(typeof rumble==='function')rumble(220,.5,.8);skHudUpd()}
+function skBail(why){const S=SK;S.bail=1.4;S.cmb=[];S.cmbPts=0;S.tr=null;S.spin=0;S.flp=0;S.yg=0;S.air=false;S.vert=false;S.grind=null;S.v*=.25;S.vy=0;skPop(why||'Jatuh! 💥','no');sHit();if(typeof rumble==='function')rumble(220,.5,.8);skHudUpd()}
 function skAirStart(vy,vert){const S=SK;S.air=true;S.vert=!!vert;S.vy=vy;S.airT=0;if(!vert){S.vx=Math.sin(S.hd)*S.v;S.vz=Math.cos(S.hd)*S.v}else{S.vx=S.vz=0}}
 function skOllie(){const S=SK;if(!S.on||S.st!=='go'||S.bail>0)return;
   if(S.grind){const g=S.grind;S.grind=null;skGrindDone(g);skAirStart(4.6);sWhoosh();return}
   if(S.air)return;skAirStart(5.6);skAdd('Ollie',30);sWhoosh()}
-function skTrick(){const S=SK;if(!S.on||S.st!=='go'||S.bail>0||!S.air||S.tr||S.grind)return;S.trI=(S.trI+1+Math.floor(Math.random()*2))%SK_TR.length;const t=SK_TR[S.trI];S.tr={n:t[0],p:t[1],d:t[2],k:t[3]};S.trT=0;sWhoosh()}
+// J: flip tricks, L: shove-its (pressing again in the same combo gives the next one)
+function skTrick(w){const S=SK;if(!S.on||S.st!=='go'||S.bail>0||!S.air||S.tr||S.grind)return;const L=w==='L'?SK_TL:SK_TJ,k=w==='L'?'lI':'jI',t=L[S[k]%L.length];S[k]++;S.tr={n:t[0],p:t[1],d:t[2],k:t[3]};S.trT=0;sWhoosh()}
+// I: grind. In the air it locks onto a rail/ledge close below you; on the ground it pops an ollie first
+function skGrindKey(){const S=SK;if(!S.on||S.st!=='go'||S.bail>0||S.grind)return;if(!S.air){skOllie();S.gBuf=.9}else S.gBuf=Math.max(S.gBuf,.6)}
 function skGrindDone(g){const r=SK_RAILS[g.i],pts=Math.round(60+g.t*140);skAdd(r[6]?'Boardslide':'5-0 Grind',pts)}
 // in the air and coming down near a rail or ledge: lock onto it
-function skTryGrind(){const S=SK,hv=Math.hypot(S.vx,S.vz);if(hv<1.5||S.vy>.5)return false;
+function skTryGrind(){const S=SK,hv=Math.hypot(S.vx,S.vz);if(S.gBuf<=0||hv<1.5||S.vy>.5)return false;
   for(let i=0;i<SK_RAILS.length;i++){const r=SK_RAILS[i],dx=r[3]-r[0],dz=r[5]-r[2],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;
     const u=((S.x-r[0])*ux+(S.z-r[2])*uz)/L;if(u<.02||u>.96)continue;const px=r[0]+dx*u,pz=r[2]+dz*u,d=Math.hypot(S.x-px,S.z-pz),ry=r[1]+(r[4]-r[1])*u;
-    if(d>.5||S.y<ry-.3||S.y>ry+.5)continue;const al=(S.vx*ux+S.vz*uz)/hv;if(Math.abs(al)<.55)continue;
+    if(d>.6||S.y<ry-.3||S.y>ry+.8)continue;const al=(S.vx*ux+S.vz*uz)/hv;if(Math.abs(al)<.55)continue;
     if(S.tr){skBail('Nyangkut di rail! 💥');return true}
     const dir=al>0?1:-1;S.grind={i,u,dir,L,t:0};S.v=Math.max(3.2,Math.abs(S.vx*ux+S.vz*uz));S.air=false;S.vert=false;S.x=px;S.z=pz;S.y=ry;S.hd=Math.atan2(ux*dir,uz*dir);
-    S.face+=Math.round((S.spin)/Math.PI)*Math.PI;S.spin=0;sPlop();return true}
+    S.spin=0;S.flp=0;S.gBuf=0;sPlop();return true}
   return false}
-function skLand(){const S=SK;const vert=S.vert;S.air=false;S.vert=false;
+function skLand(){const S=SK;const vert=S.vert;S.air=false;S.vert=false;S.yg=0;S.landT=.35;S.gBuf=0;
+  const ft=Math.round(S.flp/(Math.PI*2)),fo=Math.abs(S.flp-ft*Math.PI*2);if(fo>.75){skBail('Nyungsep! 💥');return}S.flp=0;if(ft)skAdd(ft>0?'Frontflip':'Backflip',350*Math.abs(ft));
   const tr=S.tr;if(tr&&S.trT<tr.d*.8){skBail('Belum napak udah mendarat! 💥');return}
   if(vert){S.hd+=Math.PI;S.v=Math.min(11,Math.abs(S.vy)*.9+1.5);S.spin=0;S.vy=0;if(S.airT>.45)skAdd('Air 180',Math.round(90+S.airT*120));sPlop();S.cmbT=1.1;return}
   const turns=Math.round(S.spin/Math.PI),off=Math.abs(S.spin-turns*Math.PI);S.v=Math.hypot(S.vx,S.vz);if(S.v>.2)S.hd=Math.atan2(S.vx,S.vz);
   if(off>.85){skBail('Mendaratnya miring! 💥');return}
-  S.face+=turns*Math.PI;S.spin=0;const deg=Math.abs(turns)*180;if(deg>=180)skAdd(deg+'',Math.round(deg/180*110));
+  S.spin=0;const deg=Math.abs(turns)*180;if(deg>=180)skAdd(deg+'',Math.round(deg/180*110));
   if(S.airT>.75)skAdd('Big Air',Math.round(S.airT*90));S.vy=0;sPlop();S.cmbT=1.1}
 function skUpd(dt){const S=SK;if(!S.G)return;if(AREA==='city')updMovers(dt);
   if(S.st==='go'){S.t+=dt;if(S.t>=SK_DUR){S.t=SK_DUR;skFinish()}}
   const go=S.st==='go'&&S.bail<=0,ax=Math.abs(joy.x)>.15?joy.x:0;
   const push=go&&(K.KeyW||K.ArrowUp||joy.y<-.35),brake=go&&(K.KeyS||K.ArrowDown||joy.y>.45),steer=go?clamp(((K.KeyD||K.ArrowRight)?1:0)-((K.KeyA||K.ArrowLeft)?1:0)+ax,-1,1):0;
-  if(S.bail>0){S.bail-=dt;if(S.bail<=0){S.bail=0;S.face=0}}
+  if(S.bail>0){S.bail-=dt;if(S.bail<=0){S.bail=0}}
+  if(go&&(K.KeyI||S.tc.grind))S.gBuf=Math.max(S.gBuf,.15);S.gBuf-=dt;S.landT-=dt;
   if(S.tr){S.trT+=dt;if(S.trT>=S.tr.d){skAdd(S.tr.n,S.tr.p);S.tr=null}}
   if(S.grind){const g=S.grind,r=SK_RAILS[g.i],dy=(r[4]-r[1])*g.dir;g.t+=dt;S.v=Math.max(2.6,S.v-(.5+dy/g.L*6)*dt);g.u+=g.dir*S.v*dt/g.L;
     if(g.u<0||g.u>1){S.grind=null;skGrindDone(g);S.x=r[0]+(r[3]-r[0])*clamp(g.u,0,1);S.z=r[2]+(r[5]-r[2])*clamp(g.u,0,1);skAirStart(1.4)}
@@ -4008,25 +4019,27 @@ function skUpd(dt){const S=SK;if(!S.G)return;if(AREA==='city')updMovers(dt);
     else{const nh=hAt(nx,nz);
       if(nh-S.y>.38){if(sl>.8&&S.v>2.6){skAirStart(Math.min(8.5,S.v*1.05),true);sWhoosh()}else{S.hd+=Math.PI;S.face+=Math.PI;S.v*=.3;sPlop()}}
       else{const vg=(nh-S.y)/Math.max(dt,1e-3);
-        if(nh<S.y-.2){S.x=nx;S.z=nz;skAirStart(Math.max(0,Math.min(7,S.yg)))}
+        if(nh<S.y-.2&&S.yg>1.2&&S.landT<=0){S.x=nx;S.z=nz;skAirStart(Math.min(7,S.yg))}   // off a kicker lip: fly
+        else if(nh<S.y-.6){S.x=nx;S.z=nz;S.yg=0;skAirStart(0)}                              // off a ledge / stair: drop
+        else if(nh<S.y-.2){S.x=nx;S.z=nz;S.yg=0;S.y=nh}                                     // stay down on the board
         else{S.x=nx;S.z=nz;S.yg+=(vg-S.yg)*Math.min(1,dt*10);S.y=nh}}}
     if(S.cmbT>0){S.cmbT-=dt;if(S.cmbT<=0)skBank()}}
-  else{S.airT+=dt;if(!S.vert)S.spin+=steer*dt*7.2;
+  else{S.airT+=dt;if(!S.vert){S.spin+=steer*dt*7.2;S.flp+=((push?1:0)-(brake?1:0))*dt*6.5}
     S.vy-=20*dt;S.y+=S.vy*dt;let nx=S.x+S.vx*dt,nz=S.z+S.vz*dt;if(!skIn(nx,nz)){S.vx*=-.3;S.vz*=-.3;nx=S.x;nz=S.z}
     let nh=hAt(nx,nz);if(nh>S.y+.06&&!(S.vy<=0&&nh-S.y<.3)){S.vx=S.vz=0;nx=S.x;nz=S.z;nh=hAt(nx,nz);if(S.vy>0&&!S.vert){S.vert=true;S.spin=0;S.airT=0;S.vyMax=0}}
     S.x=nx;S.z=nz;S.pitch*=Math.max(0,1-dt*3);
     if(!skTryGrind()&&S.y<=nh&&S.vy<=0){S.y=nh;skLand()}}
   // board + rider
-  const G=S.G,b=S.b;let yaw=S.hd+S.face+S.spin;
+  const G=S.G,b=S.b;let yaw=S.hd+S.spin;
   if(S.air&&S.vert){const tot=2*Math.max(.25,S.vyMax||1)/20;S.vyMax=Math.max(S.vyMax||0,S.vy);yaw+=Math.PI*Math.min(1,S.airT/Math.max(.3,tot))}else S.vyMax=0;
-  if(S.grind&&SK_RAILS[S.grind.i][6])yaw+=Math.PI/2;
-  G.position.set(S.x,S.y,S.z);G.rotation.set(S.grind?0:S.pitch,yaw,0);
-  b.rotation.set(0,0,0);b.position.set(0,0,0);
-  if(S.tr){const k=Math.min(1,S.trT/S.tr.d),a=k*Math.PI*2,up=Math.sin(k*Math.PI)*.32;b.position.y=up;
-    if(S.tr.k==='f')b.rotation.z=a;else if(S.tr.k==='h')b.rotation.z=-a;else if(S.tr.k==='s')b.rotation.y=k*Math.PI;else if(S.tr.k==='v'){b.rotation.y=k*Math.PI;b.rotation.z=a}else if(S.tr.k==='i')b.rotation.x=a;else{b.rotation.x=a*.5;b.rotation.z=a}}
-  const pg=player.g;if(S.bail>0){const q=Math.min(1,(1.4-S.bail)*4);pg.rotation.set(0,Math.PI/2,q*1.4);pg.position.set(0,.13+Math.sin(q*Math.PI)*.3,0);b.rotation.z=q*Math.PI}
-  else{pg.rotation.set(0,Math.PI/2,0);pg.position.set(0,.13+(S.tr?Math.sin(Math.min(1,S.trT/S.tr.d)*Math.PI)*.25:0),0)}
-  player.mode=S.air&&!S.grind?(S.tr?'jump':'skate'):'skate';
+  G.position.set(S.x,S.y,S.z);G.rotation.set(S.grind?0:S.pitch,yaw,0);S.R.rotation.set(S.flp,0,0);
+  b.rotation.set(0,S.grind&&SK_RAILS[S.grind.i][6]?Math.PI/2:0,0);b.position.set(0,-SK_PV,0);
+  if(S.tr){const k=Math.min(1,S.trT/S.tr.d),a=k*Math.PI*2,up=Math.sin(k*Math.PI)*.32;b.position.y=up-SK_PV;
+    if(S.tr.k==='f')b.rotation.z=a;else if(S.tr.k==='h')b.rotation.z=-a;else if(S.tr.k==='s')b.rotation.y=k*Math.PI;else if(S.tr.k==='v'){b.rotation.y=k*Math.PI;b.rotation.z=a}else if(S.tr.k==='S')b.rotation.y=k*Math.PI*2;else if(S.tr.k==='i')b.rotation.x=a;else{b.rotation.x=a*.5;b.rotation.z=a}}
+  const pg=player.g;if(S.bail>0){const q=Math.min(1,(1.4-S.bail)*4);pg.rotation.set(-q*1.3,0,0);pg.position.set(0,.13-SK_PV+Math.sin(q*Math.PI)*.3,-q*.5);b.rotation.z=q*Math.PI}
+  else{pg.rotation.set(0,0,0);pg.position.set(0,.13-SK_PV+(S.tr?Math.sin(Math.min(1,S.trT/S.tr.d)*Math.PI)*.25:0),0)}
+  // crouch: low when pushing, tucked in the air, a bit bent when cruising
+  const cw=S.bail>0?0:S.air?.9:S.grind?.6:push?1:S.v>.5?.35:.15;player.crouch=(player.crouch||0)+(cw-(player.crouch||0))*Math.min(1,dt*8);player.mode='skateF';
   // HUD
   if(S.st==='go')skHudUpd();
   // camera: behind the rider, it stays put while the rider turns round in a vert air
@@ -4059,12 +4072,13 @@ $('skBack').onclick=()=>skEnd();
 $('skRank').onclick=()=>{skEnd();setTimeout(()=>{lvTab=2;openLv()},650)};
 {const ex=$('exitBtn').onclick;$('exitBtn').onclick=e=>{if(SK.on){skEnd();return}ex&&ex(e)}}
 addEventListener('keydown',e=>{if(!SK.on||mode!=='skate'||e.repeat)return;if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
-  if(e.code==='Space'){e.preventDefault();skOllie()}else if(e.code==='KeyE'||e.code==='KeyJ'){e.preventDefault();skTrick()}else if(e.code==='Escape')skEnd()});
-$('skOllie').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(mode==='skate')skOllie()});
-$('skTrik').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(mode==='skate')skTrick()});
+  if(e.code==='Space'||e.code==='KeyK'){e.preventDefault();skOllie()}else if(e.code==='KeyJ'||e.code==='KeyE'){e.preventDefault();skTrick('J')}else if(e.code==='KeyL'){e.preventDefault();skTrick('L')}else if(e.code==='KeyI'){e.preventDefault();skGrindKey()}else if(e.code==='Escape')skEnd()});
+for(const[id,fn]of[['skK',()=>skOllie()],['skJ',()=>skTrick('J')],['skL',()=>skTrick('L')],['skI',()=>{SK.tc.grind=true;skGrindKey()}]]){const b=$(id);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(mode==='skate')fn()});
+  if(id==='skI')for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>{SK.tc.grind=false})}
 // gamepad: A ollie, X trick, stick / d-pad ride
-{let was=[false,false];setInterval(()=>{if(!SK.on||mode!=='skate'||!navigator.getGamepads)return;let a=false,x=false;for(const p of navigator.getGamepads()){if(!p||!p.buttons)continue;if(p.buttons[0]&&p.buttons[0].pressed)a=true;if(p.buttons[2]&&p.buttons[2].pressed)x=true}
-  if(a&&!was[0])skOllie();if(x&&!was[1])skTrick();was=[a,x]},30)}
+{let was=[];setInterval(()=>{if(!SK.on||mode!=='skate'||!navigator.getGamepads)return;const n=[0,1,2,3].map(()=>false);for(const p of navigator.getGamepads()){if(!p||!p.buttons)continue;for(let i=0;i<4;i++)if(p.buttons[i]&&p.buttons[i].pressed)n[i]=true}
+  if(n[0]&&!was[0])skOllie();if(n[2]&&!was[2])skTrick('J');if(n[1]&&!was[1])skTrick('L');SK.tc.grind=n[3];if(n[3]&&!was[3])skGrindKey();was=n},30)}   // PlayStation: X jump, square flip, circle shove-it, triangle grind
 /* ---------- Mini Game tab: 3 kolom (Basket · Skateboard · Drag Race), top 20 sepanjang masa ---------- */
 const MG={at:0,busy:false};const bkNoFn=e=>/Could not find the function|PGRST202/i.test(String(e&&(e.message||e.code)));
 const mgRow=r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rank|0}</span>${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>@${esc(r.username)}</b><small>${esc(r.comic?dn(r.comic):'')}</small></span><span class="sc">${(r.score|0).toLocaleString('id-ID')}</span></li>`;
