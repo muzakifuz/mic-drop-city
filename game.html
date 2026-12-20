@@ -3583,7 +3583,7 @@ lvRefresh();
    (Blender x,y,z -> game x, z=-y, y=z).
    ========================================================= */
 const BKM={P:[-23.0,-29.4],A:[-26.0,-27.5],RIM:[-27.67,3.27,-29.0],CAM:[-17.6,3.3,-26.2],TGT:[-25.6,2.0,-29.0]};
-const BK_DUR=60,BK_GAME='basket';
+const BK_DUR=40,BK_GAME='basket';
 function bkNetHit(a){BKNET.t=1;BKNET.amp=a}
 function bkNetUpd(dt){const n=BKNET.g;if(!n||BKNET.t<=0)return;BKNET.t=Math.max(0,BKNET.t-dt*1.5);const e=BKNET.t*BKNET.amp,w=Math.sin((1-BKNET.t)*20)*e;
   n.scale.set(1-.14*e,1+.4*e*Math.max(0,Math.sin((1-BKNET.t)*9+.6)),1-.14*e);n.rotation.set(w*.1,0,w*.14)}
