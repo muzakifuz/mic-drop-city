@@ -3590,7 +3590,7 @@ function bkBall(){if(BK.ball)return BK.ball;const b=basketball();b.castShadow=tr
 const bkFace=(g,x,z)=>{const p=g.position;g.rotation.y=Math.atan2(x-p.x,z-p.z)};
 function bkNear(p){const a=comics.find(c=>c.name==='ArifBrate'&&!c.hidden);if(a){const q=a.g.getWorldPosition(new THREE.Vector3());return Math.hypot(q.x-p.x,q.z-p.z)<2.6}
   return Math.hypot(p.x-BKM.P[0],p.z-BKM.P[1])<2.2}
-function bkStart(){if(BK.on||mode!=='city')return;cityHud(false);sDing();
+function bkStart(){if(BK.on||mode!=='city')return;cityHud(false);sDing();setMusic('openmic');
   fadeTo(()=>{BK.on=true;BK.over=false;mode='basket';document.body.classList.add('basket');
     const p=player.g.position;BK.save={x:p.x,y:p.y,z:p.z,ry:player.g.rotation.y};
     p.set(BKM.P[0],groundAt(BKM.P[0],BKM.P[1]),BKM.P[1]);bkFace(player.g,BKM.RIM[0],BKM.RIM[2]);pst.vx=pst.vz=pst.vy=0;pst.air=false;
@@ -3600,7 +3600,7 @@ function bkStart(){if(BK.on||mode!=='city')return;cityHud(false);sDing();
     $('bkHud').classList.remove('hide');const eb=$('exitBtn');eb.innerHTML='&#10005; Keluar panggung';eb.setAttribute('aria-label','Keluar dari mini game basket, kembali ke kota');eb.classList.remove('hide');$('mute').classList.remove('hide');
     toast('Tap 1: power (atas-bawah). Tap 2: arah (kiri-kanan). Incar zona hijau!')})}
 function bkReset(){Object.assign(BK,{t:0,score:0,shots:0,made:0,swish:0,streak:0,bestStreak:0,ph:Math.random(),dir:1,ax:Math.random(),adir:1,phase:'pow',pw:0,set:1,st:'hold',k:0,path:null,res:null,over:false});bkSetSpeed();bkPhaseUi();player.mode='bkHold';bkHudUpd();$('bkRes').classList.add('hide')}
-function bkEnd(){if(!BK.on)return;BK.on=false;BK.over=false;document.body.classList.remove('basket');$('bkHud').classList.add('hide');$('bkRes').classList.add('hide');$('exitBtn').classList.add('hide');
+function bkEnd(){if(!BK.on)return;BK.on=false;setMusic('city');BK.over=false;document.body.classList.remove('basket');$('bkHud').classList.add('hide');$('bkRes').classList.add('hide');$('exitBtn').classList.add('hide');
   if(BK.ball)BK.ball.visible=false;
   fadeTo(()=>{const s=BK.save;if(s){player.g.position.set(s.x,s.y,s.z);player.g.rotation.y=s.ry}player.mode='idle';
     const a=BK.arif;if(a&&BK.asave){const q=BK.asave;a.g.position.set(q.x,q.y,q.z);a.g.rotation.y=q.ry;a.mode=q.mode;if(a.ball)a.ball.visible=true}BK.arif=null;
