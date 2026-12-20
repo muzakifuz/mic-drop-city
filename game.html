@@ -434,6 +434,9 @@ body.drag #stick,body.drag #dashBtn,body.drag #actBtn,body.drag #meChip,body.dra
 #drGas{display:none;position:fixed;right:40px;bottom:48px;z-index:7;width:112px;height:112px;background:var(--yel);font-size:24px}
 #drGas.on,#drPad button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 body.coarse #drPad{display:flex}body.coarse #drGas{display:block}
+.drSm{display:none;position:fixed;z-index:7;width:70px;height:70px;border-radius:50%;border:4px solid var(--ink);background:var(--card);color:var(--ink);font:400 12px Bungee,sans-serif;box-shadow:4px 4px 0 var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;padding:0}
+.drSm.on{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}#drBrk{right:170px;bottom:40px;background:#ff8a8a}#drWh{right:168px;bottom:132px}#drNo{right:62px;bottom:178px}
+body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
 #drHud.over #drPad,#drHud.over #drGas{display:none!important}
 @media (max-width:900px){#drBar{width:calc(100vw - 330px);transform:translateX(calc(-50% + 110px))}#drInfo{top:auto;bottom:12px}}
 #drTracks{display:grid;gap:10px;margin:12px 0}
@@ -814,7 +817,7 @@ body.coarse #drPad{display:flex}body.coarse #drGas{display:block}
 
 <div id="bkHud" class="hide"><div id="bkTime" aria-hidden="true"><i id="bkTimeFill"></i></div><div id="bkScore" role="status" aria-live="polite"></div><button type="button" id="bkMeter" aria-label="Power tembakan (tap pas jarum di hijau)"><i id="bkNeedle"></i><span>Power</span></button><button type="button" id="bkAim" aria-label="Arah tembakan (tap pas jarum di hijau)"><i id="bkAimNeedle"></i><span>Arah</span></button><div id="bkSet"></div><button type="button" id="bkBtn" aria-label="Kunci power">Power</button><div id="bkPop" aria-live="polite"></div></div>
 <div id="bkRes" class="wrap hide"><div class="card" role="dialog" aria-labelledby="bkRTitle"><p class="kick">🏀 Basket bareng Arif Brate</p><h2 id="bkRTitle"></h2><div class="bkStats" id="bkRStats"></div><p id="bkRBest"></p><p class="note" id="bkRSave" aria-live="polite"></p><div class="resBtns"><button class="btn primary" id="bkAgain">Main lagi</button><button class="btn ghost" id="bkRank">Lihat peringkat</button><button class="btn ghost" id="bkBack">Kembali ke kota</button></div></div></div>
-<div id="drHud" class="hide"><div id="drBar" aria-hidden="true"><i id="drFlag"></i></div><div id="drInfo" role="status" aria-live="polite"></div><div id="drCount" aria-live="assertive"></div><div id="drPop" aria-live="polite"></div><div id="drPad"><button type="button" id="drUp" aria-label="Pindah jalur ke atas">&#9650;</button><button type="button" id="drDown" aria-label="Pindah jalur ke bawah">&#9660;</button></div><button type="button" id="drGas" aria-label="Gas (tahan)">GAS</button></div>
+<div id="drHud" class="hide"><div id="drBar" aria-hidden="true"><i id="drFlag"></i></div><div id="drInfo" role="status" aria-live="polite"></div><div id="drCount" aria-live="assertive"></div><div id="drPop" aria-live="polite"></div><div id="drPad"><button type="button" id="drUp" aria-label="Pindah jalur ke atas">&#9650;</button><button type="button" id="drDown" aria-label="Pindah jalur ke bawah">&#9660;</button></div><button type="button" id="drGas" aria-label="Gas (tahan)">GAS</button><button type="button" id="drBrk" class="drSm" aria-label="Rem (tahan)">REM</button><button type="button" id="drWh" class="drSm" aria-label="Wheelie (tahan)">WHEELIE</button><button type="button" id="drNo" class="drSm" aria-label="Nose wheelie (tahan)">NOSE</button></div>
 <div id="drPick" class="wrap hide"><div class="card" role="dialog" aria-labelledby="drPTitle"><p class="kick">🏍️ Drag Race bareng Berry Williem</p><h2 id="drPTitle">Pilih sirkuit</h2><p class="note">"Gas, bro! Pilih jalurnya, gue tunggu di garis start."</p><div id="drTracks"></div><p class="note" id="drPNote" aria-live="polite"></p><div class="resBtns"><button class="btn ghost" id="drPBack">Nanti aja</button></div></div></div>
 <div id="drRes" class="wrap hide"><div class="card" role="dialog" aria-labelledby="drRTitle"><p class="kick" id="drRKick">🏍️ Drag Race</p><h2 id="drRTitle"></h2><div class="bkStats" id="drRStats"></div><p id="drRBest"></p><p class="note" id="drRSave" aria-live="polite"></p><div class="resBtns"><button class="btn primary" id="drAgain">Main lagi</button><button class="btn ghost" id="drSwap">Ganti sirkuit</button><button class="btn ghost" id="drRank">Lihat peringkat</button><button class="btn ghost" id="drBack">Kembali ke Jambore</button></div></div></div>
 <div id="stick" class="hide"><div id="knob"></div></div>
@@ -3740,11 +3743,12 @@ addEventListener('keydown',e=>{if(!BK.on||e.repeat)return;if(e.target&&/^(INPUT|
    ========================================================= */
 const DR_GAME='drag',DR_O=[3000,0,3000],DR_MAXT=60;
 const DR_TRACKS=[{n:1,name:'Sawah',sub:'Gampang · jalan tanah, sawah kiri kanan'},{n:2,name:'Bukit Kapur',sub:'Sedang · pasir, bukit, lompatan tinggi'},{n:3,name:'Gang Balap',sub:'Susah · aspal gang, cone di mana-mana'}];
-const DR={on:false,D:{},g:null,trk:1,R:[],me:null,t:0,cd:0,st:'',gas:false,save:null,fov:34,camX:0,popT:0,fin:0,osc:null};
+const DR={tc:{gas:false,brake:false,wh:false,no:false},on:false,D:{},g:null,trk:1,R:[],me:null,t:0,cd:0,st:'',gas:false,save:null,fov:34,camX:0,popT:0,fin:0,osc:null};
 const DR_COL=['#e8323a','#2f6fd6','#3fb6a8','#e0a92e'];
 document.body.classList.toggle('coarse',coarse);
 function drH(R,x){for(const r of R.ramps){const a=r[0][0],b=r[r.length-1][0];if(x<a||x>b)continue;for(let i=1;i<r.length;i++){const p=r[i-1],q=r[i];if(x<=q[0]){const k=q[0]>p[0]?(x-p[0])/(q[0]-p[0]):0;return{h:p[1]+(q[1]-p[1])*k,s:q[0]>p[0]?(q[1]-p[1])/(q[0]-p[0]):0}}}}return{h:0,s:0}}
-function drBike(col){const g=new THREE.Group(),piv=new THREE.Group(),mb=motorbike();mb.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHexString()==='2f6fd6')o.material=M(col)});piv.add(mb);g.add(piv);g.userData.piv=piv;g.userData.wheels=mb.userData.wheels;return g}
+function drBike(col){const g=new THREE.Group(),pr=new THREE.Group(),pf=new THREE.Group(),mb=motorbike();mb.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHexString()==='2f6fd6')o.material=M(col)});
+  pr.position.z=-.56;pf.position.z=1.14;mb.position.z=-.58;pf.add(mb);pr.add(pf);g.add(pr);g.userData.pr=pr;g.userData.pf=pf;g.userData.piv=mb;g.userData.wheels=mb.userData.wheels;return g}   // pivots: rear wheel (wheelie, ramps), front wheel (nose wheelie)
 function drPop(t){const n=$('drPop');n.textContent=t;n.style.opacity=1;DR.popT=1.3}
 function drPick(){if(mode!=='city'||DR.on)return;cityHud(false);mode='dragPick';document.body.classList.add('drag');
   $('drTracks').innerHTML=DR_TRACKS.map(t=>{const b=store.get('best_drag_t'+t.n,0);return`<button type="button" data-n="${t.n}"><span><b>${t.n}. ${t.name}</b>${t.sub}</span><span class="best">${b?'Rekor<br>'+b.toFixed(2)+' dtk':'Belum<br>pernah'}</span></button>`}).join('');
@@ -3766,14 +3770,14 @@ function drBuild(n){const D=DR.D[n],R=D.race;
   const lanes=[0,1,2,3],vm=[12.75,12.25,11.8].sort(()=>Math.random()-.5),sk=[.85,.7,.55];
   DR.R=riders.map((k,i)=>{const me=i===0,b=drBike(DR_COL[i]),ch=me?player:makeChar(k,null,{track:false});
     if(me){ch.g.parent&&ch.g.parent.remove(ch.g);const ar=new THREE.Mesh(new THREE.ConeGeometry(.2,.38,4),M('#ffd23f'));ar.rotation.x=Math.PI;ar.position.y=2.75;b.add(ar);b.userData.arrow=ar}b.userData.piv.add(ch.g);ch.mode='moto';ch.seat=.8;ch.g.position.set(0,0,-.16);ch.g.rotation.set(0,0,0);g.add(b);
-    const r={k,me,b,ch,x:-1.5,y:0,vy:0,air:false,v:0,lane:lanes[i],z:R.lanes[lanes[i]],vz:0,boost:0,crash:0,hit:new Set(),seen:new Set(),fin:0,vmax:me?13:(k==='BerryWilliem'?12.85:vm[(i-1)%3]),skill:me?1:(k==='BerryWilliem'?.9:sk[i-1]||.6),pitch:0,land:0,ph:Math.random()*9};
+    const r={k,me,b,ch,x:-1.5,y:0,vy:0,air:false,v:0,lane:lanes[i],z:R.lanes[lanes[i]],vz:0,boost:0,crash:0,hit:new Set(),seen:new Set(),fin:0,vmax:me?13:(k==='BerryWilliem'?12.85:vm[(i-1)%3]),skill:me?1:(k==='BerryWilliem'?.9:sk[i-1]||.6),pitch:0,ap:0,wh:0,no:0,whT:0,fall:0,inv:0,ph:Math.random()*9};
     return r});
-  DR.me=DR.R[0];DR.t=0;DR.cd=3.6;DR.st='cd';DR.fin=0;DR.camX=0;DR.gas=false;DR.lastN=4;
+  DR.me=DR.R[0];DR.t=0;DR.cd=3.6;DR.st='cd';DR.fin=0;DR.camX=0;for(const k in DR.tc)DR.tc[k]=false;document.querySelectorAll('#drHud .on').forEach(b=>b.classList.remove('on'));DR.lastN=4;
   $('drBar').querySelectorAll('.dot').forEach(d=>d.remove());
   for(const r of DR.R){const d=document.createElement('i');d.className='dot'+(r.me?' me':'');if(AV[r.k])d.style.backgroundImage=`url("${AV[r.k]}")`;else d.style.background=DR_COL[DR.R.indexOf(r)];d.title=dn(r.k);$('drBar').appendChild(d);r.dot=d}
   $('drRes').classList.add('hide');$('drHud').classList.remove('hide','over');$('drCount').textContent='';
   const eb=$('exitBtn');eb.innerHTML='&#10005; Keluar';eb.setAttribute('aria-label','Keluar dari drag race, kembali ke Jambore');eb.classList.remove('hide');$('mute').classList.remove('hide');
-  drEngine(true);toast(coarse?'Tahan GAS buat ngebut. ▲▼ pindah jalur, hindari lumpur & cone!':'Tahan Spasi/→ buat gas. ↑↓ pindah jalur, hindari lumpur & cone!');drUpd(0)}
+  drEngine(true);toast(coarse?'GAS ngebut, REM ngerem, WHEELIE & NOSE buat atraksi. ▲▼ pindah jalur!':'D gas · A rem · W wheelie · S nose wheelie · ↑↓ pindah jalur');drUpd(0)}
 function drClear(){for(const r of DR.R){if(r.me){r.ch.g.parent&&r.ch.g.parent.remove(r.ch.g)}else{r.ch.g.parent&&r.ch.g.parent.remove(r.ch.g)}}DR.R=[];DR.me=null;
   if(DR.g){city.remove(DR.g);DR.g.traverse(o=>{if(o.geometry&&!o.geometry.userData.shared)o.geometry.dispose()});DR.g=null}}
 function drEnd(){if(!DR.on)return;DR.on=false;drEngine(false);setMusic('city');document.body.classList.remove('drag');['drHud','drRes','drPick','exitBtn'].forEach(i=>$(i).classList.add('hide'));
@@ -3782,48 +3786,73 @@ function drEnd(){if(!DR.on)return;DR.on=false;drEngine(false);setMusic('city');d
 // engine hum: a sawtooth through a low-pass, pitch follows the player's speed
 function drEngine(on){try{if(!on){if(DR.osc){const t=AC.currentTime;DR.osc.g.gain.setTargetAtTime(0,t,.08);const o=DR.osc;setTimeout(()=>{try{o.o.stop()}catch(e){}},400);DR.osc=null}return}
   if(DR.osc||!AC||muted)return;const o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=55;f.type='lowpass';f.frequency.value=520;g.gain.value=0;o.connect(f);f.connect(g);g.connect(sfxBus);o.start();DR.osc={o,f,g}}catch(e){DR.osc=null}}
-function drIn(){const pads=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];let gp=false;for(const p of pads){if(p.buttons[0]&&p.buttons[0].pressed||p.buttons[7]&&p.buttons[7].value>.3)gp=true}
-  return DR.gas||gp||K.Space||K.ArrowRight||K.KeyD||K.Enter}
+function drKeys(){const k={gas:DR.tc.gas||K.KeyD||K.ArrowRight||K.Space,brake:DR.tc.brake||K.KeyA||K.ArrowLeft,wh:DR.tc.wh||K.KeyW,no:DR.tc.no||K.KeyS};
+  if(navigator.getGamepads)for(const p of navigator.getGamepads()){if(!p||!p.buttons)continue;const b=n=>p.buttons[n]&&(p.buttons[n].pressed||p.buttons[n].value>.3);if(b(0)||b(7))k.gas=true;if(b(2)||b(6))k.brake=true;if(b(3))k.wh=true;if(b(1))k.no=true}
+  return k}
+const drIn=()=>drKeys().gas;
+
 function drLane(r,d){const n=Math.max(0,Math.min(3,r.lane+d));if(n!==r.lane){r.lane=n;if(r.me)sWhoosh()}}
+function drFall(r,why){if(r.fall>0||r.inv>0)return;r.fall=1.8;r.air=false;r.wh=r.no=0;r.whT=0;r.boost=0;r.ap=0;if(r.me){drPop(why||'Jatuh! 💥');sHit();if(typeof rumble==='function')rumble(260,.6,.9)}}
 function drUpd(dt){const R=DR.race;if(!R)return;
   // countdown
   if(DR.st==='cd'){const a=Math.ceil(DR.cd-.6);DR.cd-=dt;const b=Math.ceil(DR.cd-.6);$('drCount').textContent=DR.cd>.6?String(b):'GAS!';if(b!==a&&dt>0)sDing();if(DR.cd<=0){DR.st='go';$('drCount').textContent=''}}
   if(DR.st==='go'||DR.st==='fin')DR.t+=dt;
-  const go=DR.st==='go'||DR.st==='fin';
+  const go=DR.st==='go'||DR.st==='fin',KY=drKeys();
   for(const r of DR.R){
-    let gas=false;
-    if(go&&!r.fin){if(r.me)gas=DR.st==='go'&&drIn();else{gas=true;drAI(r,R)}}else if(r.fin)gas=r.v<6;
+    let gas=false,brake=false,wh=false,no=false;
+    if(r.fin)brake=true;   // past the finish: everyone brakes to a stop
+    else if(go&&r.fall<=0){if(r.me){if(DR.st==='go'){gas=KY.gas;brake=KY.brake;wh=KY.wh;no=KY.no}}else{gas=true;drAI(r,R)}}
     const G=drH(R,r.x),lane=Math.round(Math.max(0,Math.min(3,(-r.z-1.1)/2.2)))+1;
-    let cap=r.boost>0?18:r.vmax;
+    let cap=r.boost>0?18:r.vmax;r.inv=Math.max(0,r.inv-dt);
     if(r.crash>0){r.crash-=dt;r.v=Math.max(0,r.v-25*dt);gas=false}
-    if(!r.air){for(const o of R.obs){if(r.x<o[1]||r.x>o[2]||!o[3].includes(lane))continue;const id=o[1]+'|'+lane;
+    if(r.fall>0){r.fall-=dt;r.v=Math.max(0,r.v-16*dt);gas=false;if(r.fall<=0){r.inv=1.2;r.v=0}}
+    // wheelie / nose wheelie on the ground
+    if(!r.air&&r.fall<=0){
+      if(wh&&r.v>3){r.wh=Math.min(.62,r.wh+dt*2.6);r.whT+=dt;if(r.wh>.2)cap+=1.2}else{r.wh=Math.max(0,r.wh-dt*3.5);r.whT=Math.max(0,r.whT-dt*2)}
+      if(no&&r.v>2&&r.wh<.05){r.no=Math.min(.38,r.no+dt*2.4);r.v=Math.max(0,r.v-6*dt)}else r.no=Math.max(0,r.no-dt*3.5);
+      if(r.whT>2.6){drFall(r,'Kebalik! Kelamaan wheelie 🙃')}}
+    if(!r.air&&r.fall<=0){for(const o of R.obs){if(r.x<o[1]||r.x>o[2]||!o[3].includes(lane))continue;const id=o[1]+'|'+lane;
         if(o[0]==='MUD'){cap=Math.min(cap,6);if(!r.hit.has(id)){r.hit.add(id);if(r.me){drPop('Lumpur! 🟫');sPlop()}}}
         else if(o[0]==='WATER'){cap=Math.min(cap,8);if(!r.hit.has(id)){r.hit.add(id);if(r.me){drPop('Byurrr! 💦');sPlop()}}}
         else if(o[0]==='BOOST'&&!r.hit.has(id)){r.hit.add(id);r.boost=1.6;if(r.me){drPop('BOOST! ⚡');sWhoosh()}}
-        else if(o[0]==='BUMP'&&!r.hit.has(id)){r.hit.add(id);r.air=true;r.vy=3.4;r.v*=.9;if(r.me)sPlop()}
+        else if(o[0]==='BUMP'&&!r.hit.has(id)){r.hit.add(id);if(r.wh>.25){if(r.me)drPop('Wheelie lewat polisi tidur! 😎')}else{r.air=true;r.vy=3.4;r.ap=.2;r.v*=.9;if(r.me)sPlop()}}
         else if(o[0]==='CONE'&&!r.hit.has(id)){r.hit.add(id);r.crash=1;r.v=Math.min(r.v,3);if(r.me){drPop('Nabrak cone! 🚧');sHit();if(typeof rumble==='function')rumble(200,.5,.8)}}}}
     r.boost=Math.max(0,r.boost-dt);
-    if(!r.air){if(gas&&r.crash<=0)r.v=Math.min(cap,r.v+(r.boost>0?14:r.v<6?9:5.5)*dt);else r.v=Math.max(0,r.v-(r.fin?6:3.5)*dt);if(r.v>cap)r.v=Math.max(cap,r.v-22*dt)}
+    if(!r.air){if(brake)r.v=Math.max(0,r.v-(r.fin?9:14)*dt);else if(gas&&r.crash<=0)r.v=Math.min(cap,r.v+(r.boost>0?14:r.v<6?9:5.5)*dt);else r.v=Math.max(0,r.v-3.5*dt);if(r.v>cap)r.v=Math.max(cap,r.v-22*dt)}
     const x0=r.x;r.x+=r.v*dt;
     // ramps: follow the ground, leave it at a crest, land under gravity
     const G1=drH(R,r.x);
-    if(!r.air){if(G.s>.12&&G1.s<G.s-.15&&r.v>4){r.air=true;r.vy=r.v*G.s*.95;r.y=G.h+G.s*(r.x-x0)}else r.y=G1.h}
-    if(r.air){r.vy-=20*dt;r.y+=r.vy*dt;if(r.y<=G1.h&&r.vy<=0){const hard=r.vy<-8.5;r.y=G1.h;r.air=false;
-        if(G1.s<-.08){r.v=Math.min(r.vmax+1.5,r.v+1.2);if(r.me)drPop('Mendarat mulus! ✨')}else if(hard){r.v*=.82;if(r.me)drPop('Mendarat keras!')}r.vy=0;if(r.me)sPlop()}}
-    const tp=r.air?Math.max(-.5,Math.min(.5,Math.atan2(r.vy,Math.max(r.v,1))*.8)):Math.atan(G1.s);r.pitch+=(tp-r.pitch)*Math.min(1,dt*10);
+    if(!r.air){if(G.s>.12&&G1.s<G.s-.15&&r.v>4&&r.fall<=0){r.air=true;r.vy=r.v*G.s*.95;r.y=G.h+G.s*(r.x-x0);r.ap=Math.atan(G.s)+r.wh}else r.y=G1.h}
+    if(r.air){r.vy-=20*dt;r.y+=r.vy*dt;
+      // in the air: W leans back, S leans forward; with no input the bike slowly follows its flight path
+      const tr=Math.atan2(r.vy,Math.max(r.v,1))*.8;if(r.me&&wh)r.ap+=2.6*dt;else if(r.me&&no)r.ap-=2.6*dt;else r.ap+=(tr-r.ap)*Math.min(1,dt*1.6);r.ap=Math.max(-1.2,Math.min(1.2,r.ap));
+      if(r.y<=G1.h&&r.vy<=0){const d=Math.abs(r.ap-Math.atan(G1.s)),hard=r.vy<-9;r.y=G1.h;r.air=false;r.vy=0;r.wh=Math.max(0,Math.min(.5,r.ap-Math.atan(G1.s)));r.no=0;
+        if(d>.8)drFall(r,'Jatuh! Mendaratnya miring 💥');
+        else if(d<.22){r.v=Math.min(r.vmax+1.5,r.v+1.2);if(r.me)drPop('Mendarat mulus! ✨')}
+        else if(hard&&d>.4){r.v*=.82;if(r.me)drPop('Mendarat keras!')}
+        if(r.me)sPlop()}}
+    const tp=r.air?r.ap:Math.atan(G1.s);r.pitch+=(tp-r.pitch)*Math.min(1,dt*(r.air?20:10));
     // lanes
-    const tz=R.lanes[r.lane],dz=tz-r.z;r.vz=Math.abs(dz)<.02?0:Math.sign(dz)*Math.min(Math.abs(dz)/Math.max(dt,1e-3),7);r.z+=r.vz*dt;
-    if(!r.fin&&r.x>=R.len){r.fin=DR.t;if(r.me)drFinish()}
-    const b=r.b;b.position.set(r.x,r.y,r.z);b.rotation.y=Math.atan2(Math.max(r.v,2),r.vz*.6);b.userData.piv.rotation.x=-r.pitch;b.userData.piv.rotation.z=r.crash>0?Math.sin(r.crash*30)*.15:0;
-    for(const w of b.userData.wheels)w.rotation.x+=r.v*dt/.27;if(b.userData.arrow){b.userData.arrow.position.y=2.75+Math.sin(T*5)*.08;b.userData.arrow.rotation.y+=dt*3}
-    animChar(r.ch,dt,T)}
+    const tz=R.lanes[r.lane],dz=tz-r.z;r.vz=Math.abs(dz)<.02||r.fall>0?0:Math.sign(dz)*Math.min(Math.abs(dz)/Math.max(dt,1e-3),7);r.z+=r.vz*dt;
+    if(!r.fin&&r.x>=R.len){r.fin=DR.t;r.wh=r.no=0;if(r.me)drFinish()}
+    const b=r.b,U=b.userData;b.position.set(r.x,r.y,r.z);b.rotation.y=Math.atan2(Math.max(r.v,2),r.vz*.6);
+    const fz=r.fall>0?Math.min(1,(1.8-r.fall)*4):0;
+    U.pr.rotation.set(-(r.pitch+(r.air?0:r.wh)),0,fz*1.35+(r.crash>0?Math.sin(r.crash*30)*.15:0));U.pf.rotation.x=r.air?0:r.no;
+    for(const w of U.wheels)w.rotation.x+=r.v*dt/.27;
+    if(U.arrow){U.arrow.position.y=2.75+Math.sin(T*5)*.08;U.arrow.rotation.y+=dt*3}
+    animChar(r.ch,dt,T);
+    if(fz>0){const q=1.8-r.fall;r.ch.g.position.set(0,r.ch.g.position.y+Math.max(0,Math.sin(Math.min(q,.6)/.6*Math.PI))*.6,-.16+Math.min(q,.6)*2);r.ch.g.rotation.x=Math.min(q,.6)*2.6}
+    else if(r.ch.g.rotation.x){r.ch.g.position.z=-.16;r.ch.g.rotation.x=0}}
+  // a rider whose front wheel hits the back wheel of the bike in front of them falls off
+  for(const a of DR.R)for(const o of DR.R){if(a===o||a.fall>0||o.fall>0||a.inv>0||a.fin)continue;const dx=o.x-a.x;
+    if(dx>.4&&dx<1.55&&Math.abs(a.z-o.z)<.9&&Math.abs(a.y-o.y)<.9&&a.v>o.v+.3){drFall(a,'Nabrak ban belakang! 💥');o.v*=.9;if(o.me)drPop('Ditabrak dari belakang!')}}
   // HUD
   const me=DR.me,pos=1+DR.R.filter(r=>r!==me&&(r.fin?(!me.fin||r.fin<me.fin):(!me.fin&&r.x>me.x))).length;DR.pos=pos;
   for(const r of DR.R)r.dot.style.left=(Math.max(0,Math.min(1,r.x/R.len))*100).toFixed(2)+'%';
   $('drInfo').innerHTML=`<span><small>Waktu</small><b>${(me.fin||DR.t).toFixed(1)}</b></span><span><small>Posisi</small><b>${pos}/4</b></span>`;
   if(DR.popT>0){DR.popT-=dt;if(DR.popT<=0)$('drPop').style.opacity=0}
   if(DR.st==='go'&&DR.t>DR_MAXT){me.fin=DR.t;drFinish()}
-  if(DR.osc){const t=AC.currentTime,v=me.v;DR.osc.o.frequency.setTargetAtTime(45+v*7+(drIn()&&DR.st==='go'?10:0),t,.05);DR.osc.g.gain.setTargetAtTime(DR.st==='cd'?.05:.04+Math.min(1,v/13)*.07,t,.1)}
+  if(DR.osc){const t=AC.currentTime,v=me.v;DR.osc.o.frequency.setTargetAtTime(45+v*7+(KY.gas&&DR.st==='go'?10:0),t,.05);DR.osc.g.gain.setTargetAtTime(DR.st==='cd'?.05:.04+Math.min(1,v/13)*.07,t,.1)}
   // camera: side view, follows the player; wider on portrait screens
   const a=Math.max(.4,camC.aspect),fov=Math.min(70,2*Math.atan(Math.tan(28*Math.PI/180)/a)*180/Math.PI),far=a<1?1.25:1;
   if(Math.abs(camC.fov-fov)>.01){camC.fov=fov;camC.updateProjectionMatrix()}
@@ -3832,6 +3861,8 @@ function drUpd(dt){const R=DR.race;if(!R)return;
   sun.position.set(O[0]+me.x+16,34,O[2]+12);sun.target.position.set(O[0]+me.x,0,O[2]-4);sun.target.updateMatrixWorld();
   FADE.uC.value.copy(camC.position);FADE.uP.value.set(O[0]+me.x,me.y+1.1,O[2]+me.z);FADE.uSee.value=0;FADE.uOn.value=0}
 function drAI(r,R){const ahead=r.x+Math.max(10,r.v*1.3),lane=r.lane+1;
+  {const busy=l=>DR.R.some(o=>o!==r&&Math.abs(o.z-R.lanes[l])<1&&o.x>r.x-3&&o.x<r.x+6),fr=DR.R.find(o=>o!==r&&o.fall<=0&&Math.abs(o.z-R.lanes[r.lane])<1&&o.x>r.x&&o.x<r.x+6&&o.v<r.v);
+   if(fr){const c=[r.lane-1,r.lane+1].filter(l=>l>=0&&l<4&&!busy(l));if(c.length)r.lane=pick(c);else r.v=Math.min(r.v,fr.v)}}
   for(const o of R.obs){if(o[1]<r.x||o[1]>ahead)continue;const id=o[1]+'|'+o[0];if(r.seen.has(id))continue;r.seen.add(id);
     const bad=o[0]==='MUD'||o[0]==='WATER'||o[0]==='CONE',good=o[0]==='BOOST';
     if(bad&&o[3].includes(lane)&&Math.random()<r.skill+(o[0]==='CONE'?.1:0)){const c=[0,1,2,3].filter(l=>!o[3].includes(l+1)).sort((a,b)=>Math.abs(a-r.lane)-Math.abs(b-r.lane));if(c.length)r.lane=c[0]}
@@ -3862,10 +3893,10 @@ $('drSwap').onclick=()=>{if(!DR.on)return;$('drRes').classList.add('hide');$('dr
 $('drBack').onclick=()=>drEnd();
 $('drRank').onclick=()=>{drEnd();setTimeout(()=>{lvTab=2;openLv()},650)};
 {const ex=$('exitBtn').onclick;$('exitBtn').onclick=e=>{if(DR.on){drEnd();return}ex&&ex(e)}}
-addEventListener('keydown',e=>{if(!DR.on||mode!=='drag'||e.repeat)return;if(e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();DR.me&&drLane(DR.me,1)}if(e.code==='ArrowDown'||e.code==='KeyS'){e.preventDefault();DR.me&&drLane(DR.me,-1)}if(e.code==='Escape')drEnd()});
-{const gb=$('drGas'),on=v=>e=>{e.preventDefault();DR.gas=v;gb.classList.toggle('on',v)};gb.addEventListener('pointerdown',on(true));for(const ev of['pointerup','pointercancel','pointerleave'])gb.addEventListener(ev,on(false));
+addEventListener('keydown',e=>{if(!DR.on||mode!=='drag'||e.repeat)return;if(e.code==='ArrowUp'){e.preventDefault();DR.me&&drLane(DR.me,1)}if(e.code==='ArrowDown'){e.preventDefault();DR.me&&drLane(DR.me,-1)}if(e.code==='Escape')drEnd()});
+{for(const[id,k]of[['drGas','gas'],['drBrk','brake'],['drWh','wh'],['drNo','no']]){const b=$(id),on=v=>e=>{e.preventDefault();DR.tc[k]=v;b.classList.toggle('on',v)};b.addEventListener('pointerdown',on(true));for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,on(false))}
  $('drUp').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drag'&&DR.me)drLane(DR.me,1)});$('drDown').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drag'&&DR.me)drLane(DR.me,-1)});
- let was=[false,false];setInterval(()=>{if(!DR.on||mode!=='drag'||!navigator.getGamepads)return;let u=false,d=false;for(const g of navigator.getGamepads()){if(!g)continue;if(g.buttons[12]&&g.buttons[12].pressed||g.axes[1]<-.6)u=true;if(g.buttons[13]&&g.buttons[13].pressed||g.axes[1]>.6)d=true}if(u&&!was[0])drLane(DR.me,1);if(d&&!was[1])drLane(DR.me,-1);was=[u,d]},30)}
+ let was=[false,false];setInterval(()=>{if(!DR.on||mode!=='drag'||!navigator.getGamepads)return;let u=false,d=false;for(const g of navigator.getGamepads()){if(!g)continue;if(g.buttons[12]&&g.buttons[12].pressed)u=true;if(g.buttons[13]&&g.buttons[13].pressed)d=true}if(u&&!was[0])drLane(DR.me,1);if(d&&!was[1])drLane(DR.me,-1);was=[u,d]},30)}
 /* ---------- Mini Game tab: 3 kolom (Basket · Skateboard · Drag Race), top 20 sepanjang masa ---------- */
 const MG={at:0,busy:false};const bkNoFn=e=>/Could not find the function|PGRST202/i.test(String(e&&(e.message||e.code)));
 const mgRow=r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rank|0}</span>${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>@${esc(r.username)}</b><small>${esc(r.comic?dn(r.comic):'')}</small></span><span class="sc">${(r.score|0).toLocaleString('id-ID')}</span></li>`;
