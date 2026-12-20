@@ -273,7 +273,6 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 @media (orientation:landscape) and (max-height:560px){#wmCard .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;width:min(760px,96vw);align-items:start}#wmC{grid-column:1;grid-row:1/span 4;width:auto;height:82vh}#wmCard .card>*:not(#wmC):not(.xClose){grid-column:2}.wmBtns{grid-template-columns:1fr}}
 #minimap{position:fixed;right:14px;bottom:14px;z-index:6;padding:0;border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);cursor:pointer;background:#4f8f45}
 #minimap canvas{display:block;width:180px;height:180px}
-#minimap span{position:absolute;left:6px;top:4px;font:10px Bungee,sans-serif;color:#fff;text-shadow:1px 1px 0 #23142b}
 #dashBtn{bottom:214px!important}
 @media(max-width:600px){#minimap canvas{width:120px;height:120px}#dashBtn{bottom:150px!important}}
 #topL{position:fixed;top:14px;left:14px;display:flex;gap:10px;z-index:5;align-items:stretch}
@@ -495,7 +494,7 @@ body.coarse #drPad{display:flex}body.coarse #drGas{display:block}
 <div id="hkBox" class="hide" role="dialog" aria-label="Heckle dari penonton"><small>🗣️ Penonton nyeletuk:</small><p id="hkQ"></p><div class="hkBtns"><button type="button" id="hkA0"></button><button type="button" id="hkA1"></button></div><div class="hkT"><i id="hkBar"></i></div></div>
 <div id="tags" class="hide"></div>
 <button type="button" id="mapBtn" class="hide" aria-label="Buka peta dunia" title="Peta dunia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
-<div id="minimap" class="hide" title="Klik untuk zoom peta"><canvas id="miniC" width="240" height="240"></canvas><span>Peta</span></div>
+<div id="minimap" class="hide" title="Klik untuk zoom peta"><canvas id="miniC" width="240" height="240"></canvas></div>
 <div id="bubble" class="hide"></div>
 <div id="sbubble" class="hide"></div>
 <div id="toast" class="chip" style="opacity:0"></div>
@@ -2016,9 +2015,9 @@ function bakeMap(){const c=document.createElement('canvas');c.width=(MB.x1-MB.x0
   }MAPC=c;window.__map=c}
 function drawMini(){const cv=$('miniC');if(!MAPC)bakeMap();const g=cv.getContext('2d'),S_=cv.width,p=player.g.position;
   const span=miniBig?120:56,k=S_/span,cx=p.x,cz=p.z;
-  g.fillStyle='#4f8f45';g.fillRect(0,0,S_,S_);g.save();g.translate(S_/2,S_/2);g.rotate(camYaw);g.translate(-S_/2,-S_/2);
+  g.fillStyle='#4f8f45';g.fillRect(0,0,S_,S_);
   g.drawImage(MAPC,(cx-span/2-MB.x0)*MS,(cz-span/2-MB.z0)*MS,span*MS,span*MS,0,0,S_,S_);
-  g.restore();const ca=Math.cos(camYaw),sa=Math.sin(camYaw);const P=(x,z)=>{const dx=x-cx,dz=z-cz;return[(dx*ca-dz*sa)*k+S_/2,(dx*sa+dz*ca)*k+S_/2]};
+  const P=(x,z)=>[(x-cx)*k+S_/2,(z-cz)*k+S_/2];
   for(const e of EXITS[MAPK]||[]){let[a,b]=P(e.x,e.z);const m=S_/2-7,dx=a-S_/2,dy=b-S_/2,f=Math.max(Math.abs(dx),Math.abs(dy))/m;if(f>1){a=S_/2+dx/f;b=S_/2+dy/f}
     g.fillStyle=e.col;g.strokeStyle='#23142b';g.lineWidth=2;g.beginPath();g.arc(a,b,5.5,0,7);g.fill();g.stroke()}
   for(const c of comics){if(c.hidden||!shownC(c))continue;const q=c.g.getWorldPosition(_p);const[a,b]=P(q.x,q.z);g.fillStyle='#ff3d7f';g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(a,b,3.4,0,7);g.fill();g.stroke()}
@@ -2026,7 +2025,7 @@ function drawMini(){const cv=$('miniC');if(!MAPC)bakeMap();const g=cv.getContext
   for(const d of DOORS){if(!inDoorArea(d))continue;const mk=dm(d);let[a,b]=P(mk[0],mk[2]);const out=a<9||a>S_-9||b<9||b>S_-9;a=clamp(a,9,S_-9);b=clamp(b,9,S_-9);
     g.fillStyle=d.locked&&!timOpen()?'#7d7a80':d.neon;g.strokeStyle='#23142b';g.lineWidth=2;g.beginPath();g.arc(a,b,out?6:8,0,7);g.fill();g.stroke();
     g.fillStyle='#fff';g.fillText(d.name[0],a,b+.5)}
-  const r=player.g.rotation.y;g.save();g.translate(S_/2,S_/2);g.rotate(-r+Math.PI+camYaw);g.fillStyle='#ffd23f';g.strokeStyle='#23142b';g.lineWidth=2;
+  const r=player.g.rotation.y;g.save();g.translate(S_/2,S_/2);g.rotate(-r+Math.PI);g.fillStyle='#ffd23f';g.strokeStyle='#23142b';g.lineWidth=2;
   g.beginPath();g.moveTo(0,-8);g.lineTo(6,6);g.lineTo(0,3);g.lineTo(-6,6);g.closePath();g.fill();g.stroke();g.restore()}
 $('minimap').addEventListener('click',()=>{miniBig=!miniBig});
 /* ---------- world map + fast travel ---------- */
