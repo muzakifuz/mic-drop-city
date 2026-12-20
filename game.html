@@ -420,7 +420,12 @@ body.basket #stick,body.basket #dashBtn,body.basket #actBtn,body.basket #meChip,
 #bkRes .resBtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 @media (pointer:coarse) and (max-height:500px){#bkHud{--bkS:min(200px,52vh)}#bkMeter{width:48px;left:calc(14px + var(--bkS)/2 - 24px);bottom:18px}#bkAim{left:14px;bottom:calc(36px + var(--bkS)/2 - 21px);height:42px}#bkSet{left:14px;bottom:calc(40px + var(--bkS))}#bkScore{top:14px;padding:4px 12px}#bkScore b{font-size:20px}#bkRes .card{padding:12px 16px}}
 /* Mini Game tab: 3 kolom top 20 */
-#lvCard .card.mgWide{width:min(980px,100%)}
+#lvCard .card,#lvCard .card.mgWide{width:min(900px,100%);height:min(640px,calc(100dvh - 32px));display:flex;flex-direction:column;overflow:hidden}
+#lvCard .card>.lvMe,#lvCard .card>.lvCareer,#lvCard .card>.lvTabs,#lvCard .card>.row{flex:0 0 auto}
+#lvCard [role=tabpanel]{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 8px 10px 2px;margin-right:-6px;scrollbar-width:thin;scrollbar-color:var(--ink) #eadfcd;
+  background:linear-gradient(var(--card) 30%,rgba(255,250,243,0)) top/100% 26px no-repeat local,linear-gradient(rgba(255,250,243,0),var(--card) 70%) bottom/100% 26px no-repeat local,radial-gradient(farthest-side at 50% 0,rgba(21,12,29,.28),transparent) top/100% 12px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(21,12,29,.28),transparent) bottom/100% 12px no-repeat scroll}
+#lvCard [role=tabpanel].hide{display:none}
+#lvCard [role=tabpanel]::-webkit-scrollbar{width:8px}#lvCard [role=tabpanel]::-webkit-scrollbar-track{background:#eadfcd;border-radius:8px}#lvCard [role=tabpanel]::-webkit-scrollbar-thumb{background:var(--ink);border-radius:8px}
 .mgHead{display:flex;align-items:center;gap:12px;margin:2px 0 10px}.mgHead>span{font-size:36px}.mgHead b{display:block;font:400 18px Bungee,sans-serif}.mgHead small{display:block;font-weight:700;opacity:.8}
 .mgCols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mgCols section{border:3px solid var(--ink);border-radius:14px;background:#fff8e6;padding:8px 8px 6px;min-width:0}
@@ -3695,7 +3700,7 @@ async function mgLoad(force){mgFill();const lists=[$('mgL0')];
     [d.all].forEach((top,i)=>{top=top||[];lists[i].innerHTML=top.length?top.map(mgRow).join(''):'<li class="empty">Belum ada skor. Jadi yang pertama!</li>'})}
   catch(e){if(bkNoFn(e)){lists.forEach(l=>l.innerHTML='<li class="empty">Peringkat online segera aktif.</li>');return}lists.forEach(l=>l.innerHTML=`<li class="empty">${e.code==='NET'?'Lagi offline. Coba lagi nanti.':'⚠️ Peringkat gagal dimuat: '+esc(e.message||e.code)}</li>`)}
   finally{MG.busy=false}}
-{const t0=lvTabs;lvTabs=function(t){t0(t);$('lvCard').querySelector('.card').classList.toggle('mgWide',t===2);if(t===2)mgLoad(false)}}
+{const t0=lvTabs;lvTabs=function(t){t0(t);{const pn=$('lvP'+t);if(pn)pn.scrollTop=0}$('lvCard').querySelector('.card').classList.toggle('mgWide',t===2);if(t===2)mgLoad(false)}}
 
 /* =========================================================
    SHARE CARD — 1080x1920 story image of the last set
