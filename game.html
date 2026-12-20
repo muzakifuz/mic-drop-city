@@ -1628,8 +1628,7 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   for(const[k,f]of[['NenengWulondore','FOODCOURT_1'],['Sapor','AUD_SEAT_17']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // Noneng at the food court table by the Sate stall, Sapor on the second-row bench (seat 17, kept free of NPCs)
   {const x=-101.3,z=-159.3;fixed.Yasril=put('Yasril',x,z,face(x,z,-103.1,-161.5),'look')}   // by the yellow car next to the ticket booth
   {const m=M.CAMP_X4;if(m)fixed.Gilcak=put('Gilcak',m[0],m[2],m[3],'idle')}   // in front of a tent at the camp
-  {const bx=-122.4,bz=-144.5,mb=motorbike();mb.position.set(bx,hAt(bx,bz),bz);mb.rotation.y=Math.PI/2;JB.g.add(mb);addCol([bx,bz,.7,.28,1.05]);
-   const x=-122.4,z=-143.1;fixed.BerryWilliem=put('BerryWilliem',x,z,face(x,z,-115.1,-136),'idle')}   // Berry stands in front of his bike, left side just inside the gate (drag race host)
+  {const x=-122.8,z=-149.0;fixed.BerryWilliem=put('BerryWilliem',x,z,face(x,z,-115.1,-140),'idle')}   // Berry in the parking aisle above the motorbike row: talk to him to start the drag race
   lotNPCs([{x:-112.1,z:-157.2,m:'parkir',to:[-112.1,-152.5],rc:VEST},{x:-123.6,z:-157.4,m:'look',to:[-121.1,-161.5]}],out)   // tukang parkir in the aisle + a visitor checking a car
   {const a=[-124,-135.6],b=[-122.9,-136.7];fixed.KangRepay=put('KangRepay',a[0],a[1],face(a[0],a[1],b[0],b[1]),'talk');fixed.Dwek=put('Dwek',b[0],b[1],face(b[0],b[1],a[0],a[1]),'talk')}   // chatting under the tree left of the gate road
   {const m=M.MINISTAGE_MIC,F=M.FIRE_CENTER;if(m)fixed.DutaTrioji=put('DutaTrioji',m[0],m[2],F?face(m[0],m[2],F[0],F[2]):m[3],'talk',{y:m[1]})}   // Duta presents on the small stage by the campfire
@@ -3153,13 +3152,14 @@ let ACT=null;
 function actTick(p,best,bd){let a=null;
   if(typeof PARK!=='undefined'&&PARK.near>=0&&$('posterView').classList.contains('hide'))a={k:'poster',t:'Lihat poster'};
   else if(typeof BK!=='undefined'&&bkNear(p))a={k:'basket',t:'Main basket'};
-  else if(best&&bd<2.6)a={k:'comic',c:best,t:'Ngobrol'};
+  else if(best&&bd<2.6)a=best.name==='BerryWilliem'?{k:'race',c:best,t:'Main race'}:{k:'comic',c:best,t:'Ngobrol'};
   const b=$('actBtn'),key=a?a.k+(a.c?a.c.name:''):'';
   if(key!==(ACT?ACT.key:'')){ACT=a?Object.assign(a,{key}):null;if(a){$('actT').textContent=a.t;b.setAttribute('aria-label',a.k==='comic'?'Ngobrol sama '+dn(a.c.name):a.t)}b.classList.toggle('hide',!a)}else if(a)ACT=Object.assign(a,{key})}
 function doAct(){if(mode!=='city'||!ACT)return;
   if(ACT.k==='comic'){const c=ACT.c;c.tk=(c.tk|0)+1;$('bubble').dataset.who='';sVoice(c.name)}
   else if(ACT.k==='poster'){PARK.closed=-1;PARK.near=-2}
-  else if(ACT.k==='basket')bkStart()}
+  else if(ACT.k==='basket')bkStart();
+  else if(ACT.k==='race'){sVoice(ACT.c.name);if(typeof drStart==='function')drStart();else toast('Drag Race lagi disiapin, sabar ya!')}}
 $('actBtn').addEventListener('click',doAct);
 addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat&&mode==='city'&&!(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))&&!$('actBtn').classList.contains('hide')){e.preventDefault();doAct()}});
 function cityHud(on){if(!on){$('actBtn').classList.add('hide');ACT=null}$('dashBtn').textContent=on?'Lompat':'Dodge';['meChip','lbBtn','menuBtn','hint','minimap','mapBtn','tags','aboutFoot','olChip'].forEach(i=>$(i).classList.toggle('hide',!on));if(on)socStart();if(!on){$('invIn').classList.add('hide');SOC.inv=null;ghHide();$('posterView').classList.add('hide');PARK.near=-1}$('nightBtn').classList.add('hide');menuOpen(false);$('mute').classList.toggle('hide',on);menuLbl();$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
