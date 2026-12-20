@@ -1626,7 +1626,7 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   {const m=M.CAMP_X1;if(m)fixed.FahroPurnomu=put('FahroPurnomu',m[0],m[2],m[3],'talk')}   // by a tent
   {const S=M.FNB_SELLER_3;if(S){const x=S[0],z=S[2]+2.3;fixed.Musdalifo=put('Musdalifo',x,z,face(x,z,S[0],S[2]),'talk')}}   // in front of the food stalls
   for(const[k,f]of[['NenengWulondore','FOODCOURT_1'],['Sapor','AUD_SEAT_17']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // Noneng at the food court table by the Sate stall, Sapor on the second-row bench (seat 17, kept free of NPCs)
-  {const x=-101.3,z=-159.3;fixed.Yasril=put('Yasril',x,z,face(x,z,-103.1,-161.5),'look')}   // by the yellow car next to the ticket booth
+  {const x=-106.1,z=-162.0;fixed.Yasril=put('Yasril',x,z,0,'look')}   // in the empty bay between the white and yellow cars by the ticket booth
   {const m=M.CAMP_X4;if(m)fixed.Gilcak=put('Gilcak',m[0],m[2],m[3],'idle')}   // in front of a tent at the camp
   {const x=-122.8,z=-149.0;fixed.BerryWilliem=put('BerryWilliem',x,z,face(x,z,-115.1,-140),'idle')}   // Berry in the parking aisle above the motorbike row: talk to him to start the drag race
   lotNPCs([{x:-112.1,z:-157.2,m:'parkir',to:[-112.1,-152.5],rc:VEST},{x:-123.6,z:-157.4,m:'look',to:[-121.1,-161.5]}],out)   // tukang parkir in the aisle + a visitor checking a car
