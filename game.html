@@ -420,26 +420,6 @@ body.basket #stick,body.basket #dashBtn,body.basket #actBtn,body.basket #meChip,
 #bkRes .card{width:min(480px,100%);text-align:center}
 .bkStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.bkStats div{border:2px solid var(--ink);border-radius:12px;background:#fff8e6;padding:8px 4px}.bkStats b{display:block;font:400 22px Bungee,sans-serif}.bkStats span{font:800 11px Nunito,sans-serif;opacity:.75}
 #bkRes .resBtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#skHud.hide,#skRes.hide{display:none!important}
-body.skate #dashBtn,body.skate #actBtn,body.skate #meChip,body.skate #menuBtn,body.skate #lvBtn,body.skate #minimap,body.skate #mapBtn,body.skate #olChip,body.skate #tags,body.skate #bubble,body.skate #prompt,body.skate #lbBtn,body.skate #hint{display:none!important}
-#skTime{position:fixed;top:0;left:0;right:0;height:9px;background:rgba(21,12,29,.25);z-index:6;pointer-events:none}
-#skTimeFill{display:block;height:100%;background:#e8323a;transform-origin:left center;box-shadow:0 2px 0 rgba(21,12,29,.35)}
-#skScore{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:baseline;gap:8px;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:6px 16px;pointer-events:none}
-#skScore small{font:800 12px Nunito,sans-serif;opacity:.7;text-transform:uppercase}#skScore b{font:400 26px Bungee,sans-serif;line-height:1}
-@media (pointer:coarse){#skScore{left:auto;right:14px;transform:none}}
-#skCombo{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;text-align:center;max-width:92vw}
-#skCombo span{font:900 15px Nunito,sans-serif;color:#fffaf0;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92vw}
-#skCombo b{font:400 24px Bungee,sans-serif;color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px 0 var(--ink)}
-#skPop{position:fixed;left:50%;top:32%;transform:translate(-50%,-50%) scale(.6);z-index:6;font:400 clamp(22px,4.4vw,40px) Bungee,sans-serif;color:#fffaf0;-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px 0 var(--ink);opacity:0;pointer-events:none;white-space:nowrap}
-#skPop.show{animation:bkPop 1s ease-out forwards}#skPop.ok{color:#ffd23f}#skPop.no{color:#ff8a8a}#skPop.cb{color:#ff9f3a}
-#skKeys{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;font:800 13px Nunito,sans-serif;color:var(--ink);background:rgba(255,250,240,.85);border:2px solid var(--ink);border-radius:10px;padding:3px 10px;pointer-events:none;white-space:nowrap}
-body.coarse #skKeys{display:none}
-#skPad{display:none;position:fixed;right:24px;bottom:24px;width:236px;height:236px;z-index:7}
-#skPad button{position:absolute;width:78px;height:78px;border-radius:50%;border:4px solid var(--ink);color:var(--ink);font:400 13px Bungee,sans-serif;box-shadow:4px 4px 0 var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;padding:0}
-#skI{left:79px;top:0;background:#7fd6c8}#skJ{left:0;top:79px;background:#ff8a8a}#skL{right:0;top:79px;background:#c9a3ff}#skK{left:79px;bottom:0;background:var(--yel)}
-#skPad button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-body.coarse #skPad{display:block}#skHud.over #skPad,#skHud.over #skKeys{display:none!important}
-#skRes .card{width:min(480px,100%);text-align:center}#skRes .resBtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#skRStats{grid-template-columns:repeat(3,1fr)}
 body.drag #stick,body.drag #dashBtn,body.drag #actBtn,body.drag #meChip,body.drag #menuBtn,body.drag #lvBtn,body.drag #minimap,body.drag #mapBtn,body.drag #olChip,body.drag #tags,body.drag #bubble,body.drag #prompt{display:none!important}
 #drBar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 260px));height:12px;background:rgba(21,12,29,.3);border:3px solid var(--ink);border-radius:10px;z-index:6;pointer-events:none}
 #drFlag{position:absolute;right:-4px;top:-9px;width:12px;height:24px;background:repeating-conic-gradient(#fff 0 25%,#15101c 0 50%) 0 0/8px 8px;border:2px solid var(--ink);border-radius:3px}
@@ -474,7 +454,7 @@ body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
 #lvCard [role=tabpanel].hide{display:none}
 #lvCard [role=tabpanel]::-webkit-scrollbar{width:8px}#lvCard [role=tabpanel]::-webkit-scrollbar-track{background:#eadfcd;border-radius:8px}#lvCard [role=tabpanel]::-webkit-scrollbar-thumb{background:var(--ink);border-radius:8px}
 .mgHead{display:flex;align-items:center;gap:12px;margin:2px 0 10px}.mgHead>span{font-size:36px}.mgHead b{display:block;font:400 18px Bungee,sans-serif}.mgHead small{display:block;font-weight:700;opacity:.8}
-.mgCols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mgCols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mgCols section{border:3px solid var(--ink);border-radius:14px;background:#fff8e6;padding:8px 8px 6px;min-width:0}
 .mgSub{margin:-4px 0 6px;text-align:center;font-size:11px;font-weight:700;opacity:.75}.mgCols h3{margin:0 0 6px;font:400 14px Bungee,sans-serif;text-align:center}
 .mgCols ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
@@ -618,7 +598,7 @@ body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
   <ol class="lvLad" id="lvLad"></ol>
   </div>
   <div id="lvP1" role="tabpanel" aria-labelledby="lvT1" class="hide"><div id="bdgList"></div></div>
-  <div id="lvP2" role="tabpanel" aria-labelledby="lvT2" class="hide"><div class="mgCols"><section><h3>🏀 Basket</h3><p class="mgSub">Rekor kamu: <span id="mgBest">0</span></p><ol id="mgL0"></ol></section><section><h3>🛹 Skateboard</h3><p class="mgSub">Rekor kamu: <span id="mgBestS">0</span></p><ol id="mgL1"></ol></section><section><h3>🏍️ Drag Race</h3><p class="mgSub">Rekor kamu: <span id="mgBestD">0</span></p><ol id="mgL2"></ol></section></div></div>
+  <div id="lvP2" role="tabpanel" aria-labelledby="lvT2" class="hide"><div class="mgCols"><section><h3>🏀 Basket</h3><p class="mgSub">Rekor kamu: <span id="mgBest">0</span></p><ol id="mgL0"></ol></section><section><h3>🏍️ Drag Race</h3><p class="mgSub">Rekor kamu: <span id="mgBestD">0</span></p><ol id="mgL2"></ol></section></div></div>
   <div class="row"><button class="btn primary" id="lvClose">Tutup</button></div>
 </div></div>
 <div id="shareCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="shareTitle">
@@ -837,8 +817,6 @@ body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
 
 <div id="bkHud" class="hide"><div id="bkTime" aria-hidden="true"><i id="bkTimeFill"></i></div><div id="bkScore" role="status" aria-live="polite"></div><button type="button" id="bkMeter" aria-label="Power tembakan (tap pas jarum di hijau)"><i id="bkNeedle"></i><span>Power</span></button><button type="button" id="bkAim" aria-label="Arah tembakan (tap pas jarum di hijau)"><i id="bkAimNeedle"></i><span>Arah</span></button><div id="bkSet"></div><button type="button" id="bkBtn" aria-label="Kunci power">Power</button><div id="bkPop" aria-live="polite"></div></div>
 <div id="bkRes" class="wrap hide"><div class="card" role="dialog" aria-labelledby="bkRTitle"><p class="kick">🏀 Basket bareng Arif Brate</p><h2 id="bkRTitle"></h2><div class="bkStats" id="bkRStats"></div><p id="bkRBest"></p><p class="note" id="bkRSave" aria-live="polite"></p><div class="resBtns"><button class="btn primary" id="bkAgain">Main lagi</button><button class="btn ghost" id="bkRank">Lihat peringkat</button><button class="btn ghost" id="bkBack">Kembali ke kota</button></div></div></div>
-<div id="skHud" class="hide"><div id="skTime" aria-hidden="true"><i id="skTimeFill"></i></div><div id="skScore" role="status" aria-live="polite"></div><div id="skCombo" class="hide" aria-live="polite"></div><div id="skPop" aria-live="polite"></div><div id="skKeys">WASD jalan &amp; belok · di udara: A/D muter, W/S salto · K/Spasi lompat · J flip · L shove-it · I grind</div><div id="skPad"><button type="button" id="skI" aria-label="Grind (tahan dekat rail)">GRIND</button><button type="button" id="skJ" aria-label="Flip trik">FLIP</button><button type="button" id="skL" aria-label="Shove-it trik">SHOVE</button><button type="button" id="skK" aria-label="Lompat (ollie)">LOMPAT</button></div></div>
-<div id="skRes" class="wrap hide"><div class="card" role="dialog" aria-labelledby="skRTitle"><p class="kick">🛹 Skateboard · Skatepark Kota</p><h2 id="skRTitle"></h2><div class="bkStats" id="skRStats"></div><p id="skRBest"></p><p class="note" id="skRSave" aria-live="polite"></p><div class="resBtns"><button class="btn primary" id="skAgain">Main lagi</button><button class="btn ghost" id="skRank">Lihat peringkat</button><button class="btn ghost" id="skBack">Kembali ke kota</button></div></div></div>
 <div id="drHud" class="hide"><div id="drBar" aria-hidden="true"><i id="drFlag"></i></div><div id="drInfo" role="status" aria-live="polite"></div><div id="drCount" aria-live="assertive"></div><div id="drPop" aria-live="polite"></div><div id="drPad"><button type="button" id="drUp" aria-label="Pindah jalur ke atas">&#9650;</button><button type="button" id="drDown" aria-label="Pindah jalur ke bawah">&#9660;</button></div><button type="button" id="drGas" aria-label="Gas (tahan)">GAS</button><button type="button" id="drBrk" class="drSm" aria-label="Rem (tahan)">REM</button><button type="button" id="drWh" class="drSm" aria-label="Wheelie (tahan)">WHEELIE</button><button type="button" id="drNo" class="drSm" aria-label="Nose wheelie (tahan)">NOSE</button></div>
 <div id="drPick" class="wrap hide"><div class="card" role="dialog" aria-labelledby="drPTitle"><p class="kick">🏍️ Drag Race bareng Berry Williem</p><h2 id="drPTitle">Pilih sirkuit</h2><p class="note">"Gas, bro! Pilih jalurnya, gue tunggu di garis start."</p><div id="drTracks"></div><p class="note" id="drPNote" aria-live="polite"></p><div class="resBtns"><button class="btn ghost" id="drPBack">Nanti aja</button></div></div></div>
 <div id="drRes" class="wrap hide"><div class="card" role="dialog" aria-labelledby="drRTitle"><p class="kick" id="drRKick">🏍️ Drag Race</p><h2 id="drRTitle"></h2><div class="bkStats" id="drRStats"></div><p id="drRBest"></p><p class="note" id="drRSave" aria-live="polite"></p><div class="resBtns"><button class="btn primary" id="drAgain">Main lagi</button><button class="btn ghost" id="drSwap">Ganti sirkuit</button><button class="btn ghost" id="drRank">Lihat peringkat</button><button class="btn ghost" id="drBack">Kembali ke Jambore</button></div></div></div>
@@ -1090,8 +1068,6 @@ function animChar0(ch,dt,T){
   else if(m==='moto'){sit(ch.seat);Lg('L',-1.3,1.15);Lg('R',-1.3,1.15);b['leg.L'].rotation.z=.18;b['leg.R'].rotation.z=-.18;b.spine.rotation.x=.18;b.head.rotation.x=-.18;A('L',-1.25,.18,-.35);A('R',-1.25,-.18,-.35);ch.setMouth('rest',dt*8)}
   else if(m==='skate'){const w=Math.sin(t*1.3),q=Math.sin(t*2.6);b['leg.L'].rotation.set(-.18,0,.2);b['leg.R'].rotation.set(-.18,0,-.2);b['shin.L'].rotation.x=.42;b['shin.R'].rotation.x=.42;
     b.hips.position.y=ch.hip0-.07+q*.012;b.hips.rotation.z=w*.06;b.spine.rotation.y=-.35+w*.08;b.head.rotation.y=-1.0;A('L',.1,1.05+w*.18,-.25);A('R',.1,-1.05+w*.18,-.25);ch.setMouth('rest',dt*8)}
-  else if(m==='skateF'){const c=ch.crouch||0,w=Math.sin(t*1.3);Lg('L',-.3-c*.55,.5+c*1.0);Lg('R',-.3-c*.55,.5+c*1.0);b['leg.L'].rotation.z=.14;b['leg.R'].rotation.z=-.14;   // facing forward on the board, knees bend with ch.crouch
-    b.hips.position.y=ch.hip0-.06-c*.2;b.spine.rotation.x=.1+c*.3;b.head.rotation.x=-c*.2;A('L',.2,.95+w*.12,-.3);A('R',.2,-.95-w*.12,-.3);ch.setMouth('rest',dt*8)}
   else if(m==='bike'){sit(ch.seat);const p=ch.pedal||0;Lg('L',-1.15+Math.sin(p)*.42,1.35-Math.sin(p)*.55);Lg('R',-1.15-Math.sin(p)*.42,1.35+Math.sin(p)*.55);A('L',-1.0,0,-.35);A('R',-1.0,0,-.35);ch.setMouth('rest',dt*8)}
   else if(m==='kid'){sit(ch.seat);A('L',-.6+Math.sin(t*3)*.2,0,-.6);A('R',-.6+Math.sin(t*3)*.2,0,-.6);b.head.rotation.y=Math.sin(t*1.2)*.5;ch.setMouth(Math.sin(t*1.3)>.6?'A':'rest',dt*8)}
   else if(m==='read'){A('L',-.95,-.12,-1.05);A('R',-.95,.12,-1.05);b.head.rotation.x=.38;b.head.rotation.y=Math.sin(t*.4)*.12;const f=Math.sin(t*.5)>.95;if(f)A('R',-1.1,.3,-1.3);ch.setMouth('rest',dt*8)}
@@ -1153,7 +1129,7 @@ function collide(p,r,fy=0){const i0=Math.floor((p.x-r)/CELL),i1=Math.floor((p.x+
 // + the poster park and Roast Battle lot on the north side of the top road
 let AREA='city';  // 'city' | 'jb' (Jambore StandupIndie) | 'sf' (StandupIndie Festival): each its own area, entered like a venue
 const inWorld=(x,z)=>AREA==='sf'?(x>=238&&x<=386&&z>=-37.5&&z<=31.3):AREA==='jb'?((x>=-128.5&&x<=-44.6&&z>=-174&&z<=-126)||(x>=-119.2&&x<=-110.9&&z>=-130&&z<=-110)):((Math.abs(x)<=48.4&&Math.abs(z)<=48.4)||(x>=-118&&x<=-47.5&&Math.abs(z)<=44)||(x>=-16.9&&x<=10.6&&z>=-60.3&&z<=-46)
-  ||(x>=-119.9&&x<=-110.3&&z>=-86&&z<=-43)||(x>=46&&x<=60.6&&z>=35.9&&z<=48.4)||(x>=-68.6&&x<=-21.4&&z>=-83.6&&z<=-47.5));  // roads to the coming-soon venues, up to their barriers
+  ||(x>=-119.9&&x<=-110.3&&z>=-86&&z<=-43)||(x>=46&&x<=60.6&&z>=35.9&&z<=48.4));  // roads to the coming-soon venues, up to their barriers
 
 /* ---------- audio + trash (same as before) ---------- */
 /* ---------- audio (synthesised) ---------- */
@@ -1358,6 +1334,9 @@ async function boot(){
     const TR=[[-44.0,-49.206],[-41.992,49.17],[49.293,26.04],[-23.14,-49.214],[-23.581,49.248],[-20.577,-49.192],[-7.492,49.144],[49.253,5.032],[49.164,-10.347],[18.571,49.203],[49.18,-20.881],[23.251,-49.255],[49.117,-23.136],[28.404,49.245],[31.352,-49.161],[31.036,49.185],[49.135,-30.999],[33.751,-49.105],[36.496,49.134],[49.127,-36.522],[39.315,49.202],[43.998,-49.106],[49.243,-46.959],[49.118,-49.232]],onT=(x,z,t=.03)=>TR.some(q=>Math.abs(q[0]-x)<t&&Math.abs(q[1]-z)<t);
     W.city.inst=W.city.inst.filter(r=>!onT(r[2],r[4]));W.meta.cols=W.meta.cols.filter(c=>!(c[2]<1.3&&onT(c[0],c[1],.6)));
     W.city.boxes.push(...[[69,91.0,0.16,0.25,0.01,1.5,0.08,47.125,0.0,0.0,0.0,1.0],[70,91.0,0.2,1.4,0.01,1.5,0.1,47.95,0.0,0.0,0.0,1.0],[69,0.25,0.16,79.7,0.01,47.125,0.08,-4.15,0.0,0.0,0.0,1.0],[70,1.4,0.2,79.7,0.01,47.95,0.1,-4.15,0.0,0.0,0.0,1.0],[69,4.6,0.16,0.25,0.01,-41.7,0.08,-47.125,0.0,0.0,0.0,1.0],[70,4.6,0.2,1.4,0.01,-41.7,0.1,-47.95,0.0,0.0,0.0,1.0],[69,29.6,0.16,0.25,0.01,-17.8,0.08,-47.125,0.0,0.0,0.0,1.0],[70,29.6,0.2,1.4,0.01,-17.8,0.1,-47.95,0.0,0.0,0.0,1.0],[69,33.0,0.16,0.25,0.01,27.5,0.08,-47.125,0.0,0.0,0.0,1.0],[70,33.0,0.2,1.4,0.01,27.5,0.1,-47.95,0.0,0.0,0.0,1.0],[69,0.25,0.16,9.15,0.01,-47.125,0.08,39.425,0.0,0.0,0.0,1.0],[70,1.4,0.2,9.15,0.01,-47.95,0.1,39.425,0.0,0.0,0.0,1.0],[69,0.25,0.16,20.3,0.01,-47.125,0.08,15.0,0.0,0.0,0.0,1.0],[70,1.4,0.2,20.3,0.01,-47.95,0.1,15.0,0.0,0.0,0.0,1.0],[69,0.25,0.16,20.3,0.01,-47.125,0.08,-15.0,0.0,0.0,0.0,1.0],[70,1.4,0.2,20.3,0.01,-47.95,0.1,-15.0,0.0,0.0,0.0,1.0],[69,0.25,0.16,9.15,0.01,-47.125,0.08,-39.425,0.0,0.0,0.0,1.0],[70,1.4,0.2,9.15,0.01,-47.95,0.1,-39.425,0.0,0.0,0.0,1.0],[69,0.898,0.16,0.25,0.01,44.408,0.08,-47.098,0.0,-0.0654,0.0,0.9979],[69,0.898,0.16,0.25,0.01,45.196,0.08,-46.887,0.0,-0.1951,0.0,0.9808],[69,0.898,0.16,0.25,0.01,45.902,0.08,-46.479,0.0,-0.3214,0.0,0.9469],[69,0.898,0.16,0.25,0.01,46.479,0.08,-45.902,0.0,-0.4423,0.0,0.8969],[69,0.898,0.16,0.25,0.01,46.887,0.08,-45.196,0.0,-0.5556,0.0,0.8315],[69,0.898,0.16,0.25,0.01,47.098,0.08,-44.408,0.0,-0.6593,0.0,0.7518],[70,1.264,0.2,1.4,0.01,44.516,0.1,-47.916,0.0,-0.0654,0.0,0.9979],[70,1.264,0.2,1.4,0.01,45.512,0.1,-47.649,0.0,-0.1951,0.0,0.9808],[70,1.264,0.2,1.4,0.01,46.405,0.1,-47.134,0.0,-0.3214,0.0,0.9469],[70,1.264,0.2,1.4,0.01,47.134,0.1,-46.405,0.0,-0.4423,0.0,0.8969],[70,1.264,0.2,1.4,0.01,47.649,0.1,-45.512,0.0,-0.5556,0.0,0.8315],[70,1.264,0.2,1.4,0.01,47.916,0.1,-44.516,0.0,-0.6593,0.0,0.7518],[69,0.898,0.16,0.25,0.01,-44.408,0.08,-47.098,0.0,-0.9979,0.0,0.0654],[69,0.898,0.16,0.25,0.01,-45.196,0.08,-46.887,0.0,-0.9808,0.0,0.1951],[69,0.898,0.16,0.25,0.01,-45.902,0.08,-46.479,0.0,-0.9469,0.0,0.3214],[69,0.898,0.16,0.25,0.01,-46.479,0.08,-45.902,0.0,-0.8969,0.0,0.4423],[69,0.898,0.16,0.25,0.01,-46.887,0.08,-45.196,0.0,-0.8315,0.0,0.5556],[69,0.898,0.16,0.25,0.01,-47.098,0.08,-44.408,0.0,-0.7518,0.0,0.6593],[70,1.264,0.2,1.4,0.01,-44.516,0.1,-47.916,0.0,-0.9979,0.0,0.0654],[70,1.264,0.2,1.4,0.01,-45.512,0.1,-47.649,0.0,-0.9808,0.0,0.1951],[70,1.264,0.2,1.4,0.01,-46.405,0.1,-47.134,0.0,-0.9469,0.0,0.3214],[70,1.264,0.2,1.4,0.01,-47.134,0.1,-46.405,0.0,-0.8969,0.0,0.4423],[70,1.264,0.2,1.4,0.01,-47.649,0.1,-45.512,0.0,-0.8315,0.0,0.5556],[70,1.264,0.2,1.4,0.01,-47.916,0.1,-44.516,0.0,-0.7518,0.0,0.6593],[69,0.898,0.16,0.25,0.01,-44.408,0.08,47.098,0.0,0.9979,0.0,0.0654],[69,0.898,0.16,0.25,0.01,-45.196,0.08,46.887,0.0,0.9808,0.0,0.1951],[69,0.898,0.16,0.25,0.01,-45.902,0.08,46.479,0.0,0.9469,0.0,0.3214],[69,0.898,0.16,0.25,0.01,-46.479,0.08,45.902,0.0,0.8969,0.0,0.4423],[69,0.898,0.16,0.25,0.01,-46.887,0.08,45.196,0.0,0.8315,0.0,0.5556],[69,0.898,0.16,0.25,0.01,-47.098,0.08,44.408,0.0,0.7518,0.0,0.6593],[70,1.264,0.2,1.4,0.01,-44.516,0.1,47.916,0.0,0.9979,0.0,0.0654],[70,1.264,0.2,1.4,0.01,-45.512,0.1,47.649,0.0,0.9808,0.0,0.1951],[70,1.264,0.2,1.4,0.01,-46.405,0.1,47.134,0.0,0.9469,0.0,0.3214],[70,1.264,0.2,1.4,0.01,-47.134,0.1,46.405,0.0,0.8969,0.0,0.4423],[70,1.264,0.2,1.4,0.01,-47.649,0.1,45.512,0.0,0.8315,0.0,0.5556],[70,1.264,0.2,1.4,0.01,-47.916,0.1,44.516,0.0,0.7518,0.0,0.6593],[201,3.0,0.04,3.0,0.0,45.5,0.02,45.5,0.0,0.0,0.0,1.0]])}
+  {// Mamot Gunshop plot: clear the bushes there
+   const inP=(x,z)=>x>-39.4&&x<-32.6&&z>-50.8&&z<-45.5;
+   W.city.inst=W.city.inst.filter(r=>!(inP(r[2],r[4])&&r[3]<1));W.meta.cols=W.meta.cols.filter(c=>!(inP(c[0],c[1])&&c[2]<1.3))}
   {const LAMPS=[[0,37.8],[0,-37.8],[37.8,0],[-37.8,0]],FX=21.75,FZ=31;
    const gone=(x,z)=>LAMPS.some(([a,b])=>Math.hypot(x-a,z-b)<.4)||Math.hypot(x-FX,z-FZ)<2.7;
    W.city.prims=W.city.prims.filter(r=>!(r[7]>.3&&gone(r[6],r[8])));
@@ -1369,10 +1348,7 @@ async function boot(){
      if(i>=0){const r=C.inst.splice(i,1)[0],mt=C.mats[r[1]],piv=new THREE.Group(),me=new THREE.Mesh(colored(meshG(C,r[0]),new THREE.Matrix4(),mt[0],0),classMat(classOf(mt),false,true));
        me.position.y=-.211;me.castShadow=true;piv.position.set(r[2],r[3]+.211,r[4]);piv.add(me);city.add(piv);BKNET.g=piv}}
     const g=new THREE.Group();buildStatic(W.city,g,{fade:true});city.add(g);
-  const farS=new THREE.Shape();farS.moveTo(-450,-450);farS.lineTo(450,-450);farS.lineTo(450,450);farS.lineTo(-450,450);farS.closePath();
-   {const cx=-58,cy=69,a=7.4,b=5.9,r=3.3,h=new THREE.Path();h.moveTo(cx-a+r,cy-b);h.lineTo(cx+a-r,cy-b);h.quadraticCurveTo(cx+a,cy-b,cx+a,cy-b+r);h.lineTo(cx+a,cy+b-r);h.quadraticCurveTo(cx+a,cy+b,cx+a-r,cy+b);
-    h.lineTo(cx-a+r,cy+b);h.quadraticCurveTo(cx-a,cy+b,cx-a,cy+b-r);h.lineTo(cx-a,cy-b+r);h.quadraticCurveTo(cx-a,cy-b,cx-a+r,cy-b);farS.holes.push(h)}   // the skatepark bowl dips below the ground
-   const far=mesh(new THREE.ShapeGeometry(farS,6),M('#8ccf72'),false,true);far.rotation.x=-Math.PI/2;far.position.y=-.12;far.userData.keep=true;city.add(far);
+  const far=mesh(new THREE.PlaneGeometry(900,900),M('#8ccf72'),false,true);far.rotation.x=-Math.PI/2;far.position.y=-.12;far.userData.keep=true;city.add(far);
   for(const c of W.meta.cols)addCol(c.slice(0,5));
   {// thin fences / railings / panels that had no collider
     const inCol=(x,z)=>{const L=GRID.get(Math.floor(x/CELL)+','+Math.floor(z/CELL));return L&&L.some(c=>Math.abs(x-c[0])<=c[2]&&Math.abs(z-c[1])<=c[3])};
@@ -1842,14 +1818,14 @@ function spawnPeople(){
    F('Ziebab',-24.8,-6.6,0,'talk');                                                                      // in front of Barak Komika
    F('Andovo',-22.6,36.4,0,'talk');                                                                      // Mad for Punch terrace
    F('Geroll',11.7,-7.9,0,'talk');                                                                       // beside the es teh cart
-   {F('Adrion',-13.9,13.85,Math.PI,'sitTalk',{seat:1.15,noCol:true,y:1.15});addCol([-13.9,13.45,.32,.3])}                                                                      // skatepark
+   {F('Adrion',-13.9,13.85,Math.PI,'sitTalk',{seat:1.15,noCol:true,y:1.15});addCol([-13.9,13.45,.32,.3])}   // Taman Kota, on the planter edge
    F('Nopak',46.6,-45.2,face(46.6,-45.2,40,-40),'look');                                                 // woods corner
    F('Reggey',-97.2,-36.1,0,'idle');                                                                     // at the gate of the house on the north road block
    F('Blindhuman',-84.2,33.7,Math.PI,'idle');                                                                  // in front of his house
    {const pt={x:0,z:0},free=(x,z)=>{pt.x=x;pt.z=z;return !collide(pt,.42)},near=(x,z)=>{if(free(x,z))return[x,z];for(let r=.4;r<3;r+=.3)for(let a=0;a<6.28;a+=.5){const X=x+Math.cos(a)*r,Z=z+Math.sin(a)*r;if(free(X,Z))return[X,Z]}return[x,z]};
     const N=(k,x,z,ry,md,ex)=>{const[X,Z]=near(x,z);return F(k,X,Z,typeof ry==='function'?ry(X,Z):ry,md,ex)};
     // Mamot Gunshop: old building at the woods corner (south-west), Mamot at the etalase
-    FIX.Mamot=1;   // Mamot Gunshop moved to Standupfest (sfComics)
+    {const gx=-36,gz=-48.7,b=gunshop();prop(b,gx,hAt(gx,gz),gz,0);addCol([gx,gz,2.85,1.55,4.6]);F('Mamot',gx+1.4,gz+2.2,0,'idle')}
     {city.add(wartegPlates());F('Darwismao',-33.6,-7.3,Math.PI,'sitTalk',{seat:.76,noCol:true})}     // warteg bench
     F('Wahoy',-61.7,9.3,face(-61.7,9.3,-64.6,11.4),'talk');                                            // Pos Ronda, by the campfire
     N('Andes',-7.6,-8.0,0,'talk');                                                                    // in front of the minimarket
@@ -1884,7 +1860,7 @@ function spawnPeople(){
     N('Sommy',12.4,31.0,(x,z)=>face(x,z,11,32),'idle');                                               // by the tree in front of TIM (left corner)
     N('Yoni',31.9,12.4,(x,z)=>face(x,z,35,12.4),'idle');                                              // right side of TIM, between the wall and the tree
     N('BanDaneo',26.6,-6.9,0,'talk');                                                                 // right side of Terpingkal
-    F('Jupre',-25.2,-60.4,face(-25.2,-60.4,-28.2,-68),'look');   // skatepark: watching the halfpipe                                             // by the motorbikes beside the outdoor cafe
+    N('Jupre',9.0,-30.15,(x,z)=>face(x,z,5,-30),'look');                                             // by the motorbikes beside the outdoor cafe
     {const c=F('Ates',24.65,-32.07,face(24.65,-32.07,24.5,-31.1),'sip',{seat:.86,noCol:true});if(c)attach(c,'hand.R',cup(),0,-.13,.08)}  // cafe deck, sipping
     F('Restu',-64.3,23.3,face(-64.3,23.3,-66,26),'talk');                                       // Taman Bermain, beside the swings
     {const MX=-48.5,MZ=-4.9,c=F('Megan',MX,MZ,face(MX,MZ,MX,0),'protest',{noCol:true});if(c){c.sign=protestSign('TOLAK!');c.g.add(c.sign);addCol([MX,MZ,.35,.35])}}   // protest by the tree at the Perumahan Tawa Indah gate
@@ -1892,11 +1868,10 @@ function spawnPeople(){
     F('Rizko',-64.2,-3.55,0,'idle');
     F('GozmanSage',-107.4,22.7,face(-107.4,22.7,-106.4,27),'talk');                                 // at the door of his corner house (north-west, by the crosswalk)
     FIX.DoditMulyanto=1;                                                                             // lives in the Jambore woods by the pond (jamboreComics)
-    {const ax=-64.6,az=-52.8,c=F('AlemanAko',ax,az,face(ax,az,ax+1,az+.25),'talk');   // skatepark, west corner, chatting with two skaters
-     for(const[x,z,md]of[[ax+1.15,az+.35,'listen'],[ax+.75,az-.45,'talk']]){const n=makeNPC();place(n,x,z,face(x,z,ax+.5,az));n.mode=md;addStatic(n,.35)}}
-    skCityInit();   // skatepark: the board to play with + skaters riding the park                                                                 // in front of his house
+    {const ax=4.4,az=47.45,c=F('AlemanAko',ax,az,face(ax,az,ax+1,az-.25),'talk');                     // grass verge south of the ring road below TIM, chatting with two locals
+     for(const[x,z,md]of[[ax+1.15,az-.35,'listen'],[ax+.75,az+.45,'talk']]){const n=makeNPC();place(n,x,z,face(x,z,ax+.5,az));n.mode=md;addStatic(n,.35)}}                                                                 // in front of his house
     F('Igeg',-111.1,-36.3,face(-111.1,-36.3,-106,-32),'look');     // corner sidewalk by the porch house                                         // by the red scooter beside a house
-    F('Dzawig',-38.4,-59.6,face(-38.4,-59.6,-36,-62),'look');   // skatepark: by the ledges                                          // woods corner near Mamot Gunshop
+    N('Dzawig',-43.6,-45.6,(x,z)=>face(x,z,-38,-44),'look');                                          // woods corner near Mamot Gunshop
    }
    {FIX.Apes=1;const a=comic('Apes',37.65,-37.65,0,'walk',{noCol:true});              // walks every street, city + neighbourhood
      const path=[[37.65,-37.65],[-40,-37.65],[-40,-25.9],[-108,-25.9],[-108,-34.1],[-52,-34.1],[-40,-34.1],[-40,-4.1],[-108,-4.1],[-108,4.1],[-40,4.1],[-40,25.9],[-108,25.9],[-108,34.1],[-40,34.1],[-37.65,37.65],[37.65,37.65]];
@@ -1914,7 +1889,7 @@ function spawnPeople(){
   const loops=[];for(const sx of[-1,1])for(const sz of[-1,1]){const cx=sx*21.75,cz=sz*21.75,h=15.9;loops.push([[cx-h,cz-h],[cx+h,cz-h],[cx+h,cz+h],[cx-h,cz+h]])}
   for(let i=0;i<14;i++){const L=loops[i%4],rev=i%2;const path=rev?L.slice().reverse():L;const c=makeNPC();city.add(c.g);movers.push({ch:c,path,speed:rand(1.1,1.6),i:Math.floor(rand(0,4)),u:rand(0,1),loop:true,md:'walk'})}
   for(const z of[-34.1,-25.9,-4.1,4.1,25.9,34.1])for(let k=0;k<1;k++){const c=makeNPC();city.add(c.g);movers.push({ch:c,path:[[-108,z],[-52,z]],speed:rand(1,1.5),i:0,u:rand(0,1),pp:true,md:'walk'})}
-  // idlers: bus stops, skate park watchers, kopi deck
+  // idlers: bus stops, Taman Kota, kopi deck
   {const c=makeNPC({rc:{top:'#5a3a28'}});place(c,31.6,-30.75,0,.59);c.mode='idle';addStatic(c)}   // barista inside Kopi Ketawa (kiosk is turned to face +z, floor top y .59)
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.6,12.7,Math.PI/2],[-15.3,12.6,face(-15.3,12.6,-13.9,13.85)],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
@@ -1939,7 +1914,7 @@ function updMovers(dt,list=movers){const pl=player&&player.g.position;for(const 
   if(m.bike){for(const r of m.riders)r.pedal=(r.pedal||0)+dt*m.speed*1.6;if(m.crank)m.crank.rotation.x+=dt*m.speed*1.6;for(const w of m.obj.userData.wheels)w.rotation.x+=dt*m.speed/.34}}}
 
 /* ---------- city update ---------- */
-function updCity(dt){if(BK.on){bkUpd(dt);return}if(SK.on){if(mode==='skate'||mode==='skateOver')skUpd(dt);return}if(DR.on){if(DR.race&&mode!=="dragPick")drUpd(dt);return}const p=player.g.position;let s=0;
+function updCity(dt){if(BK.on){bkUpd(dt);return}if(DR.on){if(DR.race&&mode!=="dragPick")drUpd(dt);return}const p=player.g.position;let s=0;
   if(mode==='city'){const ox=p.x,oz=p.z;
     if(dashReq){dashReq=false;if(!pst.air){pst.vy=9.3;pst.air=true;sWhoosh()}}
     s=mover(player,pst,dt,6.0);collide(p,.38,p.y);for(const mv of movers){if(mv.hidden||(mv.ch&&mv.ch.hidden)||(mv.obj&&!mv.obj.visible))continue;const q=(mv.obj||mv.ch.g).position,rr=mv.bike?1.0:.7,dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz);if(d<rr&&Math.abs(p.y-q.y)<1.5){const k=d>1e-4?(rr-d)/d:0;p.x+=dx*k;p.z+=dz*k;if(d<=1e-4)p.x+=rr}}if(!inWorld(p.x,p.z)){p.x=ox;p.z=oz;pst.vx=pst.vz=0}
@@ -2024,15 +1999,14 @@ $('mSound').onclick=()=>{setMute(!muted);menuLbl()};$('mNight').onclick=()=>{set
 
 /* ---------- walkable heights ---------- */
 const HG={x0:-160,z0:-210,c:.25,w:896,h:1048,a:null};  // x -160..64, z -210..52 (city, venue roads, Jambore)
-const SKR=(x,z)=>x>-69&&x<-21&&z>-84&&z<-48;   // forest skatepark (ramps up to ~2.2 m)
 function bakeHeights(D=W.city){const A=HG.a=HG.a||new Float32Array(HG.w*HG.h).fill(-99),c=HG.c,bb=new THREE.Box3(),v=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
   const cnt={};for(const r of D.inst)cnt[r[0]]=(cnt[r[0]]||0)+1;
   const tri=(P,Q,R)=>{const e1x=Q.x-P.x,e1y=Q.y-P.y,e1z=Q.z-P.z,e2x=R.x-P.x,e2y=R.y-P.y,e2z=R.z-P.z;const nx=e1y*e2z-e1z*e2y,ny=e1z*e2x-e1x*e2z,nz=e1x*e2y-e1y*e2x,L=Math.hypot(nx,ny,nz);
-    const sk=D===W.city&&SKR(P.x,P.z);if(L<1e-9||Math.abs(ny)/L<(sk?.12:.35))return;const d=e1x*e2z-e2x*e1z;if(Math.abs(d)<1e-9)return;
+    if(L<1e-9||Math.abs(ny)/L<.35)return;const d=e1x*e2z-e2x*e1z;if(Math.abs(d)<1e-9)return;
     const i0=Math.max(0,Math.floor((Math.min(P.x,Q.x,R.x)-HG.x0)/c)),i1=Math.min(HG.w-1,Math.floor((Math.max(P.x,Q.x,R.x)-HG.x0)/c)),j0=Math.max(0,Math.floor((Math.min(P.z,Q.z,R.z)-HG.z0)/c)),j1=Math.min(HG.h-1,Math.floor((Math.max(P.z,Q.z,R.z)-HG.z0)/c));
     for(let i=i0;i<=i1;i++){const x=HG.x0+(i+.5)*c-P.x;for(let j=j0;j<=j1;j++){const z=HG.z0+(j+.5)*c-P.z;const u=(x*e2z-e2x*z)/d,w=(e1x*z-x*e1z)/d;if(u<-.02||w<-.02||u+w>1.02)continue;
-      const y=P.y+u*e1y+w*e2y;if(y>(sk?3:2.0))continue;const k=j*HG.w+i;if(y>A[k])A[k]=y}}};
-  eachPart(D,(geo,m,mi,g,meshIdx)=>{if(meshIdx!=null&&cnt[meshIdx]>=12)return;if(!geo.boundingBox)geo.computeBoundingBox();bb.copy(geo.boundingBox).applyMatrix4(m);if(bb.min.y>(D===W.city&&SKR(bb.min.x,bb.min.z)?3:2.0))return;
+      const y=P.y+u*e1y+w*e2y;if(y>2.0)continue;const k=j*HG.w+i;if(y>A[k])A[k]=y}}};
+  eachPart(D,(geo,m,mi,g,meshIdx)=>{if(meshIdx!=null&&cnt[meshIdx]>=12)return;if(!geo.boundingBox)geo.computeBoundingBox();bb.copy(geo.boundingBox).applyMatrix4(m);if(bb.min.y>2.0)return;
     const pos=geo.attributes.position,idx=geo.index;const n=idx?idx.count:pos.count;
     for(let t=0;t<n;t+=3){for(let q=0;q<3;q++)v[q].fromBufferAttribute(pos,idx?idx.getX(t+q):t+q).applyMatrix4(m);tri(v[0],v[1],v[2])}})}
 function groundAt(x,z,fy){let g=hAt(x,z);if(AREA==='jb'&&JB.pond){const dp=pondDepth(x,z);if(dp>0)g=JB.pond.sy-dp}const L=GRID.get(Math.floor(x/CELL)+','+Math.floor(z/CELL));
@@ -2040,7 +2014,7 @@ function groundAt(x,z,fy){let g=hAt(x,z);if(AREA==='jb'&&JB.pond){const dp=pondD
 function hAt(x,z){const i=Math.floor((x-HG.x0)/HG.c),j=Math.floor((z-HG.z0)/HG.c);if(i<0||j<0||i>=HG.w||j>=HG.h)return 0;const y=HG.a[j*HG.w+i];return y<-50?0:y}
 
 /* ---------- minimap ---------- */
-const MB={x0:-124,x1:64,z0:-88,z1:52},MS=4;let MAPC=null,miniBig=false;   // MB: map bounds of the area the player is in (city by default)
+const MB={x0:-124,x1:64,z0:-70,z1:52},MS=4;let MAPC=null,miniBig=false;   // MB: map bounds of the area the player is in (city by default)
 function bakeMap(){const c=document.createElement('canvas');c.width=(MB.x1-MB.x0)*MS;c.height=(MB.z1-MB.z0)*MS;const g=c.getContext('2d');
   g.fillStyle='#7cc46a';g.fillRect(0,0,c.width,c.height);for(const D of(MAPK==='sf'?[SF.D]:MAPK==='jb'?(JB.D?[JB.D]:[]):[W.city])){
   const bxR=r=>{const yaw=2*Math.atan2(r[9],r[11]);g.save();g.translate((r[5]-MB.x0)*MS,(r[7]-MB.z0)*MS);g.rotate(-yaw);g.fillStyle=D.mats[r[0]][0];g.fillRect(-r[1]/2*MS,-r[3]/2*MS,r[1]*MS,r[3]*MS);g.restore()},isG=r=>r[1]*r[3]>400&&r[6]+r[2]/2<.02;
@@ -2103,7 +2077,6 @@ function fireTruck(){const g=new THREE.Group(),red=M('#d6333f',{roughness:.5}),d
 function sfComics(){const out=[],put=(k,x,z,ry,md)=>{if(!(k in COMICS))return;const c=comic(k,x,z,ry,md);if(!c)return;c.sf=true;if(k===chosen)comicHide(c,true);out.push(c)};
   const tx=SF_OX-37.65,tz=11.6,T=fireTruck();T.position.set(tx,hAt(tx,tz),tz);T.rotation.y=Math.PI;SF.g.add(T);addCol([tx,tz,1.25,3.3]);   // on the sidewalk beside the park (SW garden)
   put('UmomDamkor',SF_OX-38.1,7.0,face(SF_OX-38.1,7.0,tx,tz),'look');
-  {const gx=SF_OX+34.0,gz=-25.3,b=gunshop();b.position.set(gx,hAt(gx,gz),gz);SF.g.add(b);addCol([gx,gz,2.85,1.55,4.6]);put('Mamot',gx-1.3,gz+2.1,.25,'idle')}   // Mamot Gunshop: north-east corner of the festival yard
   // everyone else: a seeded shuffle over hand-picked spots (Blender coords [x,y] -> game x=SF_OX+x, z=-y)
   let sd=20261219;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
   const P=(x,y)=>[SF_OX+x,-y],G=.33;   // yard paving height
@@ -3219,7 +3192,6 @@ let ACT=null;
 function actTick(p,best,bd){let a=null;
   if(typeof PARK!=='undefined'&&PARK.near>=0&&$('posterView').classList.contains('hide'))a={k:'poster',t:'Lihat poster'};
   else if(typeof BK!=='undefined'&&bkNear(p))a={k:'basket',t:'Main basket'};
-  else if(typeof SK!=='undefined'&&skNear(p))a={k:'skate',t:'Main skate'};
   else if(best&&bd<2.6)a=best.name==='BerryWilliem'?{k:'race',c:best,t:'Main race'}:{k:'comic',c:best,t:'Ngobrol'};
   const b=$('actBtn'),key=a?a.k+(a.c?a.c.name:''):'';
   if(key!==(ACT?ACT.key:'')){ACT=a?Object.assign(a,{key}):null;if(a){$('actT').textContent=a.t;b.setAttribute('aria-label',a.k==='comic'?'Ngobrol sama '+dn(a.c.name):a.t)}b.classList.toggle('hide',!a)}else if(a)ACT=Object.assign(a,{key})}
@@ -3227,7 +3199,6 @@ function doAct(){if(mode!=='city'||!ACT)return;
   if(ACT.k==='comic'){const c=ACT.c;c.tk=(c.tk|0)+1;$('bubble').dataset.who='';sVoice(c.name)}
   else if(ACT.k==='poster'){PARK.closed=-1;PARK.near=-2}
   else if(ACT.k==='basket')bkStart();
-  else if(ACT.k==='skate')skStart();
   else if(ACT.k==='race'){sVoice(ACT.c.name);if(typeof drStart==='function')drStart();else toast('Drag Race lagi disiapin, sabar ya!')}}
 $('actBtn').addEventListener('click',doAct);
 addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat&&mode==='city'&&!(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))&&!$('actBtn').classList.contains('hide')){e.preventDefault();doAct()}});
@@ -3925,172 +3896,15 @@ addEventListener('keydown',e=>{if(!DR.on||mode!=='drag'||e.repeat)return;if(e.co
 {for(const[id,k]of[['drGas','gas'],['drBrk','brake'],['drWh','wh'],['drNo','no']]){const b=$(id),on=v=>e=>{e.preventDefault();DR.tc[k]=v;b.classList.toggle('on',v)};b.addEventListener('pointerdown',on(true));for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,on(false))}
  $('drUp').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drag'&&DR.me)drLane(DR.me,1)});$('drDown').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drag'&&DR.me)drLane(DR.me,-1)});
  let was=[false,false];setInterval(()=>{if(!DR.on||mode!=='drag'||!navigator.getGamepads)return;let u=false,d=false;for(const g of navigator.getGamepads()){if(!g)continue;if(g.buttons[12]&&g.buttons[12].pressed)u=true;if(g.buttons[13]&&g.buttons[13].pressed)d=true}if(u&&!was[0])drLane(DR.me,1);if(d&&!was[1])drLane(DR.me,-1);was=[u,d]},30)}
-/* ---------- mini game: skateboard at the forest skatepark (north of the top road) ---------- */
-const SK_GAME='skate',SK_DUR=60,SK_MAX=50000,SKP={spot:[-36.7,-53.4],spawn:[-34.4,-56.8],x0:-66.5,x1:-23.5,z0:-81.5,z1:-50.6};
-const SK={on:false,tc:{},G:null},SK_PV=.7;   // SK_PV: height of the flip pivot (rider's middle)
-// grindable edges, from the Blender markers SKP_GRIND_* (game coords): [x0,y0,z0,x1,y1,z1,isRail]
-const SK_RAILS=[[-55,.62,-59.5,-49.5,.62,-59.5,1],[-48,.84,-70.7,-42,.84,-70.7,0],[-48,.84,-67.3,-42,.84,-67.3,0],[-47.6,1.2,-69,-42.4,1.2,-69,1],
-  [-45,2.25,-53.9,-45,1.05,-56.9,1],[-42.5,1.85,-54.1,-42.5,.65,-56.5,0],[-47.5,1.85,-54.1,-47.5,.65,-56.5,0],
-  [-39,.65,-62.35,-33,.65,-62.35,0],[-39,.65,-61.65,-33,.65,-61.65,0],[-62.75,.42,-57.5,-58.25,.42,-57.5,0]];
-const SK_TJ=[['Kickflip',100,.42,'f'],['Heelflip',110,.42,'h'],['Varial Flip',150,.5,'v'],['Hardflip',160,.5,'d']],SK_TL=[['Pop Shove-it',90,.38,'s'],['Impossible',170,.48,'i'],['360 Shove-it',140,.5,'S']];
-const skIn=(x,z)=>x>SKP.x0&&x<SKP.x1&&z>SKP.z0&&z<SKP.z1;
-const angD=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
-// the board to pick up (with the pulsing orange pad, like the Roast Battle door) + skaters riding the park
-function skCityInit(){const[x,z]=SKP.spot,y=hAt(x,z);
-  const pad=new THREE.Mesh(new THREE.CircleGeometry(1.0,32),new THREE.MeshBasicMaterial({color:'#ff6a3d',transparent:true,opacity:.75,depthWrite:false}));pad.rotation.x=-Math.PI/2;pad.position.set(x,y+.03,z);pad.renderOrder=2;city.add(pad);SK.pad=pad;
-  const b=skateboard();b.position.set(x,y+.02,z);b.rotation.y=.5;city.add(b);SK.spotB=b;
-  const ride=(path,speed,pp)=>{const sb=skateboard();city.add(sb);const c=makeNPC();c.mode='skate';sb.add(c.g);c.g.position.set(0,.13,0);c.g.rotation.y=Math.PI/2;
-    sb.position.set(path[0][0],hAt(path[0][0],path[0][1]),path[0][1]);movers.push({obj:sb,riders:[],path,speed,i:0,u:Math.random()*.5,loop:!pp,pp:!!pp,skate:true,ch:null})};
-  ride([[-53,-69],[-37,-69],[-37,-72.6],[-53,-72.6]],4.2);                 // over the funbox
-  ride([[-54,-60.8],[-39.6,-60.8],[-39.6,-64.6],[-54,-64.6]],3.6);         // over the pyramid
-  ride([[-28.2,-65],[-28.2,-75]],3.4,true);                                // halfpipe
-  {const p=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2;p.push([-58+Math.cos(a)*5.3,-69+Math.sin(a)*3.9])}ride(p,3.9)}   // carving the bowl
-}
-function skNear(p){if(SK.pad){const k=1+Math.sin(T*3)*.06;SK.pad.scale.set(k,k,1)}return !SK.on&&AREA==='city'&&Math.hypot(p.x-SKP.spot[0],p.z-SKP.spot[1])<1.7}
-function skStart(){if(SK.on||mode!=='city')return;cityHud(false);sDing();setMusic('openmic');
-  fadeTo(()=>{SK.on=true;mode='skate';document.body.classList.add('skate');const p=player.g.position;SK.save={x:p.x,y:p.y,z:p.z,ry:player.g.rotation.y,par:player.g.parent||city};
-    const G=new THREE.Group(),R=new THREE.Group(),b=skateboard();G.rotation.order='YXZ';R.position.y=SK_PV;G.add(R);R.add(b);city.add(G);SK.G=G;SK.R=R;SK.b=b;player.g.parent&&player.g.parent.remove(player.g);R.add(player.g);
-    player.g.position.set(0,.13-SK_PV,0);player.g.rotation.set(0,0,0);if(SK.spotB)SK.spotB.visible=false;skHideNPC(true);
-    skReset();$('skHud').classList.remove('hide');$('skRes').classList.add('hide');const eb=$('exitBtn');eb.innerHTML='&#10005; Keluar';eb.setAttribute('aria-label','Keluar dari mini game skateboard, kembali ke kota');eb.classList.remove('hide');$('mute').classList.remove('hide');
-    toast(coarse?'Stik: jalan & belok (di udara: muter & salto). LOMPAT, FLIP, SHOVE, GRIND!':'WASD jalan · K/Spasi lompat · J flip · L shove-it · I grind')})}
-function skReset(){const[x,z]=SKP.spawn;Object.assign(SK,{x,z,y:hAt(x,z),hd:Math.PI,face:0,flp:0,gBuf:0,landT:0,jI:0,lI:0,v:0,vy:0,vx:0,vz:0,yg:0,air:false,vert:false,airT:0,spin:0,tr:null,trT:0,grind:null,bail:0,
-    t:0,score:0,cmb:[],cmbPts:0,cmbT:0,bestC:0,bestCN:'',tricks:0,st:'go',camHd:Math.PI,cx:x,cy:hAt(x,z)+3,cz:z+6,pitch:0,popT:0});
-  if(SK.b){SK.b.rotation.set(0,0,0);SK.b.position.set(0,-SK_PV,0)}if(SK.R)SK.R.rotation.set(0,0,0);player.mode='skateF';player.crouch=0;player.g.rotation.set(0,0,0);player.g.position.set(0,.13-SK_PV,0);$('skHud').classList.remove('over');skHudUpd()}
-function skEnd(){if(!SK.on||SK.ending)return;SK.ending=true;setMusic('city');document.body.classList.remove('skate');['skHud','skRes','exitBtn'].forEach(i=>$(i).classList.add('hide'));
-  fadeTo(()=>{SK.on=false;SK.ending=false;const s=SK.save;skHideNPC(false);if(SK.G){player.g.parent&&player.g.parent.remove(player.g);city.remove(SK.G);SK.G=SK.R=null}(s&&s.par||city).add(player.g);player.seat=0;
-    if(s){player.g.position.set(s.x,s.y,s.z);player.g.rotation.set(0,s.ry,0);FOC.x=s.x;FOC.z=s.z}player.mode='idle';pst.vx=pst.vz=pst.vy=0;pst.air=false;dashReq=false;if(SK.spotB)SK.spotB.visible=true;
-    camC.fov=45;camC.updateProjectionMatrix();cityHud(true);mode='city'})}
-// while skating the park is yours: every NPC, comic and moving rider is hidden, and comes back afterwards
-function skHideNPC(h){if(h){SK.hid=[];for(const ch of ALL)if(ch!==player&&ch.g.visible){ch.g.visible=false;SK.hid.push(ch.g)}for(const mv of movers){const o=mv.obj;if(o&&o.visible){o.visible=false;SK.hid.push(o)}}}
-  else{for(const o of SK.hid||[])o.visible=true;SK.hid=[]}}
-function skPop(t,cls){const e=$('skPop');e.textContent=t;e.className=cls||'';void e.offsetWidth;e.classList.add('show')}
-const skMult=()=>Math.max(1,Math.min(8,SK.cmb.filter(n=>n!=='Ollie').length));
-function skHudUpd(){$('skScore').innerHTML=`<small>Skor</small><b>${SK.score.toLocaleString('id-ID')}</b>`;$('skTimeFill').style.transform=`scaleX(${Math.max(0,1-SK.t/SK_DUR)})`;
-  const c=$('skCombo');if(SK.cmb.length){const L=SK.cmb.slice(-4);c.innerHTML=`<span>${(SK.cmb.length>4?'… + ':'')+L.map(esc).join(' + ')}</span><b>${SK.cmbPts.toLocaleString('id-ID')} × ${skMult()}</b>`;c.classList.remove('hide')}else c.classList.add('hide')}
-function skAdd(n,pts){SK.cmb.push(n);SK.cmbPts+=pts;SK.cmbT=1.1;if(n!=='Ollie')SK.tricks++;skHudUpd()}
-function skBank(){if(!SK.cmb.length)return;const m=skMult(),got=SK.cmbPts*m;SK.score=Math.min(SK_MAX,SK.score+got);
-  if(got>SK.bestC){SK.bestC=got;SK.bestCN=SK.cmb.filter(n=>n!=='Ollie').slice(0,3).join(' + ')||'Ollie'}
-  if(SK.cmb.some(n=>n!=='Ollie')){skPop('+'+got.toLocaleString('id-ID')+(m>1?` (×${m})`:''),m>=3?'cb':'ok');sDing()}SK.cmb=[];SK.cmbPts=0;skHudUpd()}
-function skBail(why){const S=SK;S.bail=1.4;S.cmb=[];S.cmbPts=0;S.tr=null;S.spin=0;S.flp=0;S.yg=0;S.air=false;S.vert=false;S.grind=null;S.v*=.25;S.vy=0;skPop(why||'Jatuh! 💥','no');sHit();if(typeof rumble==='function')rumble(220,.5,.8);skHudUpd()}
-function skAirStart(vy,vert){const S=SK;S.air=true;S.vert=!!vert;S.vy=vy;S.airT=0;if(!vert){S.vx=Math.sin(S.hd)*S.v;S.vz=Math.cos(S.hd)*S.v}else{S.vx=S.vz=0}}
-function skOllie(){const S=SK;if(!S.on||S.st!=='go'||S.bail>0)return;
-  if(S.grind){const g=S.grind;S.grind=null;skGrindDone(g);skAirStart(4.6);sWhoosh();return}
-  if(S.air)return;skAirStart(5.6);skAdd('Ollie',30);sWhoosh()}
-// J: flip tricks, L: shove-its (pressing again in the same combo gives the next one)
-function skTrick(w){const S=SK;if(!S.on||S.st!=='go'||S.bail>0||!S.air||S.tr||S.grind)return;const L=w==='L'?SK_TL:SK_TJ,k=w==='L'?'lI':'jI',t=L[S[k]%L.length];S[k]++;S.tr={n:t[0],p:t[1],d:t[2],k:t[3]};S.trT=0;sWhoosh()}
-// I: grind. In the air it locks onto a rail/ledge close below you; on the ground it pops an ollie first
-function skGrindKey(){const S=SK;if(!S.on||S.st!=='go'||S.bail>0||S.grind)return;if(!S.air){skOllie();S.gBuf=.9}else S.gBuf=Math.max(S.gBuf,.6)}
-function skGrindDone(g){const r=SK_RAILS[g.i],pts=Math.round(60+g.t*140);skAdd(r[6]?'Boardslide':'5-0 Grind',pts)}
-// in the air and coming down near a rail or ledge: lock onto it
-function skTryGrind(){const S=SK,hv=Math.hypot(S.vx,S.vz);if(S.gBuf<=0||hv<1.5||S.vy>.5)return false;
-  for(let i=0;i<SK_RAILS.length;i++){const r=SK_RAILS[i],dx=r[3]-r[0],dz=r[5]-r[2],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;
-    const u=((S.x-r[0])*ux+(S.z-r[2])*uz)/L;if(u<.02||u>.96)continue;const px=r[0]+dx*u,pz=r[2]+dz*u,d=Math.hypot(S.x-px,S.z-pz),ry=r[1]+(r[4]-r[1])*u;
-    if(d>.6||S.y<ry-.3||S.y>ry+.8)continue;const al=(S.vx*ux+S.vz*uz)/hv;if(Math.abs(al)<.55)continue;
-    if(S.tr){skBail('Nyangkut di rail! 💥');return true}
-    const dir=al>0?1:-1;S.grind={i,u,dir,L,t:0};S.v=Math.max(3.2,Math.abs(S.vx*ux+S.vz*uz));S.air=false;S.vert=false;S.x=px;S.z=pz;S.y=ry;S.hd=Math.atan2(ux*dir,uz*dir);
-    S.spin=0;S.flp=0;S.gBuf=0;sPlop();return true}
-  return false}
-function skLand(){const S=SK;const vert=S.vert;S.air=false;S.vert=false;S.yg=0;S.landT=.35;S.gBuf=0;
-  const ft=Math.round(S.flp/(Math.PI*2)),fo=Math.abs(S.flp-ft*Math.PI*2);if(fo>.75){skBail('Nyungsep! 💥');return}S.flp=0;if(ft)skAdd(ft>0?'Frontflip':'Backflip',350*Math.abs(ft));
-  const tr=S.tr;if(tr&&S.trT<tr.d*.8){skBail('Belum napak udah mendarat! 💥');return}
-  if(vert){S.hd+=Math.PI;S.v=Math.min(11,Math.abs(S.vy)*.9+1.5);S.spin=0;S.vy=0;if(S.airT>.45)skAdd('Air 180',Math.round(90+S.airT*120));sPlop();S.cmbT=1.1;return}
-  const turns=Math.round(S.spin/Math.PI),off=Math.abs(S.spin-turns*Math.PI);S.v=Math.hypot(S.vx,S.vz);if(S.v>.2)S.hd=Math.atan2(S.vx,S.vz);
-  if(off>.85){skBail('Mendaratnya miring! 💥');return}
-  S.spin=0;const deg=Math.abs(turns)*180;if(deg>=180)skAdd(deg+'',Math.round(deg/180*110));
-  if(S.airT>.75)skAdd('Big Air',Math.round(S.airT*90));S.vy=0;sPlop();S.cmbT=1.1}
-function skUpd(dt){const S=SK;if(!S.G)return;if(AREA==='city')updMovers(dt);
-  if(S.st==='go'){S.t+=dt;if(S.t>=SK_DUR){S.t=SK_DUR;skFinish()}}
-  const go=S.st==='go'&&S.bail<=0,ax=Math.abs(joy.x)>.15?joy.x:0;
-  const push=go&&(K.KeyW||K.ArrowUp||joy.y<-.35),brake=go&&(K.KeyS||K.ArrowDown||joy.y>.45),steer=go?clamp(((K.KeyD||K.ArrowRight)?1:0)-((K.KeyA||K.ArrowLeft)?1:0)+ax,-1,1):0;
-  if(S.bail>0){S.bail-=dt;if(S.bail<=0){S.bail=0}}
-  if(go&&(K.KeyI||S.tc.grind))S.gBuf=Math.max(S.gBuf,.15);S.gBuf-=dt;S.landT-=dt;
-  if(S.tr){S.trT+=dt;if(S.trT>=S.tr.d){skAdd(S.tr.n,S.tr.p);S.tr=null}}
-  if(S.grind){const g=S.grind,r=SK_RAILS[g.i],dy=(r[4]-r[1])*g.dir;g.t+=dt;S.v=Math.max(2.6,S.v-(.5+dy/g.L*6)*dt);g.u+=g.dir*S.v*dt/g.L;
-    if(g.u<0||g.u>1){S.grind=null;skGrindDone(g);S.x=r[0]+(r[3]-r[0])*clamp(g.u,0,1);S.z=r[2]+(r[5]-r[2])*clamp(g.u,0,1);skAirStart(1.4)}
-    else{S.x=r[0]+(r[3]-r[0])*g.u;S.z=r[2]+(r[5]-r[2])*g.u;S.y=r[1]+(r[4]-r[1])*g.u}}
-  else if(!S.air){
-    S.hd-=steer*dt*(2.7-Math.min(1.3,S.v*.11));
-    if(push&&S.v<9)S.v=Math.min(9,S.v+6*dt);if(brake)S.v=Math.max(0,S.v-9*dt);S.v=Math.max(0,S.v-(.3+S.v*.03)*dt);
-    let fx=Math.sin(S.hd),fz=Math.cos(S.hd);const sl=(hAt(S.x+fx*.3,S.z+fz*.3)-hAt(S.x-fx*.3,S.z-fz*.3))/.6;
-    S.v-=13*sl/Math.sqrt(1+sl*sl)*dt;if(S.v<0){S.v=-S.v;S.hd+=Math.PI;S.face+=Math.PI;fx=-fx;fz=-fz}   // rolled back down: now riding fakie
-    S.pitch+=(-Math.atan(sl)-S.pitch)*Math.min(1,dt*14);
-    const nx=S.x+fx*S.v*dt,nz=S.z+fz*S.v*dt;
-    if(!skIn(nx,nz)){S.hd+=Math.PI;S.face+=Math.PI;S.v*=.35;if(S.v>2)sPlop()}
-    else{const nh=hAt(nx,nz);
-      if(nh-S.y>.38){if(sl>.8&&S.v>2.6){skAirStart(Math.min(8.5,S.v*1.05),true);sWhoosh()}else{S.hd+=Math.PI;S.face+=Math.PI;S.v*=.3;sPlop()}}
-      else{const vg=(nh-S.y)/Math.max(dt,1e-3);
-        if(nh<S.y-.2&&S.yg>1.2&&S.landT<=0){S.x=nx;S.z=nz;skAirStart(Math.min(7,S.yg))}   // off a kicker lip: fly
-        else if(nh<S.y-.6){S.x=nx;S.z=nz;S.yg=0;skAirStart(0)}                              // off a ledge / stair: drop
-        else if(nh<S.y-.2){S.x=nx;S.z=nz;S.yg=0;S.y=nh}                                     // stay down on the board
-        else{S.x=nx;S.z=nz;S.yg+=(vg-S.yg)*Math.min(1,dt*10);S.y=nh}}}
-    if(S.cmbT>0){S.cmbT-=dt;if(S.cmbT<=0)skBank()}}
-  else{S.airT+=dt;if(!S.vert){S.spin+=steer*dt*7.2;S.flp+=((push?1:0)-(brake?1:0))*dt*6.5}
-    S.vy-=20*dt;S.y+=S.vy*dt;let nx=S.x+S.vx*dt,nz=S.z+S.vz*dt;if(!skIn(nx,nz)){S.vx*=-.3;S.vz*=-.3;nx=S.x;nz=S.z}
-    let nh=hAt(nx,nz);if(nh>S.y+.06&&!(S.vy<=0&&nh-S.y<.3)){S.vx=S.vz=0;nx=S.x;nz=S.z;nh=hAt(nx,nz);if(S.vy>0&&!S.vert){S.vert=true;S.spin=0;S.airT=0;S.vyMax=0}}
-    S.x=nx;S.z=nz;S.pitch*=Math.max(0,1-dt*3);
-    if(!skTryGrind()&&S.y<=nh&&S.vy<=0){S.y=nh;skLand()}}
-  // board + rider
-  const G=S.G,b=S.b;let yaw=S.hd+S.spin;
-  if(S.air&&S.vert){const tot=2*Math.max(.25,S.vyMax||1)/20;S.vyMax=Math.max(S.vyMax||0,S.vy);yaw+=Math.PI*Math.min(1,S.airT/Math.max(.3,tot))}else S.vyMax=0;
-  G.position.set(S.x,S.y,S.z);G.rotation.set(S.grind?0:S.pitch,yaw,0);S.R.rotation.set(S.flp,0,0);
-  b.rotation.set(0,S.grind&&SK_RAILS[S.grind.i][6]?Math.PI/2:0,0);b.position.set(0,-SK_PV,0);
-  if(S.tr){const k=Math.min(1,S.trT/S.tr.d),a=k*Math.PI*2,up=Math.sin(k*Math.PI)*.32;b.position.y=up-SK_PV;
-    if(S.tr.k==='f')b.rotation.z=a;else if(S.tr.k==='h')b.rotation.z=-a;else if(S.tr.k==='s')b.rotation.y=k*Math.PI;else if(S.tr.k==='v'){b.rotation.y=k*Math.PI;b.rotation.z=a}else if(S.tr.k==='S')b.rotation.y=k*Math.PI*2;else if(S.tr.k==='i')b.rotation.x=a;else{b.rotation.x=a*.5;b.rotation.z=a}}
-  const pg=player.g;if(S.bail>0){const q=Math.min(1,(1.4-S.bail)*4);pg.rotation.set(-q*1.3,0,0);pg.position.set(0,.13-SK_PV+Math.sin(q*Math.PI)*.3,-q*.5);b.rotation.z=q*Math.PI}
-  else{pg.rotation.set(0,0,0);pg.position.set(0,.13-SK_PV+(S.tr?Math.sin(Math.min(1,S.trT/S.tr.d)*Math.PI)*.25:0),0)}
-  // crouch: low when pushing, tucked in the air, a bit bent when cruising
-  const cw=S.bail>0?0:S.air?.9:S.grind?.6:push?1:S.v>.5?.35:.15;player.crouch=(player.crouch||0)+(cw-(player.crouch||0))*Math.min(1,dt*8);player.mode='skateF';
-  // HUD
-  if(S.st==='go')skHudUpd();
-  // camera: behind the rider, it stays put while the rider turns round in a vert air
-  if(!(S.air&&S.vert))S.camHd+=angD(S.hd,S.camHd)*Math.min(1,dt*(S.grind?5:3));
-  const k=camC.aspect<.8?1.35:1,D=6.4*k,tx=S.x-Math.sin(S.camHd)*D,tz=S.z-Math.cos(S.camHd)*D,ty=Math.max(S.y,hAt(tx,tz))+3.1*k,f=Math.min(1,dt*6);
-  S.cx+=(tx-S.cx)*f;S.cy+=(ty-S.cy)*f;S.cz+=(tz-S.cz)*f;
-  if(Math.abs(camC.fov-55)>.01){camC.fov=55;camC.updateProjectionMatrix()}
-  camC.position.set(S.cx,S.cy,S.cz);camC.lookAt(S.x+Math.sin(S.camHd)*2.2,S.y+.9,S.z+Math.cos(S.camHd)*2.2);camC.updateMatrixWorld();
-  FOC.x=S.x;FOC.z=S.z;sun.position.set(S.x+16,34,S.z+12);sun.target.position.set(S.x,0,S.z);sun.target.updateMatrixWorld();
-  FADE.uC.value.copy(camC.position);FADE.uP.value.set(S.x,S.y+1.1,S.z);FADE.uSee.value=0;FADE.uOn.value=0;
-  for(const ch of ALL){if(ch===selChar)continue;const gp=ch.g.getWorldPosition(_p);if(ch===player||Math.abs(gp.x-S.x)+Math.abs(gp.z-S.z)<60)animChar(ch,dt,T)}}
-function skFinish(){const S=SK;if(S.st!=='go')return;S.st='fin';if(S.grind){const g=S.grind;S.grind=null;skGrindDone(g);skAirStart(1.4)}if(S.bail<=0&&!(S.tr&&S.air))skBank();else{S.cmb=[];S.cmbPts=0}
-  setTimeout(()=>{if(!SK.on||SK.st!=='fin')return;SK.st='done';mode='skateOver';const sc=Math.max(0,Math.min(SK_MAX,Math.round(S.score)));
-    sApplause(sc>=3000?1.6:1);const pb=store.get('best_mg_skate',0),rec=sc>pb;if(rec)store.set('best_mg_skate',sc);
-    $('skRTitle').textContent=sc>=8000?'Legenda skatepark! Penonton sampe lupa napas.':sc>=3000?'Mantap! Papan lo nurut banget.':sc>=800?'Lumayan, udah mulai lancar!':'Pemanasan dulu, bro. Coba lagi!';
-    $('skRStats').innerHTML=`<div><b>${sc.toLocaleString('id-ID')}</b><span>Skor</span></div><div><b>${S.tricks}</b><span>Trik</span></div><div><b>${S.bestC.toLocaleString('id-ID')}</b><span>Combo terbaik</span></div>`;
-    $('skRBest').textContent=(S.bestCN?`Combo terbaik: ${S.bestCN}. `:'')+(rec&&pb?`🏆 Rekor baru! (sebelumnya ${pb.toLocaleString('id-ID')})`:`Rekor kamu: ${Math.max(pb,sc).toLocaleString('id-ID')}`);
-    $('skHud').classList.add('over');$('skRes').classList.remove('hide');$('exitBtn').classList.add('hide');setTimeout(()=>{try{$('skAgain').focus({preventScroll:true})}catch(e){}},60);
-    if(sc>0)skSave(sc);else $('skRSave').textContent='Skor 0 nggak dikirim ke peringkat.'},1100)}
-async function skSave(sc){const n=$('skRSave');
-  if(PREVIEW){n.textContent='Skor cuma kesimpan di perangkat (versi preview).';return}
-  if(!ACC||GUEST){n.textContent='Main sebagai tamu: skor nggak masuk peringkat. Daftar/masuk biar skormu kesimpan.';return}
-  n.textContent='Menyimpan skor…';
-  try{await rpc('mdc_mini_save',{p_token:tok(),p_game:SK_GAME,p_score:sc,p_comic:chosen});n.textContent='✓ Tersimpan ke peringkat Mini Game (@'+ACC.username+')';MG.at=0;MG.atS=0}
-  catch(e){if(e.code==='NO_SESSION'){n.textContent='';wipeLocal();openModal('goneCard','goneGo');return}
-    if(bkNoFn(e)||/BAD_GAME/.test(String(e&&(e.message||e.code)))){n.textContent='Rekor kesimpan di perangkat. Peringkat online skateboard segera aktif.';return}
-    n.textContent=e.code==='NET'?'Lagi offline. Skor belum kekirim ke peringkat, rekornya tetap kesimpan di perangkat.':'⚠️ Gagal simpan skor ke peringkat: '+(e.message||e.code)}}
-$('skAgain').onclick=()=>{if(!SK.on)return;$('skRes').classList.add('hide');fadeTo(()=>{skReset();mode='skate';$('exitBtn').classList.remove('hide')})};
-$('skBack').onclick=()=>skEnd();
-$('skRank').onclick=()=>{skEnd();setTimeout(()=>{lvTab=2;openLv()},650)};
-{const ex=$('exitBtn').onclick;$('exitBtn').onclick=e=>{if(SK.on){skEnd();return}ex&&ex(e)}}
-addEventListener('keydown',e=>{if(!SK.on||mode!=='skate'||e.repeat)return;if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
-  if(e.code==='Space'||e.code==='KeyK'){e.preventDefault();skOllie()}else if(e.code==='KeyJ'||e.code==='KeyE'){e.preventDefault();skTrick('J')}else if(e.code==='KeyL'){e.preventDefault();skTrick('L')}else if(e.code==='KeyI'){e.preventDefault();skGrindKey()}else if(e.code==='Escape')skEnd()});
-for(const[id,fn]of[['skK',()=>skOllie()],['skJ',()=>skTrick('J')],['skL',()=>skTrick('L')],['skI',()=>{SK.tc.grind=true;skGrindKey()}]]){const b=$(id);
-  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(mode==='skate')fn()});
-  if(id==='skI')for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>{SK.tc.grind=false})}
-// gamepad: A ollie, X trick, stick / d-pad ride
-{let was=[];setInterval(()=>{if(!SK.on||mode!=='skate'||!navigator.getGamepads)return;const n=[0,1,2,3].map(()=>false);for(const p of navigator.getGamepads()){if(!p||!p.buttons)continue;for(let i=0;i<4;i++)if(p.buttons[i]&&p.buttons[i].pressed)n[i]=true}
-  if(n[0]&&!was[0])skOllie();if(n[2]&&!was[2])skTrick('J');if(n[1]&&!was[1])skTrick('L');SK.tc.grind=n[3];if(n[3]&&!was[3])skGrindKey();was=n},30)}   // PlayStation: X jump, square flip, circle shove-it, triangle grind
-/* ---------- Mini Game tab: 3 kolom (Basket · Skateboard · Drag Race), top 20 sepanjang masa ---------- */
+/* ---------- Mini Game tab: 2 kolom (Basket · Drag Race), top 20 sepanjang masa ---------- */
 const MG={at:0,busy:false};const bkNoFn=e=>/Could not find the function|PGRST202/i.test(String(e&&(e.message||e.code)));
 const mgRow=r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rank|0}</span>${AV[r.comic]?`<img src="${AV[r.comic]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<span class="who"><b>@${esc(r.username)}</b><small>${esc(r.comic?dn(r.comic):'')}</small></span><span class="sc">${(r.score|0).toLocaleString('id-ID')}</span></li>`;
-function mgFill(){$('mgBest').textContent=(store.get('best_mg_basket',0)|0).toLocaleString('id-ID');$('mgBestD').textContent=(store.get('best_mg_drag',0)|0).toLocaleString('id-ID');$('mgBestS').textContent=(store.get('best_mg_skate',0)|0).toLocaleString('id-ID')}
+function mgFill(){$('mgBest').textContent=(store.get('best_mg_basket',0)|0).toLocaleString('id-ID');$('mgBestD').textContent=(store.get('best_mg_drag',0)|0).toLocaleString('id-ID')}
 async function mgDrag(){const l=$('mgL2');if(!MG.atD)l.innerHTML='<li class="empty">Memuat…</li>';
   try{const d=await rpc('mdc_mini_board',{p_token:tok(),p_game:'drag'});MG.atD=1;const top=d.all||[];l.innerHTML=top.length?top.map(mgRow).join(''):'<li class="empty">Belum ada skor. Jadi yang pertama! Ngobrol sama Berry Williem di parkiran Jambore.</li>'}
   catch(e){l.innerHTML=`<li class="empty">${e.code==='NET'?'Lagi offline. Coba lagi nanti.':bkNoFn(e)?'Peringkat online segera aktif.':'⚠️ Peringkat gagal dimuat: '+esc(e.message||e.code)}</li>`}}
-async function mgSkate(){const l=$('mgL1');if(!MG.atS)l.innerHTML='<li class="empty">Memuat…</li>';
-  try{const d=await rpc('mdc_mini_board',{p_token:tok(),p_game:'skate'});MG.atS=1;const top=d.all||[];l.innerHTML=top.length?top.map(mgRow).join(''):'<li class="empty">Belum ada skor. Jadi yang pertama! Ambil papan di skatepark utara kota.</li>'}
-  catch(e){l.innerHTML=`<li class="empty">${e.code==='NET'?'Lagi offline. Coba lagi nanti.':bkNoFn(e)?'Peringkat online segera aktif.':'⚠️ Peringkat gagal dimuat: '+esc(e.message||e.code)}</li>`}}
-async function mgLoad(force){mgFill();const lists=[$('mgL0')];if(!PREVIEW&&(force||Date.now()-MG.at>=30000)){mgDrag();mgSkate()}
-  if(PREVIEW){[...lists,$('mgL1'),$('mgL2')].forEach(l=>l.innerHTML='<li class="empty">Peringkat cuma aktif di versi online.</li>');return}
+async function mgLoad(force){mgFill();const lists=[$('mgL0')];if(!PREVIEW&&(force||Date.now()-MG.at>=30000))mgDrag();
+  if(PREVIEW){[...lists,$('mgL2')].forEach(l=>l.innerHTML='<li class="empty">Peringkat cuma aktif di versi online.</li>');return}
   if(MG.busy||(!force&&Date.now()-MG.at<30000))return;MG.busy=true;
   if(!MG.at)lists.forEach(l=>l.innerHTML='<li class="empty">Memuat…</li>');
   try{const d=await rpc('mdc_mini_board',{p_token:tok(),p_game:BK_GAME});MG.at=Date.now();
