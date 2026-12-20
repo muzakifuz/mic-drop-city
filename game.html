@@ -1280,6 +1280,20 @@ async function boot(){
          C.boxes.push([mat,len,.16,.25,.02,x,.08,z,0,Math.sin(a/2),0,Math.cos(a/2)])}}}
    C.inst.push(...quarter);
    {const cx=31.6,cz=-29,inb=(x,z)=>x>27.8&&x<34.2&&z>-33&&z<-25,s=Math.SQRT1_2;
+    {// open front: drop the tilted flap, its 2 white struts and the window panes; hollow shell so the inside shows (back counter, coffee machine, cans, menu)
+     const nr=(a,b)=>Math.abs(a-b)<.02,mi=hex=>{let i=C.mats.findIndex(m=>m[0]===hex);if(i<0){C.mats.push([hex,.6,0,null,0,1]);i=C.mats.length-1}return i};
+     const body=C.boxes.find(r=>inb(r[5],r[7])&&nr(r[1],2.5)&&nr(r[2],2.6)&&nr(r[3],6.1)),mach=C.boxes.find(r=>inb(r[5],r[7])&&nr(r[1],.5)&&nr(r[2],.55)&&nr(r[3],.7)),menu=C.boxes.find(r=>inb(r[5],r[7])&&nr(r[1],.08)&&nr(r[2],1.4)&&nr(r[3],1.1));
+     C.boxes=C.boxes.filter(r=>!(inb(r[5],r[7])&&(r===body||(nr(r[5],29.64)&&nr(r[6],2.809))||(nr(r[5],30.33)&&nr(r[6],2.02))||(nr(r[5],30.45)&&nr(r[6],2.02)))));
+     C.prims=C.prims.filter(p=>!(inb(p[6],p[8])&&nr(p[6],29.537)));
+     if(body){const O=body[0],WD=mi('#9a6238'),CR=mi('#f6e6cc'),DK=mi('#26222c'),LT=mi('#ffe7b8'),B=(m,sx,sy,sz,x,y,z,bv=.02)=>C.boxes.push([m,sx,sy,sz,bv,x,y,z,0,0,0,1]);
+      B(O,.1,2.6,6.1,32.8,1.77,cz);for(const z of[-32,-26])B(O,2.5,2.6,.1,31.6,1.77,z);B(O,.1,.73,6.1,30.4,.955,cz);   // back, sides, front below the counter (no beam above the opening)
+      C.mats.push(['#f6e6cc',.6,0,'#ffe9c4',.35,1]);B(C.mats.length-1,.02,1.25,5.8,32.74,2.15,cz,0);B(LT,1.1,.03,5.7,32.25,2.955,cz,0);{const roof=C.boxes.find(r=>inb(r[5],r[7])&&nr(r[6],3.03)&&nr(r[1],2.58));if(roof){roof[1]=1.3;roof[5]=32.24}const sg=C.boxes.find(r=>inb(r[5],r[7])&&nr(r[5],31.2)&&nr(r[6],3.54));if(sg)sg[5]=32.6;for(const l of C.labels)if(inb(l[6],l[8])&&nr(l[6],31.04))l[6]=32.44}   // roof + sign only over the back half: the game camera looks in over the counter;   // cream back wall, warm ceiling light
+      B(WD,.55,.9,5.6,32.45,1.04,cz);B(DK,.56,.04,5.62,32.45,1.51,cz,0);   // back counter + dark top
+      if(mach){mach[5]=32.45;mach[6]=1.805;mach[7]=-27.7;B(DK,.12,.08,.36,32.16,1.82,-27.7,0);for(const z of[-27.8,-27.6])C.prims.push([mi('#f6e6cc'),0,.045,.045,.09,10,32.18,1.575,z,0,0,0,1,1,1,1])}   // coffee machine on the back counter, spout + 2 cups
+      B(mi('#c9ccd3'),.4,.45,.4,32.45,1.755,-28.6);B(DK,.3,.08,.3,32.45,2.02,-28.6,0);   // grinder
+      if(menu){menu[5]=32.72;menu[6]=2.42;menu[2]=.8;menu[3]=1.2;menu[7]=-28.0;const ml=C.labels.find(l=>l[0].startsWith('MENU\n')&&inb(l[6],l[8]));if(ml){ml[6]=32.67;ml[7]=2.42;ml[8]=-28.0}}   // menu board (and its text) moves to the back wall
+      const CAN=['#e8475f','#3fbf6f','#ffd23f','#3d7ad6','#f4f2ee'].map(mi);
+      for(const y of[1.95,2.4]){B(WD,.3,.04,2.4,32.58,y,-30.5);for(let k=0;k<11;k++)C.prims.push([CAN[(k+(y>2?2:0))%5],0,.04,.04,.13,10,32.58,y+.085,-31.6+k*.22,0,0,0,1,1,1,1])}}}   // 2 shelves of cans
     const rq=(q,o)=>{const[x,y,z,w]=[q[o],q[o+1],q[o+2],q[o+3]];q[o]=s*x+s*z;q[o+1]=s*y+s*w;q[o+2]=s*z-s*x;q[o+3]=s*w-s*y};
     const rp=(a,ix,iz)=>{const dx=a[ix]-cx,dz=a[iz]-cz;a[ix]=cx+dz;a[iz]=cz-dx};
     for(const r of C.boxes)if(inb(r[5],r[7])){rp(r,5,7);rq(r,8)}
@@ -1876,6 +1890,7 @@ function spawnPeople(){
   for(let i=0;i<14;i++){const L=loops[i%4],rev=i%2;const path=rev?L.slice().reverse():L;const c=makeNPC();city.add(c.g);movers.push({ch:c,path,speed:rand(1.1,1.6),i:Math.floor(rand(0,4)),u:rand(0,1),loop:true,md:'walk'})}
   for(const z of[-34.1,-25.9,-4.1,4.1,25.9,34.1])for(let k=0;k<1;k++){const c=makeNPC();city.add(c.g);movers.push({ch:c,path:[[-108,z],[-52,z]],speed:rand(1,1.5),i:0,u:rand(0,1),pp:true,md:'walk'})}
   // idlers: bus stops, skate park watchers, kopi deck
+  {const c=makeNPC({rc:{top:'#5a3a28'}});place(c,31.6,-30.75,0,.59);c.mode='idle';addStatic(c)}   // barista inside Kopi Ketawa (kiosk is turned to face +z, floor top y .59)
   [[30.2,-6.4,0],[-30,6.4,Math.PI],[-27.5,14.0,Math.PI],[-15,12.5,Math.PI],[16.5,-27.2,Math.PI],[23.6,-27.6,Math.PI],[-7.5,-27,-Math.PI/2]].forEach(([x,z,r])=>{const c=makeNPC();place(c,x,z,r);c.mode='idle';addStatic(c)});
   // player
   player=makeChar(chosen,null);place(player,W.meta.markers.SPAWN[0],W.meta.markers.SPAWN[2],Math.PI);player.isPlayer=true;for(const c of comics)if(c.name===chosen)comicHide(c,true);window.__sk={enterClub,laugh,leaveStage,enterRoast,startMatch,rpsPick,pickOrder,roastCleanup,setNight,DOORS,S,get RB(){return RB},get mode(){return mode},get pk(){return pk},setChosen:n=>{chosen=n}};window.__mdc={player,comics,movers,sfm:()=>SF.movers,camC,FOC,COLS,pst,hAt,DOORS,S,showResult,W,getMode:()=>mode,dbg:{get c(){return comicCh},K,get ST(){return ST},sTop,setChosen:n=>{chosen=n},S,get PROG(){return PROG},store,get career(){return career},get mode(){return mode},get RB(){return RB},enterRoast:()=>enterRoast(),ghSync:l=>ghSync(l),chUnread:l=>chUnread(l),spwViewers:l=>spwViewers(l),spBegin:(c,n,k)=>spBegin(c,n,k),get myRid(){return myRid},get SP(){return SP},get SPW(){return SPW},get SPF(){return SPF},}}}
