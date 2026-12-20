@@ -1295,11 +1295,12 @@ async function boot(){
       for(const y of[1.95,2.4]){B(WD,.3,.04,2.4,32.58,y,-30.5);for(let k=0;k<11;k++)C.prims.push([CAN[(k+(y>2?2:0))%5],0,.04,.04,.13,10,32.58,y+.085,-31.6+k*.22,0,0,0,1,1,1,1])}}}   // 2 shelves of cans
     const rq=(q,o)=>{const[x,y,z,w]=[q[o],q[o+1],q[o+2],q[o+3]];q[o]=s*x+s*z;q[o+1]=s*y+s*w;q[o+2]=s*z-s*x;q[o+3]=s*w-s*y};
     const rp=(a,ix,iz)=>{const dx=a[ix]-cx,dz=a[iz]-cz;a[ix]=cx+dz;a[iz]=cz-dx};
-    for(const r of C.boxes)if(inb(r[5],r[7])){rp(r,5,7);rq(r,8)}
-    for(const r of C.prims)if(inb(r[6],r[8])){rp(r,6,8);rq(r,9)}
-    for(const l of C.labels)if(inb(l[6],l[8])){rp(l,6,8);rq(l,9)}
-    for(const c of W.meta.cols)if(inb(c[0],c[1])){rp(c,0,1);[c[2],c[3]]=[c[3],c[2]]}
-    const DZ=-1.8;for(const r of C.boxes)if(inb(r[5],r[7]))r[7]+=DZ;for(const r of C.prims)if(inb(r[6],r[8]))r[8]+=DZ;for(const l of C.labels)if(inb(l[6],l[8]))l[8]+=DZ;for(const c of W.meta.cols)if(inb(c[0],c[1]))c[1]+=DZ}
+    const turned=new Set();   // shift exactly what was turned: the east side wall, its slats and feet end up past x 34.2 and were left 1.8 behind (looked like an open door)
+    for(const r of C.boxes)if(inb(r[5],r[7])){rp(r,5,7);rq(r,8);turned.add(r)}
+    for(const r of C.prims)if(inb(r[6],r[8])){rp(r,6,8);rq(r,9);turned.add(r)}
+    for(const l of C.labels)if(inb(l[6],l[8])){rp(l,6,8);rq(l,9);turned.add(l)}
+    for(const c of W.meta.cols)if(inb(c[0],c[1])){rp(c,0,1);[c[2],c[3]]=[c[3],c[2]];turned.add(c)}
+    const DZ=-1.8;for(const r of C.boxes)if(turned.has(r))r[7]+=DZ;for(const r of C.prims)if(turned.has(r))r[8]+=DZ;for(const l of C.labels)if(turned.has(l))l[8]+=DZ;for(const c of W.meta.cols)if(turned.has(c))c[1]+=DZ}
    {// Taman Bermain RT 05: banner -> board sign (built later), bench legs, swing roof, slide ladder rails, slide faces the platform
     C.boxes=C.boxes.filter(r=>!(at(r[5],r[7],-70,25.05)||at(r[5],r[7],-71.5,25.03)||at(r[5],r[7],-68.5,25.03)));C.labels=C.labels.filter(l=>l[0]!=='TAMAN BERMAIN RT 05');
     const mat=hex=>{let i=C.mats.findIndex(x=>x[0]===hex);return i},WOOD=mat('#9a6238'),BLUE=mat('#3d63a0'),RED=mat('#d6455b'),GREY=mat('#c9ccd3');
