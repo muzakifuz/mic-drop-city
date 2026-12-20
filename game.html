@@ -106,11 +106,12 @@ kbd{display:inline-block;background:var(--yel);border:2px solid var(--ink);borde
 .lvLad li b{display:block;font:800 15px Nunito,sans-serif}.lvLad li span{display:block;font-size:10.5px;font-weight:800}.lvLad li small{display:block;font-size:9.5px;opacity:.8;margin-top:2px}
 .lvLad li.done{background:#dff3d6;color:#2f6b1f}.lvLad li.cur{background:var(--yel);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
 @media(max-width:600px){.lvLad{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.bdgHead{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 4px}.bdgHead h2{margin:0!important}.bdgHead span{font-weight:800;color:var(--pink)}
-#bdgList h3{font:800 14px Nunito,sans-serif;margin:10px 0 6px}#bdgList h3 small{font-weight:700;opacity:.6}
-.bdgGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
-.bdg{border:2px solid var(--ink);border-radius:12px;padding:7px 6px;text-align:center;line-height:1.2;background:#fff}
-.bdg .bi{display:block;font-size:22px;margin-bottom:3px}.bdg b{display:block;font-size:12px}.bdg small{display:block;font-size:10.5px;opacity:.75;margin-top:2px}
+.lvTabs small{font-weight:800;font-size:.8em;opacity:.7}
+#bdgList h3{font:800 13px Nunito,sans-serif;margin:8px 0 5px}#bdgList h3:first-child{margin-top:2px}#bdgList h3 small{font-weight:700;opacity:.6}
+.bdgGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:5px}@media(max-width:600px){.bdgGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bdg{gap:5px;padding:4px 5px 4px 3px}.bdg .bi{font-size:17px;width:20px}.bdg b{font-size:11px}.bdg small{font-size:9.5px}}
+.bdg{display:flex;align-items:center;gap:7px;border:2px solid var(--ink);border-radius:10px;padding:4px 7px 4px 5px;text-align:left;line-height:1.15;background:#fff;min-width:0}
+.bdg .bi{flex:0 0 auto;font-size:19px;width:24px;text-align:center}.bdg .bt{min-width:0}.bdg b{display:block;font-size:11.5px}.bdg small{display:block;font-size:10px;opacity:.75;margin-top:1px}
+.mgSoon{text-align:center;padding:26px 10px 18px}.mgSoon span{display:block;font-size:44px;margin-bottom:6px}.mgSoon b{display:block;font:400 20px Bungee,sans-serif}.mgSoon p{margin:6px 0 0;font-weight:700;opacity:.75}
 .bdg.on{background:#fff3c4;box-shadow:2px 2px 0 var(--ink)}.bdg.off{background:#f1ece4;color:#7a7184;border-style:dashed}.bdg.off .bi{filter:grayscale(1);opacity:.6}
 #bdgPop{position:fixed;left:50%;top:84px;transform:translate(-50%,-16px);opacity:0;z-index:40;display:flex;align-items:center;gap:10px;background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:8px 16px 8px 10px;transition:transform .3s,opacity .3s;pointer-events:none}
 #bdgPop.on{transform:translate(-50%,0);opacity:1}#bdgPop.hide{display:none}
@@ -516,13 +517,16 @@ body:not(.pad) #actBtn .actK .padTxt{display:none!important}body.pad #actBtn .ac
   <button type="button" class="xClose" id="lvX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="lvMe"><img id="lvAv" alt=""><div class="lvMeT"><b id="lvCom"></b><small id="lvUser"></small></div><button type="button" class="btn small" id="swapBtn">Ganti komika</button></div>
   <p class="lvCareer" id="lvCareer"></p>
+  <div class="lbTabs setTabs lvTabs" role="tablist" aria-label="Profil"><button type="button" role="tab" id="lvT0" aria-selected="true" aria-controls="lvP0">Level</button><button type="button" role="tab" id="lvT1" aria-selected="false" aria-controls="lvP1" tabindex="-1">Badge <small id="bdgCount"></small></button><button type="button" role="tab" id="lvT2" aria-selected="false" aria-controls="lvP2" tabindex="-1">Mini Game</button></div>
+  <div id="lvP0" role="tabpanel" aria-labelledby="lvT0">
   <p class="kick">Level kamu</p>
   <h2 id="lvTitle"></h2>
   <p class="lvNext" id="lvNext"></p>
   <div class="lvProgBar"><i id="lvProg"></i></div>
   <ol class="lvLad" id="lvLad"></ol>
-  <div class="bdgHead"><h2>Badge</h2><span id="bdgCount"></span></div>
-  <div id="bdgList"></div>
+  </div>
+  <div id="lvP1" role="tabpanel" aria-labelledby="lvT1" class="hide"><div id="bdgList"></div></div>
+  <div id="lvP2" role="tabpanel" aria-labelledby="lvT2" class="hide"><div class="mgSoon"><span aria-hidden="true">🎮</span><b>Segera hadir!</b><p>Mini game lagi kita garap. Tunggu update berikutnya ya!</p></div></div>
   <div class="row"><button class="btn primary" id="lvClose">Tutup</button></div>
 </div></div>
 <div id="shareCard" class="wrap hide"><div class="card" role="dialog" aria-labelledby="shareTitle">
@@ -3499,9 +3503,12 @@ function lvFill(){const i=myLv(),nx=LEVELS[i+1],cur=LEVELS[i][0],f=n=>n.toLocale
     :`Career score <b>${f(career)}</b> / ${f(nx[0])} ke <b>${esc(nx[1])}</b>${i+1===LEVELS.length-1?' (plus badge Legenda TIM)':''}`;
   $('lvProg').style.width=((nx?Math.max(0,Math.min(1,(career-cur)/(nx[0]-cur))):1)*100).toFixed(1)+'%';
   $('lvLad').innerHTML=LEVELS.map((l,k)=>`<li class="${k<i?'done':k===i?'cur':''}"><b>${k+1}</b><span>${esc(l[1])}</span><small>${f(l[0])}${k===LEVELS.length-1?' + 🌟':''}</small></li>`).join('');
-  $('bdgCount').textContent=PROG.badges.length+' dari '+BADGE_N;
-  $('bdgList').innerHTML=BADGES.map(([g,L])=>`<h3>${esc(g)} <small>${L.filter(b=>hasB(b[0])).length}/${L.length}</small></h3><div class="bdgGrid">${L.map(b=>{const on=hasB(b[0]);return `<div class="bdg ${on?'on':'off'}" title="${esc(b[3])}"><span class="bi">${on?b[1]:'🔒'}</span><b>${esc(b[2])}</b><small>${esc(b[3])}</small></div>`}).join('')}</div>`).join('')}
-function openLv(){openModal('lvCard','lvClose');lvFill();const c=$('lvCard').querySelector('.card');c.scrollTop=0;setTimeout(()=>{c.scrollTop=0},80)}
+  $('bdgCount').textContent=PROG.badges.length+'/'+BADGE_N;
+  $('bdgList').innerHTML=BADGES.map(([g,L])=>`<h3>${esc(g)} <small>${L.filter(b=>hasB(b[0])).length}/${L.length}</small></h3><div class="bdgGrid">${L.map(b=>{const on=hasB(b[0]);return `<div class="bdg ${on?'on':'off'}" title="${esc(b[3])}"><span class="bi">${on?b[1]:'🔒'}</span><span class="bt"><b>${esc(b[2])}</b><small>${esc(b[3])}</small></span></div>`}).join('')}</div>`).join('')}
+let lvTab=0;function lvTabs(t){lvTab=t;for(const i of[0,1,2]){const b=$('lvT'+i);b.setAttribute('aria-selected',String(i===t));b.tabIndex=i===t?0:-1;$('lvP'+i).classList.toggle('hide',i!==t)}}
+for(const i of[0,1,2])$('lvT'+i).onclick=()=>lvTabs(i);
+$('lvCard').querySelector('.lvTabs').addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const t=(lvTab+d+3)%3;lvTabs(t);$('lvT'+t).focus()});
+function openLv(){openModal('lvCard','lvClose');lvFill();lvTabs(lvTab);const c=$('lvCard').querySelector('.card');c.scrollTop=0;setTimeout(()=>{c.scrollTop=0},80)}
 $('lvClose').onclick=()=>closeModal('lvCard');$('lvX').onclick=()=>closeModal('lvCard');
 // account hooks: merge server progress on login, clear on logout
 {const h0=hydrate;hydrate=function(p){h0(p);if(p&&p.prog){progMerge(p.prog)}checkAll(true);progSync();lvRefresh()};
