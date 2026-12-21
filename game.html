@@ -223,6 +223,7 @@ body.atStart #topL{z-index:12;left:auto;right:14px}
 #bubble b{font-family:Bungee,sans-serif;font-weight:400;color:var(--pink)}
 #loading{flex-direction:column;gap:10px;display:flex;align-items:center;justify-content:center}
 #loadMsg{font:700 16px Nunito,sans-serif}
+#loadLogo{width:min(42vmin,220px);aspect-ratio:1;border:4px solid var(--ink);border-radius:22%;box-shadow:5px 5px 0 var(--ink);background:#fdc636;margin-bottom:6px;animation:logoBob 1.6s ease-in-out infinite}@keyframes logoBob{50%{transform:translateY(-6px) rotate(-2deg)}}@media(prefers-reduced-motion:reduce){#loadLogo{animation:none}}
 #select{position:fixed;inset:0;z-index:10;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);pointer-events:none}
 #selPanel{pointer-events:auto;align-self:center;margin:16px;background:var(--card);color:var(--ink);border:4px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:22px;max-height:calc(100vh - 32px);overflow:auto}
 #selPanel h1{font-size:clamp(26px,4vw,36px);margin:0;color:var(--pink);text-shadow:2px 2px 0 var(--ink);line-height:1.05}
@@ -469,7 +470,7 @@ body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
 #ctlCard .card{display:flex;flex-direction:column;overflow:hidden!important;width:min(640px,94vw)!important;height:min(600px,calc(var(--vvh,100dvh) - 24px))}#ctlCard .card>[role=tabpanel]{flex:1 1 auto;min-height:0;overflow-y:auto}#ctlCard .card>.row{flex:none;margin-top:8px}#ctlCard .setTabs{flex:none;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch}#ctlCard .setTabs>button{box-sizing:border-box;flex:1 1 0;display:flex;align-items:center;justify-content:center;text-align:center}.aboutP .sign{margin-top:14px}.aboutP a{color:var(--pink);font-weight:700}.aboutP a:visited{color:var(--pink)}.aboutP .abH{margin:28px 0 8px;padding-top:26px;border-top:2px dashed rgba(0,0,0,.35);font-size:16px}</style>
 </head>
 <body class="atStart">
-<div id="loading"><div>Kota Komika</div><div id="loadMsg">Memuat…</div></div>
+<div id="loading"><img id="loadLogo" src="icon-512.png?v=2" alt=""><div>Kota Komika</div><div id="loadMsg">Memuat…</div></div>
 <div id="view"></div><div id="fsTip" class="hide" role="dialog" aria-label="Layar penuh"><p style="margin:0">Di iPhone, layar penuh bisa lewat <b>Share</b> &rarr; <b>Add to Home Screen</b>, lalu buka Kota Komika dari ikon di Home Screen.</p><button class="btn primary" id="fsTipOk">Oke</button></div>
 <div id="rotate" role="alert" aria-live="assertive"><div class="rotIn">
   <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><g class="rotPhone"><rect x="38" y="18" width="44" height="84" rx="9" fill="#fffaf3" stroke="#23142b" stroke-width="5"/><rect x="45" y="28" width="30" height="58" rx="3" fill="#ff3d7f"/><circle cx="60" cy="94" r="3.5" fill="#23142b"/></g>
