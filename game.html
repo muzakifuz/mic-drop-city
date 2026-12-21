@@ -1039,6 +1039,7 @@ function animChar0(ch,dt,T){
   else if(m==='bkCatch'){A('L',-2.2,-.25,-.4);A('R',-2.2,.25,-.4);b.head.rotation.x=-.35;b.hips.position.y=ch.hip0+.02;ch.setMouth('O',dt*10)}
   else if(m==='bkPass'){A('L',-1.45,-.15,-.05);A('R',-1.45,.15,-.05);b.spine.rotation.x=.12;Lg('L',-.2,.3);Lg('R',.15,.1);ch.setMouth('A',dt*10)}
   else if(m==='parkir'){const w=Math.sin(t*3.2),q=Math.sin(t*.6);A('R',-2.45,.3+w*.35,-.35);A('L',-1.15,-.3,-.15);b.head.rotation.y=q*.4;b.spine.rotation.y=q*.12;ch.setMouth(Math.sin(t*1.7)>.5?'U':'rest',dt*10)}   // tukang parkir: right hand waves cars in, left points, whistles
+  else if(m==='trophy'){const q=Math.max(0,Math.sin(t*1.6));A('L',-3.0,.16,0);A('R',-3.0,-.16,0);b.head.rotation.x=-.05;b.hips.position.y=ch.hip0+q*.03;if(ch.plate)ch.plate.position.y=2.33+q*.03;ch.setMouth(Math.sin(t*.9)>.3?'A':'E',dt*8)}   // Sapor: both hands raise the plate above his head
   else if(m==='idle'){b.spine.rotation.z=Math.sin(t*.8)*.03;b.head.rotation.y=Math.sin(t*.45)*.35;A('L',Math.sin(t*1.1)*.05,0,-.12);A('R',-Math.sin(t*1.1)*.05,0,-.12);ch.setMouth('rest',dt*8)}
   else if(m==='look'){b.head.rotation.y=Math.sin(t*.35)*.9;b.spine.rotation.y=Math.sin(t*.35)*.2;if(Math.sin(t*.27)>.92){A('L',-2.9,0,-.35);A('R',-2.9,0,-.35)}else{A('L',0,0,-.12);A('R',0,0,-.12)}ch.setMouth('rest',dt*8)}
   else if(m==='talk'||m==='story'){A('R',-.5+Math.sin(t*3.1)*.35,Math.sin(t*2.3)*.25,-.7+Math.sin(t*3.1+.8)*.45);A('L',-.3+Math.sin(t*2.6+1)*.3,0,-.55+Math.sin(t*2.6+1.6)*.3);b.head.rotation.x=Math.sin(t*4)*.06;b.head.rotation.y=Math.sin(t*.6)*.4;b.spine.rotation.y=Math.sin(t*.6)*.12;talk()}
@@ -1628,7 +1629,7 @@ function jamboreNPCs(){const out=[];if(!JB.D||!JB.D.markers)return out;const D0=
   const clear=k=>{const m=M[k];return D0.cols.every(c=>Math.max(Math.abs(m[0]-c[0])-c[2],Math.abs(m[2]-c[1])-c[3])>.5)};
   const plan=[...ks('FNB_SELLER').filter(k=>k!=='FNB_SELLER_2').map(k=>[k,'talk']),...ks('FISH_').filter(k=>k!=='FISH_1').map(k=>[k,'sit',.42,.3]),
     ...mix(ks('FIRE_').filter(k=>!['FIRE_CENTER','FIRE_1','FIRE_4'].includes(k))).slice(0,4).map(k=>[k,'sit']),...mix(ks('FOODCOURT_').filter(k=>!['FOODCOURT_1','FOODCOURT_2','FOODCOURT_3','FOODCOURT_7','FOODCOURT_8'].includes(k))).slice(0,5).map(k=>[k,'sit']),
-    ...mix(ks('AUD_SEAT_').filter(k=>+k.slice(9)<=24&&k!=='AUD_SEAT_17')).slice(0,12).map(k=>[k,'sit']),...mix(ks('AUDIENCE_').filter(clear)).slice(0,3).map(k=>[k,pick(['look','clap','listen'])]),
+    ...mix(ks('AUD_SEAT_').filter(k=>+k.slice(9)<=24)).slice(0,12).map(k=>[k,'sit']),...mix(ks('AUDIENCE_').filter(clear)).slice(0,3).map(k=>[k,pick(['look','clap','listen'])]),
     ...mix(ks('CAMP').filter(clear).filter(k=>!['CAMP_X1','CAMP_X2','CAMP_X3','CAMP_X4','CAMP_X6','CAMP_7'].includes(k))).slice(0,3).map(k=>[k,pick(['talk','look','idle'])])];
   const SOIL=-.05;
   for(const [k,md,seat,gy] of plan){const m=M[k];if(!m)continue;const c=makeNPC();
@@ -1642,6 +1643,21 @@ function fishGear(x,y,z){const g=new THREE.Group(),wd=M('#7a5634',{roughness:.9}
   const L=3.4,a=Math.PI/2-.55,r=new THREE.Mesh(new THREE.CylinderGeometry(.01,.03,L,6),rod);r.rotation.z=-a;r.position.set(x+.25+Math.sin(a)*L/2,y+.75+Math.cos(a)*L/2,z);g.add(r);
   const tx=x+.25+Math.sin(a)*L,ty=y+.75+Math.cos(a)*L,ln=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,ty-y+.1,4),M('#e9e4d8'));ln.position.set(tx,(ty+y-.1)/2,z);g.add(ln);
   const fl=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),M('#e8475f'));fl.position.set(tx,y-.08,z);g.add(fl);g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
+// hide what a comic holds in his hands (tools etc.): keep only the leading skin-coloured boxes of each hand mesh (24 verts / 36 indices per box), on a cloned geometry
+function handsFree(c){for(const s of'LR'){const h=c.b['hand.'+s]&&c.b['hand.'+s].children[0];if(!h||!h.geometry||!h.geometry.index)continue;const C=h.geometry.attributes.color;if(!C)continue;
+  let n=0;while(n<C.count&&Math.abs(C.getX(n)-C.getX(0))+Math.abs(C.getY(n)-C.getY(0))+Math.abs(C.getZ(n)-C.getZ(0))<.02)n+=24;h.geometry=h.geometry.clone();h.geometry.setDrawRange(0,n/24*36)}}
+// Sapor's Comikanesia winner plate (round, grey rim + blue ring + gold disc with ridges and a gold mic), face along +z
+function micPlate(){const g=new THREE.Group(),gold=M('#c99a3c'),gold2=M('#a87a26'),C=(r,d,m,z,s=28)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d,s),m);o.rotation.x=Math.PI/2;o.position.z=z;g.add(o);return o};
+  C(.5,.07,M('#9ea3ab')).position.z=0;C(.45,.085,M('#2f5fc4'),.004);C(.4,.095,gold2,.008);
+  for(const[r,z]of[[.35,.056],[.27,.064],[.19,.072]]){const t=new THREE.Mesh(new THREE.TorusGeometry(r,.018,6,28),gold);t.position.z=z;g.add(t)}
+  const mic=new THREE.Group();mic.position.set(0,.02,.09);mic.rotation.z=-.08;g.add(mic);
+  const h=new THREE.Mesh(new THREE.CylinderGeometry(.045,.03,.36,10),gold);h.position.y=-.13;mic.add(h);
+  const nk=new THREE.Mesh(new THREE.CylinderGeometry(.065,.05,.05,10),gold2);nk.position.y=.07;mic.add(nk);
+  const hd=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),M('#d8b25a'));hd.position.y=.15;hd.scale.z=.7;mic.add(hd);
+  const tx=canvasTex(256,256,(x,w,h)=>{x.font='900 30px sans-serif';x.fillStyle='#2f5fc4';x.strokeStyle='#e8eef8';x.lineWidth=5;x.textAlign='center';x.textBaseline='middle';
+    const T='COMIKANESIA',R=104,span=1.45;for(let i=0;i<T.length;i++){const a=Math.PI/2+span/2-span*i/(T.length-1);x.save();x.translate(w/2+Math.cos(a)*R,h/2+Math.sin(a)*R);x.rotate(a-Math.PI/2);x.strokeText(T[i],0,0);x.fillText(T[i],0,0);x.restore()}});
+  const lb=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));lb.position.z=.06;g.add(lb);
+  g.traverse(o=>{if(o.isMesh&&o!==lb)o.castShadow=true});return g}
 function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M=JB.D.markers;pondInit();
   let sd=20261217;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};const MODES=['idle','look','talk','idle','listen'];
   const taken=JB.npcs.map(c=>[c.g.position.x,c.g.position.z]);for(const k of['BIGSTAGE_MIC','MINISTAGE_MIC','FIRE_CENTER','SPAWN'])if(M[k])taken.push([M[k][0],M[k][2]]);
@@ -1656,7 +1672,8 @@ function jamboreComics(){const out=[];if(!JB.D||!JB.D.markers)return out;const M
   {const x=-91.3,z=-146.3;fixed.LevoSanuse=put('LevoSanuse',x,z,face(x,z,-99.6,-158.5),'idle')}   // near the tree between the blue tent and the ticket booth
   {const m=M.CAMP_X1;if(m)fixed.FahroPurnomu=put('FahroPurnomu',m[0],m[2],m[3],'talk')}   // by a tent
   {const S=M.FNB_SELLER_3;if(S){const x=S[0],z=S[2]+2.3;fixed.Musdalifo=put('Musdalifo',x,z,face(x,z,S[0],S[2]),'talk')}}   // in front of the food stalls
-  for(const[k,f]of[['NenengWulondore','FOODCOURT_1'],['Sapor','AUD_SEAT_17']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // Noneng at the food court table by the Sate stall, Sapor on the second-row bench (seat 17, kept free of NPCs)
+  for(const[k,f]of[['NenengWulondore','FOODCOURT_1']]){const m=M[f];if(m)fixed[k]=put(k,m[0],m[2],m[3],'sit',{y:SOIL,seat:Math.max(.3,m[1]-SOIL)})}   // Noneng at the food court table by the Sate stall
+  {const d=jbStageDir();if(d){const m=d.m,x=m[0]-d.z*1.6,z=m[2]+d.x*1.6,c=put('Sapor',x,z,Math.atan2(d.x,d.z),'trophy',{y:m[1]});if(c){c.plate=micPlate();c.plate.position.set(0,2.33,.12);c.g.add(c.plate);handsFree(c)}}}   // Sapor on the big stage beside the mic, holding up his Comikanesia plate to the audience
   {const x=-106.1,z=-162.0;fixed.Yasril=put('Yasril',x,z,0,'look')}   // in the empty bay between the white and yellow cars by the ticket booth
   {const m=M.CAMP_X4;if(m)fixed.Gilcak=put('Gilcak',m[0],m[2],m[3],'idle')}   // in front of a tent at the camp
   {const x=-122.8,z=-149.0;fixed.BerryWilliem=put('BerryWilliem',x,z,face(x,z,-115.1,-140),'idle')}   // Berry in the parking aisle above the motorbike row: talk to him to start the drag race
