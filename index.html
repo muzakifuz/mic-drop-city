@@ -20,6 +20,8 @@
 <iframe id="g" title="Kota Komika" allow="fullscreen; autoplay; screen-wake-lock" allowfullscreen></iframe>
 <script>
 window.__kkWrap=true;
+// keep the browser's install prompt so the game's "Install game" button can open it
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__kkInstall=e});
 const g=document.getElementById('g');
 g.src='game.html'+location.search+location.hash;
 const fo=()=>{try{g.contentWindow.focus()}catch(e){}};
