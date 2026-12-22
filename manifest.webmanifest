@@ -1,8 +1,7 @@
 {
   "name": "Kota Komika",
   "short_name": "Kota Komika",
-  "id": "./",
-  "start_url": "./main.html",
+  "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
