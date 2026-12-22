@@ -255,7 +255,7 @@ html.lenis,html.lenis body{height:auto}
 <button type="button" id="bunyi" aria-label="Nyalakan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4.5v15L7 15H3z"/><path class="w" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w" d="M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <script>
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Sound: the game's opening music plus the komika voices. The files are already saved at 25% volume,
+// Sound: the game's opening music plus the komika voices. The files are already saved at 50% volume,
 // because iPhones ignore a volume set by the page. Browsers keep music silent until the first click or tap.
 const sound={off:false,ready:false};
 try{sound.off=localStorage.getItem('kk-suara')==='off'}catch{}
