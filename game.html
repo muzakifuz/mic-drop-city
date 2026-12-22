@@ -273,7 +273,8 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 #wmCard .card{position:relative;width:min(560px,94vw);max-height:94vh;overflow:auto}#wmC{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;background:#4f8f45}
 #wmHere{margin:6px 0 10px;font-weight:700;opacity:.8}.wmBtns{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:12px}.wmBtns .btn{width:100%;margin:0;justify-content:center}
 .wmBtns .soon{opacity:.6}.wmBtns small{display:block;font-size:.75em;opacity:.8}
-@media (orientation:landscape) and (max-height:560px){#wmCard .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;width:min(760px,96vw);align-items:start}#wmC{grid-column:1;grid-row:1/span 4;width:auto;height:82vh}#wmCard .card>*:not(#wmC):not(.xClose){grid-column:2}.wmBtns{grid-template-columns:1fr}}
+@media (max-width:560px){.wmBtns{grid-template-columns:auto auto auto}.wmBtns .btn{padding:10px 6px;font-size:13px}}
+@media (orientation:landscape) and (max-height:560px){#wmCard .card{padding:14px 18px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:4px 14px;width:min(760px,96vw);align-items:start}#wmC{grid-column:1;grid-row:1/span 4;width:min(100%,calc(78vh*var(--ar,1.54)));height:auto;justify-self:center}#wmCard .card>*:not(#wmC):not(.xClose){grid-column:2}.wmBtns{grid-template-columns:1fr;margin-top:4px}.wmBtns .btn{padding:8px 10px;font-size:14px}#wmCard h2{font-size:22px}#wmHere{margin:2px 0 0}}
 #minimap{position:fixed;right:14px;bottom:14px;z-index:6;padding:0;border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);cursor:pointer;background:#4f8f45}
 #minimap canvas{display:block;width:180px;height:180px}
 #dashBtn{bottom:214px!important}
@@ -744,7 +745,7 @@ body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
 <div id="wmCard" class="wrap hide"><div class="card" role="dialog" aria-modal="true" aria-labelledby="wmTitle">
   <button type="button" class="xClose" id="wmX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div><p class="kick">Kota Komika</p><h2 id="wmTitle">Peta dunia</h2><p id="wmHere"></p></div>
-  <canvas id="wmC" width="520" height="560" aria-label="Peta Kota, Jambore, dan Standupfest"></canvas>
+  <canvas id="wmC" width="520" height="337" aria-label="Peta Kota, Jambore, dan Standupfest"></canvas>
   <p style="margin:10px 0 0;font-weight:700">Jalan pintas ke:</p>
   <div class="wmBtns"><button type="button" class="btn" id="wmCity">Kota</button><button type="button" class="btn" id="wmJb">Jambore</button><button type="button" class="btn" id="wmFest">Standupfest</button></div>
 </div></div>
@@ -2180,8 +2181,9 @@ function sfTick(p){if(JB.busy||mode!=='city')return;
   if(AREA==='city'){if(!SF.loading&&p.x>36&&p.z>30)sfFetch().catch(()=>{});if(p.x>SF_IN_X&&p.z>35.5&&p.z<48.8)sfEnter()}
   else if(AREA==='sf'&&p.x<SF_OUT_X)sfExit()}
 function drawWorld(){drawWorld0()}
-function drawWorld0(){const cv=$('wmC');if(!MAPC)bakeMap();const g=cv.getContext('2d'),W_=cv.width,H_=cv.height,cx=(MB.x0+MB.x1)/2,cz=(MB.z0+MB.z1)/2;
-  const ca=1,sa=0,bw=(MB.x1-MB.x0)*Math.abs(ca)+(MB.z1-MB.z0)*Math.abs(sa),bh=(MB.x1-MB.x0)*Math.abs(sa)+(MB.z1-MB.z0)*Math.abs(ca),k=Math.min(W_/bw,H_/bh)*.98;
+function drawWorld0(){const cv=$('wmC');if(!MAPC)bakeMap();const ar=(MB.x1-MB.x0)/(MB.z1-MB.z0);cv.height=Math.round(cv.width/ar);cv.style.setProperty('--ar',ar);   // the frame follows the shape of the area's map
+  const g=cv.getContext('2d'),W_=cv.width,H_=cv.height,cx=(MB.x0+MB.x1)/2,cz=(MB.z0+MB.z1)/2;
+  const ca=1,sa=0,bw=(MB.x1-MB.x0)*Math.abs(ca)+(MB.z1-MB.z0)*Math.abs(sa),bh=(MB.x1-MB.x0)*Math.abs(sa)+(MB.z1-MB.z0)*Math.abs(ca),k=Math.min(W_/bw,H_/bh);
   g.fillStyle='#4f8f45';g.fillRect(0,0,W_,H_);g.save();g.translate(W_/2,H_/2);g.drawImage(MAPC,(MB.x0-cx)*k,(MB.z0-cz)*k,(MB.x1-MB.x0)*k,(MB.z1-MB.z0)*k);g.restore();
   const P=(x,z)=>{const dx=x-cx,dz=z-cz;return[(dx*ca-dz*sa)*k+W_/2,(dx*sa+dz*ca)*k+H_/2]};
   g.textAlign='center';g.textBaseline='middle';
