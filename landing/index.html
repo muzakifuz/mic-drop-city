@@ -119,12 +119,21 @@ footer a:hover{color:#fff}
   .end div>div{padding-bottom:28px}
   .end img{max-width:340px;margin:auto}
 }
+#bunyi{position:fixed;z-index:9;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;padding:10px;border:3px solid var(--ink);border-radius:50%;background:var(--yel);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+#bunyi:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#bunyi svg{display:block;width:100%;fill:currentColor}
+#bunyi .w,#bunyi .x{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#bunyi:not(.on){background:var(--cream)}
+#bunyi:not(.on) .w,#bunyi.on .x{display:none}
+@media(max-width:1400px){footer{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
+main{overflow-x:clip} /* pieces waiting to slide in must not widen the page on phones */
 html.lenis,html.lenis body{height:auto}
 @media(prefers-reduced-motion:reduce){.btn,.cast li img{transition:none}}
 @media(prefers-reduced-motion:no-preference){
   .top h1{animation:drop .8s cubic-bezier(.3,1.5,.5,1) backwards}
   .top p{animation:rise .7s .15s cubic-bezier(.2,.8,.2,1) backwards}
   .cta{animation:rise .7s .3s cubic-bezier(.2,.8,.2,1) backwards}
+  #bunyi.on .w{animation:bunyi 1.1s ease-in-out infinite}#bunyi.on .w+.w{animation-delay:.18s}
   .rv{opacity:0;transition:opacity .6s var(--d,0s) ease-out,translate .8s var(--d,0s) cubic-bezier(.2,.8,.2,1),scale .6s var(--d,0s) cubic-bezier(.3,1.6,.5,1),rotate 1.1s var(--d,0s) cubic-bezier(.3,1.7,.5,1)}
   .rv-up{translate:0 44px}
   .rv-left{translate:-56px 0}
@@ -134,6 +143,7 @@ html.lenis,html.lenis body{height:auto}
   .btn.rv{transition:opacity .4s ease-out,scale .6s cubic-bezier(.3,1.6,.5,1),transform .1s,box-shadow .1s}
   .rv.in-view{opacity:1;translate:none;scale:none;rotate:none}
 }
+@keyframes bunyi{50%{opacity:.25}}
 @keyframes drop{from{opacity:0;translate:0 -36px;scale:.94}}
 @keyframes rise{from{opacity:0;translate:0 24px}}
 </style>
@@ -242,8 +252,28 @@ html.lenis,html.lenis body{height:auto}
   </div></section>
 </main>
 <footer><div class="in"><span>Kota Komika · StandupIndie Community</span><span>Dibuat oleh <a href="https://www.instagram.com/muzakifuz/" target="_blank" rel="noopener">@muzakifuz</a></span></div></footer>
+<button type="button" id="bunyi" aria-label="Nyalakan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4.5v15L7 15H3z"/><path class="w" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w" d="M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <script>
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Sound: the game's opening music plus the komika voices. The files are already saved at 25% volume,
+// because iPhones ignore a volume set by the page. Browsers keep music silent until the first click or tap.
+const sound={off:false,ready:false};
+try{sound.off=localStorage.getItem('kk-suara')==='off'}catch{}
+{
+  const btn=document.getElementById('bunyi'),music=new Audio;
+  music.loop=true;music.preload='none';music.src='suara/musik.mp3';
+  const show=()=>{const on=!music.paused;btn.classList.toggle('on',on);btn.setAttribute('aria-label',on?'Matikan suara':'Nyalakan suara')};
+  music.onplaying=music.onpause=show;
+  const start=()=>{if(!sound.off&&!document.hidden&&music.paused)music.play().then(()=>{sound.ready=true;if(sound.off||document.hidden)music.pause()},()=>{})};
+  btn.onclick=()=>{
+    sound.off=!music.paused;
+    try{localStorage.setItem('kk-suara',sound.off?'off':'on')}catch{}
+    if(sound.off){music.pause();sound.voice?.pause()}else start();
+  };
+  for(const t of['pointerup','click','keydown'])addEventListener(t,e=>{if(!sound.ready&&!btn.contains(e.target))start()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){music.pause();sound.voice?.pause()}else if(sound.ready)start()});
+  addEventListener('load',start); // works right away where the browser allows it
+}
 {
   // Videos: load just before they scroll into view, play only while visible, stay paused if the visitor paused them
   const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
@@ -339,10 +369,10 @@ if(!calm){
   let on=false,cur=null,timer=0,last=null,playing=null;
   addEventListener('pointerdown',()=>{on=true},{once:true}); // browsers only allow sound after a click or tap
   const voice=b=>{
-    if(!on)return;
+    if(!on||sound.off)return;
     const g=b.dataset.f===undefined?'m':'f',set=(clips[g]??=[1,2,3].map(i=>new Audio('suara/v'+g+i+'.mp3'))).filter(a=>a!==last);
     if(playing)playing.pause();
-    playing=last=set[Math.random()*set.length|0];playing.currentTime=0;playing.volume=.6;playing.play().catch(()=>{});
+    playing=last=set[Math.random()*set.length|0];playing.currentTime=0;sound.voice=playing;playing.play().catch(()=>{});
   };
   const hush=()=>{if(!cur)return;clearInterval(timer);cur.classList.remove('on');const i=cur.querySelector('img');i.src=i.dataset.a;say.style.visibility='hidden';cur=null};
   const talk=b=>{
