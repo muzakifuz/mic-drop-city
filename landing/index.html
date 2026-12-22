@@ -119,7 +119,23 @@ footer a:hover{color:#fff}
   .end div>div{padding-bottom:28px}
   .end img{max-width:340px;margin:auto}
 }
+html.lenis,html.lenis body{height:auto}
 @media(prefers-reduced-motion:reduce){.btn,.cast li img{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+  .top h1{animation:drop .8s cubic-bezier(.3,1.5,.5,1) backwards}
+  .top p{animation:rise .7s .15s cubic-bezier(.2,.8,.2,1) backwards}
+  .cta{animation:rise .7s .3s cubic-bezier(.2,.8,.2,1) backwards}
+  .rv{opacity:0;transition:opacity .6s var(--d,0s) ease-out,translate .8s var(--d,0s) cubic-bezier(.2,.8,.2,1),scale .6s var(--d,0s) cubic-bezier(.3,1.6,.5,1),rotate 1.1s var(--d,0s) cubic-bezier(.3,1.7,.5,1)}
+  .rv-up{translate:0 44px}
+  .rv-left{translate:-56px 0}
+  .rv-right{translate:44px 0}
+  .rv-pop{scale:.6}
+  .rv-mic{translate:0 90px;rotate:16deg;transform-origin:50% 100%}
+  .btn.rv{transition:opacity .4s ease-out,scale .6s cubic-bezier(.3,1.6,.5,1),transform .1s,box-shadow .1s}
+  .rv.in-view{opacity:1;translate:none;scale:none;rotate:none}
+}
+@keyframes drop{from{opacity:0;translate:0 -36px;scale:.94}}
+@keyframes rise{from{opacity:0;translate:0 24px}}
 </style>
 </head>
 <body>
@@ -143,7 +159,7 @@ footer a:hover{color:#fff}
 <main>
   <section class="stage"><div class="in">
     <div class="clip">
-      <video src="cara-main.mp4" poster="panggung.webp" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Cuplikan cara main: tetap di lingkaran mic, hindari lemparan, lalu balas heckler"></video>
+      <video data-src="cara-main.mp4" data-poster="panggung.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Cuplikan cara main: tetap di lingkaran mic, hindari lemparan, lalu balas heckler"></video>
       <button type="button" aria-label="Jeda video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button>
     </div>
     <div>
@@ -158,9 +174,9 @@ footer a:hover{color:#fff}
   <section class="areas"><div class="in">
     <h2>Tiga tempat buat dijelajahi</h2>
     <div class="three">
-      <article><div class="clip"><video src="kota.mp4" poster="kota.webp" width="800" height="534" autoplay muted loop playsinline preload="metadata" aria-label="Perempatan Kota Komika dilihat dari atas"></video><button type="button" aria-label="Jeda video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button></div><h3>Kota</h3><p>Empat comedy club, lapangan basket, dan komika nongkrong di mana-mana.</p></article>
-      <article><div class="clip"><video src="jambore.mp4" poster="jambore.webp" width="800" height="534" autoplay muted loop playsinline preload="metadata" aria-label="Tenda kemah dan panggung besar Jambore"></video><button type="button" aria-label="Jeda video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button></div><h3>Jambore</h3><p>Tenda kemah, api unggun, panggung besar, dan balapan drag race.</p></article>
-      <article><div class="clip"><video src="standupfest.mp4" poster="standupfest.webp" width="800" height="534" autoplay muted loop playsinline preload="metadata" aria-label="Gerbang masuk Standupfest"></video><button type="button" aria-label="Jeda video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button></div><h3>Standupfest</h3><p>Festival stand up buat komika yang sudah punya nama.</p></article>
+      <article><div class="clip"><video data-src="kota.mp4" data-poster="kota.webp" width="800" height="534" muted loop playsinline preload="none" aria-label="Perempatan Kota Komika dilihat dari atas"></video><button type="button" aria-label="Jeda video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button></div><h3>Kota</h3><p>Empat comedy club, lapangan basket, dan komika nongkrong di mana-mana.</p></article>
+      <article><div class="clip"><video data-src="jambore.mp4" data-poster="jambore.webp" width="800" height="534" muted loop playsinline preload="none" aria-label="Tenda kemah dan panggung besar Jambore"></video><button type="button" aria-label="Jeda video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button></div><h3>Jambore</h3><p>Tenda kemah, api unggun, panggung besar, dan balapan drag race.</p></article>
+      <article><div class="clip"><video data-src="standupfest.mp4" data-poster="standupfest.webp" width="800" height="534" muted loop playsinline preload="none" aria-label="Gerbang masuk Standupfest"></video><button type="button" aria-label="Jeda video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button></div><h3>Standupfest</h3><p>Festival stand up buat komika yang sudah punya nama.</p></article>
     </div>
   </div></section>
   <section class="cast"><div class="in">
@@ -227,13 +243,43 @@ footer a:hover{color:#fff}
 </main>
 <footer><div class="in"><span>Kota Komika · StandupIndie Community</span><span>Dibuat oleh <a href="https://www.instagram.com/muzakifuz/" target="_blank" rel="noopener">@muzakifuz</a></span></div></footer>
 <script>
-for(const c of document.querySelectorAll('.clip')){
-  const v=c.querySelector('video'),b=c.querySelector('button');
-  const show=()=>{c.classList.toggle('off',v.paused);b.setAttribute('aria-label',v.paused?'Putar video':'Jeda video')};
-  v.onplay=v.onpause=show;
-  v.onclick=b.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause()}
-  show();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+{
+  // Videos: load just before they scroll into view, play only while visible, stay paused if the visitor paused them
+  const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
+    const v=e.target;near.unobserve(v);v.poster=v.dataset.poster;v.src=v.dataset.src}},{rootMargin:'600px 0px'});
+  const seen=new IntersectionObserver(es=>{for(const e of es){
+    const v=e.target;v.vis=e.isIntersecting;
+    if(!v.vis)v.pause();else if(!v.hold)v.play().catch(()=>{})}},{threshold:.15});
+  for(const c of document.querySelectorAll('.clip')){
+    const v=c.querySelector('video'),b=c.querySelector('button');
+    const show=()=>{const off=v.paused&&(v.hold||v.vis);c.classList.toggle('off',off);b.setAttribute('aria-label',off?'Putar video':'Jeda video')};
+    v.onplay=v.onpause=show;
+    v.onclick=b.onclick=()=>{v.hold=!v.paused;v.hold?v.pause():v.play().catch(()=>{})};
+    if(calm){v.hold=true;v.autoplay=false;v.pause()}
+    if(v.dataset.src)near.observe(v);
+    seen.observe(v);show();
+  }
+}
+if(!calm){
+  // Entrance animations: each piece animates once, the first time it scrolls into view
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('in-view')}},{rootMargin:'0px 0px -8% 0px'});
+  const add=(sel,kind,step=0,per=99)=>document.querySelectorAll(sel).forEach((el,i)=>{
+    if(el.getBoundingClientRect().top<innerHeight)return; // already on screen when the page opens
+    el.classList.add('rv',kind);el.style.setProperty('--d',i%per*step+'ms');io.observe(el)});
+  const cols=innerWidth>600?10:5;
+  add('.stage .clip','rv-left');
+  add('.stage h2,.areas h2,.cast h2,.cast p,.end h2','rv-up');
+  add('.stage li','rv-right',110);
+  add('.three article','rv-up',innerWidth>820?130:0);
+  add('.cast li','rv-pop',45,cols);
+  add('.end .btn','rv-pop');
+  add('.end img','rv-mic');
+  // Smooth wheel scrolling with a mouse or trackpad; phones keep their own native scrolling
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const l=document.createElement('script');l.src='lenis.min.js';
+    l.onload=()=>new Lenis({autoRaf:true,lerp:.1});document.head.append(l);
+  }
 }
 {
   // Komika gallery: hover, focus or tap makes a komika talk, with their lines and voice clips from the game
@@ -288,13 +334,13 @@ for(const c of document.querySelectorAll('.clip')){
     "Adjes":["Saudara-saudara! Open mic adalah hak segala bangsa!","2029 saya akan kembali ke Bintaro sebagai rakyat biasa.","Yang di belakang, tepuk tangannya kurang kencang!"],
     "Berry Williem":["Sabang sampai Merauke udah gue lewatin. Tinggal parkiran ini.","Jaket kulit ini panas banget, tapi demi gaya rider gue rela kukus.","Mau adu balap? Sini, gue tungguin di garis start."]};
   const box=document.querySelector('.cast .in'),say=document.getElementById('omong');
-  const clips={m:[1,2,3].map(i=>new Audio('suara/vm'+i+'.mp3')),f:[1,2,3].map(i=>new Audio('suara/vf'+i+'.mp3'))};
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,turn={};
+  const clips={}; // each voice downloads the first time it is needed
+  const still=calm,turn={};
   let on=false,cur=null,timer=0,last=null,playing=null;
   addEventListener('pointerdown',()=>{on=true},{once:true}); // browsers only allow sound after a click or tap
   const voice=b=>{
     if(!on)return;
-    const set=clips[b.dataset.f===undefined?'m':'f'].filter(a=>a!==last);
+    const g=b.dataset.f===undefined?'m':'f',set=(clips[g]??=[1,2,3].map(i=>new Audio('suara/v'+g+i+'.mp3'))).filter(a=>a!==last);
     if(playing)playing.pause();
     playing=last=set[Math.random()*set.length|0];playing.currentTime=0;playing.volume=.6;playing.play().catch(()=>{});
   };
