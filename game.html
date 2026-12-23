@@ -387,7 +387,7 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 .lvHead{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:6px}.lvHeadL{min-width:0}.lvHead h2{margin:0}.lvHead .lvCareer{margin:0 0 4px;text-align:right}
 @media(min-width:601px) and (min-height:501px){#bdgList h3{font-size:16px;margin:12px 0 7px}.bdgGrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.bdg{gap:10px;padding:7px 10px 7px 7px}.bdg .bi{font-size:26px;width:32px}.bdg b{font-size:15px}.bdg small{font-size:12.5px;margin-top:2px}}
 @media (pointer:coarse) and (max-height:500px){#lvCard .card{padding:12px 16px}.lvMe{gap:8px;margin-bottom:8px}.lvMe img{width:34px;height:34px;border-radius:8px;border-width:2px}.lvMeT b{font-size:15px}.lvMeT small{font-size:11px}#lvCard #swapBtn{padding:4px 10px;font-size:12px}#lvCard .lvTabs{margin-bottom:6px}#lvCard .lvTabs button{padding:5px 8px}.lvHead h2{font-size:20px}#lvCard .kick{margin:0}#lvCard .row{margin-top:6px}#lvCard .row .btn{padding:6px 16px}}
-.volRow input{flex:1;min-width:0;accent-color:#ff3d7f;height:22px;cursor:pointer}.volRow{gap:12px}.volRow:has(+.hide){border-bottom:0}#tdSub{text-align:right;font-weight:700}.volRow .pfK{margin:0}
+.volRow input{flex:1;min-width:0;accent-color:#ff3d7f;height:22px;cursor:pointer}.volRow{gap:12px}.volRow:has(+.hide){border-bottom:0}#tdSub{text-align:right;font-weight:700}#tdRow{border-bottom:0}#tdGrid{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}#tdGrid.hide{display:none}#tdGrid li{min-width:0;padding:7px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:700;font-size:14px;overflow-wrap:anywhere}.volRow .pfK{margin:0}
 .setTabs{margin:4px 0 10px;display:flex!important;grid-template-columns:none!important}.setTabs>button{flex:1 1 0;min-width:0}.setTabs>button.hide{display:none!important}#accCard.editing #accOk{display:none}#hint{display:none!important}@media (pointer:fine){#olChip{bottom:14px!important}}#accCard .card,#ctlCard .card{position:relative}
 #accCard .pfForm label{margin-top:8px}
 #actBtn{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border:3px solid var(--ink);border-radius:999px;background:#fffaf0;box-shadow:4px 4px 0 var(--ink);font:800 15px Nunito,sans-serif;color:var(--ink);cursor:pointer}
@@ -695,6 +695,7 @@ body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
     <div class="pfRow"><div><span class="pfK">Suara game</span><b id="sndState">Nyala</b></div><button type="button" class="btn small" id="mSound">Matikan</button></div>
     <div class="pfRow volRow"><label for="mVol" class="pfK">Volume</label><input id="mVol" type="range" min="0" max="100" step="5"><b id="mVolN">100</b></div>
     <div class="pfRow hide" id="tdRow"><div><span class="pfK">Pemain hari ini</span><b id="tdN">…</b></div><span id="tdSub"></span></div>
+    <ul id="tdGrid" class="hide" aria-label="Username pemain hari ini"></ul>
   </div>
   <div id="stP2" role="tabpanel" aria-labelledby="stT2" class="hide">
     <p>Ganti gambar dan teks poster di papan taman. Cuma admin yang bisa lihat ini.</p>
@@ -3197,8 +3198,9 @@ $('stT0').onclick=()=>stTab(0);$('stT1').onclick=()=>{stTab(1);menuLbl();todayLo
 $('mPoster').addEventListener('click',()=>closeModal('ctlCard'),true);
 // how many people played today (accounts + guests, Jakarta time): admin account only, the server checks it too
 async function todayLoad(){if(PREVIEW||!ACC||!ACC.admin)return;
-  try{const d=await rpc('mdc_today',{p_token:tok()});$('tdN').textContent=d.total;$('tdSub').textContent=`${d.members} akun · ${d.guests} tamu`}
-  catch(e){$('tdN').textContent='–';$('tdSub').textContent=e.code==='NET'?'Lagi offline. Coba lagi nanti.':'⚠️ Gagal dimuat: '+(e.message||e.code)}}
+  try{const d=await rpc('mdc_today',{p_token:tok()});$('tdN').textContent=d.total;$('tdSub').textContent=`${d.members} akun · ${d.guests} tamu`;
+    const L=d.names||[];$('tdGrid').innerHTML=L.map(u=>`<li>@${esc(u)}</li>`).join('');$('tdGrid').classList.toggle('hide',!L.length)}
+  catch(e){$('tdN').textContent='–';$('tdGrid').classList.add('hide');$('tdSub').textContent=e.code==='NET'?'Lagi offline. Coba lagi nanti.':'⚠️ Gagal dimuat: '+(e.message||e.code)}}
 function openCtl(){menuOpen(false);const touch=coarse&&!GP.on;$('ctlDesk').classList.toggle('hide',touch);$('ctlTouch').classList.toggle('hide',!touch);stTab(1);menuLbl();todayLoad();openModal('ctlCard','stT1');if(!touch)ctlSync()}
 $('mSet').onclick=openCtl;$('ctlX').onclick=()=>closeModal('ctlCard');$('ctlOk').onclick=()=>closeModal('ctlCard');
 $('ctlKb').onclick=()=>padMode(false,true);$('ctlPad').onclick=()=>{GP.on=false;padMode(true,true)};
@@ -3329,7 +3331,7 @@ const tok=()=>store.get('token',null);
 function hydrate(p){ACC=p;career=p.career|0;store.set('career',career);for(const d of DOORS){if(d.fest&&!(p.best&&d.key in p.best))continue;store.set('best_'+d.key,(p.best&&p.best[d.key])|0)}
   if(p.comic&&COMICS[p.comic]&&!HIDDEN_COMICS.has(p.comic)){chosen=p.comic;store.set('chosen',chosen);selIdx=Math.max(0,NAMES.indexOf(chosen))}updCareer();meLabel()}
 function wipeLocal(){store.set('token',null);store.set('pending',[]);store.set('career',0);for(const d of DOORS)store.set('best_'+d.key,0);career=0;ACC=null;updCareer();meLabel()}
-function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Tamu':'';const ad=!!(ACC&&ACC.admin);$('stT2').classList.toggle('hide',!ad);$('tdRow').classList.toggle('hide',!ad);if(!ad&&typeof stTab==='function'&&!$('stP2').classList.contains('hide'))stTab(0);$('mAccT').textContent=ACC?'Akun':'Masuk / Daftar'}
+function meLabel(){$('meUser').textContent=ACC?'@'+ACC.username:GUEST?'Tamu':'';const ad=!!(ACC&&ACC.admin);$('stT2').classList.toggle('hide',!ad);$('tdRow').classList.toggle('hide',!ad);if(!ad){$('tdGrid').classList.add('hide');$('tdGrid').innerHTML=''}if(!ad&&typeof stTab==='function'&&!$('stP2').classList.contains('hide'))stTab(0);$('mAccT').textContent=ACC?'Akun':'Masuk / Daftar'}
 
 
 /* ---------- modal stack ---------- */
