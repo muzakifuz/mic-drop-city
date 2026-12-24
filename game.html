@@ -1469,7 +1469,7 @@ function makeSign(d,mk){const g=new THREE.Group(),y=hAt(mk[0],mk[2]),wood=M('#5a
   const face=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.7),new THREE.MeshBasicMaterial({map:signTex(d,false)}));face.position.set(0,1.12,.075);g.add(face);
   const off={barak:[2.4,.1,0],tim:[4.2,.1,0],terpingkal:[2.35,.75,-.12]}[d.key]||[1.95,1.55,-.12];g.position.set(mk[0]+off[0],hAt(mk[0]+off[0],mk[2]+off[1]),mk[2]+off[1]);g.rotation.y=off[2];g.scale.setScalar(1.35);city.add(g);d.sign={g,face,locked:null}}
 function makeBoard(top,sub,col,subCol,x,z,ry){const tex=canvasTex(512,360,(g,w,h)=>{g.fillStyle='#23142b';g.fillRect(0,0,w,h);g.fillStyle='#2e1d38';g.fillRect(14,14,w-28,h-28);g.strokeStyle=col;g.lineWidth=8;g.strokeRect(30,30,w-60,h-60);
-    g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;let fs=60;g.font=fs+'px '+FONT;while(g.measureText(top).width>w-90&&fs>26){fs-=2;g.font=fs+'px '+FONT}g.fillText(top,w/2,150);g.fillStyle=subCol;g.font='44px '+FONT;g.fillText(sub,w/2,250)});
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;let fs=60;g.font=fs+'px '+FONT;while(g.measureText(top).width>w-90&&fs>26){fs-=2;g.font=fs+'px '+FONT}g.fillText(top,w/2,150);g.fillStyle=subCol;fs=44;g.font=fs+'px '+FONT;while(g.measureText(sub).width>w-90&&fs>22){fs-=2;g.font=fs+'px '+FONT}g.fillText(sub,w/2,250)});
   const g=new THREE.Group(),wood=M('#5a3a2a');for(const s of[-.42,.42]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.08,1.0,.08),wood);leg.position.set(s,.5,-.1);leg.castShadow=true;g.add(leg)}
   const back=new THREE.Mesh(new THREE.BoxGeometry(1.08,.78,.11),M('#23142b'));back.position.set(0,1.12,0);back.castShadow=true;g.add(back);
   const face=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.7),new THREE.MeshBasicMaterial({map:tex}));face.position.set(0,1.12,.075);g.add(face);
@@ -2986,7 +2986,7 @@ function spReact(i){if(!SP||!SP.started||mode!=='stage')return false;const now=p
    by the admin from the hamburger menu (Poster). Empty boards show "SHOW n".
    ========================================================= */
 const PARK_POSTERS=[{img:null,sm:null,cap:'',bg:'#ffd23f'},{img:null,sm:null,cap:'',bg:'#3dd6ff'},{img:null,sm:null,cap:'',bg:'#ff6a3d'},{img:null,sm:null,cap:'',bg:'#ff3d7f'}];
-const PARK_SIGN='Yang mau bikin show atau acara standup bisa kirim desain posternya ke ig @muzakifuz ya, nanti biar ditempelin disini biar keren dikit wkwk';
+const PARK_SIGN='Mau bikin show atau acara standup? Kirim desain posternya ke IG @muzakifuz ya. Nanti saya tempelin di sini, biar kotanya keren dikit wkwk';
 const PARK={x:-10,boardZ:-56.7,xs:[-14.5,-11.5,-8.5,-5.5],boards:[],near:-1};
 function posterCanvas(p,i){const c=document.createElement('canvas');c.width=512;c.height=640;const g=c.getContext('2d');
   g.fillStyle=p.bg;g.fillRect(0,0,512,640);g.fillStyle='#141018';g.fillRect(24,24,464,592);
@@ -3015,7 +3015,7 @@ function parkBuild(){const at=(m,x,y,z)=>{m.position.set(x,y,z);return m};const 
   for(const[px,pz]of[[-16.4,-52.2],[-3.6,-52.2],[-13,-58.5],[-7,-58.5]]){A(new THREE.Mesh(new THREE.CylinderGeometry(.5,.4,.6,10),pot),px,y0+.3,pz);A(new THREE.Mesh(new THREE.IcosahedronGeometry(.6,0),leaf),px,y0+.95,pz);addCol([px,pz,.5,.5])}
   for(const[bx,bz,r]of[[-16.6,-58.6,.9],[-3.6,-58.8,.9],[-10,-59,1.1],[-16.8,-48.2,.8],[-3.4,-48.2,.8]])A(new THREE.Mesh(new THREE.IcosahedronGeometry(r,0),leaf2),bx,y0+r*.7,bz);
   // sign beside the path entrance; walking up to it shows PARK_SIGN in a bubble
-  PARK.sign=makeBoard('INFO SHOW','TEMPEL POSTER','#ffd23f','#3dd6ff',-12.9,-46.9,.12);
+  PARK.sign=makeBoard('INFO SHOW','TEMPEL POSTER DI SINI','#ffd23f','#3dd6ff',-12.9,-46.9,.12);
   city.add(g)}
 function parkLoadImg(i){const b=PARK.boards[i];if(!b)return;
   if(!b.p.sm){b.loaded=null;if(b.mesh.material.map!==b.tex){b.mesh.material.map=b.tex;b.mesh.material.needsUpdate=true}return}
