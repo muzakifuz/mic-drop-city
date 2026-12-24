@@ -1961,7 +1961,7 @@ function updCity(dt){if(BK.on){bkUpd(dt);return}if(DR.on){if(DR.race&&mode!=="dr
   for(const d of DOORS){if(!inDoorArea(d))continue;if(d.area&&!d.pad){d.pad=makePad(d);city.add(d.pad)}if(d.area){const q=dm(d);d.pad.position.set(q[0],(d.key==='jambore'?q[1]:groundAt(q[0],q[2]))+.035,q[2]);if(d.key==='jambore'){const v=jbStageDir();if(v){d.pad.rotation.order='YXZ';d.pad.rotation.y=v.m[3]+Math.PI}}}
     const mk=dm(d);const dd=Math.hypot(p.x-mk[0],p.z-mk[2]);if(dd<nd){nd=dd;near_=d}
     if(mode==='city'&&dd<1.4&&!d.lock){if(d.fest&&myLv()<HEADLINER){d.lock=true;skillPop('🎟️',`${d.name} khusus komika level Headliner.`,`Kumpulkan ${LEVELS[HEADLINER][0].toLocaleString('id-ID')} poin karier (sekarang ${career.toLocaleString('id-ID')})`);sDing()}else if(d.locked&&!timOpen()){d.lock=true;toast(`TIM terkunci — pecahin dulu 3 club lain (${pecahCount()} dari 3)`);sDing()}else if(GUEST){d.lock=true;guestGate(d)}else enterClub(d)}if(dd>2.8)d.lock=false}
-  roastDoor(p);socGhosts(dt,p);parkNear(p);
+  roastDoor(p);mgPads();socGhosts(dt,p);parkNear(p);
   for(const d of DOORS)if(d.pad)d.pad.visible=inDoorArea(d);
   if(mode==='city'){const mk=near_?dm(near_):[0,0,0];
     const pr=$('prompt');if(false){const b=store.get('best_'+near_.key,0),lk=near_.locked&&!timOpen();pr.innerHTML=`<b>${near_.name}</b><br>${near_.tag}${b?` · Best ${b.toLocaleString()}`:''}<br>${lk?`Terkunci · pecahin Barak Komika, Terpingkal & Mad for Punch (${pecahCount()} dari 3)`:'Masuk lewat pintu untuk tampil'}`;pr.classList.remove('hide')}else pr.classList.add('hide');
@@ -3221,9 +3221,20 @@ if(store.get('ctl','kb')==='pad'&&!coarse){GP.on=false;padMode(true,false)}else 
 let scene=sel,cam=camSel;
 // interaction button: shows only when something nearby can be used
 let ACT=null;
+// playing as a mini game host (Uup: basket, Berry: drag race): the host's city NPC is hidden, so an orange circle
+// (same look as the Roast Battle door pad) marks the spot where the game can still be started
+const MG_HOSTS=['Uup','BerryWilliem'],MG_SPOT={Uup:[-23.2,-31.0]};   // Uup's own spot is orange court paint behind a building: use the open blue part instead
+function mgPads(){for(const c of comics){if(!MG_HOSTS.includes(c.name))continue;
+  if(c.hidden&&!c.mgPad&&c.g.parent){const m=new THREE.Mesh(new THREE.CircleGeometry(.9,32),new THREE.MeshBasicMaterial({color:'#ff6a3d',transparent:true,opacity:.75,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
+    m.rotation.x=-Math.PI/2;m.position.copy(c.g.position);const s=MG_SPOT[c.name];if(s)m.position.set(s[0],groundAt(s[0],s[1]),s[1]);m.position.y+=.05;m.renderOrder=1;
+    const rim=new THREE.Mesh(new THREE.RingGeometry(.9,1.02,40),new THREE.MeshBasicMaterial({color:'#fff6e6',transparent:true,opacity:.95,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));rim.renderOrder=1;m.add(rim);
+    c.g.parent.add(m);c.mgPad=m}
+  if(c.mgPad){c.mgPad.visible=!!c.hidden&&mode!=='basket';const k=1+Math.sin(T*3)*.05;c.mgPad.scale.set(k,k,1)}}}
+function mgPadD(c,p){if(!c||!c.hidden||!c.mgPad)return 1e9;const q=c.mgPad.getWorldPosition(new THREE.Vector3());return Math.hypot(q.x-p.x,q.z-p.z)}
 function actTick(p,best,bd){let a=null;
   if(typeof PARK!=='undefined'&&PARK.near>=0&&$('posterView').classList.contains('hide'))a={k:'poster',t:'Lihat poster'};
   else if(typeof BK!=='undefined'&&bkNear(p))a={k:'basket',t:'Main basket'};
+  else if(chosen==='BerryWilliem'&&mgPadD(comics.find(c=>c.name==='BerryWilliem'),p)<1.6)a={k:'race',t:'Main race'};
   else if(best&&bd<2.6)a=best.name==='BerryWilliem'?{k:'race',c:best,t:'Main race'}:{k:'comic',c:best,t:'Ngobrol'};
   const b=$('actBtn'),key=a?a.k+(a.c?a.c.name:''):'';
   if(key!==(ACT?ACT.key:'')){ACT=a?Object.assign(a,{key}):null;if(a){$('actT').textContent=a.t;b.setAttribute('aria-label',a.k==='comic'?'Ngobrol sama '+dn(a.c.name):a.t)}b.classList.toggle('hide',!a)}else if(a)ACT=Object.assign(a,{key})}
@@ -3231,7 +3242,7 @@ function doAct(){if(mode!=='city'||!ACT)return;
   if(ACT.k==='comic'){const c=ACT.c;c.tk=(c.tk|0)+1;$('bubble').dataset.who='';sVoice(c.name)}
   else if(ACT.k==='poster'){PARK.closed=-1;PARK.near=-2}
   else if(ACT.k==='basket')bkStart();
-  else if(ACT.k==='race'){sVoice(ACT.c.name);if(typeof drStart==='function')drStart();else toast('Drag Race lagi disiapin, sabar ya!')}}
+  else if(ACT.k==='race'){if(ACT.c)sVoice(ACT.c.name);if(typeof drStart==='function')drStart();else toast('Drag Race lagi disiapin, sabar ya!')}}
 $('actBtn').addEventListener('click',doAct);
 addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat&&mode==='city'&&!(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))&&!$('actBtn').classList.contains('hide')){e.preventDefault();doAct()}});
 function cityHud(on){if(!on){$('actBtn').classList.add('hide');ACT=null}$('dashBtn').textContent=on?'Lompat':'Dodge';['meChip','lbBtn','menuBtn','hint','minimap','mapBtn','tags','olChip'].forEach(i=>$(i).classList.toggle('hide',!on));if(on)socStart();if(!on){$('invIn').classList.add('hide');SOC.inv=null;ghHide();$('posterView').classList.add('hide');PARK.near=-1}$('nightBtn').classList.add('hide');menuOpen(false);$('mute').classList.toggle('hide',on);menuLbl();$('dashBtn').classList.toggle('hide',!(on&&coarse));if(!on){$('prompt').classList.add('hide');$('bubble').classList.add('hide')}}
@@ -3667,7 +3678,7 @@ function bkNetUpd(dt){const n=BKNET.g;if(!n||BKNET.t<=0)return;BKNET.t=Math.max(
 const BK={on:false,ball:null,arif:null,save:null,t:0,score:0,shots:0,made:0,swish:0,streak:0,bestStreak:0,ph:0,dir:1,ax:0,adir:1,phase:'pow',pw:0,sp:1,set:1,st:'hold',k:0,path:null,res:null,popT:0,over:false,fov:45};
 function bkBall(){if(BK.ball)return BK.ball;const b=basketball();b.castShadow=true;b.visible=false;city.add(b);BK.ball=b;return b}
 const bkFace=(g,x,z)=>{const p=g.position;g.rotation.y=Math.atan2(x-p.x,z-p.z)};
-function bkNear(p){const a=comics.find(c=>c.name==='Uup'&&!c.hidden);if(a){const q=a.g.getWorldPosition(new THREE.Vector3());return Math.hypot(q.x-p.x,q.z-p.z)<2.6}
+function bkNear(p){const h=comics.find(c=>c.name==='Uup');if(h&&h.hidden)return mgPadD(h,p)<1.6;const a=h;if(a){const q=a.g.getWorldPosition(new THREE.Vector3());return Math.hypot(q.x-p.x,q.z-p.z)<2.6}
   return Math.hypot(p.x-BKM.P[0],p.z-BKM.P[1])<2.2}
 function bkStart(){if(BK.on||mode!=='city')return;cityHud(false);sDing();setMusic('openmic');
   fadeTo(()=>{BK.on=true;BK.over=false;mode='basket';document.body.classList.add('basket');
@@ -3675,7 +3686,7 @@ function bkStart(){if(BK.on||mode!=='city')return;cityHud(false);sDing();setMusi
     p.set(BKM.P[0],groundAt(BKM.P[0],BKM.P[1]),BKM.P[1]);bkFace(player.g,BKM.RIM[0],BKM.RIM[2]);pst.vx=pst.vz=pst.vy=0;pst.air=false;
     const a=comics.find(c=>c.name==='Uup'&&!c.hidden&&c!==player)||null;BK.arif=a;
     if(a){BK.asave={x:a.g.position.x,y:a.g.position.y,z:a.g.position.z,ry:a.g.rotation.y,mode:a.mode};a.g.position.set(BKM.A[0],groundAt(BKM.A[0],BKM.A[1]),BKM.A[1]);bkFace(a.g,BKM.P[0],BKM.P[1]);a.mode='bkReady';if(a.ball)a.ball.visible=false}
-    bkBall().visible=true;bkReset();
+    bkBall().visible=true;bkReset();mgPads();
     $('bkHud').classList.remove('hide');const eb=$('exitBtn');eb.innerHTML='&#10005; Keluar panggung';eb.setAttribute('aria-label','Keluar dari mini game basket, kembali ke kota');eb.classList.remove('hide');$('mute').classList.remove('hide');
     toast('Tap 1: power (atas-bawah). Tap 2: arah (kiri-kanan). Incar zona hijau!')})}
 function bkReset(){Object.assign(BK,{t:0,score:0,shots:0,made:0,swish:0,streak:0,bestStreak:0,ph:Math.random(),dir:1,ax:Math.random(),adir:1,phase:'pow',pw:0,set:1,st:'hold',k:0,path:null,res:null,over:false});bkSetSpeed();bkPhaseUi();player.mode='bkHold';bkHudUpd();$('bkRes').classList.add('hide')}
