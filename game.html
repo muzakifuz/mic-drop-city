@@ -331,7 +331,7 @@ body.pad.xb #hkA0::before{content:'X  ';color:#7fb4ff}body.pad.xb #hkA1::before{
 .lb .btn.sm,.btn.sm{padding:7px 10px;min-height:36px;font-size:.85em;white-space:nowrap}
 .chList{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}.chList li{display:flex;gap:8px;align-items:flex-start}.chList li img,.chList .noAv{width:30px;height:30px;border-radius:8px;flex:none;background:#eee}
 .chList li>div{background:#fff6e8;border-radius:12px;padding:6px 10px;flex:1;min-width:0}.chList li.me>div{background:#fff0b3}.chList li.empty{display:block;opacity:.75;text-align:center;padding:16px 0}
-.chH{margin:0;display:flex;gap:8px;align-items:baseline;font-size:.82em}.chH time{opacity:.55}.chMute{margin-left:auto;border:0;background:none;font:inherit;font-size:.95em;opacity:.55;cursor:pointer;text-decoration:underline;padding:0}.chMute:hover,.chMute:focus-visible{opacity:1}
+.chH{margin:0;display:flex;gap:8px;align-items:baseline;font-size:.82em}.chH time{opacity:.55}.chAct{margin-left:auto;display:flex;gap:12px}.chRule{background:#fff6e8;border-radius:12px;padding:8px 12px;margin:6px 0}.chRule p{margin:0 0 8px;font-size:.92em}#olCard.kb #chBlk{display:none}.chMute{border:0;background:none;font:inherit;font-size:.95em;opacity:.55;cursor:pointer;text-decoration:underline;padding:0}.chMute:hover,.chMute:focus-visible{opacity:1}
 .chB{margin:2px 0 0;overflow-wrap:anywhere}
 .chRow{display:flex;gap:8px;margin-top:6px}.chRow input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:3px solid var(--ink);border-radius:12px}.chRow input:disabled{background:#f1ece4}
 #invIn{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:70;width:min(440px,92vw);background:#23142b;color:#fff;border:3px solid var(--yel);border-radius:18px;padding:12px 14px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.35)}#invIn p{margin:0 0 10px}#invIn .row{justify-content:center}
@@ -583,7 +583,7 @@ body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
   <label class="fld"><span>Password</span><input id="fPass" name="password" type="password" maxlength="72" placeholder="••••••••"><small id="hPass">Minimal 8 karakter.</small></label>
   <label class="fld" id="rowPass2"><span>Ulangi password</span><input id="fPass2" type="password" maxlength="72" autocomplete="new-password" placeholder="••••••••"><small id="hPass2"></small></label>
   <div class="warn" id="authWarn"><p>Nggak ada reset password. Lupa password = akun hilang.</p><p>Akun terhapus otomatis kalau 90 hari nggak main. Skormu ikut hilang.</p>
-    <label class="chk"><input type="checkbox" id="fAgree"><span>Aku paham, siap ambil risiko.</span></label></div>
+    <label class="chk"><input type="checkbox" id="fAgree"><span>Aku paham, dan setuju sama <a href="aturan.html" target="_blank" rel="noopener">aturan main</a> dan <a href="privasi.html" target="_blank" rel="noopener">kebijakan privasi</a>.</span></label></div>
   <p class="err hide" id="authErr" role="alert"></p>
   <div class="row"><button class="btn primary" id="authGo" type="submit">Daftar</button><button class="btn ghost" id="authBack" type="button">Kembali</button></div>
   <p class="note"><span id="authSwitchTxt">Sudah punya akun?</span> <button type="button" class="link" id="authSwitch">Masuk</button></p>
@@ -741,7 +741,15 @@ body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
       <div class="row"><button type="button" class="btn" id="pwCancel">Batal</button><button type="submit" class="btn primary" id="pwSave">Simpan</button></div>
     </form>
     <p id="pwNote" class="pfNote hide" role="status"></p>
+    <div class="pfRow"><div><span class="pfK">Hapus akun</span><b>Permanen</b></div><button type="button" class="btn small danger" id="dlEdit">Hapus</button></div>
+    <form id="dlForm" class="pfForm hide" novalidate>
+      <p>Akun, skor, badge, dan progres kamu dihapus selamanya. Nggak bisa dibalikin.</p>
+      <label for="dlPass" class="pfK">Ketik password kamu</label><div class="pfIn"><input id="dlPass" type="password" autocomplete="current-password" maxlength="72" aria-describedby="dlHint"></div>
+      <p class="pfHint" id="dlHint"></p>
+      <div class="row"><button type="button" class="btn" id="dlCancel">Batal</button><button type="submit" class="btn danger" id="dlGo">Hapus akunku</button></div>
+    </form>
   </div>
+  <p class="note"><a class="link" href="privasi.html" target="_blank" rel="noopener">Kebijakan privasi</a> · <a class="link" href="aturan.html" target="_blank" rel="noopener">Aturan main</a></p>
   <div class="row"><button type="button" class="btn primary" id="accOk">Tutup</button></div>
 </div></div>
 <div id="wmCard" class="wrap hide"><div class="card" role="dialog" aria-modal="true" aria-labelledby="wmTitle">
@@ -757,7 +765,9 @@ body.coarse .drSm{display:block}#drHud.over .drSm{display:none!important}
   <div class="lbTabs" role="tablist" aria-label="Online dan chat"><button type="button" role="tab" id="olT0" aria-selected="true" aria-controls="olP0">Online</button><button type="button" role="tab" id="olT1" aria-selected="false" aria-controls="olP1" tabindex="-1">Chat</button></div>
   <div id="olP0" role="tabpanel" aria-labelledby="olT0"><ol id="olList" class="lb olList"></ol><p class="note" id="olNote"></p></div>
   <div id="olP1" role="tabpanel" aria-labelledby="olT1" class="hide"><ul id="chList" class="chList" aria-live="polite"></ul>
-    <div class="chRow"><input id="chIn" type="text" maxlength="120" autocomplete="off" aria-label="Pesan chat"><button class="btn primary" id="chSend">Kirim</button></div>
+    <div id="chRule" class="chRule hide"><p>Sebelum ikut chat: jangan menghina, SARA, porno, ngancem, spam, atau sebar data orang. Pesan yang melanggar dihapus, dan kamu bisa diblokir dari chat. <a href="aturan.html" target="_blank" rel="noopener">Baca aturan lengkap</a></p><button type="button" class="btn primary small" id="chRuleOk">Setuju, mulai chat</button></div>
+    <button type="button" class="link hide" id="chBlk"></button>
+    <div class="chRow" id="chRow"><input id="chIn" type="text" maxlength="120" autocomplete="off" aria-label="Pesan chat"><button class="btn primary" id="chSend">Kirim</button></div>
     <p class="note"><span id="chCount">0/120</span> · Maks. 8 pesan per menit. Pesan hilang setelah 24 jam. Jaga omongan ya 🙏</p></div>
   <div class="row"><button class="btn ghost" id="olClose">Tutup</button></div>
 </div></div>
@@ -2997,7 +3007,7 @@ async function socPing(){if(!player||document.hidden)return;
   try{const d=await rpc('mdc_ping2',{p_cid:myRid,p_did:DID,p_token:tok()||null,p_name:'Tamu',p_comic:chosen,p_status:st,p_x:+pp.x.toFixed(2),p_z:+pp.z.toFixed(2),p_ry:+player.g.rotation.y.toFixed(2)});
     ghSync(st==='kota'||st==='jambore'||st==='fest'?d.near||[]:[]);chUnread(d.chat||[]);if(st==='panggung'||SPW.on)spwViewers(d.viewers||[]);
     SOC.online=d.online|0;$('olN').textContent=SOC.online;$('olChip').setAttribute('aria-label',`${SOC.online} pemain online. Buka daftar online dan chat`);
-    if(inCity()&&!SOC.inv)for(const v of d.invites||[])if(!SOC.shown.has(v.id)){SOC.shown.add(v.id);invShow(v);break}}catch(e){}}
+    if(inCity()&&!SOC.inv)for(const v of d.invites||[])if(!SOC.shown.has(v.id)){SOC.shown.add(v.id);if(chMuted().includes(v.from_name))continue;invShow(v);break}}catch(e){}}
 setInterval(socPing,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)socPing()});
 let socStarted=false;function socStart(){if(socStarted)return;socStarted=true;socPing()}
 
@@ -3051,22 +3061,33 @@ $('invYes').onclick=()=>invAnswer(true);$('invNo').onclick=()=>invAnswer(false);
 
 /* ---------- chat ---------- */
 const chMuted=()=>{const m=store.get('chatMuted',[]);return Array.isArray(m)?m:[]};
-function chatGate(){const can=!!ACC&&!PREVIEW;$('chIn').disabled=!can;$('chSend').disabled=!can;$('chIn').placeholder=can?'Tulis pesan… (maks. 120 huruf)':'Login dulu buat ikut ngobrol';}
+function chatGate(){const ok=!!ACC&&!PREVIEW,can=ok&&chOk();$('chRule').classList.toggle('hide',!ok||chOk());$('chRow').classList.toggle('hide',ok&&!chOk());chatBlk();$('chIn').disabled=!can;$('chSend').disabled=!can;$('chIn').placeholder=can?'Tulis pesan… (maks. 120 huruf)':'Login dulu buat ikut ngobrol';}
 async function chatLoad(reset){if(PREVIEW){$('chList').innerHTML='<li class="empty">Chat cuma aktif di versi online.</li>';return}
   if(reset===true){SOC.chat=[];SOC.chatLast=0}
   try{const rows=await rpc('mdc_chat_list',{p_after:SOC.chatLast});if(!rows.length&&reset!==true)return;
     for(const r of rows)if(r.id>SOC.chatLast){SOC.chat.push(r);SOC.chatLast=r.id}SOC.chat=SOC.chat.slice(-50);chatRender();chSeen(SOC.chatLast)}catch(e){}}
 function chatRender(){const L=$('chList'),stick=L.scrollHeight-L.scrollTop-L.clientHeight<40,mu=chMuted(),me=ACC&&ACC.username;
   const rows=SOC.chat.filter(r=>!mu.includes(r.u));
-  L.innerHTML=rows.length?rows.map(r=>{const t=new Date(r.t);return `<li class="${r.u===me?'me':''}">${AV[r.c]?`<img src="${AV[r.c]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<div><p class="chH"><b>@${esc(r.u)}</b><time>${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}</time>${r.u!==me?`<button type="button" class="chMute" data-u="${esc(r.u)}" aria-label="Sembunyikan pesan dari @${esc(r.u)}">Sembunyikan</button>`:''}</p><p class="chB">${esc(r.b)}</p></div></li>`}).join('')
+  L.innerHTML=rows.length?rows.map(r=>{const t=new Date(r.t);return `<li class="${r.u===me?'me':''}">${AV[r.c]?`<img src="${AV[r.c]}" alt="">`:'<span class="noAv" aria-hidden="true"></span>'}<div><p class="chH"><b>@${esc(r.u)}</b><time>${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}</time>${r.u!==me?`<span class="chAct">${ACC&&ACC.admin?`<button type="button" class="chMute" data-act="del" data-id="${r.id|0}" data-u="${esc(r.u)}" aria-label="Hapus pesan @${esc(r.u)} untuk semua orang">Hapus</button>`:`<button type="button" class="chMute" data-act="rep" data-id="${r.id|0}" data-u="${esc(r.u)}" aria-label="Laporkan pesan dari @${esc(r.u)}">Laporkan</button>`}<button type="button" class="chMute" data-act="blk" data-u="${esc(r.u)}" aria-label="Blokir @${esc(r.u)}">Blokir</button></span>`:''}</p><p class="chB">${esc(r.b)}</p></div></li>`}).join('')
     :'<li class="empty">Belum ada obrolan. Sapa yang lain!</li>';
   if(stick)L.scrollTop=L.scrollHeight}
-$('chList').addEventListener('click',e=>{const b=e.target.closest('.chMute');if(!b)return;const m=chMuted();if(!m.includes(b.dataset.u)){m.push(b.dataset.u);store.set('chatMuted',m.slice(-100))}chatRender();toast(`Pesan dari @${b.dataset.u} disembunyikan.`)});
+$('chList').addEventListener('click',e=>{const b=e.target.closest('.chMute');if(!b)return;const u=b.dataset.u,id=+b.dataset.id;
+  if(b.dataset.act==='blk'){const m=chMuted();if(!m.includes(u)){m.push(u);store.set('chatMuted',m.slice(-100))}chatRender();chatBlk();toast(`@${u} diblokir. Pesan dan ajakannya nggak muncul lagi.`);return}
+  if(!ACC){toast('Login dulu buat laporkan pesan.');return}
+  if(b.disabled)return;b.disabled=true;const del=b.dataset.act==='del';
+  rpc(del?'mdc_chat_remove':'mdc_chat_report',{p_token:tok(),p_msg:id}).then(r=>{if(!r||!r.ok){b.disabled=false;toast(r&&r.reason==='many'?'Kebanyakan laporan. Coba lagi nanti ya.':'Gagal. Coba lagi ya.');return}
+    SOC.chat=SOC.chat.filter(x=>x.id!==id);chatRender();toast(del?`Pesan dihapus. @${u} nggak bisa chat 24 jam.`:'Makasih, pesannya sudah dilaporkan dan disembunyikan.')}).catch(()=>{b.disabled=false;toast('Gagal. Coba lagi ya.')})});
+/* blocked players: list + unblock */
+function chatBlk(){const m=chMuted(),b=$('chBlk');b.classList.toggle('hide',!m.length);b.textContent=`Buka blokir (${m.length})`}
+$('chBlk').onclick=()=>{store.set('chatMuted',[]);chatBlk();chatLoad(true);toast('Semua blokir dibuka.')};
+/* chat rules: accept once before the first message */
+const chOk=()=>store.get('chatRules',0)===1;
+$('chRuleOk').onclick=()=>{store.set('chatRules',1);chatGate();$('chIn').focus()};
 let chBusy=false;
 async function chatSend(){if(chBusy||!ACC)return;const v=$('chIn').value.trim();if(!v)return;chBusy=true;$('chSend').disabled=true;
   try{const r=await rpc('mdc_chat_send',{p_token:tok(),p_body:v});
     if(r.ok){$('chIn').value='';$('chCount').textContent='0/120';await chatLoad();const L=$('chList');L.scrollTop=L.scrollHeight}
-    else toast({slow:`Santai dulu, tunggu ${r.wait||3} detik 😅`,minute:'Kebanyakan pesan. Tunggu sebentar ya 😅',dup:'Pesannya sama kayak tadi.',empty:'Tulis sesuatu dulu.'}[r.reason]||'Pesan gagal dikirim.')}
+    else toast({slow:`Santai dulu, tunggu ${r.wait||3} detik 😅`,muted:'Kamu lagi nggak bisa chat selama 24 jam karena melanggar aturan.',minute:'Kebanyakan pesan. Tunggu sebentar ya 😅',dup:'Pesannya sama kayak tadi.',empty:'Tulis sesuatu dulu.'}[r.reason]||'Pesan gagal dikirim.')}
   catch(e){toast(e&&e.code==='NO_SESSION'?'Login dulu buat ngobrol.':'Pesan gagal dikirim.')}
   chBusy=false;$('chSend').disabled=false;$('chIn').focus()}
 $('chSend').onclick=chatSend;$('chIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend()}});
@@ -3520,7 +3541,7 @@ const PORTRAIT=matchMedia('(orientation:portrait) and (pointer:coarse)');
 // full screen button (touch devices only)
 // the game runs inside index.html's iframe; full screen lives on that outer page so it survives logout / back-to-home reloads
 const FSHOST=(()=>{try{return window.parent!==window&&window.parent.__kkWrap?window.parent:null}catch(e){return null}})(),FSDOC=FSHOST?FSHOST.document:document,FSEL=FSHOST?FSHOST.document.getElementById('g'):document.documentElement;
-const FS_OK=!!(FSEL.requestFullscreen||FSEL.webkitRequestFullscreen),STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone||(matchMedia('(display-mode: fullscreen)').matches&&!(FSDOC.fullscreenElement||FSDOC.webkitFullscreenElement));
+const FS_OK=!!(FSEL.requestFullscreen||FSEL.webkitRequestFullscreen),STANDALONE=/[?&]app=android/.test(location.search)||matchMedia('(display-mode: standalone)').matches||navigator.standalone||(matchMedia('(display-mode: fullscreen)').matches&&!(FSDOC.fullscreenElement||FSDOC.webkitFullscreenElement));
 const isFs=()=>!!(FSDOC.fullscreenElement||FSDOC.webkitFullscreenElement);
 function fsLabel(){const on=isFs();$('fsBtn').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(on?'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>':'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')+'</svg><span>'+(on?'Kecilkan':'Penuh')+'</span>';$('fsBtn').setAttribute('aria-pressed',String(on));$('fsBtn').setAttribute('aria-label',on?'Keluar layar penuh':'Layar penuh')}
 function fsToggle(){if(!FS_OK){$('fsTip').classList.remove('hide');setTimeout(()=>$('fsTipOk').focus(),30);return}
@@ -3602,12 +3623,12 @@ $('howOk').onclick=()=>closeModal('howCard');
 
 const fmtD=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
 function pfFill(){$('howAv').src=AV[chosen]||'';$('howComic').textContent=dn(chosen);$('howWho').textContent=ACC?'@'+ACC.username+' main sebagai':'Kamu main sebagai';
-  $('pfUser').textContent=ACC?'@'+ACC.username:'Tamu';$('accMem').classList.toggle('hide',!ACC);$('accGuest').classList.toggle('hide',!!ACC);$('pwForm').classList.add('hide');$('pwNote').classList.add('hide');$('accCard').classList.remove('editing');
+  $('pfUser').textContent=ACC?'@'+ACC.username:'Tamu';$('accMem').classList.toggle('hide',!ACC);$('accGuest').classList.toggle('hide',!!ACC);$('pwForm').classList.add('hide');$('pwNote').classList.add('hide');$('dlForm').classList.add('hide');$('accCard').classList.remove('editing');
   $('pfForm').classList.add('hide');$('pfNote').classList.add('hide')}
 function openHow(){pfFill();openModal('howCard','howOk')}
 function openAcc(){pfFill();openModal('accCard',ACC?'pfEdit':'pfReg')}
 $('accX').onclick=()=>closeModal('accCard');$('accOk').onclick=()=>closeModal('accCard');
-$('pwEdit').onclick=()=>{$('pwNote').classList.add('hide');const f=$('pwForm');f.classList.remove('hide','bad');$('pwHint').textContent='Minimal 8 karakter. Perangkat lain yang lagi login bakal keluar otomatis.';for(const i of['pwOld','pwNew','pwNew2'])$(i).value='';$('pfForm').classList.add('hide');accEd();$('pwOld').focus()};
+$('pwEdit').onclick=()=>{$('pwNote').classList.add('hide');const f=$('pwForm');f.classList.remove('hide','bad');$('pwHint').textContent='Minimal 8 karakter. Perangkat lain yang lagi login bakal keluar otomatis.';for(const i of['pwOld','pwNew','pwNew2'])$(i).value='';$('pfForm').classList.add('hide');$('dlForm').classList.add('hide');accEd();$('pwOld').focus()};
 $('pwCancel').onclick=()=>{$('pwForm').classList.add('hide');accEd();$('pwEdit').focus()};
 $('pwForm').addEventListener('submit',async e=>{e.preventDefault();if($('pwSave').disabled||!ACC)return;const f=$('pwForm'),o=$('pwOld').value,n=$('pwNew').value,n2=$('pwNew2').value;
   const bad=(t,el)=>{f.classList.add('bad');$('pwHint').textContent=t;(el||$('pwNew')).focus()};
@@ -3619,10 +3640,24 @@ $('pwForm').addEventListener('submit',async e=>{e.preventDefault();if($('pwSave'
 function pfMsg(t,bad){const n=$('pfNote');n.textContent=t;n.style.color=bad?'#c01f45':'';n.classList.remove('hide')}
 $('pfEdit').onclick=()=>{if(!ACC)return;const w=ACC.rename_at&&new Date(ACC.rename_at);
   if(w&&w>new Date()){pfMsg('Username bisa diganti lagi mulai '+fmtD(w)+'.',true);return}
-  $('pfNote').classList.add('hide');$('pfForm').classList.remove('hide','bad');$('pwForm').classList.add('hide');accEd();$('pfHint').textContent='3–15 huruf, angka, atau _. Habis diganti, login pakai username baru. Bisa diganti lagi 30 hari kemudian.';
+  $('pfNote').classList.add('hide');$('pfForm').classList.remove('hide','bad');$('pwForm').classList.add('hide');$('dlForm').classList.add('hide');accEd();$('pfHint').textContent='3–15 huruf, angka, atau _. Habis diganti, login pakai username baru. Bisa diganti lagi 30 hari kemudian.';
   $('pfNew').value=ACC.username;$('pfNew').focus();$('pfNew').select()};
 $('pfCancel').onclick=()=>{$('pfForm').classList.add('hide');accEd();$('pfEdit').focus()};
-function accEd(){$('accCard').classList.toggle('editing',!$('pfForm').classList.contains('hide')||!$('pwForm').classList.contains('hide'))}
+function accEd(){$('accCard').classList.toggle('editing',!$('pfForm').classList.contains('hide')||!$('pwForm').classList.contains('hide')||!$('dlForm').classList.contains('hide'))}
+/* delete account (needs the password) */
+$('dlEdit').onclick=()=>{if(!ACC)return;for(const i of['pfForm','pwForm','pfNote','pwNote'])$(i).classList.add('hide');const f=$('dlForm');f.classList.remove('hide','bad');$('dlHint').textContent='';$('dlPass').value='';accEd();$('dlPass').focus();$('dlGo').scrollIntoView({block:'end'})};
+$('dlCancel').onclick=()=>{$('dlPass').value='';$('dlForm').classList.add('hide');accEd();$('dlEdit').focus()};
+$('dlForm').addEventListener('submit',async e=>{e.preventDefault();if($('dlGo').disabled||!ACC)return;const f=$('dlForm');
+  const bad=t=>{f.classList.add('bad');$('dlHint').textContent=t;$('dlPass').focus();$('dlGo').scrollIntoView({block:'end'})};
+  if(!$('dlPass').value)return bad('Isi password kamu dulu.');
+  $('dlGo').disabled=true;$('dlGo').textContent='Menghapus…';
+  try{await rpc('mdc_delete_account',{p_username:ACC.username,p_password:$('dlPass').value});wipeLocal();store.set('profile',null);store.set('picked',false);
+    $('accCard').classList.add('hide');toast('Akun kamu sudah dihapus. Makasih sudah main!');setTimeout(()=>location.reload(),1800)}
+  catch(err){const c=err.code;$('dlPass').value='';
+    if(c==='BAD_LOGIN')bad('Password salah.'+(err.left?` Sisa ${err.left} percobaan.`:''));
+    else if(c==='LOCKED')bad('Kebanyakan salah password. Coba lagi dalam 5 menit.');
+    else bad(c==='NET'?'Koneksi putus. Coba lagi ya.':'Gagal hapus akun. Coba lagi ya.')}
+  finally{$('dlGo').disabled=false;$('dlGo').textContent='Hapus akunku'}});
 $('pfForm').addEventListener('submit',async e=>{e.preventDefault();if($('pfSave').disabled||!ACC)return;const u=$('pfNew').value.trim(),f=$('pfForm');
   const bad=t=>{f.classList.add('bad');$('pfHint').textContent=t;$('pfNew').focus()};
   if(u===ACC.username)return bad('Itu username kamu sekarang. Ketik yang baru.');

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Kota Komika</string>
+  <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://kotakomika.vercel.app\"}}]</string>
+  <color name="bg">#1D1327</color>
+  <color name="splash">#F6BF8E</color>
+  <style name="LaunchTheme" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/splash</item>
+    <item name="android:statusBarColor">@color/bg</item>
+    <item name="android:navigationBarColor">@color/bg</item>
+  </style>
+</resources>

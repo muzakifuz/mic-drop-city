@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.kotakomika.app",
+    "sha256_cert_fingerprints": ["02:BB:3D:2F:52:0F:FF:75:00:B4:C1:5D:9B:E2:21:73:D6:40:27:6B:C3:2C:FA:36:7E:08:4E:11:69:97:31:72"]
+  }
+}]

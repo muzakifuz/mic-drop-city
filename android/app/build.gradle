@@ -1,0 +1,23 @@
+// Android wrapper: opens https://kotakomika.vercel.app full screen (Trusted Web Activity).
+// Game updates go live from the website; only rebuild this when the wrapper itself changes (raise versionCode).
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.kotakomika.app'
+  compileSdk 36
+  buildToolsVersion '36.1.0'
+  defaultConfig {
+    applicationId 'com.kotakomika.app'
+    minSdk 24
+    targetSdk 36
+    versionCode 1
+    versionName '1.0.0'
+  }
+  // the signing key is NOT in this repo: KK_KEYSTORE = path to the .jks, KK_PASS = its password
+  signingConfigs { release { if (System.getenv('KK_KEYSTORE')) {
+    storeFile file(System.getenv('KK_KEYSTORE')); storePassword System.getenv('KK_PASS'); keyAlias 'kotakomika'; keyPassword System.getenv('KK_PASS') } } }
+  buildTypes { release { minifyEnabled true; shrinkResources true
+    proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+    if (System.getenv('KK_KEYSTORE')) signingConfig signingConfigs.release } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0' }

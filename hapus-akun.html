@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hapus Akun · Kota Komika</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@500;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#fffaf3;color:#23142b;font:500 16px/1.65 Nunito,system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:32px 20px 64px}h1{font:400 28px/1.2 Bungee,system-ui,sans-serif;margin:4px 0 8px}h2{font-size:19px;font-weight:800;margin:28px 0 6px}
+p,ul{margin:0 0 10px}ul{padding-left:20px}a{color:#c4175a;font-weight:700}.k{font-weight:800;margin:0}.s{opacity:.75;font-size:14px}
+label{display:block;font-weight:800;margin:12px 0 4px}input[type=text],input[type=password]{width:100%;font:inherit;padding:10px 12px;border:3px solid #23142b;border-radius:12px;background:#fff;color:#23142b}
+.c{display:flex;gap:8px;align-items:flex-start;font-weight:700}.c input{margin-top:6px}
+button{font:800 16px Nunito,system-ui,sans-serif;margin-top:16px;padding:12px 20px;border:3px solid #23142b;border-radius:12px;background:#c01f45;color:#fff;cursor:pointer}button:disabled{opacity:.5}
+#msg{font-weight:800;margin-top:14px}.bad{color:#c01f45}.ok{color:#2f7a3a}</style></head><body><main><p class="k">Kota Komika</p>
+<h1>Hapus akun Kota Komika</h1>
+<p>Isi username dan password akun kamu. Akun langsung dihapus, dan kamu nggak perlu buka gamenya.</p>
+<p><b>Yang dihapus:</b> username, password, komika, skor, badge, hasil battle, skor mini game, dan chat. Semuanya permanen dan nggak bisa dikembalikan.</p>
+<form id="f"><label for="u">Username</label><input type="text" id="u" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="15" required>
+<label for="p">Password</label><input type="password" id="p" autocomplete="current-password" maxlength="72" required>
+<label class="c"><input type="checkbox" id="y" required><span>Aku paham akunku dihapus selamanya.</span></label>
+<button id="b">Hapus akunku</button><p id="msg" role="status"></p></form>
+<h2>Lupa password?</h2><p>Akun yang 90 hari nggak dipakai main terhapus otomatis. Kalau mau lebih cepat, kirim username kamu lewat Instagram <a href="https://instagram.com/muzakifuz">@muzakifuz</a>.</p>
+<p><a href="privasi.html">Kebijakan privasi</a></p>
+<script>
+const $=i=>document.getElementById(i);
+$('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('msg'),b=$('b'),say=(t,k)=>{m.textContent=t;m.className=k};
+  b.disabled=true;say('Menghapus…','');let j=null,ok=false;
+  try{const r=await fetch('https://ekblyjbzdcdlrcfbfvps.supabase.co/rest/v1/rpc/mdc_delete_account',{method:'POST',headers:{apikey:'sb_publishable_xRu4ceGLAvdk-6JHOL2ZQA_4jDqjAkb','Content-Type':'application/json'},body:JSON.stringify({p_username:$('u').value.trim(),p_password:$('p').value})});ok=r.ok;j=await r.json().catch(()=>null)}
+  catch(x){b.disabled=false;return say('Koneksi putus. Coba lagi ya.','bad')}
+  if(ok&&j&&j.ok){$('f').reset();return say('Akun kamu sudah dihapus. Makasih sudah main!','ok')}
+  b.disabled=false;const c=j&&j.error;
+  say(c==='BAD_LOGIN'?'Username atau password salah.':c==='LOCKED'?'Kebanyakan salah password. Coba lagi dalam 5 menit.':'Gagal hapus akun. Coba lagi ya.','bad')});
+</script>
+</main></body></html>

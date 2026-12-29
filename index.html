@@ -27,6 +27,8 @@ g.src='game.html'+location.search+location.hash;
 const fo=()=>{try{g.contentWindow.focus()}catch(e){}};
 g.addEventListener('load',()=>{fo();try{document.title=g.contentDocument.title||document.title}catch(e){}});
 addEventListener('focus',fo);
+// offline screen (needed by the Android app)
+if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
